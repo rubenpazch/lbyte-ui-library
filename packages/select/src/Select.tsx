@@ -20,6 +20,10 @@ export interface SelectProps {
   /** Texto de ayuda bajo el campo. */
   hint?: string;
   error?: string;
+  /** Advertencia que no bloquea el envío; no se muestra si hay `error`. */
+  warning?: string;
+  onBlur?: (event: React.FocusEvent<HTMLSelectElement>) => void;
+  onFocus?: (event: React.FocusEvent<HTMLSelectElement>) => void;
   required?: boolean;
   disabled?: boolean;
   id?: string;
@@ -40,6 +44,9 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(function Select(
     placeholder,
     hint,
     error,
+    warning,
+    onBlur,
+    onFocus,
     required = false,
     disabled = false,
     id,
@@ -52,8 +59,12 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(function Select(
   const selectId = id ?? name ?? generatedId;
   const errorId = `${selectId}-error`;
   const hintId = `${selectId}-ayuda`;
+  const warningId = `${selectId}-advertencia`;
+  const shownWarning = !error ? warning : undefined;
   const describedBy =
-    [hint && hintId, error && errorId].filter(Boolean).join(" ") || undefined;
+    [hint && hintId, error && errorId, shownWarning && warningId]
+      .filter(Boolean)
+      .join(" ") || undefined;
 
   return (
     <div className={classNames(styles.field, className)}>
@@ -84,13 +95,19 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(function Select(
         ref={ref}
         id={selectId}
         name={name}
-        className={classNames(styles.select, error && styles.selectError)}
+        className={classNames(
+          styles.select,
+          error && styles.selectError,
+          shownWarning && styles.selectWarning,
+        )}
         value={value}
         required={required}
         disabled={disabled}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         onChange={(event) => onChange(event.target.value)}
+        onBlur={onBlur}
+        onFocus={onFocus}
       >
         {placeholder && (
           <option value="" disabled>
@@ -113,6 +130,11 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(function Select(
       {error && (
         <p id={errorId} className={styles.error} role="alert">
           {error}
+        </p>
+      )}
+      {shownWarning && (
+        <p id={warningId} className={styles.warning}>
+          {shownWarning}
         </p>
       )}
     </div>

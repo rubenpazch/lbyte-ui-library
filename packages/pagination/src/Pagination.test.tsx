@@ -272,3 +272,46 @@ describe("Pagination: API común", () => {
     expect(container.querySelector("button")?.className).toBe(a);
   });
 });
+
+describe("Pagination: resumen y celular", () => {
+  it("shows the range summary with totalCount and pageSize", () => {
+    render(<Pagination count={5} page={2} totalCount={230} pageSize={50} />);
+    expect(screen.getByText("Mostrando 51–100 de 230")).toBeInTheDocument();
+  });
+
+  it("clamps the last page of the range", () => {
+    render(<Pagination count={5} page={5} totalCount={230} pageSize={50} />);
+    expect(screen.getByText("Mostrando 201–230 de 230")).toBeInTheDocument();
+  });
+
+  it("shows only the total without pageSize", () => {
+    render(
+      <Pagination
+        count={3}
+        page={1}
+        totalCount={1234}
+        labels={{ summaryTotal: "{total} items" }}
+      />,
+    );
+    expect(screen.getByText(/^1\D?234 items$/)).toBeInTheDocument();
+  });
+
+  it("hides itself with a single page when hideWhenSinglePage is set", () => {
+    const { container, rerender } = render(
+      <Pagination count={1} hideWhenSinglePage />,
+    );
+    expect(container).toBeEmptyDOMElement();
+    rerender(<Pagination count={1} />);
+    expect(screen.getByRole("navigation")).toBeInTheDocument();
+  });
+
+  it("adds the mobile indicator and marks numbered items with compactOnMobile", () => {
+    const { container } = render(
+      <Pagination count={10} page={3} compactOnMobile />,
+    );
+    expect(screen.getByText("3 / 10")).toBeInTheDocument();
+    const nav = screen.getByRole("navigation");
+    expect(nav.className).toContain("compactOnMobile");
+    expect(container.querySelectorAll("li.numbered").length).toBeGreaterThan(0);
+  });
+});

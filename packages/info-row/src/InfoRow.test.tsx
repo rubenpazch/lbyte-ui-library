@@ -177,4 +177,62 @@ describe("InfoRow", () => {
     expect(screen.getByTestId("info-row-action")).toBeInTheDocument();
     expect(screen.getByText("Edit")).toBeInTheDocument();
   });
+
+  it("supports the responsive size", () => {
+    const { container } = render(
+      <InfoRow
+        icon={<EmailIcon size="md" />}
+        label="Email"
+        value="test@example.com"
+        size="responsive"
+      />,
+    );
+    const row = container.firstElementChild as HTMLElement;
+    expect(row.className).toContain("paddingResponsive");
+    expect(screen.getByTestId("info-row-value").className).toContain(
+      "valueResponsive",
+    );
+    expect(screen.getByTestId("info-row-icon").className).toContain(
+      "sizeResponsiveIcon",
+    );
+  });
+
+  it("reduces vertical padding with compactVerticalPadding", () => {
+    const { container } = render(
+      <InfoRow
+        icon={<EmailIcon size="md" />}
+        label="Email"
+        value="test@example.com"
+        size="sm"
+        compactVerticalPadding
+      />,
+    );
+    expect((container.firstElementChild as HTMLElement).className).toContain(
+      "compactSm",
+    );
+  });
+
+  it("always compacts the horizontal layout", () => {
+    const { container, rerender } = render(
+      <InfoRow
+        icon={<EmailIcon size="md" />}
+        label="Email"
+        value="test@example.com"
+      />,
+    );
+    expect(
+      (container.firstElementChild as HTMLElement).className,
+    ).not.toContain("compactMd");
+    rerender(
+      <InfoRow
+        icon={<EmailIcon size="md" />}
+        label="Email"
+        value="test@example.com"
+        layout="horizontal"
+      />,
+    );
+    expect((container.firstElementChild as HTMLElement).className).toContain(
+      "compactMd",
+    );
+  });
 });

@@ -4,10 +4,10 @@ Generated component package.
 
 <!-- catalogo:inicio (generado por pnpm catalogo, no editar) -->
 
-Ficha de paciente: identificación, contacto, contacto de emergencia, ubicación (departamento/provincia/distrito) e historia clínica. Textos por la prop labels.
+OBSOLETO. Ficha de paciente: identificación, contacto, contacto de emergencia, ubicación (departamento/provincia/distrito) e historia clínica. Textos por la prop labels.
 
 - **Usar cuando:** Apps clínicas u ópticas que muestran el detalle de un paciente.
-- **Evitar cuando:** Personas que no son pacientes: usa InfoRow.
+- **Evitar cuando:** Siempre en apps nuevas: está obsoleto. Arma la vista con Card, DescriptionList, Badge y Menu. Personas que no son pacientes: usa InfoRow.
 
 Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por separado:
 

@@ -4,10 +4,10 @@ Generated component package.
 
 <!-- catalogo:inicio (generado por pnpm catalogo, no editar) -->
 
-Datos de un ojo de la receta óptica (PrescriptionEyeCard) y campo individual (PrescriptionFieldCard).
+OBSOLETO. Datos de un ojo de la receta óptica (PrescriptionEyeCard) y campo individual (PrescriptionFieldCard).
 
 - **Usar cuando:** Mostrar o comparar los valores de un ojo en apps de óptica.
-- **Evitar cuando:** Cualquier dato que no sea una receta óptica.
+- **Evitar cuando:** Siempre en apps nuevas: está obsoleto. Arma la vista con Card, DescriptionList, Badge y Menu. Cualquier dato que no sea una receta óptica.
 
 Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por separado:
 
