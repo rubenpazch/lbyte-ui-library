@@ -1,0 +1,42 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lb-space-2);
+}
+
+/* En el celular el país va arriba; desde 640 px, al lado del número */
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lb-space-3);
+}
+
+.country,
+.number {
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .row {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .country {
+    flex: 0 0 13rem;
+  }
+
+  .number {
+    flex: 1;
+  }
+}
+
+.international {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lb-space-1);
+  margin: 0;
+  font-size: var(--lb-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--lb-color-emerald-strong);
+}
