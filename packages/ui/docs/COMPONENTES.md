@@ -55,11 +55,11 @@ librería (ver AGENTS.md del repo lbyte-ui-library), no lo copies en la app.
 | [`@rubenpazch/overlay-loader`](#rubenpazchoverlay-loader)               | Retroalimentación          | OverlayLoader, InlineLoader                                                               | OverlayLoader (pantalla completa, controlado por visible) e InlineLoader (dentro de un contenedor).                                                                                                                                                                                                                                                                  |
 | [`@rubenpazch/page-header`](#rubenpazchpage-header)                     | Navegación                 | PageHeader                                                                                | Cabecera de página: migas de pan, volver, título h1, subtítulo, acciones y contenido extra (filtros); acepta el Link de Next.js.                                                                                                                                                                                                                                     |
 | [`@rubenpazch/pagination`](#rubenpazchpagination)                       | Navegación                 | Pagination, PaginationItem                                                                | Paginación con variantes, tamaños y formas; incluye PaginationItem.                                                                                                                                                                                                                                                                                                  |
-| [`@rubenpazch/patient-details`](#rubenpazchpatient-details)             | Salud (pacientes y óptica) | PatientDetails                                                                            | Ficha de paciente: identificación, contacto, contacto de emergencia, ubicación (departamento/provincia/distrito) e historia clínica. Textos por la prop labels.                                                                                                                                                                                                      |
-| [`@rubenpazch/patient-search`](#rubenpazchpatient-search)               | Salud (pacientes y óptica) | PatientSearch                                                                             | Buscador de pacientes con resultados y selección.                                                                                                                                                                                                                                                                                                                    |
+| [`@rubenpazch/patient-details`](#rubenpazchpatient-details)             | Salud (pacientes y óptica) | PatientDetails                                                                            | OBSOLETO. Ficha de paciente: identificación, contacto, contacto de emergencia, ubicación (departamento/provincia/distrito) e historia clínica. Textos por la prop labels.                                                                                                                                                                                            |
+| [`@rubenpazch/patient-search`](#rubenpazchpatient-search)               | Salud (pacientes y óptica) | PatientSearch                                                                             | OBSOLETO. Buscador de pacientes con resultados y selección.                                                                                                                                                                                                                                                                                                          |
 | [`@rubenpazch/pin-input`](#rubenpazchpin-input)                         | Formularios                | PinInput                                                                                  | PinInput: código de verificación (OTP) o PIN en casillas, con avance automático, pegar el código completo, autocompletado del SMS (one-time-code) y onComplete.                                                                                                                                                                                                      |
-| [`@rubenpazch/prescription-card`](#rubenpazchprescription-card)         | Salud (pacientes y óptica) | PrescriptionCard                                                                          | Tarjeta de receta óptica completa (OD/OI: esfera, cilindro, eje, adición, DNP, prisma, altura) con estado y observaciones.                                                                                                                                                                                                                                           |
-| [`@rubenpazch/prescription-eye-card`](#rubenpazchprescription-eye-card) | Salud (pacientes y óptica) | PrescriptionEyeCard                                                                       | Datos de un ojo de la receta óptica (PrescriptionEyeCard) y campo individual (PrescriptionFieldCard).                                                                                                                                                                                                                                                                |
+| [`@rubenpazch/prescription-card`](#rubenpazchprescription-card)         | Salud (pacientes y óptica) | PrescriptionCard                                                                          | OBSOLETO. Tarjeta de receta óptica completa (OD/OI: esfera, cilindro, eje, adición, DNP, prisma, altura) con estado y observaciones.                                                                                                                                                                                                                                 |
+| [`@rubenpazch/prescription-eye-card`](#rubenpazchprescription-eye-card) | Salud (pacientes y óptica) | PrescriptionEyeCard                                                                       | OBSOLETO. Datos de un ojo de la receta óptica (PrescriptionEyeCard) y campo individual (PrescriptionFieldCard).                                                                                                                                                                                                                                                      |
 | [`@rubenpazch/progress-bar`](#rubenpazchprogress-bar)                   | Retroalimentación          | ProgressBar                                                                               | Barra de progreso (role="progressbar") con etiqueta y porcentaje, determinada o indeterminada.                                                                                                                                                                                                                                                                       |
 | [`@rubenpazch/radio-button`](#rubenpazchradio-button)                   | Formularios                | RadioButton, RadioGroup                                                                   | RadioButton y RadioGroup accesibles con variantes y validación.                                                                                                                                                                                                                                                                                                      |
 | [`@rubenpazch/segmented-control`](#rubenpazchsegmented-control)         | Formularios                | SegmentedControl                                                                          | Botones unidos para elegir una opción entre pocas (radiogroup con flechas del teclado): Personal \| Empresa, Mes \| Año.                                                                                                                                                                                                                                             |
@@ -739,24 +739,27 @@ El `ref` apunta al `<input type="file">`.
 import { ImageUpload } from "@rubenpazch/ui";
 ```
 
-| Prop              | Tipo                            | Req. | Por defecto                                    | Descripción                                    |
-| ----------------- | ------------------------------- | ---- | ---------------------------------------------- | ---------------------------------------------- |
-| `onUpload`        | `(file: File) => Promise<void>` | sí   |                                                |                                                |
-| `acceptedFormats` | `string[]`                      |      | `["image/jpeg", "image/png", "image/svg+xml"]` |                                                |
-| `className`       | `string`                        |      | ``                                             |                                                |
-| `currentImageUrl` | `string`                        |      |                                                |                                                |
-| `disabled`        | `boolean`                       |      | `false`                                        |                                                |
-| `error`           | `string`                        |      |                                                | Error externo (validación del formulario).     |
-| `hint`            | `string`                        |      |                                                | Texto de ayuda bajo el campo.                  |
-| `id`              | `string`                        |      |                                                |                                                |
-| `label`           | `string`                        |      |                                                |                                                |
-| `labels`          | `Partial<ImageUploadLabels>`    |      |                                                | Textos de la interfaz; por defecto en español. |
-| `maxSizeMB`       | `number`                        |      | `5`                                            |                                                |
-| `name`            | `string`                        |      |                                                |                                                |
-| `onRemove`        | `() => Promise<void>`           |      |                                                |                                                |
-| `previewHeight`   | `number`                        |      | `200`                                          |                                                |
-| `previewWidth`    | `number`                        |      | `200`                                          |                                                |
-| `required`        | `boolean`                       |      | `false`                                        |                                                |
+| Prop                 | Tipo                                                                                    | Req. | Por defecto                                    | Descripción                                                                                                                                                                                                         |
+| -------------------- | --------------------------------------------------------------------------------------- | ---- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `onUpload`           | `(file: File, onProgress?: ((fraction: number) => void) \| undefined) => Promise<void>` | sí   |                                                | Sube el archivo. Si quien llama puede seguir la petición (XHR, axios `onUploadProgress`…), informa la fracción enviada (0..1) con `onProgress` y se muestra una barra de avance; si no, solo un indicador de carga. |
+| `acceptedFormats`    | `string[]`                                                                              |      | `["image/jpeg", "image/png", "image/svg+xml"]` |                                                                                                                                                                                                                     |
+| `allowCameraCapture` | `boolean`                                                                               |      | `false`                                        | Muestra "Tomar foto" para capturar con la cámara del equipo (getUserMedia). Solo en escritorio: en celulares y tablets el selector de archivos ya ofrece la cámara nativa. Requiere aceptar algún `image/*`.        |
+| `className`          | `string`                                                                                |      | ``                                             |                                                                                                                                                                                                                     |
+| `currentFileIsPdf`   | `boolean`                                                                               |      | `false`                                        | El archivo actual es un PDF aunque su URL no termine en `.pdf` (p. ej. una URL `blob:` sin extensión).                                                                                                              |
+| `currentFileName`    | `string`                                                                                |      |                                                | Nombre sugerido al descargar el archivo actual.                                                                                                                                                                     |
+| `currentImageUrl`    | `string`                                                                                |      |                                                |                                                                                                                                                                                                                     |
+| `disabled`           | `boolean`                                                                               |      | `false`                                        |                                                                                                                                                                                                                     |
+| `error`              | `string`                                                                                |      |                                                | Error externo (validación del formulario).                                                                                                                                                                          |
+| `hint`               | `string`                                                                                |      |                                                | Texto de ayuda bajo el campo.                                                                                                                                                                                       |
+| `id`                 | `string`                                                                                |      |                                                |                                                                                                                                                                                                                     |
+| `label`              | `string`                                                                                |      |                                                |                                                                                                                                                                                                                     |
+| `labels`             | `Partial<ImageUploadLabels>`                                                            |      |                                                | Textos de la interfaz; por defecto en español.                                                                                                                                                                      |
+| `maxSizeMB`          | `number`                                                                                |      | `5`                                            |                                                                                                                                                                                                                     |
+| `name`               | `string`                                                                                |      |                                                |                                                                                                                                                                                                                     |
+| `onRemove`           | `() => Promise<void>`                                                                   |      |                                                |                                                                                                                                                                                                                     |
+| `previewHeight`      | `number`                                                                                |      | `200`                                          |                                                                                                                                                                                                                     |
+| `previewWidth`       | `number`                                                                                |      | `200`                                          |                                                                                                                                                                                                                     |
+| `required`           | `boolean`                                                                               |      | `false`                                        |                                                                                                                                                                                                                     |
 
 #### DEFAULT_IMAGE_UPLOAD_LABELS
 
@@ -1031,21 +1034,24 @@ Lista desplegable simple con etiqueta, placeholder y error.
 import { Select } from "@rubenpazch/ui";
 ```
 
-| Prop          | Tipo                      | Req. | Por defecto | Descripción                                                                                                  |
-| ------------- | ------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------ |
-| `onChange`    | `(value: string) => void` | sí   |             |                                                                                                              |
-| `options`     | `SelectOption[]`          | sí   |             |                                                                                                              |
-| `value`       | `string`                  | sí   |             |                                                                                                              |
-| `className`   | `string`                  |      |             |                                                                                                              |
-| `disabled`    | `boolean`                 |      | `false`     |                                                                                                              |
-| `error`       | `string`                  |      |             |                                                                                                              |
-| `hint`        | `string`                  |      |             | Texto de ayuda bajo el campo.                                                                                |
-| `id`          | `string`                  |      |             |                                                                                                              |
-| `label`       | `string`                  |      |             |                                                                                                              |
-| `labelAction` | `ReactNode`               |      |             | Contenido junto a la etiqueta, a la derecha: un botón de ayuda ("?"), un enlace… No va dentro del `<label>`. |
-| `name`        | `string`                  |      |             |                                                                                                              |
-| `placeholder` | `string`                  |      |             |                                                                                                              |
-| `required`    | `boolean`                 |      | `false`     |                                                                                                              |
+| Prop          | Tipo                                                      | Req. | Por defecto | Descripción                                                                                                  |
+| ------------- | --------------------------------------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------ |
+| `onChange`    | `(value: string) => void`                                 | sí   |             |                                                                                                              |
+| `options`     | `SelectOption[]`                                          | sí   |             |                                                                                                              |
+| `value`       | `string`                                                  | sí   |             |                                                                                                              |
+| `className`   | `string`                                                  |      |             |                                                                                                              |
+| `disabled`    | `boolean`                                                 |      | `false`     |                                                                                                              |
+| `error`       | `string`                                                  |      |             |                                                                                                              |
+| `hint`        | `string`                                                  |      |             | Texto de ayuda bajo el campo.                                                                                |
+| `id`          | `string`                                                  |      |             |                                                                                                              |
+| `label`       | `string`                                                  |      |             |                                                                                                              |
+| `labelAction` | `ReactNode`                                               |      |             | Contenido junto a la etiqueta, a la derecha: un botón de ayuda ("?"), un enlace… No va dentro del `<label>`. |
+| `name`        | `string`                                                  |      |             |                                                                                                              |
+| `onBlur`      | `(event: FocusEvent<HTMLSelectElement, Element>) => void` |      |             |                                                                                                              |
+| `onFocus`     | `(event: FocusEvent<HTMLSelectElement, Element>) => void` |      |             |                                                                                                              |
+| `placeholder` | `string`                                                  |      |             |                                                                                                              |
+| `required`    | `boolean`                                                 |      | `false`     |                                                                                                              |
+| `warning`     | `string`                                                  |      |             | Advertencia que no bloquea el envío; no se muestra si hay `error`.                                           |
 
 Tipos: `SelectOption`, `SelectProps`.
 
@@ -1437,25 +1443,30 @@ Paginación con variantes, tamaños y formas; incluye PaginationItem.
 import { Pagination } from "@rubenpazch/ui";
 ```
 
-| Prop              | Tipo                                                           | Req. | Por defecto  | Descripción                                                                         |
-| ----------------- | -------------------------------------------------------------- | ---- | ------------ | ----------------------------------------------------------------------------------- |
-| `aria-label`      | `string`                                                       |      | `Paginación` | Nombre accesible de la navegación (por defecto "Paginación").                       |
-| `boundaryCount`   | `number`                                                       |      | `1`          | Number of always visible pages at the beginning and end                             |
-| `count`           | `number`                                                       |      | `1`          | Total number of pages                                                               |
-| `defaultPage`     | `number`                                                       |      | `1`          | Default page if uncontrolled                                                        |
-| `disabled`        | `boolean`                                                      |      | `false`      | If true, the component is disabled                                                  |
-| `hideNextButton`  | `boolean`                                                      |      | `false`      | If true, hide the next-page button                                                  |
-| `hidePrevButton`  | `boolean`                                                      |      | `false`      | If true, hide the previous-page button                                              |
-| `onChange`        | `(event: ChangeEvent<unknown, Element>, page: number) => void` |      |              | Al cambiar de página, estilo MUI: (evento, página). Se mantiene por compatibilidad. |
-| `onPageChange`    | `(page: number) => void`                                       |      |              | Al cambiar de página (recibe solo el número). Preferido sobre onChange.             |
-| `page`            | `number`                                                       |      |              | The current page (1-based)                                                          |
-| `renderItem`      | `(item: PaginationItemType) => ReactNode`                      |      |              | Custom render function for items                                                    |
-| `shape`           | `"rounded" \| "circular"`                                      |      | `rounded`    | The shape of the pagination items                                                   |
-| `showFirstButton` | `boolean`                                                      |      | `false`      | If true, show the first-page button                                                 |
-| `showLastButton`  | `boolean`                                                      |      | `false`      | If true, show the last-page button                                                  |
-| `siblingCount`    | `number`                                                       |      | `1`          | Number of always visible pages before and after the current page                    |
-| `size`            | `"small" \| "medium" \| "large" \| "sm" \| "md" \| "lg"`       |      | `medium`     | The size of the pagination component                                                |
-| `variant`         | `"text" \| "outlined"`                                         |      | `text`       | The variant to use                                                                  |
+| Prop                 | Tipo                                                           | Req. | Por defecto  | Descripción                                                                                                                      |
+| -------------------- | -------------------------------------------------------------- | ---- | ------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| `aria-label`         | `string`                                                       |      | `Paginación` | Nombre accesible de la navegación (por defecto "Paginación").                                                                    |
+| `boundaryCount`      | `number`                                                       |      | `1`          | Number of always visible pages at the beginning and end                                                                          |
+| `compactOnMobile`    | `boolean`                                                      |      | `false`      | En pantallas angostas (< 640 px) oculta los números y muestra solo anterior/siguiente con el indicador "3 / 10".                 |
+| `count`              | `number`                                                       |      | `1`          | Total number of pages                                                                                                            |
+| `defaultPage`        | `number`                                                       |      | `1`          | Default page if uncontrolled                                                                                                     |
+| `disabled`           | `boolean`                                                      |      | `false`      | If true, the component is disabled                                                                                               |
+| `hideNextButton`     | `boolean`                                                      |      | `false`      | If true, hide the next-page button                                                                                               |
+| `hidePrevButton`     | `boolean`                                                      |      | `false`      | If true, hide the previous-page button                                                                                           |
+| `hideWhenSinglePage` | `boolean`                                                      |      | `false`      | No muestra nada cuando hay una sola página (o ninguna).                                                                          |
+| `labels`             | `Partial<PaginationLabels>`                                    |      |              | Textos de la interfaz; por defecto en español.                                                                                   |
+| `onChange`           | `(event: ChangeEvent<unknown, Element>, page: number) => void` |      |              | Al cambiar de página, estilo MUI: (evento, página). Se mantiene por compatibilidad.                                              |
+| `onPageChange`       | `(page: number) => void`                                       |      |              | Al cambiar de página (recibe solo el número). Preferido sobre onChange.                                                          |
+| `page`               | `number`                                                       |      |              | The current page (1-based)                                                                                                       |
+| `pageSize`           | `number`                                                       |      |              | Registros por página, para calcular el rango del resumen.                                                                        |
+| `renderItem`         | `(item: PaginationItemType) => ReactNode`                      |      |              | Custom render function for items                                                                                                 |
+| `shape`              | `"rounded" \| "circular"`                                      |      | `rounded`    | The shape of the pagination items                                                                                                |
+| `showFirstButton`    | `boolean`                                                      |      | `false`      | If true, show the first-page button                                                                                              |
+| `showLastButton`     | `boolean`                                                      |      | `false`      | If true, show the last-page button                                                                                               |
+| `siblingCount`       | `number`                                                       |      | `1`          | Number of always visible pages before and after the current page                                                                 |
+| `size`               | `"small" \| "medium" \| "large" \| "sm" \| "md" \| "lg"`       |      | `medium`     | The size of the pagination component                                                                                             |
+| `totalCount`         | `number`                                                       |      |              | Total de registros. Muestra un resumen junto a la paginación: "Mostrando 1–50 de 230" si se indica `pageSize`, o "230 en total". |
+| `variant`            | `"text" \| "outlined"`                                         |      | `text`       | The variant to use                                                                                                               |
 
 #### PaginationItem
 
@@ -1472,7 +1483,7 @@ import { PaginationItem } from "@rubenpazch/ui";
 | `size`     | `"small" \| "medium" \| "large" \| "sm" \| "md" \| "lg"`                                    |      | `medium`    | The size of the component            |
 | `variant`  | `"text" \| "outlined"`                                                                      |      | `text`      | The variant to use                   |
 
-Tipos: `PaginationProps`, `PaginationShape`, `PaginationSize`, `PaginationVariant`, `PaginationItemType`, `PaginationItemProps`.
+Tipos: `PaginationProps`, `PaginationShape`, `PaginationSize`, `PaginationVariant`, `PaginationItemType`, `PaginationLabels`, `PaginationItemProps`.
 
 ### @rubenpazch/sidebar
 
@@ -2099,18 +2110,19 @@ Used in detail views to present structured data
 import { InfoRow } from "@rubenpazch/ui";
 ```
 
-| Prop        | Tipo                                                                                    | Req. | Por defecto | Descripción |
-| ----------- | --------------------------------------------------------------------------------------- | ---- | ----------- | ----------- |
-| `icon`      | `ReactNode`                                                                             | sí   |             |             |
-| `label`     | `string`                                                                                | sí   |             |             |
-| `value`     | `string`                                                                                | sí   |             |             |
-| `action`    | `ReactNode`                                                                             |      |             |             |
-| `className` | `string`                                                                                |      | ``          |             |
-| `hideIcon`  | `boolean`                                                                               |      | `false`     |             |
-| `hideLabel` | `boolean`                                                                               |      | `false`     |             |
-| `layout`    | `"vertical" \| "horizontal" \| "inline" \| "compact"`                                   |      | `vertical`  |             |
-| `size`      | `"xs" \| "sm" \| "md" \| "lg"`                                                          |      | `md`        |             |
-| `variant`   | `"default" \| "blue" \| "yellow" \| "purple" \| "green" \| "red" \| "indigo" \| "gray"` |      | `default`   |             |
+| Prop                     | Tipo                                                                                    | Req. | Por defecto | Descripción                                                                                                     |
+| ------------------------ | --------------------------------------------------------------------------------------- | ---- | ----------- | --------------------------------------------------------------------------------------------------------------- |
+| `icon`                   | `ReactNode`                                                                             | sí   |             |                                                                                                                 |
+| `label`                  | `string`                                                                                | sí   |             |                                                                                                                 |
+| `value`                  | `string`                                                                                | sí   |             |                                                                                                                 |
+| `action`                 | `ReactNode`                                                                             |      |             |                                                                                                                 |
+| `className`              | `string`                                                                                |      | ``          |                                                                                                                 |
+| `compactVerticalPadding` | `boolean`                                                                               |      | `false`     | Reduce el relleno vertical y conserva el horizontal (filas densas). En `layout="horizontal"` se aplica siempre. |
+| `hideIcon`               | `boolean`                                                                               |      | `false`     |                                                                                                                 |
+| `hideLabel`              | `boolean`                                                                               |      | `false`     |                                                                                                                 |
+| `layout`                 | `"vertical" \| "horizontal" \| "inline" \| "compact"`                                   |      | `vertical`  |                                                                                                                 |
+| `size`                   | `"xs" \| "sm" \| "md" \| "lg" \| "responsive"`                                          |      | `md`        |                                                                                                                 |
+| `variant`                | `"default" \| "blue" \| "yellow" \| "purple" \| "green" \| "red" \| "indigo" \| "gray"` |      | `default`   |                                                                                                                 |
 
 ### @rubenpazch/list
 
@@ -2322,7 +2334,7 @@ Más de 60 iconos SVG como componentes React (y MaterialIcon para Material Icons
 - **Usar cuando:** Cualquier icono de la interfaz; combínalos con Button, IconButton, Chip o InfoRow.
 - **Evitar cuando:** Ilustraciones grandes o logos de marca.
 
-Iconos disponibles (125): `ArrowDetailsIcon`, `ArchiveIcon`, `BrandingIcon`, `BusinessPlanIcon`, `CalendarIcon`, `CheckIcon`, `CheckOutIcon`, `CheckmarkIcon`, `ChecksIcon`, `ChevronBarIcon`, `ChevronIcon`, `ClinicalNotesIcon`, `CityIcon`, `ClockIcon`, `CloseIcon`, `CopyIcon`, `CoinsHandIcon`, `CoinsAcceptedIcon`, `MenuGridIcon`, `DocumentIcon`, `DownloadIcon`, `DragHandleIcon`, `EditIcon`, `EmailIcon`, `ErrorIcon`, `ExclamationTriangleIcon`, `EyeIcon`, `EyeCheckIcon`, `FilterIcon`, `FoldersIcon`, `GalleryPhotoIcon`, `GlassesIcon`, `HomeIcon`, `InfoIcon`, `LinkIcon`, `LocationIcon`, `ManualIdentifierIcon`, `MapIcon`, `MenuIcon`, `MinusIcon`, `MoreIcon`, `NotificationIcon`, `PatientIcon`, `PatientListIcon`, `PatientsIcon`, `PhoneIcon`, `WhatsAppIcon`, `PlusIcon`, `PrescriptionIcon`, `PresentationChartIcon`, `PrintIcon`, `RefreshIcon`, `SearchIcon`, `SettingsIcon`, `SortIcon`, `SpinnerIcon`, `SystemIdentifierIcon`, `TrashIcon`, `ArrowLeftIcon`, `ArrowRightIcon`, `RobotOffIcon`, `UploadIcon`, `UserManagementIcon`, `UserPlusIcon`, `UserSelectIcon`, `UsersIcon`, `WalletOpenIcon`, `ZoomInIcon`, `ZoomOutIcon`, `RobotIcon`, `TargetIcon`, `MaterialIcon`, `ReceiptIcon`, `LockIcon`, `LockOpenIcon`, `KeyIcon`, `LogInIcon`, `LogOutIcon`, `ShieldCheckIcon`, `FingerprintIcon`, `EyeOffIcon`, `UserCogIcon`, `BankIcon`, `CreditCardIcon`, `BanknoteIcon`, `CalculatorIcon`, `PiggyBankIcon`, `TrendingUpIcon`, `TrendingDownIcon`, `ChartBarIcon`, `ChartPieIcon`, `CircleXIcon`, `HelpIcon`, `ExternalLinkIcon`, `BuildingIcon`, `BriefcaseIcon`, `TagIcon`, `ListIcon`, `DashboardIcon`, `SendIcon`, `SaveIcon`, `StarIcon`, `SunIcon`, `MoonIcon`, `GlobeIcon`, `QrCodeIcon`, `SmartphoneIcon`, `ClipboardListIcon`, `FileTextIcon`, `FileSpreadsheetIcon`, `HistoryIcon`, `PowerIcon`, `PaletteIcon`, `TrophyIcon`, `NewspaperIcon`, `VideoIcon`, `RadioIcon`, `UndoIcon`, `ArrowLeftRightIcon`, `IdCardIcon`, `ArrowUpIcon`, `ArrowDownIcon`, `FootballIcon`, `UserIcon`, `RectangleVerticalIcon`.
+Iconos disponibles (126): `ArrowDetailsIcon`, `ArchiveIcon`, `BrandingIcon`, `BusinessPlanIcon`, `CalendarIcon`, `CheckIcon`, `CheckOutIcon`, `CheckmarkIcon`, `ChecksIcon`, `ChevronBarIcon`, `ChevronIcon`, `ClinicalNotesIcon`, `CityIcon`, `ClockIcon`, `CloseIcon`, `CopyIcon`, `CoinsHandIcon`, `CoinsAcceptedIcon`, `MenuGridIcon`, `DocumentIcon`, `DownloadIcon`, `DragHandleIcon`, `EditIcon`, `EmailIcon`, `ErrorIcon`, `ExclamationTriangleIcon`, `EyeIcon`, `EyeCheckIcon`, `FilterIcon`, `FoldersIcon`, `GalleryPhotoIcon`, `GlassesIcon`, `HomeIcon`, `InfoIcon`, `LinkIcon`, `LocationIcon`, `ManualIdentifierIcon`, `MapIcon`, `MenuIcon`, `MinusIcon`, `MoreIcon`, `NotificationIcon`, `PatientIcon`, `PatientListIcon`, `PatientsIcon`, `PhoneIcon`, `WhatsAppIcon`, `PlusIcon`, `PrescriptionIcon`, `PresentationChartIcon`, `PrintIcon`, `RefreshIcon`, `SearchIcon`, `SettingsIcon`, `SortIcon`, `SpinnerIcon`, `SystemIdentifierIcon`, `TrashIcon`, `ArrowLeftIcon`, `ArrowRightIcon`, `RobotOffIcon`, `UploadIcon`, `UserManagementIcon`, `UserPlusIcon`, `UserSelectIcon`, `UsersIcon`, `WalletOpenIcon`, `ZoomInIcon`, `ZoomOutIcon`, `RobotIcon`, `TargetIcon`, `MaterialIcon`, `ReceiptIcon`, `LockIcon`, `LockOpenIcon`, `KeyIcon`, `LogInIcon`, `LogOutIcon`, `ShieldCheckIcon`, `FingerprintIcon`, `EyeOffIcon`, `UserCogIcon`, `BankIcon`, `CreditCardIcon`, `BanknoteIcon`, `CalculatorIcon`, `PiggyBankIcon`, `TrendingUpIcon`, `TrendingDownIcon`, `ChartBarIcon`, `ChartPieIcon`, `CircleXIcon`, `HelpIcon`, `ExternalLinkIcon`, `BuildingIcon`, `BriefcaseIcon`, `TagIcon`, `ListIcon`, `DashboardIcon`, `SendIcon`, `SaveIcon`, `StarIcon`, `SunIcon`, `MoonIcon`, `GlobeIcon`, `QrCodeIcon`, `SmartphoneIcon`, `ClipboardListIcon`, `FileTextIcon`, `FileSpreadsheetIcon`, `HistoryIcon`, `PowerIcon`, `PaletteIcon`, `TrophyIcon`, `NewspaperIcon`, `VideoIcon`, `RadioIcon`, `UndoIcon`, `ArrowLeftRightIcon`, `IdCardIcon`, `ArrowUpIcon`, `ArrowDownIcon`, `FootballIcon`, `UserIcon`, `RectangleVerticalIcon`, `CameraIcon`.
 
 Props habituales: `size`, `className` (y en algunos `color`, `width`, `height`). Ver el tipo de cada icono en su archivo.
 
@@ -2368,10 +2380,10 @@ _Sin props documentadas._
 
 ### @rubenpazch/patient-details
 
-Ficha de paciente: identificación, contacto, contacto de emergencia, ubicación (departamento/provincia/distrito) e historia clínica. Textos por la prop labels.
+OBSOLETO. Ficha de paciente: identificación, contacto, contacto de emergencia, ubicación (departamento/provincia/distrito) e historia clínica. Textos por la prop labels.
 
 - **Usar cuando:** Apps clínicas u ópticas que muestran el detalle de un paciente.
-- **Evitar cuando:** Personas que no son pacientes: usa InfoRow.
+- **Evitar cuando:** Siempre en apps nuevas: está obsoleto. Arma la vista con Card, DescriptionList, Badge y Menu. Personas que no son pacientes: usa InfoRow.
 
 #### PatientDetails
 
@@ -2396,10 +2408,10 @@ import { PatientDetails } from "@rubenpazch/ui";
 
 ### @rubenpazch/patient-search
 
-Buscador de pacientes con resultados y selección.
+OBSOLETO. Buscador de pacientes con resultados y selección.
 
 - **Usar cuando:** Elegir un paciente existente en apps clínicas u ópticas.
-- **Evitar cuando:** Buscar otro tipo de registros: usa Autocomplete.
+- **Evitar cuando:** Siempre en apps nuevas: está obsoleto. Arma la vista con Card, DescriptionList, Badge y Menu. Buscar otro tipo de registros: usa Autocomplete.
 
 #### PatientSearch
 
@@ -2418,10 +2430,10 @@ import { PatientSearch } from "@rubenpazch/ui";
 
 ### @rubenpazch/prescription-card
 
-Tarjeta de receta óptica completa (OD/OI: esfera, cilindro, eje, adición, DNP, prisma, altura) con estado y observaciones.
+OBSOLETO. Tarjeta de receta óptica completa (OD/OI: esfera, cilindro, eje, adición, DNP, prisma, altura) con estado y observaciones.
 
 - **Usar cuando:** Mostrar recetas ópticas en apps de óptica.
-- **Evitar cuando:** Cualquier dato que no sea una receta óptica.
+- **Evitar cuando:** Siempre en apps nuevas: está obsoleto. Arma la vista con Card, DescriptionList, Badge y Menu. Cualquier dato que no sea una receta óptica.
 
 #### PrescriptionCard
 
@@ -2448,10 +2460,10 @@ import { PrescriptionCard } from "@rubenpazch/ui";
 
 ### @rubenpazch/prescription-eye-card
 
-Datos de un ojo de la receta óptica (PrescriptionEyeCard) y campo individual (PrescriptionFieldCard).
+OBSOLETO. Datos de un ojo de la receta óptica (PrescriptionEyeCard) y campo individual (PrescriptionFieldCard).
 
 - **Usar cuando:** Mostrar o comparar los valores de un ojo en apps de óptica.
-- **Evitar cuando:** Cualquier dato que no sea una receta óptica.
+- **Evitar cuando:** Siempre en apps nuevas: está obsoleto. Arma la vista con Card, DescriptionList, Badge y Menu. Cualquier dato que no sea una receta óptica.
 
 #### PrescriptionEyeCard
 

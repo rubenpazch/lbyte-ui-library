@@ -2,7 +2,7 @@
 
 # Iconos de @rubenpazch/ui
 
-125 iconos SVG. Se importan por nombre y solo los que uses entran en el bundle:
+126 iconos SVG. Se importan por nombre y solo los que uses entran en el bundle:
 
 ```tsx
 import { TrashIcon, PlusIcon } from "@rubenpazch/ui";
@@ -91,20 +91,21 @@ Reglas: usa el color del texto (`currentColor`); un botón solo con icono necesi
 
 ## archivos
 
-| Icono                   | Usar para                              | Palabras clave                               |
-| ----------------------- | -------------------------------------- | -------------------------------------------- |
-| `DocumentIcon`          | Documentos o comprobantes.             | documento, archivo, pdf, hoja                |
-| `FoldersIcon`           | Agrupar documentos o categorías.       | carpetas, archivos, categorías               |
-| `ArchiveIcon`           | Archivar registros o ver el histórico. | archivar, caja, histórico                    |
-| `GalleryPhotoIcon`      | Imágenes o galería de fotos.           | imagen, foto, galería                        |
-| `PresentationChartIcon` | Reportes y estadísticas.               | reporte, gráfico, estadísticas, presentación |
-| `MaterialIcon`          | Materiales o recursos.                 | material, recurso, insumo                    |
-| `ChartBarIcon`          | Reportes con gráfico de barras.        | gráfico de barras, estadísticas, reporte     |
-| `ChartPieIcon`          | Distribución o porcentajes.            | gráfico circular, distribución, porcentaje   |
-| `ClipboardListIcon`     | Listas de tareas o pendientes.         | tareas, pendientes, checklist                |
-| `FileTextIcon`          | Documentos de texto.                   | archivo de texto, documento, contrato        |
-| `FileSpreadsheetIcon`   | Exportar a Excel o hojas de cálculo.   | excel, hoja de cálculo, exportar             |
-| `VideoIcon`             | Videos, transmisiones y canales.       | video, cámara, grabación, transmisión, canal |
+| Icono                   | Usar para                                | Palabras clave                               |
+| ----------------------- | ---------------------------------------- | -------------------------------------------- |
+| `DocumentIcon`          | Documentos o comprobantes.               | documento, archivo, pdf, hoja                |
+| `FoldersIcon`           | Agrupar documentos o categorías.         | carpetas, archivos, categorías               |
+| `ArchiveIcon`           | Archivar registros o ver el histórico.   | archivar, caja, histórico                    |
+| `GalleryPhotoIcon`      | Imágenes o galería de fotos.             | imagen, foto, galería                        |
+| `PresentationChartIcon` | Reportes y estadísticas.                 | reporte, gráfico, estadísticas, presentación |
+| `MaterialIcon`          | Materiales o recursos.                   | material, recurso, insumo                    |
+| `ChartBarIcon`          | Reportes con gráfico de barras.          | gráfico de barras, estadísticas, reporte     |
+| `ChartPieIcon`          | Distribución o porcentajes.              | gráfico circular, distribución, porcentaje   |
+| `ClipboardListIcon`     | Listas de tareas o pendientes.           | tareas, pendientes, checklist                |
+| `FileTextIcon`          | Documentos de texto.                     | archivo de texto, documento, contrato        |
+| `FileSpreadsheetIcon`   | Exportar a Excel o hojas de cálculo.     | excel, hoja de cálculo, exportar             |
+| `VideoIcon`             | Videos, transmisiones y canales.         | video, cámara, grabación, transmisión, canal |
+| `CameraIcon`            | Tomar una foto con la cámara del equipo. | cámara, foto, capturar, fotografía           |
 
 ## comunicacion
 

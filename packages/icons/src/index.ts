@@ -125,6 +125,7 @@ export { default as ArrowDownIcon } from "./ArrowDownIcon";
 export { default as FootballIcon } from "./FootballIcon";
 export { default as UserIcon } from "./UserIcon";
 export { default as RectangleVerticalIcon } from "./RectangleVerticalIcon";
+export { default as CameraIcon } from "./CameraIcon";
 
 // Metadatos para la galería, el catálogo y la IA
 export { ICONOS } from "./iconos";

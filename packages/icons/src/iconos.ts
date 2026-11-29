@@ -778,4 +778,10 @@ export const ICONOS: IconoInfo[] = [
     "tarjeta, rectángulo, amonestación, carta",
     "Una tarjeta (p. ej. amarilla o roja en un partido).",
   ),
+  i(
+    "CameraIcon",
+    "archivos",
+    "cámara, foto, capturar, fotografía",
+    "Tomar una foto con la cámara del equipo.",
+  ),
 ];

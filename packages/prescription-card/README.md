@@ -4,10 +4,10 @@ Generated component package.
 
 <!-- catalogo:inicio (generado por pnpm catalogo, no editar) -->
 
-Tarjeta de receta óptica completa (OD/OI: esfera, cilindro, eje, adición, DNP, prisma, altura) con estado y observaciones.
+OBSOLETO. Tarjeta de receta óptica completa (OD/OI: esfera, cilindro, eje, adición, DNP, prisma, altura) con estado y observaciones.
 
 - **Usar cuando:** Mostrar recetas ópticas en apps de óptica.
-- **Evitar cuando:** Cualquier dato que no sea una receta óptica.
+- **Evitar cuando:** Siempre en apps nuevas: está obsoleto. Arma la vista con Card, DescriptionList, Badge y Menu. Cualquier dato que no sea una receta óptica.
 
 Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por separado:
 

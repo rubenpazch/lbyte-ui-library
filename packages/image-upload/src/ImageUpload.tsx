@@ -1,5 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
-import { DocumentIcon, SpinnerIcon, UploadIcon } from "@rubenpazch/icons";
+import {
+  CameraIcon,
+  DocumentIcon,
+  SpinnerIcon,
+  UploadIcon,
+} from "@rubenpazch/icons";
 import Button from "@rubenpazch/button";
 import styles from "./ImageUpload.module.css";
 
@@ -14,6 +19,12 @@ const interpolate = (
 export type ImageUploadLabels = {
   uploadImage: string;
   uploading: string;
+  /** Con `{percent}`: se muestra mientras sube si `onUpload` informa el avance. */
+  uploadingPercent: string;
+  /** Archivo enviado al 100 %, esperando la respuesta del servidor. */
+  processing: string;
+  /** Nombre accesible de la barra de avance. */
+  progressLabel: string;
   invalidFileType: string;
   fileSizeExceeded: string;
   uploadFailed: string;
@@ -29,11 +40,20 @@ export type ImageUploadLabels = {
   uploadError: string;
   pdfDocument: string;
   previewAltText: string;
+  takePhoto: string;
+  capturePhoto: string;
+  cancelCamera: string;
+  cameraInstructions: string;
+  cameraError: string;
+  cameraCaptureFailed: string;
 };
 
 export const DEFAULT_IMAGE_UPLOAD_LABELS: ImageUploadLabels = {
   uploadImage: "Subir imagen",
   uploading: "Subiendo…",
+  uploadingPercent: "Subiendo… {percent} %",
+  processing: "Procesando…",
+  progressLabel: "Avance de la subida",
   invalidFileType: "Formato no permitido. Usa: {formats}",
   fileSizeExceeded: "El archivo pesa {size} MB; el máximo es {maxSize} MB",
   uploadFailed: "No se pudo subir el archivo",
@@ -49,12 +69,34 @@ export const DEFAULT_IMAGE_UPLOAD_LABELS: ImageUploadLabels = {
   uploadError: "Error al subir",
   pdfDocument: "Documento PDF",
   previewAltText: "Vista previa",
+  takePhoto: "Tomar foto",
+  capturePhoto: "Capturar",
+  cancelCamera: "Cancelar",
+  cameraInstructions: "Encuadra el documento y captura la foto",
+  cameraError:
+    "No se pudo acceder a la cámara. Revisa los permisos del navegador.",
+  cameraCaptureFailed: "No se pudo capturar la foto. Intenta de nuevo.",
 };
 
 export interface ImageUploadProps {
   label?: string;
   currentImageUrl?: string;
-  onUpload: (file: File) => Promise<void>;
+  /**
+   * El archivo actual es un PDF aunque su URL no termine en `.pdf`
+   * (p. ej. una URL `blob:` sin extensión).
+   */
+  currentFileIsPdf?: boolean;
+  /** Nombre sugerido al descargar el archivo actual. */
+  currentFileName?: string;
+  /**
+   * Sube el archivo. Si quien llama puede seguir la petición (XHR, axios
+   * `onUploadProgress`…), informa la fracción enviada (0..1) con `onProgress`
+   * y se muestra una barra de avance; si no, solo un indicador de carga.
+   */
+  onUpload: (
+    file: File,
+    onProgress?: (fraction: number) => void,
+  ) => Promise<void>;
   onRemove?: () => Promise<void>;
   maxSizeMB?: number;
   acceptedFormats?: string[];
@@ -71,7 +113,22 @@ export interface ImageUploadProps {
   name?: string;
   /** Textos de la interfaz; por defecto en español. */
   labels?: Partial<ImageUploadLabels>;
+  /**
+   * Muestra "Tomar foto" para capturar con la cámara del equipo
+   * (getUserMedia). Solo en escritorio: en celulares y tablets el selector de
+   * archivos ya ofrece la cámara nativa. Requiere aceptar algún `image/*`.
+   */
+  allowCameraCapture?: boolean;
 }
+
+/** Celulares y tablets ya abren la cámara nativa desde el selector de archivos. */
+const esEscritorio = () => {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent;
+  const tablet = /iPad|Tablet|PlayBook|Silk|(Android(?!.*Mobile))/i.test(ua);
+  const movil = /Mobi|iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua);
+  return !movil && !tablet;
+};
 
 /** El `ref` apunta al `<input type="file">`. */
 const ImageUpload = React.forwardRef<HTMLInputElement, ImageUploadProps>(
@@ -79,6 +136,8 @@ const ImageUpload = React.forwardRef<HTMLInputElement, ImageUploadProps>(
     {
       label,
       currentImageUrl,
+      currentFileIsPdf = false,
+      currentFileName,
       onUpload,
       onRemove,
       maxSizeMB = 5,
@@ -93,6 +152,7 @@ const ImageUpload = React.forwardRef<HTMLInputElement, ImageUploadProps>(
       id,
       name,
       labels: labelsProp,
+      allowCameraCapture = false,
     },
     ref,
   ) {
@@ -106,9 +166,28 @@ const ImageUpload = React.forwardRef<HTMLInputElement, ImageUploadProps>(
       currentImageUrl || null,
     );
     const [uploading, setUploading] = useState(false);
+    // Fracción ya enviada; null mientras no se conoce
+    const [progress, setProgress] = useState<number | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [dragActive, setDragActive] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const [cameraOpen, setCameraOpen] = useState(false);
+    const [cameraError, setCameraError] = useState<string | null>(null);
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const streamRef = useRef<MediaStream | null>(null);
+    const captureButtonRef = useRef<HTMLButtonElement>(null);
+    const cameraSupported =
+      allowCameraCapture &&
+      typeof navigator !== "undefined" &&
+      !!navigator.mediaDevices &&
+      typeof navigator.mediaDevices.getUserMedia === "function" &&
+      acceptedFormats.some((format) => format.startsWith("image/")) &&
+      esEscritorio();
+    const captureMimeType =
+      acceptedFormats.includes("image/png") &&
+      !acceptedFormats.includes("image/jpeg")
+        ? "image/png"
+        : "image/jpeg";
     React.useImperativeHandle(
       ref,
       () => fileInputRef.current as HTMLInputElement,
@@ -170,12 +249,16 @@ const ImageUpload = React.forwardRef<HTMLInputElement, ImageUploadProps>(
       // Upload file
       try {
         setUploading(true);
-        await onUpload(file);
+        setProgress(null);
+        await onUpload(file, (fraction) =>
+          setProgress(Math.max(0, Math.min(1, fraction))),
+        );
       } catch (err) {
         setError(err instanceof Error ? err.message : labels.uploadFailed);
         setPreview(currentImageUrl || null);
       } finally {
         setUploading(false);
+        setProgress(null);
       }
     };
 
@@ -230,6 +313,106 @@ const ImageUpload = React.forwardRef<HTMLInputElement, ImageUploadProps>(
       }
     };
 
+    // Abre o cierra la cámara junto con la vista de captura
+    useEffect(() => {
+      if (!cameraOpen) return;
+      let active = true;
+      captureButtonRef.current?.focus();
+      (async () => {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: "environment" } },
+            audio: false,
+          });
+          if (!active) {
+            stream.getTracks().forEach((track) => track.stop());
+            return;
+          }
+          streamRef.current = stream;
+          // Conectar o reproducir puede fallar (políticas de autoplay); no es crítico
+          try {
+            if (videoRef.current) {
+              videoRef.current.srcObject = stream;
+              await videoRef.current.play();
+            }
+          } catch {
+            /* sin vista previa del video */
+          }
+        } catch {
+          if (active) {
+            setCameraError(labels.cameraError);
+            setCameraOpen(false);
+          }
+        }
+      })();
+      return () => {
+        active = false;
+        streamRef.current?.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
+      };
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [cameraOpen]);
+
+    const openCamera = () => {
+      setError(null);
+      setCameraError(null);
+      setCameraOpen(true);
+    };
+
+    const capturePhoto = async () => {
+      const video = videoRef.current;
+      if (!video || !video.videoWidth) {
+        setCameraError(labels.cameraCaptureFailed);
+        return;
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        setCameraError(labels.cameraCaptureFailed);
+        return;
+      }
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob((result) => resolve(result), captureMimeType, 0.92),
+      );
+      if (!blob) {
+        setCameraError(labels.cameraCaptureFailed);
+        return;
+      }
+      const extension = captureMimeType === "image/png" ? "png" : "jpg";
+      const file = new File([blob], `camara-${Date.now()}.${extension}`, {
+        type: captureMimeType,
+      });
+      setCameraOpen(false); // la limpieza del efecto apaga la cámara
+      await handleFileChange(file);
+    };
+
+    const cameraButton = cameraSupported && (
+      <Button
+        type="button"
+        variant="outlined"
+        color="secondary"
+        size="small"
+        startIcon={<CameraIcon size="sm" />}
+        onClick={(event: React.MouseEvent<HTMLElement>) => {
+          event.stopPropagation();
+          openCamera();
+        }}
+        disabled={disabled || uploading}
+      >
+        {labels.takePhoto}
+      </Button>
+    );
+    const isPdf =
+      !!preview &&
+      (preview.endsWith(".pdf") ||
+        preview === "PDF_PLACEHOLDER" ||
+        currentImageUrl?.endsWith(".pdf") ||
+        (currentFileIsPdf && preview === currentImageUrl));
+    const percent = progress === null ? null : Math.round(progress * 100);
+
     return (
       <div
         className={classNames(styles.container, className)}
@@ -272,15 +455,40 @@ const ImageUpload = React.forwardRef<HTMLInputElement, ImageUploadProps>(
             />
 
             {uploading ? (
-              <div className={styles.uploading}>
+              <div
+                className={styles.uploading}
+                data-testid="image-upload-progress"
+              >
                 <SpinnerIcon size="lg" className={styles.uploadingIcon} />
-                <p className={styles.uploadingText}>{labels.uploading}</p>
+                <p className={styles.uploadingText} aria-live="polite">
+                  {percent === null
+                    ? labels.uploading
+                    : percent >= 100
+                      ? labels.processing
+                      : interpolate(labels.uploadingPercent, { percent })}
+                </p>
+                {percent !== null && (
+                  <div
+                    role="progressbar"
+                    aria-label={labels.progressLabel}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={percent}
+                    className={styles.progressTrack}
+                  >
+                    <div
+                      className={classNames(
+                        styles.progressBar,
+                        percent >= 100 && styles.progressBarDone,
+                      )}
+                      style={{ width: `${percent}%` }}
+                    />
+                  </div>
+                )}
               </div>
             ) : preview ? (
               <div className={styles.preview}>
-                {preview.endsWith(".pdf") ||
-                preview === "PDF_PLACEHOLDER" ||
-                currentImageUrl?.endsWith(".pdf") ? (
+                {isPdf ? (
                   // PDF preview
                   <div className={styles.pdfPreview}>
                     <DocumentIcon className={styles.pdfIcon} />
@@ -298,7 +506,7 @@ const ImageUpload = React.forwardRef<HTMLInputElement, ImageUploadProps>(
                         </a>
                         <a
                           href={currentImageUrl}
-                          download
+                          download={currentFileName ?? ""}
                           target="_blank"
                           rel="noopener noreferrer"
                           className={styles.linkSecondary}
@@ -334,7 +542,7 @@ const ImageUpload = React.forwardRef<HTMLInputElement, ImageUploadProps>(
                         </a>
                         <a
                           href={currentImageUrl}
-                          download
+                          download={currentFileName ?? ""}
                           target="_blank"
                           rel="noopener noreferrer"
                           className={styles.linkSecondary}
@@ -360,6 +568,7 @@ const ImageUpload = React.forwardRef<HTMLInputElement, ImageUploadProps>(
                   >
                     {labels.changeImage}
                   </Button>
+                  {cameraButton}
                   {onRemove && (
                     <Button
                       type="button"
@@ -392,6 +601,9 @@ const ImageUpload = React.forwardRef<HTMLInputElement, ImageUploadProps>(
                     .join(", ")}{" "}
                   {labels.upTo} {maxSizeMB}MB
                 </p>
+                {cameraButton && (
+                  <div className={styles.cameraPrompt}>{cameraButton}</div>
+                )}
               </div>
             )}
           </div>
@@ -408,7 +620,56 @@ const ImageUpload = React.forwardRef<HTMLInputElement, ImageUploadProps>(
               <p className={styles.errorMessage}>{shownError}</p>
             </div>
           )}
+          {cameraError && !cameraOpen && (
+            <div className={styles.error} role="alert">
+              <p className={styles.errorMessage}>{cameraError}</p>
+            </div>
+          )}
         </div>
+
+        {cameraOpen && (
+          <div
+            className={styles.camera}
+            role="dialog"
+            aria-modal="true"
+            aria-label={labels.takePhoto}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") setCameraOpen(false);
+            }}
+          >
+            <div className={styles.cameraBody}>
+              <video
+                ref={videoRef}
+                playsInline
+                muted
+                className={styles.cameraVideo}
+              />
+              <p className={styles.cameraText}>{labels.cameraInstructions}</p>
+              {cameraError && (
+                <p className={styles.cameraErrorText}>{cameraError}</p>
+              )}
+              <div className={styles.cameraActions}>
+                <Button
+                  ref={captureButtonRef}
+                  type="button"
+                  startIcon={<CameraIcon size="sm" />}
+                  onClick={capturePhoto}
+                  disabled={uploading}
+                >
+                  {labels.capturePhoto}
+                </Button>
+                <Button
+                  type="button"
+                  variant="outlined"
+                  color="secondary"
+                  onClick={() => setCameraOpen(false)}
+                >
+                  {labels.cancelCamera}
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     );
   },

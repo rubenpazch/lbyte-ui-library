@@ -80,3 +80,14 @@
   align-items: center;
   flex: none;
 }
+
+/* Advertencia (no bloquea el envío) */
+.selectWarning {
+  border-color: var(--lb-color-warning);
+}
+
+.warning {
+  margin: 0;
+  font-size: var(--lb-font-size-xs);
+  color: var(--lb-color-amber-strong);
+}

@@ -14,3 +14,35 @@
   list-style: none;
   gap: 4px;
 }
+
+.root {
+  flex-wrap: wrap;
+  gap: var(--lb-space-3);
+}
+
+/* Resumen "Mostrando 1–50 de 230" */
+.summary {
+  margin: 0;
+  font-size: var(--lb-font-size-sm);
+  color: var(--lb-color-muted-foreground);
+}
+
+/* Indicador "3 / 10": solo en el celular con compactOnMobile */
+.mobilePage {
+  display: none;
+  padding: 0 var(--lb-space-3);
+  font-size: var(--lb-font-size-sm);
+  font-weight: var(--lb-font-weight-medium);
+  color: var(--lb-color-foreground);
+}
+
+@media (max-width: 639px) {
+  .compactOnMobile .numbered {
+    display: none;
+  }
+
+  .compactOnMobile .mobilePage {
+    display: list-item;
+    list-style: none;
+  }
+}

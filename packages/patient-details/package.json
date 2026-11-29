@@ -49,8 +49,8 @@
   },
   "lbyte": {
     "categoria": "salud",
-    "resumen": "Ficha de paciente: identificación, contacto, contacto de emergencia, ubicación (departamento/provincia/distrito) e historia clínica. Textos por la prop labels.",
+    "resumen": "OBSOLETO. Ficha de paciente: identificación, contacto, contacto de emergencia, ubicación (departamento/provincia/distrito) e historia clínica. Textos por la prop labels.",
     "usarCuando": "Apps clínicas u ópticas que muestran el detalle de un paciente.",
-    "evitarCuando": "Personas que no son pacientes: usa InfoRow."
+    "evitarCuando": "Siempre en apps nuevas: está obsoleto. Arma la vista con Card, DescriptionList, Badge y Menu. Personas que no son pacientes: usa InfoRow."
   }
 }

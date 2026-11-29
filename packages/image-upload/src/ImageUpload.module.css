@@ -180,3 +180,94 @@
   font-size: var(--lb-font-size-xs);
   color: var(--lb-color-muted-foreground);
 }
+
+/* Avance de la subida */
+.progressTrack {
+  width: 100%;
+  max-width: 20rem;
+  height: var(--lb-space-2);
+  margin: var(--lb-space-3) auto 0;
+  overflow: hidden;
+  border-radius: var(--lb-radius-full);
+  background: var(--lb-color-neutral-200);
+}
+
+.progressBar {
+  height: 100%;
+  border-radius: var(--lb-radius-full);
+  background: var(--lb-color-primary);
+  transition: width 200ms ease;
+}
+
+.progressBarDone {
+  animation: progressPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes progressPulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Captura con la cámara */
+.cameraPrompt {
+  margin-top: var(--lb-space-3);
+}
+
+.camera {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--lb-space-4);
+  background: var(--lb-color-overlay);
+}
+
+.cameraBody {
+  width: 100%;
+  max-width: 28rem;
+  padding: var(--lb-space-4);
+  border-radius: var(--lb-radius-lg);
+  background: var(--lb-color-background);
+  box-shadow: var(--lb-shadow-lg);
+}
+
+.cameraVideo {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  border-radius: var(--lb-radius-md);
+  background: var(--lb-color-neutral-900);
+}
+
+.cameraText {
+  margin: var(--lb-space-2) 0 0;
+  text-align: center;
+  font-size: var(--lb-font-size-sm);
+  color: var(--lb-color-muted-foreground);
+}
+
+.cameraErrorText {
+  margin: var(--lb-space-2) 0 0;
+  text-align: center;
+  font-size: var(--lb-font-size-sm);
+  color: var(--lb-color-danger);
+}
+
+.cameraActions {
+  display: flex;
+  justify-content: center;
+  gap: var(--lb-space-3);
+  margin-top: var(--lb-space-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressBar {
+    transition: none;
+  }
+  .progressBarDone {
+    animation: none;
+  }
+}

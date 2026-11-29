@@ -8,6 +8,26 @@ export type PaginationShape = "rounded" | "circular";
 export type PaginationSize = "small" | "medium" | "large" | "sm" | "md" | "lg";
 export type PaginationVariant = "text" | "outlined";
 
+export interface PaginationLabels {
+  /** Con `pageSize`: `{from}`, `{to}` y `{total}`. */
+  summaryRange: string;
+  /** Sin `pageSize`: `{total}`. */
+  summaryTotal: string;
+  /** Indicador del celular con `compactOnMobile`: `{page}` y `{count}`. */
+  mobilePage: string;
+}
+
+export const DEFAULT_PAGINATION_LABELS: PaginationLabels = {
+  summaryRange: "Mostrando {from}–{to} de {total}",
+  summaryTotal: "{total} en total",
+  mobilePage: "{page} / {count}",
+};
+
+const interpolate = (
+  template: string,
+  values: Record<string, string | number>,
+) => template.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ""));
+
 export interface PaginationProps extends Omit<
   React.HTMLAttributes<HTMLElement>,
   "onChange"
@@ -46,6 +66,22 @@ export interface PaginationProps extends Omit<
   variant?: PaginationVariant;
   /** Custom render function for items */
   renderItem?: (item: PaginationItemType) => React.ReactNode;
+  /**
+   * Total de registros. Muestra un resumen junto a la paginación:
+   * "Mostrando 1–50 de 230" si se indica `pageSize`, o "230 en total".
+   */
+  totalCount?: number;
+  /** Registros por página, para calcular el rango del resumen. */
+  pageSize?: number;
+  /**
+   * En pantallas angostas (< 640 px) oculta los números y muestra solo
+   * anterior/siguiente con el indicador "3 / 10".
+   */
+  compactOnMobile?: boolean;
+  /** No muestra nada cuando hay una sola página (o ninguna). */
+  hideWhenSinglePage?: boolean;
+  /** Textos de la interfaz; por defecto en español. */
+  labels?: Partial<PaginationLabels>;
 }
 
 export interface PaginationItemType {
@@ -210,6 +246,11 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
       variant = "text",
       renderItem,
       className,
+      totalCount,
+      pageSize,
+      compactOnMobile = false,
+      hideWhenSinglePage = false,
+      labels: labelsProp,
       ...props
     },
     ref,
@@ -242,21 +283,93 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
       hidePrevButton,
     });
 
-    const classes = classNames(styles.root, className);
+    const labels = { ...DEFAULT_PAGINATION_LABELS, ...labelsProp };
+    const classes = classNames(
+      styles.root,
+      compactOnMobile ? styles.compactOnMobile : undefined,
+      className,
+    );
+
+    if (hideWhenSinglePage && count <= 1) return null;
+
+    let summary: string | undefined;
+    if (totalCount !== undefined) {
+      if (pageSize && pageSize > 0) {
+        const from = totalCount === 0 ? 0 : (currentPage - 1) * pageSize + 1;
+        const to = Math.min(currentPage * pageSize, totalCount);
+        summary = interpolate(labels.summaryRange, {
+          from: from.toLocaleString("es-PE"),
+          to: to.toLocaleString("es-PE"),
+          total: totalCount.toLocaleString("es-PE"),
+        });
+      } else {
+        summary = interpolate(labels.summaryTotal, {
+          total: totalCount.toLocaleString("es-PE"),
+        });
+      }
+    }
+
+    const isNumbered = (type: PaginationItemType["type"]) =>
+      type === "page" || type === "start-ellipsis" || type === "end-ellipsis";
+    const mobileIndicator = compactOnMobile ? (
+      <li className={styles.mobilePage} aria-hidden="true">
+        {interpolate(labels.mobilePage, { page: currentPage, count })}
+      </li>
+    ) : null;
 
     return (
       <nav ref={ref} className={classes} aria-label={ariaLabel} {...props}>
+        {summary && (
+          <p className={styles.summary} aria-live="polite">
+            {summary}
+          </p>
+        )}
         <ul className={styles.ul}>
           {items.map((item, index) => {
             const isDisabled = disabled || item.disabled;
 
+            const itemClass = isNumbered(item.type)
+              ? styles.numbered
+              : undefined;
+            const after = item.type === "previous" ? mobileIndicator : null;
+
             if (renderItem) {
               return (
-                <li key={index}>
-                  {renderItem({
-                    ...item,
-                    disabled: isDisabled,
-                    onClick: (e) => {
+                <React.Fragment key={index}>
+                  <li className={itemClass}>
+                    {renderItem({
+                      ...item,
+                      disabled: isDisabled,
+                      onClick: (e) => {
+                        if (!isDisabled && item.type === "page") {
+                          handleClick(e, item.page);
+                        } else if (!isDisabled && item.type === "next") {
+                          handleClick(e, Math.min(count, currentPage + 1));
+                        } else if (!isDisabled && item.type === "previous") {
+                          handleClick(e, Math.max(1, currentPage - 1));
+                        } else if (!isDisabled && item.type === "first") {
+                          handleClick(e, 1);
+                        } else if (!isDisabled && item.type === "last") {
+                          handleClick(e, count);
+                        }
+                      },
+                    })}
+                  </li>
+                  {after}
+                </React.Fragment>
+              );
+            }
+
+            return (
+              <React.Fragment key={index}>
+                <li className={itemClass}>
+                  <PaginationItem
+                    {...item}
+                    disabled={isDisabled}
+                    shape={shape}
+                    size={size}
+                    variant={variant}
+                    onClick={(e) => {
                       if (!isDisabled && item.type === "page") {
                         handleClick(e, item.page);
                       } else if (!isDisabled && item.type === "next") {
@@ -268,35 +381,11 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
                       } else if (!isDisabled && item.type === "last") {
                         handleClick(e, count);
                       }
-                    },
-                  })}
+                    }}
+                  />
                 </li>
-              );
-            }
-
-            return (
-              <li key={index}>
-                <PaginationItem
-                  {...item}
-                  disabled={isDisabled}
-                  shape={shape}
-                  size={size}
-                  variant={variant}
-                  onClick={(e) => {
-                    if (!isDisabled && item.type === "page") {
-                      handleClick(e, item.page);
-                    } else if (!isDisabled && item.type === "next") {
-                      handleClick(e, Math.min(count, currentPage + 1));
-                    } else if (!isDisabled && item.type === "previous") {
-                      handleClick(e, Math.max(1, currentPage - 1));
-                    } else if (!isDisabled && item.type === "first") {
-                      handleClick(e, 1);
-                    } else if (!isDisabled && item.type === "last") {
-                      handleClick(e, count);
-                    }
-                  }}
-                />
-              </li>
+                {after}
+              </React.Fragment>
             );
           })}
         </ul>

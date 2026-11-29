@@ -280,3 +280,70 @@
   margin-left: auto;
   flex-shrink: 0;
 }
+
+/* Relleno vertical reducido (filas densas y layout horizontal) */
+.compactXs {
+  padding-block: 0.125rem;
+}
+
+.compactSm,
+.compactResponsive {
+  padding-block: 0.125rem;
+}
+
+.compactMd {
+  padding-block: 0.25rem;
+}
+
+.compactLg {
+  padding-block: 0.375rem;
+}
+
+/* Tamaño "responsive": como xs en el celular y como md desde 768 px */
+.paddingResponsive {
+  padding: 0.25rem;
+}
+
+.spacingResponsive {
+  gap: 0.5rem;
+}
+
+.labelResponsive,
+.valueResponsive {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.valueResponsive {
+  font-weight: 500;
+}
+
+.sizeResponsiveIcon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (min-width: 768px) {
+  .paddingResponsive {
+    padding: 0.5rem;
+  }
+
+  .compactResponsive {
+    padding-block: 0.25rem;
+  }
+
+  .spacingResponsive {
+    gap: 0.75rem;
+  }
+
+  .labelResponsive,
+  .valueResponsive {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .sizeResponsiveIcon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}

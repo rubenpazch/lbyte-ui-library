@@ -5,6 +5,7 @@ export type {
   PaginationSize,
   PaginationVariant,
   PaginationItemType,
+  PaginationLabels,
 } from "./Pagination";
 export { default as PaginationItem } from "./PaginationItem";
 export type { PaginationItemProps } from "./PaginationItem";
