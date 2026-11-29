@@ -21,7 +21,19 @@ packages/ui/            paquete paraguas @rubenpazch/ui (index y docs GENERADOS)
 apps/storybook/         Storybook de toda la librería
 scripts/catalogo.mjs    genera el índice de ui, el catálogo, los README y el puente Tailwind
 scripts/generate-package.js  crea un paquete nuevo con todo lo necesario
+scripts/textos-check.mjs     pnpm textos:check: falla si un componente tiene texto escrito en el código
+docs/                   documentación interna (no se publica en npm)
 ```
+
+## Documentación interna (`docs/`)
+
+| Documento                                                    | De qué trata                                                                                                                                     |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [docs/PUBLICAR.md](docs/PUBLICAR.md)                         | Cómo se publica en npm                                                                                                                           |
+| [docs/textos-e-idiomas.md](docs/textos-e-idiomas.md)         | Textos fijos e idiomas: problemas, medición con `textos:check`, propuesta del proveedor `es`/`en` y su estado                                    |
+| [docs/mejoras-desde-optica.md](docs/mejoras-desde-optica.md) | Qué se trajo de optica en 0.15.0 (ImageUpload, InfoRow, Select, Pagination, ImageViewer, PhoneInput), qué no y por qué, y los obsoletos de salud |
+
+Antes de cambiar un componente, revisa si alguno de estos documentos lo menciona.
 
 ## Agregar un componente
 
