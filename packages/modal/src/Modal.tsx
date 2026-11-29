@@ -4,6 +4,8 @@ import {
   useEscapeKey,
   useFocusTrap,
   useLockBodyScroll,
+  useUiMessages,
+  type UiMessages,
 } from "@rubenpazch/shared";
 import styles from "./Modal.module.css";
 
@@ -34,8 +36,13 @@ export interface ModalProps {
   role?: "dialog" | "alertdialog";
   /** Clase extra para la caja del modal. */
   className?: string;
-  /** Texto accesible del botón ×. */
+  /** Texto accesible del botón ×. @deprecated Usa `labels.close`. */
   closeLabel?: string;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["modal"]>;
 }
 
 const suscribirNada = () => () => {};
@@ -60,8 +67,10 @@ export default function Modal({
   showCloseButton = true,
   role = "dialog",
   className,
-  closeLabel = "Cerrar",
+  closeLabel,
+  labels,
 }: ModalProps) {
+  const t = useUiMessages("modal", labels, { close: closeLabel });
   const id = useId();
   const titleId = `${id}-titulo`;
   const descId = `${id}-descripcion`;
@@ -115,7 +124,7 @@ export default function Modal({
                 type="button"
                 className={styles.close}
                 onClick={onClose}
-                aria-label={closeLabel}
+                aria-label={t.close}
               >
                 <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                   <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />

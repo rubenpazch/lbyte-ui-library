@@ -41,6 +41,7 @@
   "dependencies": {
     "@rubenpazch/icons": "workspace:^",
     "@rubenpazch/select": "workspace:^",
+    "@rubenpazch/shared": "workspace:*",
     "@rubenpazch/text-input": "workspace:^"
   },
   "devDependencies": {

@@ -52,8 +52,8 @@
               "nombre": "closeLabel",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Cerrar aviso",
-              "descripcion": "Texto accesible del botón ×."
+              "porDefecto": null,
+              "descripcion": "Texto accesible del botón ×.\n@deprecated Usa `labels.close`."
             },
             {
               "nombre": "icon",
@@ -61,6 +61,13 @@
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Icono propio; `false` para ocultarlo. Por defecto uno según el tipo."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ close: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
             },
             {
               "nombre": "onClose",
@@ -174,10 +181,10 @@
             },
             {
               "nombre": "labels",
-              "tipo": "Partial<{ openMenu: string; skipToContent: string; bottomNav: string; }>",
+              "tipo": "Partial<{ openMenu: string; skipToContent: string; bottomNav: string; loading: string; more: string; }>",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Textos accesibles."
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`):\n`openMenu`, `skipToContent`, `bottomNav`, `loading` y `more`."
             },
             {
               "nombre": "linkComponent",
@@ -197,7 +204,7 @@
               "nombre": "loadingLabel",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Cargando…",
+              "porDefecto": null,
               "descripcion": "Texto accesible de la carga."
             },
             {
@@ -220,6 +227,13 @@
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Contenido al pie de la barra lateral (usuario, \"Cerrar sesión\")."
+            },
+            {
+              "nombre": "sidebarLabels",
+              "tipo": "Partial<SidebarLabels>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos del menú lateral (contraer, expandir, cerrar, navegación)."
             },
             {
               "nombre": "storageKey",
@@ -410,7 +424,7 @@
               "nombre": "createLabel",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Crear",
+              "porDefecto": null,
               "descripcion": ""
             },
             {
@@ -492,10 +506,10 @@
             },
             {
               "nombre": "labels",
-              "tipo": "Partial<{ clear: string; open: string; close: string; }>",
+              "tipo": "Partial<{ placeholder: string; create: string; noResults: string; loading: string; clear: string; open: string; close: string; }>",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Textos accesibles de los botones."
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`):\n`placeholder`, `create`, `noResults`, `loading`, `clear`, `open` y `close`."
             },
             {
               "nombre": "loading",
@@ -508,7 +522,7 @@
               "nombre": "loadingText",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Cargando…",
+              "porDefecto": null,
               "descripcion": ""
             },
             {
@@ -536,7 +550,7 @@
               "nombre": "noResultsText",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Sin resultados",
+              "porDefecto": null,
               "descripcion": ""
             },
             {
@@ -578,7 +592,7 @@
               "nombre": "placeholder",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Buscar o seleccionar…",
+              "porDefecto": null,
               "descripcion": ""
             },
             {
@@ -865,7 +879,7 @@
               "nombre": "aria-label",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Navegación principal",
+              "porDefecto": null,
               "descripcion": "Nombre accesible de la navegación."
             },
             {
@@ -888,6 +902,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": "Desde qué ancho se oculta: md (768 px, por defecto), lg (1024 px) o never (siempre visible)."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ label: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
             },
             {
               "nombre": "linkComponent",
@@ -1287,6 +1308,13 @@
               "descripcion": "id del fieldset; si no se pasa se genera uno."
             },
             {
+              "nombre": "labels",
+              "tipo": "Partial<{ selectAll: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
+            },
+            {
               "nombre": "maxSelected",
               "tipo": "number",
               "requerido": false,
@@ -1386,8 +1414,8 @@
               "nombre": "deleteAriaLabel",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Quitar",
-              "descripcion": "Accessible label for the delete button"
+              "porDefecto": null,
+              "descripcion": "Accessible label for the delete button\n@deprecated Usa `labels.delete`."
             },
             {
               "nombre": "deleteIcon",
@@ -1416,6 +1444,13 @@
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Content shown inside the chip"
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ delete: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
             },
             {
               "nombre": "onDelete",
@@ -1557,7 +1592,7 @@
               "nombre": "cancelText",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Cancelar",
+              "porDefecto": null,
               "descripcion": "Texto del botón de cancelar (por defecto \"Cancelar\")."
             },
             {
@@ -1571,7 +1606,7 @@
               "nombre": "confirmText",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Confirmar",
+              "porDefecto": null,
               "descripcion": "Texto del botón de confirmar (por defecto \"Confirmar\")."
             },
             {
@@ -1587,6 +1622,13 @@
               "requerido": false,
               "porDefecto": "false",
               "descripcion": "Muestra el botón de confirmar cargando y bloquea los botones."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ confirm: string; cancel: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
             }
           ]
         }
@@ -1667,8 +1709,15 @@
               "nombre": "emptyTitle",
               "tipo": "ReactNode",
               "requerido": false,
-              "porDefecto": "No hay registros",
+              "porDefecto": null,
               "descripcion": "Texto del estado vacío."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ empty: string; loading: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
             },
             {
               "nombre": "loading",
@@ -1804,14 +1853,14 @@
               "tipo": "Partial<DateInputLabels>",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Textos del calendario; por defecto en el idioma de `locale`."
+              "descripcion": "Textos del calendario; por defecto en el idioma de `locale` o del proveedor."
             },
             {
               "nombre": "locale",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "es",
-              "descripcion": "Idioma: `es` (por defecto, día/mes) o `en` (mes/día)."
+              "porDefecto": null,
+              "descripcion": "Idioma y formato: `es` (día/mes) o `en` (mes/día). Por defecto, el de\n`UiLocaleProvider` (sin proveedor, `es-PE`)."
             },
             {
               "nombre": "maxDate",
@@ -1931,11 +1980,18 @@
               "descripcion": ""
             },
             {
+              "nombre": "labels",
+              "tipo": "enum",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz; por defecto en el idioma de `locale` o del proveedor."
+            },
+            {
               "nombre": "locale",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "es",
-              "descripcion": ""
+              "porDefecto": null,
+              "descripcion": "Idioma y formato: `es` (día/mes) o `en` (mes/día). Por defecto, el de\n`UiLocaleProvider` (sin proveedor, `es-PE`)."
             },
             {
               "nombre": "maxDate",
@@ -1970,7 +2026,7 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Texto del botón que abre el calendario (accesibilidad)."
+              "descripcion": "Texto del botón que abre el calendario (accesibilidad).\n@deprecated Usa `labels.openCalendar`."
             },
             {
               "nombre": "placeholder",
@@ -2093,7 +2149,7 @@
               "nombre": "presets",
               "tipo": "false | DateRangePreset[]",
               "requerido": false,
-              "porDefecto": "[\n  { label: \"Hoy\", range: (h) => rango(h, h) },\n  { label: \"Últimos 7 días\", range: (h) => rango(menos(h, 6), h) },\n  { label: \"Últimos 30 días\", range: (h) => rango(menos(h, 29), h) },\n  {\n    label: \"Este mes\",\n    range: (h) =>\n      rango(\n        primerDia(h.getFullYear(), h.getMonth()),\n        ultimoDia(h.getFullYear(), h.getMonth()),\n      ),\n  },\n  {\n    label: \"Mes anterior\",\n    range: (h) =>\n      rango(\n        primerDia(h.getFullYear(), h.getMonth() - 1),\n        ultimoDia(h.getFullYear(), h.getMonth() - 1),\n      ),\n  },\n  {\n    label: \"Este año\",\n    range: (h) =>\n      rango(new Date(h.getFullYear(), 0, 1), new Date(h.getFullYear(), 11, 31)),\n  },\n]",
+              "porDefecto": "[\n  { id: \"today\", label: textos.today, range: (h) => rango(h, h) },\n  {\n    id: \"last7Days\",\n    label: textos.last7Days,\n    range: (h) => rango(menos(h, 6), h),\n  },\n  {\n    id: \"last30Days\",\n    label: textos.last30Days,\n    range: (h) => rango(menos(h, 29), h),\n  },\n  {\n    id: \"thisMonth\",\n    label: textos.thisMonth,\n    range: (h) =>\n      rango(\n        primerDia(h.getFullYear(), h.getMonth()),\n        ultimoDia(h.getFullYear(), h.getMonth()),\n      ),\n  },\n  {\n    id: \"previousMonth\",\n    label: textos.previousMonth,\n    range: (h) =>\n      rango(\n        primerDia(h.getFullYear(), h.getMonth() - 1),\n        ultimoDia(h.getFullYear(), h.getMonth() - 1),\n      ),\n  },\n  {\n    id: \"thisYear\",\n    label: textos.thisYear,\n    range: (h) =>\n      rango(new Date(h.getFullYear(), 0, 1), new Date(h.getFullYear(), 11, 31)),\n  },\n]",
               "descripcion": "Atajos; `false` los oculta. Por defecto: hoy, 7/30 días, este mes, mes anterior, este año."
             },
             {
@@ -2115,7 +2171,7 @@
         {
           "nombre": "DEFAULT_DATE_RANGE_LABELS",
           "importar": "import { DEFAULT_DATE_RANGE_LABELS } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.",
           "props": []
         },
         {
@@ -2130,7 +2186,8 @@
         "DateRange",
         "DateRangePickerLabels",
         "DateRangePickerProps",
-        "DateRangePreset"
+        "DateRangePreset",
+        "DateRangePresetId"
       ]
     },
     {
@@ -2171,7 +2228,7 @@
               "nombre": "emptyText",
               "tipo": "ReactNode",
               "requerido": false,
-              "porDefecto": "Sin datos.",
+              "porDefecto": null,
               "descripcion": "Texto si no hay ningún dato."
             },
             {
@@ -2187,6 +2244,13 @@
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Nota al pie (fuente de los datos, aclaraciones)."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ empty: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
             },
             {
               "nombre": "title",
@@ -2328,8 +2392,8 @@
               "nombre": "closeLabel",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Cerrar",
-              "descripcion": "Texto accesible del botón de cerrar."
+              "porDefecto": null,
+              "descripcion": "Texto accesible del botón de cerrar.\n@deprecated Usa `labels.close`."
             },
             {
               "nombre": "closeOnEscape",
@@ -2372,6 +2436,13 @@
               "requerido": false,
               "porDefecto": "space-between",
               "descripcion": "Header alignment (how to position title and close button)"
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ close: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
             },
             {
               "nombre": "position",
@@ -2605,7 +2676,7 @@
         {
           "nombre": "DEFAULT_FILE_UPLOAD_LABELS",
           "importar": "import { DEFAULT_FILE_UPLOAD_LABELS } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.",
           "props": []
         }
       ],
@@ -5936,7 +6007,7 @@
         {
           "nombre": "DEFAULT_IDENTIFICATION_LABELS",
           "importar": "import { DEFAULT_IDENTIFICATION_LABELS } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.",
           "props": []
         }
       ],
@@ -6094,7 +6165,7 @@
         {
           "nombre": "DEFAULT_IMAGE_UPLOAD_LABELS",
           "importar": "import { DEFAULT_IMAGE_UPLOAD_LABELS } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.",
           "props": []
         }
       ],
@@ -6175,7 +6246,7 @@
         {
           "nombre": "DEFAULT_IMAGE_VIEWER_LABELS",
           "importar": "import { DEFAULT_IMAGE_VIEWER_LABELS } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.",
           "props": []
         }
       ],
@@ -7092,8 +7163,15 @@
               "nombre": "label",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Más opciones",
+              "porDefecto": null,
               "descripcion": "Texto accesible del botón por defecto (por defecto \"Más opciones\")."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ label: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
             },
             {
               "nombre": "trigger",
@@ -7153,8 +7231,8 @@
               "nombre": "closeLabel",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Cerrar",
-              "descripcion": "Texto accesible del botón ×."
+              "porDefecto": null,
+              "descripcion": "Texto accesible del botón ×.\n@deprecated Usa `labels.close`."
             },
             {
               "nombre": "closeOnEscape",
@@ -7183,6 +7261,13 @@
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Pie: normalmente los botones de acción."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ close: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
             },
             {
               "nombre": "role",
@@ -7309,6 +7394,13 @@
               "descripcion": "Etiqueta visible del campo (se asocia al control para lectores de pantalla)."
             },
             {
+              "nombre": "labels",
+              "tipo": "Partial<{ amountPEN: string; amountUSD: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
+            },
+            {
               "nombre": "max",
               "tipo": "number",
               "requerido": false,
@@ -7392,16 +7484,16 @@
             },
             {
               "nombre": "labels",
-              "tipo": "Partial<{ previous: string; next: string; today: string; }>",
+              "tipo": "Partial<{ period: string; previous: string; next: string; today: string; }>",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Textos accesibles."
+              "descripcion": "Textos (por defecto, los del idioma activo): `period`, `previous`, `next`, `today`."
             },
             {
               "nombre": "locale",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "es",
+              "porDefecto": null,
               "descripcion": "Idioma del nombre del mes (por defecto \"es\")."
             },
             {
@@ -7519,7 +7611,7 @@
               "tipo": "Partial<{ increment: string; decrement: string; }>",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Textos accesibles de los botones."
+              "descripcion": "Textos (por defecto, los del idioma activo): `increment`, `decrement`."
             },
             {
               "nombre": "max",
@@ -7668,10 +7760,10 @@
             },
             {
               "nombre": "labels",
-              "tipo": "Partial<{ decrease: string; increase: string; clear: string; }>",
+              "tipo": "Partial<{ increase: string; decrease: string; clear: string; }>",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Textos accesibles de los botones."
+              "descripcion": "Textos (por defecto, los del idioma activo): `decrease`, `increase`, `clear`."
             },
             {
               "nombre": "max",
@@ -7798,6 +7890,13 @@
               "descripcion": "Extra class applied to the root overlay element."
             },
             {
+              "nombre": "labels",
+              "tipo": "Partial<{ loading: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
+            },
+            {
               "nombre": "message",
               "tipo": "string",
               "requerido": false,
@@ -7845,6 +7944,13 @@
               "requerido": false,
               "porDefecto": "false",
               "descripcion": "Stretch to fill the available width and height of the parent and center\nits content, instead of rendering as a compact inline card. Use it when the\nloader owns a whole region (e.g. a route's content slot)."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ loading: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
             },
             {
               "nombre": "message",
@@ -7934,6 +8040,13 @@
               "descripcion": "Clase extra."
             },
             {
+              "nombre": "labels",
+              "tipo": "Partial<{ breadcrumbs: string; back: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
+            },
+            {
               "nombre": "linkComponent",
               "tipo": "ElementType<any, keyof IntrinsicElements>",
               "requerido": false,
@@ -7970,7 +8083,7 @@
               "nombre": "aria-label",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Paginación",
+              "porDefecto": null,
               "descripcion": "Nombre accesible de la navegación (por defecto \"Paginación\")."
             },
             {
@@ -8140,6 +8253,13 @@
               "requerido": true,
               "porDefecto": null,
               "descripcion": "The type of pagination item"
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ label: string; first: string; last: string; next: string; previous: string; page: string; summaryRange: string; summaryTotal: string; mobilePage: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos (por defecto, los del idioma activo): `first`, `last`, `next`, `previous`, `page`."
             },
             {
               "nombre": "selected",
@@ -8399,7 +8519,7 @@
               "nombre": "countries",
               "tipo": "PhoneCountry[]",
               "requerido": false,
-              "porDefecto": "[\n  { code: \"PE\", name: \"Perú\", dialCode: \"+51\", digits: 9, mask: \"### ### ###\" },\n  {\n    code: \"MX\",\n    name: \"México\",\n    dialCode: \"+52\",\n    digits: 10,\n    mask: \"### ### ####\",\n  },\n  {\n    code: \"CO\",\n    name: \"Colombia\",\n    dialCode: \"+57\",\n    digits: 10,\n    mask: \"### ### ####\",\n  },\n  {\n    code: \"CL\",\n    name: \"Chile\",\n    dialCode: \"+56\",\n    digits: 9,\n    mask: \"# #### ####\",\n  },\n  {\n    code: \"AR\",\n    name: \"Argentina\",\n    dialCode: \"+54\",\n    digits: 10,\n    mask: \"### ### ####\",\n  },\n  {\n    code: \"BR\",\n    name: \"Brasil\",\n    dialCode: \"+55\",\n    digits: 11,\n    mask: \"(##) ##### ####\",\n  },\n  {\n    code: \"ES\",\n    name: \"España\",\n    dialCode: \"+34\",\n    digits: 9,\n    mask: \"### ### ###\",\n  },\n  {\n    code: \"US\",\n    name: \"Estados Unidos\",\n    dialCode: \"+1\",\n    digits: 10,\n    mask: \"(###) ###-####\",\n  },\n  {\n    code: \"CA\",\n    name: \"Canadá\",\n    dialCode: \"+1\",\n    digits: 10,\n    mask: \"(###) ###-####\",\n  },\n]",
+              "porDefecto": "[\n  { code: \"PE\", dialCode: \"+51\", digits: 9, mask: \"### ### ###\" },\n  {\n    code: \"MX\",\n    dialCode: \"+52\",\n    digits: 10,\n    mask: \"### ### ####\",\n  },\n  {\n    code: \"CO\",\n    dialCode: \"+57\",\n    digits: 10,\n    mask: \"### ### ####\",\n  },\n  {\n    code: \"CL\",\n    dialCode: \"+56\",\n    digits: 9,\n    mask: \"# #### ####\",\n  },\n  {\n    code: \"AR\",\n    dialCode: \"+54\",\n    digits: 10,\n    mask: \"### ### ####\",\n  },\n  {\n    code: \"BR\",\n    dialCode: \"+55\",\n    digits: 11,\n    mask: \"(##) ##### ####\",\n  },\n  {\n    code: \"ES\",\n    dialCode: \"+34\",\n    digits: 9,\n    mask: \"### ### ###\",\n  },\n  {\n    code: \"US\",\n    dialCode: \"+1\",\n    digits: 10,\n    mask: \"(###) ###-####\",\n  },\n  {\n    code: \"CA\",\n    dialCode: \"+1\",\n    digits: 10,\n    mask: \"(###) ###-####\",\n  },\n]",
               "descripcion": "Países del selector; por defecto `PHONE_COUNTRIES`."
             },
             {
@@ -8434,7 +8554,7 @@
               "nombre": "label",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Teléfono",
+              "porDefecto": null,
               "descripcion": ""
             },
             {
@@ -8491,7 +8611,7 @@
         {
           "nombre": "DEFAULT_PHONE_INPUT_LABELS",
           "importar": "import { DEFAULT_PHONE_INPUT_LABELS } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.",
           "props": []
         },
         {
@@ -8501,7 +8621,12 @@
           "props": []
         }
       ],
-      "otrosValores": ["formatPhone", "isValidPhone", "phoneDigits"],
+      "otrosValores": [
+        "formatPhone",
+        "isValidPhone",
+        "phoneDigits",
+        "countryName"
+      ],
       "tipos": ["PhoneInputProps", "PhoneInputLabels", "PhoneCountry"]
     },
     {
@@ -8542,7 +8667,7 @@
               "nombre": "boxLabel",
               "tipo": "(index: number, length: number) => string",
               "requerido": false,
-              "porDefecto": "(i, n) => `Carácter ${i + 1} de ${n}`",
+              "porDefecto": null,
               "descripcion": "Nombre accesible de cada casilla. Por defecto \"Carácter 1 de 6\"."
             },
             {
@@ -8593,6 +8718,13 @@
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Etiqueta del grupo (\"Código de verificación\")."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ box: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
             },
             {
               "nombre": "length",
@@ -9088,6 +9220,13 @@
               "descripcion": "Etiqueta del grupo (alias de `groupLabel`)."
             },
             {
+              "nombre": "labels",
+              "tipo": "Partial<{ selected: string; none: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
+            },
+            {
               "nombre": "orientation",
               "tipo": "\"vertical\" | \"horizontal\"",
               "requerido": false,
@@ -9105,7 +9244,7 @@
               "nombre": "selectedLabelText",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Seleccionado:",
+              "porDefecto": null,
               "descripcion": ""
             },
             {
@@ -9375,7 +9514,18 @@
         "parseLocalDate",
         "formatLocalDate",
         "formatMonthYear",
-        "isSameDay"
+        "shortWeekdays",
+        "shortMonths",
+        "isSameDay",
+        "uiMessagesEs",
+        "uiMessagesEn",
+        "UiLocaleProvider",
+        "useUiLocale",
+        "useUiMessages",
+        "getUiMessages",
+        "formatMessage",
+        "DEFAULT_INTL_LOCALE",
+        "uiLocaleOf"
       ],
       "tipos": [
         "Size",
@@ -9385,7 +9535,12 @@
         "LegacySize",
         "SizeProp",
         "FieldProps",
-        "FieldIds"
+        "FieldIds",
+        "UiMessages",
+        "UiMessageSection",
+        "UiLocale",
+        "UiLocaleProviderProps",
+        "UiMessagesOverrides"
       ]
     },
     {
@@ -9602,7 +9757,7 @@
               "nombre": "ariaLabel",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Progreso",
+              "porDefecto": null,
               "descripcion": "Nombre accesible de la navegación de pasos (por defecto \"Progreso\")."
             },
             {
@@ -9611,6 +9766,13 @@
               "requerido": false,
               "porDefecto": "",
               "descripcion": ""
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ label: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
             },
             {
               "nombre": "onStepChange",
@@ -9745,7 +9907,7 @@
               "nombre": "ariaLabel",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Pestañas",
+              "porDefecto": null,
               "descripcion": "Nombre accesible del grupo de pestañas (por defecto \"Pestañas\")."
             },
             {
@@ -9761,6 +9923,13 @@
               "requerido": false,
               "porDefecto": null,
               "descripcion": ""
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ label: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
             },
             {
               "nombre": "lazy",
@@ -9943,6 +10112,13 @@
               "descripcion": "Contenido junto a la etiqueta, a la derecha: un botón de ayuda (\"?\"), un enlace\n(\"¿Olvidaste tu contraseña?\")… No va dentro del `<label>`."
             },
             {
+              "nombre": "labels",
+              "tipo": "Partial<{ showPassword: string; hidePassword: string; passwordRulesTitle: string; ruleMet: string; ruleUnmet: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`):\n`showPassword`, `hidePassword`, `passwordRulesTitle`, `ruleMet`, `ruleUnmet`."
+            },
+            {
               "nombre": "max",
               "tipo": "number",
               "requerido": false,
@@ -10021,10 +10197,10 @@
             },
             {
               "nombre": "passwordToggleLabels",
-              "tipo": "{ show: string; hide: string; }",
+              "tipo": "Partial<{ show: string; hide: string; }>",
               "requerido": false,
-              "porDefecto": "{\n        show: \"Mostrar contraseña\",\n        hide: \"Ocultar contraseña\",\n      }",
-              "descripcion": "Textos del botón de contraseña (accesibilidad)."
+              "porDefecto": null,
+              "descripcion": "Textos del botón de contraseña (accesibilidad).\n@deprecated Usa `labels.showPassword` y `labels.hidePassword` (se pueden pasar por separado)."
             },
             {
               "nombre": "pattern",
@@ -10304,7 +10480,7 @@
               "nombre": "emptyText",
               "tipo": "ReactNode",
               "requerido": false,
-              "porDefecto": "Sin eventos todavía.",
+              "porDefecto": null,
               "descripcion": "Texto cuando no hay eventos."
             },
             {
@@ -10313,6 +10489,13 @@
               "requerido": false,
               "porDefecto": "false",
               "descripcion": "El último evento se marca como el estado actual (anillo y negrita)."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ empty: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
             }
           ]
         }
@@ -10358,8 +10541,15 @@
               "nombre": "closeAriaLabel",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Cerrar notificación",
-              "descripcion": ""
+              "porDefecto": null,
+              "descripcion": "@deprecated Usa `labels.close` (o `UiLocaleProvider`)."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ close: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
             }
           ]
         },
@@ -10372,8 +10562,15 @@
               "nombre": "closeAriaLabel",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "Cerrar mensaje",
-              "descripcion": "Texto accesible del botón ×."
+              "porDefecto": null,
+              "descripcion": "Texto accesible del botón ×.\n@deprecated Usa `labels.close`."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ close: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
             },
             {
               "nombre": "offsetTop",
@@ -10532,8 +10729,15 @@
               "nombre": "errorText",
               "tipo": "string",
               "requerido": false,
-              "porDefecto": "No se pudo cargar la verificación anti-robots. Revisa tu conexión o desactiva bloqueadores y recarga la página.",
+              "porDefecto": null,
               "descripcion": "Mensaje si el widget no carga (red, bloqueadores)."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ error: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
             },
             {
               "nombre": "language",
@@ -10636,6 +10840,13 @@
               "requerido": false,
               "porDefecto": null,
               "descripcion": ""
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ menu: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
             },
             {
               "nombre": "menuItems",

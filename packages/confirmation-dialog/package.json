@@ -37,7 +37,8 @@
   },
   "dependencies": {
     "@rubenpazch/button": "workspace:*",
-    "@rubenpazch/modal": "workspace:*"
+    "@rubenpazch/modal": "workspace:*",
+    "@rubenpazch/shared": "workspace:*"
   },
   "devDependencies": {
     "@rubenpazch/typescript-config": "workspace:*"

@@ -1,6 +1,11 @@
 import React from "react";
 import { ChevronBarIcon, ChevronIcon } from "@rubenpazch/icons";
-import { toLegacySize } from "@rubenpazch/shared";
+import {
+  toLegacySize,
+  useUiMessages,
+  formatMessage,
+  type UiMessages,
+} from "@rubenpazch/shared";
 import styles from "./PaginationItem.module.css";
 import type {
   PaginationShape,
@@ -31,6 +36,8 @@ export interface PaginationItemProps extends Omit<
   size?: PaginationSize;
   /** The variant to use */
   variant?: PaginationVariant;
+  /** Textos (por defecto, los del idioma activo): `first`, `last`, `next`, `previous`, `page`. */
+  labels?: Partial<UiMessages["pagination"]>;
 }
 
 const classNames = (...classes: (string | undefined | false)[]) =>
@@ -53,10 +60,12 @@ const PaginationItem = React.forwardRef<HTMLButtonElement, PaginationItemProps>(
       size: sizeProp = "medium",
       variant = "text",
       className,
+      labels,
       ...props
     },
     ref,
   ) => {
+    const t = useUiMessages("pagination", labels);
     const size = toLegacySize(sizeProp);
     // Ellipsis are not interactive
     if (type === "start-ellipsis" || type === "end-ellipsis") {
@@ -162,14 +171,14 @@ const PaginationItem = React.forwardRef<HTMLButtonElement, PaginationItemProps>(
         disabled={disabled}
         aria-label={
           type === "first"
-            ? "Ir a la primera página"
+            ? t.first
             : type === "last"
-              ? "Ir a la última página"
+              ? t.last
               : type === "next"
-                ? "Página siguiente"
+                ? t.next
                 : type === "previous"
-                  ? "Página anterior"
-                  : `Página ${page}`
+                  ? t.previous
+                  : formatMessage(t.page, { page })
         }
         aria-current={selected ? "page" : undefined}
         {...props}

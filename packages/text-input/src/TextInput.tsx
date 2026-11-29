@@ -6,7 +6,11 @@ import {
   EyeOffIcon,
   InfoIcon,
 } from "@rubenpazch/icons";
-import { useFieldIds } from "@rubenpazch/shared";
+import {
+  useFieldIds,
+  useUiMessages,
+  type UiMessages,
+} from "@rubenpazch/shared";
 import styles from "./TextInput.module.css";
 
 /** Atributos nativos del <input> que se pasan tal cual (autoFocus, inputMode, spellCheck, aria-*, data-*…). */
@@ -90,8 +94,16 @@ export interface TextInputProps extends TextInputNativeProps {
    * Con `type="password"`, botón para ver u ocultar lo escrito. Por defecto true.
    */
   showPasswordToggle?: boolean;
-  /** Textos del botón de contraseña (accesibilidad). */
-  passwordToggleLabels?: { show: string; hide: string };
+  /**
+   * Textos del botón de contraseña (accesibilidad).
+   * @deprecated Usa `labels.showPassword` y `labels.hidePassword` (se pueden pasar por separado).
+   */
+  passwordToggleLabels?: Partial<{ show: string; hide: string }>;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`):
+   * `showPassword`, `hidePassword`, `passwordRulesTitle`, `ruleMet`, `ruleUnmet`.
+   */
+  labels?: Partial<UiMessages["textInput"]>;
   /**
    * Contenido junto a la etiqueta, a la derecha: un botón de ayuda ("?"), un enlace
    * ("¿Olvidaste tu contraseña?")… No va dentro del `<label>`.
@@ -170,12 +182,6 @@ export interface PasswordRulesLabels {
   unmet: string;
 }
 
-const PASSWORD_RULES_LABELS: PasswordRulesLabels = {
-  title: "La contraseña debe tener:",
-  met: "cumplido",
-  unmet: "pendiente",
-};
-
 // Password strength checker
 const checkPasswordStrength = (password: string) => {
   if (!password) return { score: 0, strength: "none" as PasswordStrengthKey };
@@ -237,10 +243,8 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
       passwordRules,
       passwordRulesLabels,
       showPasswordToggle = true,
-      passwordToggleLabels = {
-        show: "Mostrar contraseña",
-        hide: "Ocultar contraseña",
-      },
+      passwordToggleLabels,
+      labels,
       labelAction,
       startAddon,
       endAddon,
@@ -287,7 +291,18 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
       return passwordRules.map((rule) => ({ ...rule, met: rule.test(value) }));
     }, [type, passwordRules, value]);
     const meetsRules = ruleResults ? ruleResults.every((r) => r.met) : true;
-    const rulesLabels = { ...PASSWORD_RULES_LABELS, ...passwordRulesLabels };
+    const t = useUiMessages("textInput", labels, {
+      showPassword: passwordToggleLabels?.show,
+      hidePassword: passwordToggleLabels?.hide,
+      passwordRulesTitle: passwordRulesLabels?.title,
+      ruleMet: passwordRulesLabels?.met,
+      ruleUnmet: passwordRulesLabels?.unmet,
+    });
+    const rulesLabels: PasswordRulesLabels = {
+      title: t.passwordRulesTitle,
+      met: t.ruleMet,
+      unmet: t.ruleUnmet,
+    };
 
     const showSuccess = Boolean(
       value &&
@@ -482,11 +497,7 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
                 type="button"
                 className={styles.passwordToggle}
                 onClick={() => setPasswordVisible((v) => !v)}
-                aria-label={
-                  passwordVisible
-                    ? passwordToggleLabels.hide
-                    : passwordToggleLabels.show
-                }
+                aria-label={passwordVisible ? t.hidePassword : t.showPassword}
                 aria-pressed={passwordVisible}
                 aria-controls={field.inputId}
                 disabled={disabled}

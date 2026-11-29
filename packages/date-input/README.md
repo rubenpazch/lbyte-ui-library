@@ -30,8 +30,8 @@ Campo de fecha con calendario desplegable. Se escribe en el formato del idioma
 | `hint`             | `string`                   |      |             | Texto de ayuda.                                                                                                                    |
 | `id`               | `string`                   |      |             | id del input; si no se pasa se genera uno (la etiqueta se asocia sola).                                                            |
 | `label`            | `string`                   |      |             | Etiqueta visible.                                                                                                                  |
-| `labels`           | `Partial<DateInputLabels>` |      |             | Textos del calendario; por defecto en el idioma de `locale`.                                                                       |
-| `locale`           | `string`                   |      | `es`        | Idioma: `es` (por defecto, día/mes) o `en` (mes/día).                                                                              |
+| `labels`           | `Partial<DateInputLabels>` |      |             | Textos del calendario; por defecto en el idioma de `locale` o del proveedor.                                                       |
+| `locale`           | `string`                   |      |             | Idioma y formato: `es` (día/mes) o `en` (mes/día). Por defecto, el de `UiLocaleProvider` (sin proveedor, `es-PE`).                 |
 | `maxDate`          | `string`                   |      |             | Fecha máxima seleccionable (ISO).                                                                                                  |
 | `minDate`          | `string`                   |      |             | Fecha mínima seleccionable (ISO).                                                                                                  |
 | `mobileFullScreen` | `boolean`                  |      | `true`      | En pantallas pequeñas (< 640 px) el calendario se abre a pantalla completa y vuelve al campo al elegir la fecha. Por defecto true. |

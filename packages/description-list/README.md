@@ -17,15 +17,16 @@ npm install @rubenpazch/description-list
 
 Pares etiqueta/valor de solo lectura (`<dl>`): resumen de un registro.
 
-| Prop         | Tipo                | Req. | Por defecto  | Descripción                                                       |
-| ------------ | ------------------- | ---- | ------------ | ----------------------------------------------------------------- |
-| `items`      | `DescriptionItem[]` | sí   |              |                                                                   |
-| `className`  | `string`            |      |              |                                                                   |
-| `columns`    | `1 \| 2 \| 3`       |      | `2`          | Columnas en pantallas anchas (en móvil siempre 1). Por defecto 2. |
-| `emptyText`  | `ReactNode`         |      | `Sin datos.` | Texto si no hay ningún dato.                                      |
-| `emptyValue` | `ReactNode`         |      | `—`          | Qué mostrar si un valor está vacío.                               |
-| `footnote`   | `ReactNode`         |      |              | Nota al pie (fuente de los datos, aclaraciones).                  |
-| `title`      | `ReactNode`         |      |              | Título opcional sobre la lista.                                   |
+| Prop         | Tipo                          | Req. | Por defecto | Descripción                                                                                                                                 |
+| ------------ | ----------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`      | `DescriptionItem[]`           | sí   |             |                                                                                                                                             |
+| `className`  | `string`                      |      |             |                                                                                                                                             |
+| `columns`    | `1 \| 2 \| 3`                 |      | `2`         | Columnas en pantallas anchas (en móvil siempre 1). Por defecto 2.                                                                           |
+| `emptyText`  | `ReactNode`                   |      |             | Texto si no hay ningún dato.                                                                                                                |
+| `emptyValue` | `ReactNode`                   |      | `—`         | Qué mostrar si un valor está vacío.                                                                                                         |
+| `footnote`   | `ReactNode`                   |      |             | Nota al pie (fuente de los datos, aclaraciones).                                                                                            |
+| `labels`     | `Partial<{ empty: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
+| `title`      | `ReactNode`                   |      |             | Título opcional sobre la lista.                                                                                                             |
 
 Tipos: `DescriptionItem`, `DescriptionListProps`.
 

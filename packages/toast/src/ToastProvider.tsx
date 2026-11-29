@@ -6,6 +6,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import {
   ToastBanner,
   type ToastAction,
@@ -69,8 +70,13 @@ export interface ToastProviderProps {
   placement?: "floating" | "inline";
   /** Distancia desde arriba en modo `floating`. */
   offsetTop?: string;
-  /** Texto accesible del botón ×. */
+  /** Texto accesible del botón ×. @deprecated Usa `labels.close`. */
   closeAriaLabel?: string;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["toast"]>;
 }
 
 /**
@@ -84,8 +90,12 @@ export function ToastProvider({
   children,
   placement = "floating",
   offsetTop,
-  closeAriaLabel = "Cerrar mensaje",
+  closeAriaLabel: closeAriaLabelProp,
+  labels,
 }: ToastProviderProps) {
+  const closeAriaLabel = useUiMessages("toast", labels, {
+    close: closeAriaLabelProp,
+  }).close;
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const siguiente = useRef(0);
 
@@ -183,6 +193,7 @@ export function useToast(): ToastApi {
   const api = useContext(Contexto);
   if (!api) {
     throw new Error(
+      // textos:permitido (mensaje para quien programa, no para el usuario)
       "useToast() necesita <ToastProvider> (AppShell ya lo incluye). En pantallas públicas como el login, muestra el mensaje en el formulario en vez de un toast.",
     );
   }

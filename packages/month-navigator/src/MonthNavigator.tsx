@@ -1,4 +1,9 @@
-import { formatMonthYear } from "@rubenpazch/shared";
+import {
+  formatMonthYear,
+  useUiMessages,
+  useUiLocale,
+  type UiMessages,
+} from "@rubenpazch/shared";
 import styles from "./MonthNavigator.module.css";
 
 export interface MonthNavigatorProps {
@@ -15,7 +20,8 @@ export interface MonthNavigatorProps {
   /** Idioma del nombre del mes (por defecto "es"). */
   locale?: string;
   /** Textos accesibles. */
-  labels?: Partial<{ previous: string; next: string; today: string }>;
+  /** Textos (por defecto, los del idioma activo): `period`, `previous`, `next`, `today`. */
+  labels?: Partial<UiMessages["monthNavigator"]>;
   /** Clase extra. */
   className?: string;
 }
@@ -44,18 +50,14 @@ export default function MonthNavigator({
   min,
   max,
   showToday = false,
-  locale = "es",
+  locale,
   labels,
   className,
 }: MonthNavigatorProps) {
-  const text = {
-    previous: "Mes anterior",
-    next: "Mes siguiente",
-    today: "Hoy",
-    ...labels,
-  };
+  const text = useUiMessages("monthNavigator", labels);
+  const { intlLocale } = useUiLocale();
   const [y, m] = value.split("-").map(Number);
-  const title = formatMonthYear(new Date(y, m - 1, 1), locale);
+  const title = formatMonthYear(new Date(y, m - 1, 1), locale ?? intlLocale);
   const prev = addMonths(value, -1);
   const next = addMonths(value, 1);
   const hoy = currentMonth();
@@ -66,7 +68,7 @@ export default function MonthNavigator({
     <div
       className={cx(styles.nav, className)}
       role="group"
-      aria-label="Periodo"
+      aria-label={text.period}
     >
       <button
         type="button"

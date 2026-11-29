@@ -9,4 +9,5 @@ export type {
   DateRangePickerLabels,
   DateRangePickerProps,
   DateRangePreset,
+  DateRangePresetId,
 } from "./DateRangePicker";

@@ -1,5 +1,10 @@
 import DateInput from "@rubenpazch/date-input";
-import { parseISODate, toISODate } from "@rubenpazch/shared";
+import {
+  uiMessagesEs,
+  parseISODate,
+  toISODate,
+  useUiMessages,
+} from "@rubenpazch/shared";
 import styles from "./DateRangePicker.module.css";
 
 /** Rango de fechas en ISO `AAAA-MM-DD` ("" = sin fecha). */
@@ -8,9 +13,20 @@ export interface DateRange {
   to: string;
 }
 
+/** Atajos que vienen con la librería (su texto sale del diccionario). */
+export type DateRangePresetId =
+  | "today"
+  | "last7Days"
+  | "last30Days"
+  | "thisMonth"
+  | "previousMonth"
+  | "thisYear";
+
 export interface DateRangePreset {
-  /** Texto del atajo: "Este mes". */
+  /** Texto del atajo: "Este mes". En los atajos de la librería se traduce solo. */
   label: string;
+  /** Atajo de la librería: su texto se toma del idioma activo en lugar de `label`. */
+  id?: DateRangePresetId;
   /** Calcula el rango a partir de "hoy" (fecha local). */
   range: (today: Date) => DateRange;
 }
@@ -21,14 +37,19 @@ export interface DateRangePickerLabels {
   /** Error cuando "hasta" es anterior a "desde". */
   order: string;
   presets: string;
+  /** Textos de los atajos de la librería. */
+  today: string;
+  last7Days: string;
+  last30Days: string;
+  thisMonth: string;
+  previousMonth: string;
+  thisYear: string;
 }
 
-export const DEFAULT_DATE_RANGE_LABELS: DateRangePickerLabels = {
-  from: "Desde",
-  to: "Hasta",
-  order: "La fecha final no puede ser anterior a la inicial.",
-  presets: "Periodos rápidos",
-};
+/** Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos. */
+export const DEFAULT_DATE_RANGE_LABELS: DateRangePickerLabels =
+  uiMessagesEs.dateRangePicker;
+const textos = uiMessagesEs.dateRangePicker;
 
 const primerDia = (y: number, m: number) => new Date(y, m, 1);
 const ultimoDia = (y: number, m: number) => new Date(y, m + 1, 0);
@@ -41,11 +62,20 @@ const menos = (d: Date, dias: number) =>
 
 /** Atajos habituales (fechas locales, sin corrimiento de zona horaria). */
 export const DEFAULT_DATE_RANGE_PRESETS: DateRangePreset[] = [
-  { label: "Hoy", range: (h) => rango(h, h) },
-  { label: "Últimos 7 días", range: (h) => rango(menos(h, 6), h) },
-  { label: "Últimos 30 días", range: (h) => rango(menos(h, 29), h) },
+  { id: "today", label: textos.today, range: (h) => rango(h, h) },
   {
-    label: "Este mes",
+    id: "last7Days",
+    label: textos.last7Days,
+    range: (h) => rango(menos(h, 6), h),
+  },
+  {
+    id: "last30Days",
+    label: textos.last30Days,
+    range: (h) => rango(menos(h, 29), h),
+  },
+  {
+    id: "thisMonth",
+    label: textos.thisMonth,
     range: (h) =>
       rango(
         primerDia(h.getFullYear(), h.getMonth()),
@@ -53,7 +83,8 @@ export const DEFAULT_DATE_RANGE_PRESETS: DateRangePreset[] = [
       ),
   },
   {
-    label: "Mes anterior",
+    id: "previousMonth",
+    label: textos.previousMonth,
     range: (h) =>
       rango(
         primerDia(h.getFullYear(), h.getMonth() - 1),
@@ -61,7 +92,8 @@ export const DEFAULT_DATE_RANGE_PRESETS: DateRangePreset[] = [
       ),
   },
   {
-    label: "Este año",
+    id: "thisYear",
+    label: textos.thisYear,
     range: (h) =>
       rango(new Date(h.getFullYear(), 0, 1), new Date(h.getFullYear(), 11, 31)),
   },
@@ -118,7 +150,8 @@ export default function DateRangePicker({
   today,
   className,
 }: DateRangePickerProps) {
-  const t = { ...DEFAULT_DATE_RANGE_LABELS, ...labelsProp };
+  const t = useUiMessages("dateRangePicker", labelsProp);
+  const textoDe = (p: DateRangePreset) => (p.id ? t[p.id] : p.label);
   const desordenado = !!value.from && !!value.to && !rangoValido(value);
   const mensaje = error || (desordenado ? t.order : undefined);
   const hoy = today ?? new Date();
@@ -157,14 +190,14 @@ export default function DateRangePicker({
         <div className={styles.presets} role="group" aria-label={t.presets}>
           {presets.map((p) => (
             <button
-              key={p.label}
+              key={p.id ?? p.label}
               type="button"
               className={cx(styles.preset, activo(p) && styles.presetActive)}
               aria-pressed={activo(p)}
               onClick={() => onChange(p.range(hoy))}
               disabled={disabled}
             >
-              {p.label}
+              {textoDe(p)}
             </button>
           ))}
         </div>

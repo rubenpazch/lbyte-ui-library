@@ -34,7 +34,8 @@
     "@rubenpazch/tokens": "workspace:*"
   },
   "dependencies": {
-    "@rubenpazch/icons": "workspace:*"
+    "@rubenpazch/icons": "workspace:*",
+    "@rubenpazch/shared": "workspace:*"
   },
   "devDependencies": {
     "@rubenpazch/typescript-config": "workspace:*",

@@ -6,7 +6,12 @@ import React, {
   ChangeEvent,
 } from "react";
 import { MinusIcon, PlusIcon, ErrorIcon, CloseIcon } from "@rubenpazch/icons";
-import { normalizeSize, useFieldIds } from "@rubenpazch/shared";
+import {
+  normalizeSize,
+  useFieldIds,
+  useUiMessages,
+  type UiMessages,
+} from "@rubenpazch/shared";
 import type { SizeProp } from "@rubenpazch/shared";
 import styles from "./NumericUpPicker.module.css";
 
@@ -34,7 +39,8 @@ export interface NumericUpPickerProps {
   /** name del input. */
   name?: string;
   /** Textos accesibles de los botones. */
-  labels?: Partial<{ decrease: string; increase: string; clear: string }>;
+  /** Textos (por defecto, los del idioma activo): `decrease`, `increase`, `clear`. */
+  labels?: Partial<UiMessages["numericUpPicker"]>;
   label?: string;
   value: string | number;
   onChange: (value: string) => void;
@@ -100,12 +106,7 @@ const NumericUpPicker = React.forwardRef<
   const size = ({ sm: "small", md: "medium", lg: "large" } as const)[
     normalizeSize(sizeProp)
   ];
-  const text = {
-    decrease: "Disminuir",
-    increase: "Aumentar",
-    clear: "Limpiar",
-    ...labels,
-  };
+  const text = useUiMessages("numericUpPicker", labels);
   const field = useFieldIds({
     id,
     name,

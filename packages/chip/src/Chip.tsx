@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import { CloseIcon } from "@rubenpazch/icons";
 import styles from "./Chip.module.css";
 
@@ -24,7 +25,7 @@ export interface ChipProps extends React.HTMLAttributes<HTMLElement> {
   onDelete?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   /** Custom delete icon element */
   deleteIcon?: React.ReactNode;
-  /** Accessible label for the delete button */
+  /** Accessible label for the delete button @deprecated Usa `labels.delete`. */
   deleteAriaLabel?: string;
   /** Whether the chip behaves like a button */
   clickable?: boolean;
@@ -34,6 +35,11 @@ export interface ChipProps extends React.HTMLAttributes<HTMLElement> {
   selected?: boolean;
   /** Override root component */
   component?: React.ElementType;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["chip"]>;
 }
 
 const classNames = (...classes: Array<string | undefined | false>) =>
@@ -70,7 +76,7 @@ const Chip = React.forwardRef<HTMLElement, ChipProps>(
       avatar,
       onDelete,
       deleteIcon,
-      deleteAriaLabel = "Quitar",
+      deleteAriaLabel,
       clickable = false,
       disabled = false,
       selected = false,
@@ -80,10 +86,12 @@ const Chip = React.forwardRef<HTMLElement, ChipProps>(
       onKeyDown,
       role,
       tabIndex,
+      labels,
       ...rest
     },
     ref,
   ) => {
+    const t = useUiMessages("chip", labels, { delete: deleteAriaLabel });
     // Avoid rendering button inside button when deletable+clickable
     const shouldUseButton = component
       ? component === "button"
@@ -153,7 +161,7 @@ const Chip = React.forwardRef<HTMLElement, ChipProps>(
           <button
             type="button"
             className={styles.deleteButton}
-            aria-label={deleteAriaLabel}
+            aria-label={t.delete}
             onClick={(event) => {
               if (disabled) return;
               event.stopPropagation();

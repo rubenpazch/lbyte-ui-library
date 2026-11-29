@@ -34,7 +34,8 @@
   ],
   "scripts": {
     "build": "rollup -c",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "test": "jest --passWithNoTests"
   },
   "peerDependencies": {
     "react": "^19.2.3",

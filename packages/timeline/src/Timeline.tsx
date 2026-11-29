@@ -1,4 +1,5 @@
 import React from "react";
+import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import styles from "./Timeline.module.css";
 
 export type TimelineStatus =
@@ -32,6 +33,11 @@ export interface TimelineProps {
   /** El último evento se marca como el estado actual (anillo y negrita). */
   highlightLast?: boolean;
   className?: string;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["timeline"]>;
 }
 
 const cx = (...c: Array<string | false | undefined>) =>
@@ -45,13 +51,17 @@ const cx = (...c: Array<string | false | undefined>) =>
 export default function Timeline({
   items,
   "aria-label": ariaLabel,
-  emptyText = "Sin eventos todavía.",
+  emptyText,
   dense = false,
   highlightLast = false,
   className,
+  labels,
 }: TimelineProps) {
+  const t = useUiMessages("timeline", labels);
   if (items.length === 0) {
-    return <p className={cx(styles.empty, className)}>{emptyText}</p>;
+    return (
+      <p className={cx(styles.empty, className)}>{emptyText ?? t.empty}</p>
+    );
   }
   return (
     <ol

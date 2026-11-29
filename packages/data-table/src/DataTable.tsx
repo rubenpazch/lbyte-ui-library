@@ -1,4 +1,9 @@
 import React, { useMemo, useState } from "react";
+import {
+  useUiMessages,
+  useUiLocale,
+  type UiMessages,
+} from "@rubenpazch/shared";
 import EmptyState from "@rubenpazch/empty-state";
 import Skeleton from "@rubenpazch/skeleton";
 import styles from "./DataTable.module.css";
@@ -61,14 +66,15 @@ export interface DataTableProps<T> {
   stickyHeader?: boolean;
   /** Clase extra del contenedor. */
   className?: string;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["dataTable"]>;
 }
 
 const cx = (...c: Array<string | false | undefined>) =>
   c.filter(Boolean).join(" ");
-const collator = new Intl.Collator("es", {
-  numeric: true,
-  sensitivity: "base",
-});
 
 /**
  * Tabla de datos accesible: orden por columnas (aria-sort), carga, estado vacío, filas
@@ -84,14 +90,22 @@ export default function DataTable<T>({
   onSortChange,
   loading = false,
   loadingRows = 5,
-  emptyTitle = "No hay registros",
+  emptyTitle,
   emptyDescription,
   emptyAction,
   onRowClick,
   dense = false,
   stickyHeader = false,
   className,
+  labels,
 }: DataTableProps<T>) {
+  const t = useUiMessages("dataTable", labels);
+  const { intlLocale } = useUiLocale();
+  // Orden alfabético con las reglas del idioma activo ("ñ" después de "n" en castellano)
+  const collator = useMemo(
+    () => new Intl.Collator(intlLocale, { numeric: true, sensitivity: "base" }),
+    [intlLocale],
+  );
   const controlled = sortProp !== undefined;
   const [internalSort, setInternalSort] = useState<SortState | null>(null);
   const sort = controlled ? sortProp : internalSort;
@@ -117,7 +131,7 @@ export default function DataTable<T>({
       return collator.compare(String(va), String(vb)) * dir;
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rows, sort, columns, onSortChange]);
+  }, [rows, sort, columns, onSortChange, collator]);
 
   const toggleSort = (key: string) => {
     const next: SortState | null =
@@ -241,14 +255,14 @@ export default function DataTable<T>({
         </table>
         {loading && (
           <span className={styles.srOnly} role="status">
-            Cargando…
+            {t.loading}
           </span>
         )}
       </div>
       {empty && (
         <EmptyState
           size="sm"
-          title={emptyTitle}
+          title={emptyTitle ?? t.empty}
           description={emptyDescription}
           action={emptyAction}
         />

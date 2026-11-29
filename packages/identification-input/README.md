@@ -36,6 +36,8 @@ El `ref` apunta al campo del número de documento.
 
 ## DEFAULT_IDENTIFICATION_LABELS
 
+Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.
+
 _Sin props documentadas._
 
 <!-- catalogo:fin -->

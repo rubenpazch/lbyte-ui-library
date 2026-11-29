@@ -1,4 +1,5 @@
 import React, { useId, useState } from "react";
+import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import Sidebar from "@rubenpazch/sidebar";
 import type { SidebarProps } from "@rubenpazch/sidebar";
 import BottomNavigation from "@rubenpazch/bottom-navigation";
@@ -28,12 +29,13 @@ export interface AppShellProps extends Pick<
   children: React.ReactNode;
   /** Ancho máximo del contenido: none, lg (72rem, por defecto) o md (56rem). */
   maxWidth?: "none" | "md" | "lg";
-  /** Textos accesibles. */
-  labels?: Partial<{
-    openMenu: string;
-    skipToContent: string;
-    bottomNav: string;
-  }>;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`):
+   * `openMenu`, `skipToContent`, `bottomNav`, `loading` y `more`.
+   */
+  labels?: Partial<UiMessages["appShell"]>;
+  /** Textos del menú lateral (contraer, expandir, cerrar, navegación). */
+  sidebarLabels?: SidebarProps["labels"];
   /**
    * Incluye `ToastProvider`: dentro del panel, `useToast()` muestra los mensajes del servidor como
    * toast bajo la cabecera. Pon `false` solo si la app ya tiene su propio proveedor más arriba.
@@ -83,15 +85,11 @@ export default function AppShell({
   labels,
   toasts = true,
   loading = false,
-  loadingLabel = "Cargando…",
+  loadingLabel,
+  sidebarLabels,
   bottomNav,
 }: AppShellProps) {
-  const text = {
-    openMenu: "Abrir menú",
-    skipToContent: "Saltar al contenido",
-    bottomNav: "Secciones principales",
-    ...labels,
-  };
+  const text = useUiMessages("appShell", labels);
   const mainId = `${useId()}-contenido`;
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -113,6 +111,7 @@ export default function AppShell({
         footer={sidebarFooter}
         mobileOpen={mobileOpen}
         onMobileOpenChange={setMobileOpen}
+        labels={sidebarLabels}
       />
       <div className={styles.column}>
         {/* Bloque fijo: cabecera + mensajes. Ocupa solo la columna del contenido: no tapa el menú
@@ -161,7 +160,7 @@ export default function AppShell({
           {loading && (
             <div className={styles.loading} role="status">
               <span className={styles.spinner} aria-hidden="true" />
-              <span>{loadingLabel}</span>
+              <span>{loadingLabel ?? text.loading}</span>
             </div>
           )}
         </main>
@@ -174,7 +173,7 @@ export default function AppShell({
           items={[
             ...bottomNav.items,
             {
-              label: bottomNav.moreLabel ?? "Más",
+              label: bottomNav.moreLabel ?? text.more,
               icon: (
                 <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                   <path

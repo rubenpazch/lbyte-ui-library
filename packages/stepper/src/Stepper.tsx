@@ -1,5 +1,9 @@
 import React from "react";
-import { toLegacySize } from "@rubenpazch/shared";
+import {
+  toLegacySize,
+  useUiMessages,
+  type UiMessages,
+} from "@rubenpazch/shared";
 import styles from "./Stepper.module.css";
 
 export interface Step {
@@ -19,6 +23,11 @@ interface Stepper {
   ariaLabel?: string;
   onStepChange?: (step: number) => void;
   size?: StepperSize;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["stepper"]>;
 }
 
 const classNames = (...classes: Array<string | undefined | false>) =>
@@ -48,9 +57,11 @@ const ProgressSteps: React.FC<Stepper> = ({
   className = "",
   stepClickable = false,
   onStepChange,
-  ariaLabel = "Progreso",
+  ariaLabel,
   size: sizeProp = "medium",
+  labels,
 }) => {
+  const t = useUiMessages("stepper", labels, { label: ariaLabel });
   const size = toLegacySize(sizeProp);
   const sizeStyles = sizeMap[size] || sizeMap.medium;
   const handleStepClick = (step: Step) => {
@@ -59,7 +70,7 @@ const ProgressSteps: React.FC<Stepper> = ({
   };
   return (
     <nav
-      aria-label={ariaLabel}
+      aria-label={t.label}
       className={classNames(styles.container, className)}
       data-testid="progress-steps"
     >

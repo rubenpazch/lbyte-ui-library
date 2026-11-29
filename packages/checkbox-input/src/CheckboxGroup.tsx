@@ -1,4 +1,5 @@
 import React from "react";
+import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import CheckboxInput from "./CheckboxInput";
 import styles from "./CheckboxGroup.module.css";
 
@@ -53,6 +54,11 @@ export interface CheckboxGroupProps {
   className?: string;
   /** id del fieldset; si no se pasa se genera uno. */
   id?: string;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["checkboxGroup"]>;
 }
 
 const cx = (...c: Array<string | false | undefined>) =>
@@ -81,7 +87,9 @@ export default function CheckboxGroup({
   hideLabel = false,
   className,
   id,
+  labels,
 }: CheckboxGroupProps) {
+  const t = useUiMessages("checkboxGroup", labels);
   const generado = React.useId();
   const baseId = id ?? `checkbox-group-${generado}`;
   const hintId = `${baseId}-ayuda`;
@@ -148,9 +156,7 @@ export default function CheckboxGroup({
       {selectAll && (
         <div className={styles.selectAll}>
           <CheckboxInput
-            label={
-              typeof selectAll === "string" ? selectAll : "Seleccionar todos"
-            }
+            label={typeof selectAll === "string" ? selectAll : t.selectAll}
             checked={todasMarcadas}
             indeterminate={algunaMarcada && !todasMarcadas}
             onChange={alternarTodas}

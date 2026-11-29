@@ -43,6 +43,8 @@ El `ref` apunta al `<input type="file">`.
 
 ## DEFAULT_IMAGE_UPLOAD_LABELS
 
+Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.
+
 _Sin props documentadas._
 
 Tipos: `ImageUploadProps`, `ImageUploadLabels`.

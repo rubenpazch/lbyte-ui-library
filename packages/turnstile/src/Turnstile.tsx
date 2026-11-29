@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import styles from "./Turnstile.module.css";
 
 interface TurnstileRenderOptions {
@@ -73,6 +74,11 @@ export interface TurnstileProps {
   /** Mensaje si el widget no carga (red, bloqueadores). */
   errorText?: string;
   className?: string;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["turnstile"]>;
 }
 
 /**
@@ -87,9 +93,11 @@ export default function Turnstile({
   language = "es",
   theme = "auto",
   size = "flexible",
-  errorText = "No se pudo cargar la verificación anti-robots. Revisa tu conexión o desactiva bloqueadores y recarga la página.",
+  errorText,
   className,
+  labels,
 }: TurnstileProps) {
+  const t = useUiMessages("turnstile", labels, { error: errorText });
   const contenedor = useRef<HTMLDivElement>(null);
   const widget = useRef<string | null>(null);
   const callback = useRef(onToken);
@@ -143,7 +151,7 @@ export default function Turnstile({
       <div ref={contenedor} data-testid="turnstile-widget" />
       {fallo && (
         <p className={styles.error} role="alert">
-          {errorText}
+          {t.error}
         </p>
       )}
     </div>

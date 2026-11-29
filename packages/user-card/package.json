@@ -38,7 +38,8 @@
   },
   "dependencies": {
     "@rubenpazch/avatar": "workspace:*",
-    "@rubenpazch/menu": "workspace:*"
+    "@rubenpazch/menu": "workspace:*",
+    "@rubenpazch/shared": "workspace:*"
   },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^29.0.3",

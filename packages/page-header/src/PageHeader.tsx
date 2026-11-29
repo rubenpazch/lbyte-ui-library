@@ -1,4 +1,5 @@
 import React from "react";
+import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import styles from "./PageHeader.module.css";
 
 export interface Breadcrumb {
@@ -24,6 +25,11 @@ export interface PageHeaderProps {
   linkComponent?: React.ElementType;
   /** Clase extra. */
   className?: string;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["pageHeader"]>;
 }
 
 const cx = (...c: Array<string | false | undefined>) =>
@@ -39,11 +45,13 @@ export default function PageHeader({
   children,
   linkComponent: Link = "a",
   className,
+  labels,
 }: PageHeaderProps) {
+  const t = useUiMessages("pageHeader", labels);
   return (
     <header className={cx(styles.header, className)}>
       {breadcrumbs && breadcrumbs.length > 0 && (
-        <nav aria-label="Ruta de navegación" className={styles.crumbs}>
+        <nav aria-label={t.breadcrumbs} className={styles.crumbs}>
           <ol>
             {breadcrumbs.map((b, i) => {
               const last = i === breadcrumbs.length - 1;
@@ -67,11 +75,11 @@ export default function PageHeader({
       {back &&
         (back.href ? (
           <Link href={back.href} className={styles.back}>
-            ← {back.label ?? "Volver"}
+            ← {back.label ?? t.back}
           </Link>
         ) : (
           <button type="button" onClick={back.onClick} className={styles.back}>
-            ← {back.label ?? "Volver"}
+            ← {back.label ?? t.back}
           </button>
         ))}
       <div className={styles.row}>

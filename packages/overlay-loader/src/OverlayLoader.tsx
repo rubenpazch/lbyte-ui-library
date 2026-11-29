@@ -1,4 +1,5 @@
 import React from "react";
+import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import styles from "./OverlayLoader.module.css";
 
 export type OverlayLoaderVariant = "default" | "success" | "danger";
@@ -16,6 +17,11 @@ export interface OverlayLoaderProps {
   spinnerLabel?: string;
   /** Extra class applied to the root overlay element. */
   className?: string;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["overlayLoader"]>;
 }
 
 const classNames = (...classes: Array<string | undefined | false>) =>
@@ -34,7 +40,9 @@ const OverlayLoader: React.FC<OverlayLoaderProps> = ({
   variant = "default",
   spinnerLabel,
   className,
+  labels,
 }) => {
+  const t = useUiMessages("overlayLoader", labels);
   return (
     <div
       className={classNames(styles.overlay, styles[variant], className)}
@@ -47,7 +55,7 @@ const OverlayLoader: React.FC<OverlayLoaderProps> = ({
         <span
           className={styles.spinner}
           role="progressbar"
-          aria-label={spinnerLabel ?? message ?? "Cargando"}
+          aria-label={spinnerLabel ?? message ?? t.loading}
         />
         {title ? <p className={styles.title}>{title}</p> : null}
         {message ? <p className={styles.message}>{message}</p> : null}

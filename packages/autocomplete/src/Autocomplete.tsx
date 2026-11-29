@@ -2,7 +2,12 @@ import * as React from "react";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { ChevronIcon, CheckIcon, CloseIcon } from "@rubenpazch/icons";
 import LoadingSpinner from "@rubenpazch/loading-spinner";
-import { mergeRefs, useFieldIds } from "@rubenpazch/shared";
+import {
+  mergeRefs,
+  useFieldIds,
+  useUiMessages,
+  type UiMessages,
+} from "@rubenpazch/shared";
 import styles from "./Autocomplete.module.css";
 
 const classNames = (...classes: Array<string | undefined | false>) =>
@@ -22,7 +27,11 @@ export interface AutocompleteProps {
   /** name del input. */
   name?: string;
   /** Textos accesibles de los botones. */
-  labels?: Partial<{ clear: string; open: string; close: string }>;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`):
+   * `placeholder`, `create`, `noResults`, `loading`, `clear`, `open` y `close`.
+   */
+  labels?: Partial<UiMessages["autocomplete"]>;
   label?: string;
   value: string | number | null;
   onChange: (
@@ -112,7 +121,7 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
       value,
       onChange,
       options = [],
-      placeholder = "Buscar o seleccionar…",
+      placeholder,
       error,
       warning,
       hint,
@@ -130,9 +139,9 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
       renderOption,
       onBlur,
       onFocus,
-      createLabel = "Crear",
-      noResultsText = "Sin resultados",
-      loadingText = "Cargando…",
+      createLabel,
+      noResultsText,
+      loadingText,
       highlightMatch = true,
       minSearchLength = 0,
       debounceMs = 300,
@@ -141,12 +150,12 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
     },
     forwardedRef,
   ) {
-    const text = {
-      clear: "Quitar selección",
-      open: "Abrir lista",
-      close: "Cerrar lista",
-      ...labels,
-    };
+    const text = useUiMessages("autocomplete", labels, {
+      placeholder,
+      create: createLabel,
+      noResults: noResultsText,
+      loading: loadingText,
+    });
     const field = useFieldIds({
       id,
       name,
@@ -433,7 +442,7 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
             onFocus={handleInputFocus}
             onBlur={handleInputBlur}
             onKeyDown={handleKeyDown}
-            placeholder={placeholder}
+            placeholder={text.placeholder}
             disabled={disabled}
             readOnly={readOnly || !searchable}
             className={getInputClassName()}
@@ -497,7 +506,7 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
                     variant="spinner"
                     className={styles.loadingSpinner}
                   />
-                  <span className={styles.loadingText}>{loadingText}</span>
+                  <span className={styles.loadingText}>{text.loading}</span>
                 </div>
               )}
 
@@ -585,14 +594,14 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
                 >
                   <span className={styles.createIcon}>+</span>
                   <span className={styles.createText}>
-                    {createLabel} "{searchTerm}"
+                    {text.create} "{searchTerm}"
                   </span>
                 </div>
               )}
 
               {/* No Results */}
               {!loading && filteredOptions.length === 0 && !onCreate && (
-                <div className={styles.noResults}>{noResultsText}</div>
+                <div className={styles.noResults}>{text.noResults}</div>
               )}
             </div>
           )}

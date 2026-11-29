@@ -88,6 +88,7 @@ export type {
   DateRangePickerLabels,
   DateRangePickerProps,
   DateRangePreset,
+  DateRangePresetId,
 } from "@rubenpazch/date-range-picker";
 export { default as DescriptionList } from "@rubenpazch/description-list";
 export type {
@@ -370,6 +371,7 @@ export {
   formatPhone,
   isValidPhone,
   phoneDigits,
+  countryName,
 } from "@rubenpazch/phone-input";
 export type {
   PhoneInputProps,
@@ -422,7 +424,18 @@ export {
   parseLocalDate,
   formatLocalDate,
   formatMonthYear,
+  shortWeekdays,
+  shortMonths,
   isSameDay,
+  uiMessagesEs,
+  uiMessagesEn,
+  UiLocaleProvider,
+  useUiLocale,
+  useUiMessages,
+  getUiMessages,
+  formatMessage,
+  DEFAULT_INTL_LOCALE,
+  uiLocaleOf,
 } from "@rubenpazch/shared";
 export type {
   Size,
@@ -433,6 +446,11 @@ export type {
   SizeProp,
   FieldProps,
   FieldIds,
+  UiMessages,
+  UiMessageSection,
+  UiLocale,
+  UiLocaleProviderProps,
+  UiMessagesOverrides,
 } from "@rubenpazch/shared";
 export { default as Sidebar } from "@rubenpazch/sidebar";
 export type {

@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from "react";
+import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import styles from "./Tabs.module.css";
 
 const classNames = (...classes: Array<string | false | undefined>) =>
@@ -39,6 +40,11 @@ export interface TabsProps {
   className?: string;
   /** Nombre accesible del grupo de pestañas (por defecto "Pestañas"). */
   ariaLabel?: string;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["tabs"]>;
 }
 
 const Tabs: React.FC<TabsProps> = ({
@@ -53,8 +59,10 @@ const Tabs: React.FC<TabsProps> = ({
   lazy = false,
   orientation = "horizontal",
   className,
-  ariaLabel = "Pestañas",
+  ariaLabel,
+  labels,
 }) => {
+  const t = useUiMessages("tabs", labels, { label: ariaLabel });
   const baseId = useId();
   const tabId = (id: string) => `${baseId}-tab-${id}`;
   const panelId = `${baseId}-panel`;
@@ -168,7 +176,7 @@ const Tabs: React.FC<TabsProps> = ({
       >
         <div
           role="tablist"
-          aria-label={ariaLabel}
+          aria-label={t.label}
           aria-orientation={isVertical ? "vertical" : "horizontal"}
           className={classNames(
             styles.nav,

@@ -25,9 +25,25 @@ import { Button, TextInput, CheckIcon } from "@rubenpazch/ui";
 </Button>;
 ```
 
+**Idioma.** Sin configurar nada, los textos están en castellano y los números y fechas con
+formato peruano. Para inglés, envuelve la app una vez (cambia textos, `aria-label`, calendario,
+países y formatos de todos los componentes):
+
+```tsx
+import { UiLocaleProvider } from "@rubenpazch/ui";
+
+<UiLocaleProvider locale="en">
+  <App />
+</UiLocaleProvider>;
+```
+
+Un texto puntual se cambia con la prop `labels` del componente. Detalle en
+[packages/ui/AGENTS.md](packages/ui/AGENTS.md) ("Textos e idioma") y
+[docs/textos-e-idiomas.md](docs/textos-e-idiomas.md).
+
 - **Catálogo** de componentes, cuándo usar cada uno y sus props:
   [packages/ui/docs/COMPONENTES.md](packages/ui/docs/COMPONENTES.md) (generado).
-- **Reglas de uso** (Next.js, estilos con tokens, textos, qué hacer si falta un componente):
+- **Reglas de uso** (Next.js, estilos con tokens, textos e idioma, qué hacer si falta un componente):
   [packages/ui/AGENTS.md](packages/ui/AGENTS.md). Viaja dentro del paquete npm, así que cada app
   (y cualquier agente de IA que trabaje en ella) lo tiene en `node_modules/@rubenpazch/ui/`.
 
@@ -36,12 +52,16 @@ import { Button, TextInput, CheckIcon } from "@rubenpazch/ui";
 ```
 packages/<componente>/   un paquete por componente (src, estilos, historias, pruebas)
 packages/tokens/         tokens de diseño --lb-* (tokens.css, base.css, tailwind.css)
-packages/shared/         utilidades internas
+packages/shared/         utilidades internas + idioma (UiLocaleProvider, diccionarios src/i18n/es.ts y en.ts)
 packages/ui/             @rubenpazch/ui: reexporta todo + documentación (generado)
-apps/storybook/          Storybook de toda la librería
+apps/storybook/          Storybook de toda la librería (selector de idioma en la barra)
 tooling/                 configuración compartida de TypeScript y ESLint
-scripts/                 generate-package.js (paquete nuevo), catalogo.mjs (catálogo e índice)
+scripts/                 generate-package.js (paquete nuevo), catalogo.mjs (catálogo e índice),
+                         textos-check.mjs (pnpm textos:check: ningún texto escrito en un componente)
+docs/                    documentación interna: idiomas, mejoras traídas de optica, publicación
 ```
+
+La documentación interna (`docs/`) tiene su índice en [AGENTS.md](AGENTS.md#documentación-interna-docs).
 
 ## Desarrollo
 

@@ -1,4 +1,5 @@
 import React from "react";
+import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import styles from "./BottomNavigation.module.css";
 
 const cx = (...c: Array<string | false | undefined>) =>
@@ -32,6 +33,11 @@ export interface BottomNavigationProps {
   hideFrom?: "md" | "lg" | "never";
   /** Clase extra. */
   className?: string;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["bottomNavigation"]>;
 }
 
 const isActive = (item: BottomNavigationItem, path?: string): boolean =>
@@ -55,13 +61,15 @@ export default function BottomNavigation({
   items,
   currentPath,
   linkComponent: LinkComponent = "a",
-  "aria-label": ariaLabel = "Navegación principal",
+  "aria-label": ariaLabel,
   hideFrom = "md",
   className,
+  labels,
 }: BottomNavigationProps) {
+  const t = useUiMessages("bottomNavigation", labels, { label: ariaLabel });
   return (
     <nav
-      aria-label={ariaLabel}
+      aria-label={t.label}
       className={cx(
         styles.bar,
         hideFrom !== "never" && styles[`hide-${hideFrom}`],

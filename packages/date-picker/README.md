@@ -29,12 +29,13 @@ Selector de fecha con calendario (días, meses y años). Devuelve ISO `AAAA-MM-D
 | `hint`              | `string`                 |      |             |                                                                                                                                    |
 | `id`                | `string`                 |      |             | id del input; si no se pasa se genera uno (la etiqueta se asocia sola).                                                            |
 | `label`             | `string`                 |      |             |                                                                                                                                    |
-| `locale`            | `string`                 |      | `es`        |                                                                                                                                    |
+| `labels`            | `enum`                   |      |             | Textos de la interfaz; por defecto en el idioma de `locale` o del proveedor.                                                       |
+| `locale`            | `string`                 |      |             | Idioma y formato: `es` (día/mes) o `en` (mes/día). Por defecto, el de `UiLocaleProvider` (sin proveedor, `es-PE`).                 |
 | `maxDate`           | `string`                 |      |             |                                                                                                                                    |
 | `minDate`           | `string`                 |      |             |                                                                                                                                    |
 | `mobileFullScreen`  | `boolean`                |      | `true`      | En pantallas pequeñas (< 640 px) el calendario se abre a pantalla completa y vuelve al campo al elegir la fecha. Por defecto true. |
 | `name`              | `string`                 |      |             | name del input.                                                                                                                    |
-| `openCalendarLabel` | `string`                 |      |             | Texto del botón que abre el calendario (accesibilidad).                                                                            |
+| `openCalendarLabel` | `string`                 |      |             | Texto del botón que abre el calendario (accesibilidad). @deprecated Usa `labels.openCalendar`.                                     |
 | `placeholder`       | `string`                 |      |             |                                                                                                                                    |
 | `readOnly`          | `boolean`                |      | `false`     |                                                                                                                                    |
 | `required`          | `boolean`                |      | `false`     |                                                                                                                                    |

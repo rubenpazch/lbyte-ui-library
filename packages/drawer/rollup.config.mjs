@@ -13,7 +13,7 @@ const packageJson = JSON.parse(
 export default [
   {
     input: "src/index.ts",
-    external: ["react", "react-dom", "@rubenpazch/icons"],
+    external: ["react", "react-dom", "@rubenpazch/icons", "@rubenpazch/shared"],
     output: [
       { file: packageJson.main || "dist/index.cjs.js", format: "cjs" },
       { file: packageJson.module || "dist/index.esm.js", format: "esm" },

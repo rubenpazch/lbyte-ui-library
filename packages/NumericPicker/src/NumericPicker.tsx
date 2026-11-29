@@ -1,5 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { useFieldIds } from "@rubenpazch/shared";
+import {
+  useFieldIds,
+  useUiMessages,
+  type UiMessages,
+} from "@rubenpazch/shared";
 import styles from "./NumericPicker.module.css";
 
 export interface NumericPickerProps {
@@ -36,7 +40,8 @@ export interface NumericPickerProps {
   /** Clase extra para el contenedor. */
   className?: string;
   /** Textos accesibles de los botones. */
-  labels?: Partial<{ increment: string; decrement: string }>;
+  /** Textos (por defecto, los del idioma activo): `increment`, `decrement`. */
+  labels?: Partial<UiMessages["numericPicker"]>;
 }
 
 const classNames = (...c: Array<string | false | undefined>) =>
@@ -79,7 +84,7 @@ const NumericPicker = React.forwardRef<HTMLInputElement, NumericPickerProps>(
     },
     ref,
   ) {
-    const text = { increment: "Aumentar", decrement: "Disminuir", ...labels };
+    const text = useUiMessages("numericPicker", labels);
     const field = useFieldIds({
       id,
       name,

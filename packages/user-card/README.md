@@ -19,19 +19,20 @@ Tarjeta de una persona: avatar, nombre, dato secundario, etiquetas y acciones.
 Las acciones principales se ven en el pie; las secundarias van en un menú ⋮ para que la
 tarjeta no se llene de botones.
 
-| Prop        | Tipo                         | Req. | Por defecto | Descripción                                                            |
-| ----------- | ---------------------------- | ---- | ----------- | ---------------------------------------------------------------------- |
-| `name`      | `string`                     | sí   |             | Nombre visible.                                                        |
-| `actions`   | `ReactNode`                  |      |             | Acciones principales visibles en el pie (una o dos `Button`).          |
-| `as`        | `"article" \| "li" \| "div"` |      | `article`   |                                                                        |
-| `avatarSrc` | `string`                     |      |             | Foto. Sin ella se muestran las iniciales del nombre.                   |
-| `badges`    | `ReactNode`                  |      |             | Etiquetas (normalmente `Badge`): rol, estado, módulos…                 |
-| `children`  | `ReactNode`                  |      |             | Contenido extra entre las etiquetas y el pie.                          |
-| `className` | `string`                     |      |             |                                                                        |
-| `menuItems` | `MenuItem[]`                 |      |             | Acciones secundarias en el menú ⋮ (editar contraseña, eliminar…).      |
-| `menuLabel` | `string`                     |      |             | Texto accesible del botón ⋮. Por defecto "Más acciones para <nombre>". |
-| `muted`     | `boolean`                    |      | `false`     | Atenúa la tarjeta (p. ej. usuario inactivo).                           |
-| `subtitle`  | `ReactNode`                  |      |             | Dato secundario bajo el nombre: correo, documento, cargo…              |
+| Prop        | Tipo                         | Req. | Por defecto | Descripción                                                                                                                                 |
+| ----------- | ---------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`      | `string`                     | sí   |             | Nombre visible.                                                                                                                             |
+| `actions`   | `ReactNode`                  |      |             | Acciones principales visibles en el pie (una o dos `Button`).                                                                               |
+| `as`        | `"article" \| "li" \| "div"` |      | `article`   |                                                                                                                                             |
+| `avatarSrc` | `string`                     |      |             | Foto. Sin ella se muestran las iniciales del nombre.                                                                                        |
+| `badges`    | `ReactNode`                  |      |             | Etiquetas (normalmente `Badge`): rol, estado, módulos…                                                                                      |
+| `children`  | `ReactNode`                  |      |             | Contenido extra entre las etiquetas y el pie.                                                                                               |
+| `className` | `string`                     |      |             |                                                                                                                                             |
+| `labels`    | `Partial<{ menu: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
+| `menuItems` | `MenuItem[]`                 |      |             | Acciones secundarias en el menú ⋮ (editar contraseña, eliminar…).                                                                           |
+| `menuLabel` | `string`                     |      |             | Texto accesible del botón ⋮. Por defecto "Más acciones para <nombre>".                                                                      |
+| `muted`     | `boolean`                    |      | `false`     | Atenúa la tarjeta (p. ej. usuario inactivo).                                                                                                |
+| `subtitle`  | `ReactNode`                  |      |             | Dato secundario bajo el nombre: correo, documento, cargo…                                                                                   |
 
 Otras exportaciones: `initials`.
 

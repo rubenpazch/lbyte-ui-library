@@ -1,5 +1,10 @@
 import React, { useId, useRef, useState } from "react";
-import { useClickOutside, useEscapeKey } from "@rubenpazch/shared";
+import {
+  useClickOutside,
+  useEscapeKey,
+  useUiMessages,
+  type UiMessages,
+} from "@rubenpazch/shared";
 import styles from "./Menu.module.css";
 
 export interface MenuItem {
@@ -25,6 +30,11 @@ export interface MenuProps {
   label?: string;
   /** Alineación del panel respecto al botón: end (por defecto) o start. */
   align?: "start" | "end";
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["menu"]>;
 }
 
 const cx = (...c: Array<string | false | undefined>) =>
@@ -37,9 +47,11 @@ const cx = (...c: Array<string | false | undefined>) =>
 export default function Menu({
   items,
   trigger,
-  label = "Más opciones",
+  label,
   align = "end",
+  labels,
 }: MenuProps) {
+  const t = useUiMessages("menu", labels, { label });
   const id = useId();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -112,7 +124,7 @@ export default function Menu({
         <button
           type="button"
           className={styles.trigger}
-          aria-label={label}
+          aria-label={t.label}
           {...triggerProps}
         >
           <svg

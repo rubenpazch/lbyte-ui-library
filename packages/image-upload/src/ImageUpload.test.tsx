@@ -54,6 +54,7 @@ describe("ImageUpload", () => {
     cameraInstructions: "Frame the document",
     cameraError: "Camera unavailable",
     cameraCaptureFailed: "Capture failed",
+    maxSize: "{size}MB",
   };
 
   beforeEach(() => {

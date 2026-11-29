@@ -32,7 +32,7 @@ Campo numérico para montos, cantidades y precios. Mientras se escribe no se ref
 | `hint`        | `string`                                             |      |             | Texto de ayuda.                                                                    |
 | `id`          | `string`                                             |      |             | id del input; si no se pasa se genera uno.                                         |
 | `label`       | `string`                                             |      |             | Etiqueta visible (se asocia al input).                                             |
-| `labels`      | `Partial<{ increment: string; decrement: string; }>` |      |             | Textos accesibles de los botones.                                                  |
+| `labels`      | `Partial<{ increment: string; decrement: string; }>` |      |             | Textos (por defecto, los del idioma activo): `increment`, `decrement`.             |
 | `max`         | `number`                                             |      | `999999`    | Máximo permitido.                                                                  |
 | `min`         | `number`                                             |      | `0`         | Mínimo permitido.                                                                  |
 | `name`        | `string`                                             |      |             | name del input.                                                                    |

@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from "react";
+import { uiMessagesEs, useUiMessages, formatMessage } from "@rubenpazch/shared";
 import { DocumentIcon, TrashIcon, UploadIcon } from "@rubenpazch/icons";
 import styles from "./FileUpload.module.css";
 
@@ -25,18 +26,16 @@ export interface FileUploadLabels {
   tooMany: string;
   /** "{name}: ya está en la lista". */
   duplicate: string;
+  /** Tamaño de cada archivo en la lista: "{size} MB". */
+  maxSize: string;
+  /** Nombre de la lista de archivos: "Archivos elegidos", o con `{label}` del campo. */
+  list: string;
+  listNamed: string;
 }
 
-export const DEFAULT_FILE_UPLOAD_LABELS: FileUploadLabels = {
-  drop: "Arrastra los archivos aquí",
-  choose: "Elegir archivos",
-  dropActive: "Suelta para agregarlos",
-  remove: "Quitar {name}",
-  invalidType: "{name}: tipo de archivo no permitido",
-  tooLarge: "{name}: pesa {size} MB (máximo {max} MB)",
-  tooMany: "Máximo {max} archivos",
-  duplicate: "{name}: ya está en la lista",
-};
+/** Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos. */
+export const DEFAULT_FILE_UPLOAD_LABELS: FileUploadLabels =
+  uiMessagesEs.fileUpload;
 
 export interface FileUploadProps {
   /** Archivos elegidos (controlado). */
@@ -115,7 +114,7 @@ export default function FileUpload({
   labels: labelsProp,
   className,
 }: FileUploadProps) {
-  const t = { ...DEFAULT_FILE_UPLOAD_LABELS, ...labelsProp };
+  const t = useUiMessages("fileUpload", labelsProp);
   const generado = useId();
   const inputId = id ?? generado;
   const hintId = `${inputId}-ayuda`;
@@ -257,9 +256,7 @@ export default function FileUpload({
       {value.length > 0 && (
         <ul
           className={styles.list}
-          aria-label={
-            label ? `${label}: archivos elegidos` : "Archivos elegidos"
-          }
+          aria-label={label ? formatMessage(t.listNamed, { label }) : t.list}
         >
           {value.map((file, i) => (
             <li key={clave(file)} className={styles.file}>
@@ -267,7 +264,9 @@ export default function FileUpload({
               <span className={styles.fileName} title={file.name}>
                 {file.name}
               </span>
-              <span className={styles.fileSize}>{mb(file.size)} MB</span>
+              <span className={styles.fileSize}>
+                {formatMessage(t.maxSize, { size: mb(file.size) })}
+              </span>
               <button
                 type="button"
                 className={styles.remove}

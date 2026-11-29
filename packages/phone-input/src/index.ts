@@ -5,6 +5,7 @@ export {
   formatPhone,
   isValidPhone,
   phoneDigits,
+  countryName,
 } from "./PhoneInput";
 export type {
   PhoneInputProps,

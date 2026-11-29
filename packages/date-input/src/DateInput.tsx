@@ -17,6 +17,11 @@ import {
   useFocusTrap,
   useLockBodyScroll,
   useMediaQuery,
+  shortWeekdays,
+  useUiLocale,
+  useUiMessages,
+  getUiMessages,
+  uiLocaleOf,
 } from "@rubenpazch/shared";
 import styles from "./DateInput.module.css";
 
@@ -31,29 +36,6 @@ export interface DateInputLabels {
   /** Cerrar el calendario a pantalla completa (móvil). */
   close: string;
 }
-
-const LABELS_ES: DateInputLabels = {
-  openCalendar: "Abrir calendario",
-  previousMonth: "Mes anterior",
-  nextMonth: "Mes siguiente",
-  today: "Hoy",
-  clear: "Limpiar",
-  calendar: "Calendario",
-  close: "Cerrar",
-};
-
-const LABELS_EN: DateInputLabels = {
-  openCalendar: "Open calendar",
-  previousMonth: "Previous month",
-  nextMonth: "Next month",
-  today: "Today",
-  clear: "Clear",
-  calendar: "Calendar",
-  close: "Close",
-};
-
-const DAY_NAMES_ES = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
-const DAY_NAMES_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 export interface DateInputProps {
   /** id del input; si no se pasa se genera uno (la etiqueta se asocia sola). */
@@ -82,9 +64,12 @@ export interface DateInputProps {
   className?: string;
   /** Texto de ayuda. */
   hint?: string;
-  /** Idioma: `es` (por defecto, día/mes) o `en` (mes/día). */
+  /**
+   * Idioma y formato: `es` (día/mes) o `en` (mes/día). Por defecto, el de
+   * `UiLocaleProvider` (sin proveedor, `es-PE`).
+   */
   locale?: string;
-  /** Textos del calendario; por defecto en el idioma de `locale`. */
+  /** Textos del calendario; por defecto en el idioma de `locale` o del proveedor. */
   labels?: Partial<DateInputLabels>;
   /**
    * En pantallas pequeñas (< 640 px) el calendario se abre a pantalla completa y vuelve al
@@ -116,17 +101,21 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
       maxDate,
       className = "",
       hint,
-      locale = "es",
+      locale: localeProp,
       labels,
       mobileFullScreen = true,
     },
     ref,
   ) {
-    const isEs = locale.startsWith("es");
-    const text: DateInputLabels = {
-      ...(isEs ? LABELS_ES : LABELS_EN),
-      ...labels,
-    };
+    // Sin `locale` propio, el idioma y el formato del proveedor (UiLocaleProvider)
+    const ui = useUiLocale();
+    const locale = localeProp ?? ui.intlLocale;
+    const text: DateInputLabels = useUiMessages(
+      "dateInput",
+      localeProp ? getUiMessages(uiLocaleOf(localeProp)).dateInput : undefined,
+      labels,
+    );
+    const dayNames = React.useMemo(() => shortWeekdays(locale), [locale]);
     const field = useFieldIds({
       id,
       name,
@@ -370,7 +359,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
               </div>
 
               <div className={styles.dayNames} aria-hidden="true">
-                {(isEs ? DAY_NAMES_ES : DAY_NAMES_EN).map((day) => (
+                {dayNames.map((day) => (
                   <div key={day} className={styles.dayName}>
                     {day}
                   </div>
