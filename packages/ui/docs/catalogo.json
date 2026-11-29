@@ -6102,6 +6102,87 @@
       "tipos": ["ImageUploadProps", "ImageUploadLabels"]
     },
     {
+      "paquete": "@rubenpazch/image-viewer",
+      "carpeta": "packages/image-viewer",
+      "categoria": "presentacion",
+      "resumen": "Visor de imágenes a pantalla completa con zoom (botones, rueda, pellizco, doble toque), arrastre y paso entre imágenes por flechas, teclado o deslizando.",
+      "usarCuando": "Ver fotos o documentos escaneados en grande: galerías de un registro, adjuntos, fotos tomadas con la cámara.",
+      "evitarCuando": "Una miniatura o vista previa dentro de la página: usa <img> o ImageUpload. PDF: ábrelo en una pestaña o con el visor del navegador.",
+      "componentes": [
+        {
+          "nombre": "ImageViewer",
+          "importar": "import { ImageViewer } from \"@rubenpazch/ui\";",
+          "descripcion": "Visor de imágenes a pantalla completa con zoom, para mouse y pantalla táctil:\nbotones (+, −, 100 %), rueda del mouse, pellizco con dos dedos, doble clic o\ndoble toque, arrastrar para moverse cuando está ampliada y deslizar para\ncambiar de imagen. Teclado: ← → cambian de imagen, + − hacen zoom, 0\nrestablece y Escape cierra (sin llegar a lo que está debajo, como un Drawer).",
+          "props": [
+            {
+              "nombre": "images",
+              "tipo": "ImageViewerItem[]",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": "Imágenes que se pueden recorrer."
+            },
+            {
+              "nombre": "onClose",
+              "tipo": "() => void",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": "Cierra el visor (botón, Escape)."
+            },
+            {
+              "nombre": "index",
+              "tipo": "number",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Imagen visible (controlado). Úsalo junto con `onIndexChange`."
+            },
+            {
+              "nombre": "initialIndex",
+              "tipo": "number",
+              "requerido": false,
+              "porDefecto": "0",
+              "descripcion": "Imagen con la que abre (no controlado)."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<ImageViewerLabels>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz; por defecto en español."
+            },
+            {
+              "nombre": "onDownload",
+              "tipo": "(image: ImageViewerItem, index: number) => void",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Muestra \"Descargar\" y recibe la imagen visible."
+            },
+            {
+              "nombre": "onIndexChange",
+              "tipo": "(index: number) => void",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Se llama al cambiar de imagen (flechas, teclado o deslizar)."
+            },
+            {
+              "nombre": "onOpenInNewTab",
+              "tipo": "(image: ImageViewerItem, index: number) => void",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Muestra \"Abrir en una pestaña nueva\" (solo en pantallas anchas)."
+            }
+          ]
+        },
+        {
+          "nombre": "DEFAULT_IMAGE_VIEWER_LABELS",
+          "importar": "import { DEFAULT_IMAGE_VIEWER_LABELS } from \"@rubenpazch/ui\";",
+          "descripcion": "",
+          "props": []
+        }
+      ],
+      "otrosValores": [],
+      "tipos": ["ImageViewerProps", "ImageViewerItem", "ImageViewerLabels"]
+    },
+    {
       "paquete": "@rubenpazch/info-row",
       "carpeta": "packages/info-row",
       "categoria": "presentacion",
@@ -8265,6 +8346,163 @@
       ],
       "otrosValores": [],
       "tipos": []
+    },
+    {
+      "paquete": "@rubenpazch/phone-input",
+      "carpeta": "packages/phone-input",
+      "categoria": "formularios",
+      "resumen": "Teléfono con país: selector de prefijo (+51 por defecto) y número que se formatea al escribir con la máscara del país; valida los dígitos y muestra el número internacional.",
+      "usarCuando": "Teléfonos de contacto de personas (pacientes, clientes, emergencias). Valida en el envío con isValidPhone.",
+      "evitarCuando": "Números que no son teléfonos (DNI, RUC, códigos): usa TextInput o IdentificationInput.",
+      "componentes": [
+        {
+          "nombre": "PhoneInput",
+          "importar": "import { PhoneInput } from \"@rubenpazch/ui\";",
+          "descripcion": "Teléfono con país: selector de país (prefijo) y número que se formatea\nmientras se escribe con la máscara del país. Valida la cantidad de dígitos\ny, si es válido, muestra el número internacional. En el celular el selector\nva arriba del número.",
+          "props": [
+            {
+              "nombre": "country",
+              "tipo": "string",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": "Código del país elegido (`\"PE\"`)."
+            },
+            {
+              "nombre": "onChange",
+              "tipo": "(value: string) => void",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": "Recibe el número formateado con la máscara del país."
+            },
+            {
+              "nombre": "onCountryChange",
+              "tipo": "(country: string) => void",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": ""
+            },
+            {
+              "nombre": "value",
+              "tipo": "string",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": "Número nacional ya formateado (lo que devuelve `onChange`)."
+            },
+            {
+              "nombre": "className",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": ""
+            },
+            {
+              "nombre": "countries",
+              "tipo": "PhoneCountry[]",
+              "requerido": false,
+              "porDefecto": "[\n  { code: \"PE\", name: \"Perú\", dialCode: \"+51\", digits: 9, mask: \"### ### ###\" },\n  {\n    code: \"MX\",\n    name: \"México\",\n    dialCode: \"+52\",\n    digits: 10,\n    mask: \"### ### ####\",\n  },\n  {\n    code: \"CO\",\n    name: \"Colombia\",\n    dialCode: \"+57\",\n    digits: 10,\n    mask: \"### ### ####\",\n  },\n  {\n    code: \"CL\",\n    name: \"Chile\",\n    dialCode: \"+56\",\n    digits: 9,\n    mask: \"# #### ####\",\n  },\n  {\n    code: \"AR\",\n    name: \"Argentina\",\n    dialCode: \"+54\",\n    digits: 10,\n    mask: \"### ### ####\",\n  },\n  {\n    code: \"BR\",\n    name: \"Brasil\",\n    dialCode: \"+55\",\n    digits: 11,\n    mask: \"(##) ##### ####\",\n  },\n  {\n    code: \"ES\",\n    name: \"España\",\n    dialCode: \"+34\",\n    digits: 9,\n    mask: \"### ### ###\",\n  },\n  {\n    code: \"US\",\n    name: \"Estados Unidos\",\n    dialCode: \"+1\",\n    digits: 10,\n    mask: \"(###) ###-####\",\n  },\n  {\n    code: \"CA\",\n    name: \"Canadá\",\n    dialCode: \"+1\",\n    digits: 10,\n    mask: \"(###) ###-####\",\n  },\n]",
+              "descripcion": "Países del selector; por defecto `PHONE_COUNTRIES`."
+            },
+            {
+              "nombre": "disabled",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "false",
+              "descripcion": ""
+            },
+            {
+              "nombre": "error",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Error externo; tiene prioridad sobre el de formato."
+            },
+            {
+              "nombre": "hint",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Ayuda bajo el campo; por defecto, los dígitos que pide el país."
+            },
+            {
+              "nombre": "id",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": ""
+            },
+            {
+              "nombre": "label",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": "Teléfono",
+              "descripcion": ""
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<PhoneInputLabels>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz; por defecto en español."
+            },
+            {
+              "nombre": "name",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "`name` del campo del número (el país va en `${name}-pais`)."
+            },
+            {
+              "nombre": "onBlur",
+              "tipo": "() => void",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Al salir del campo del número (para marcarlo como \"tocado\")."
+            },
+            {
+              "nombre": "onFocus",
+              "tipo": "() => void",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": ""
+            },
+            {
+              "nombre": "required",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "false",
+              "descripcion": ""
+            },
+            {
+              "nombre": "showInternational",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "true",
+              "descripcion": "Muestra el número completo con prefijo (\"+51 912 345 678\") cuando es\nválido. Por defecto `true`."
+            },
+            {
+              "nombre": "warning",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Advertencia que no bloquea el envío."
+            }
+          ]
+        },
+        {
+          "nombre": "DEFAULT_PHONE_INPUT_LABELS",
+          "importar": "import { DEFAULT_PHONE_INPUT_LABELS } from \"@rubenpazch/ui\";",
+          "descripcion": "",
+          "props": []
+        },
+        {
+          "nombre": "PHONE_COUNTRIES",
+          "importar": "import { PHONE_COUNTRIES } from \"@rubenpazch/ui\";",
+          "descripcion": "Países disponibles por defecto. Perú primero.",
+          "props": []
+        }
+      ],
+      "otrosValores": ["formatPhone", "isValidPhone", "phoneDigits"],
+      "tipos": ["PhoneInputProps", "PhoneInputLabels", "PhoneCountry"]
     },
     {
       "paquete": "@rubenpazch/pin-input",

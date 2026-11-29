@@ -1,0 +1,211 @@
+/* Visor a pantalla completa, siempre oscuro (como cualquier visor de fotos) */
+.viewer {
+  --iv-fg: var(--lb-color-neutral-50);
+  --iv-bg: var(--lb-color-neutral-900);
+  --iv-soft: color-mix(in srgb, var(--iv-fg) 12%, transparent);
+  --iv-hover: color-mix(in srgb, var(--iv-fg) 20%, transparent);
+  --iv-muted: color-mix(in srgb, var(--iv-fg) 70%, transparent);
+
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: var(--iv-bg);
+  color: var(--iv-fg);
+  font-family: var(--lb-font-sans);
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: var(--lb-space-2);
+  padding: var(--lb-space-2);
+}
+
+.titleBlock {
+  flex: 1;
+  min-width: 0;
+}
+
+.caption {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--lb-font-size-sm);
+  font-weight: var(--lb-font-weight-medium);
+}
+
+.counter {
+  margin: 0;
+  font-size: var(--lb-font-size-xs);
+  color: var(--iv-muted);
+}
+
+/* Botones de 44 px: cómodos para el dedo */
+.toolButton,
+.textButton,
+.zoomLevel,
+.navButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lb-space-1);
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 var(--lb-space-2);
+  border: 0;
+  border-radius: var(--lb-radius-full);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--lb-font-size-sm);
+  cursor: pointer;
+}
+
+.toolButton:hover:not(:disabled),
+.textButton:hover,
+.zoomLevel:hover {
+  background: var(--iv-hover);
+}
+
+.toolButton:focus-visible,
+.textButton:focus-visible,
+.zoomLevel:focus-visible,
+.navButton:focus-visible {
+  outline: 2px solid var(--iv-fg);
+  outline-offset: 2px;
+}
+
+.toolButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.textButton {
+  display: none;
+  padding: 0 var(--lb-space-3);
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  cursor: zoom-in;
+}
+
+.stageZoomed {
+  cursor: grab;
+}
+
+.stageZoomed:active {
+  cursor: grabbing;
+}
+
+.image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  will-change: transform;
+  transition: transform 120ms ease-out;
+}
+
+.message {
+  margin: 0;
+  padding: 0 var(--lb-space-6);
+  text-align: center;
+  font-size: var(--lb-font-size-sm);
+  color: var(--iv-muted);
+}
+
+.spinner {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--iv-fg);
+  border-top-color: transparent;
+  border-radius: var(--lb-radius-full);
+  animation: ivSpin 0.8s linear infinite;
+}
+
+@keyframes ivSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.navButton {
+  position: absolute;
+  top: 50%;
+  width: 3rem;
+  height: 3rem;
+  transform: translateY(-50%);
+  background: color-mix(in srgb, var(--iv-bg) 55%, transparent);
+}
+
+.navButton:hover {
+  background: color-mix(in srgb, var(--iv-bg) 80%, transparent);
+}
+
+.navPrevious {
+  left: var(--lb-space-2);
+}
+
+.navNext {
+  right: var(--lb-space-2);
+}
+
+.bottomBar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--lb-space-1);
+  padding: var(--lb-space-2) var(--lb-space-2)
+    max(var(--lb-space-3), env(safe-area-inset-bottom));
+}
+
+.zoomGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--lb-space-1);
+  padding: 0 var(--lb-space-1);
+  border-radius: var(--lb-radius-full);
+  background: var(--iv-soft);
+}
+
+.zoomLevel {
+  min-width: 4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  margin: 0;
+  text-align: center;
+  font-size: var(--lb-font-size-xs);
+  color: var(--iv-muted);
+}
+
+@media (min-width: 640px) {
+  .topBar {
+    padding: var(--lb-space-2) var(--lb-space-4);
+  }
+
+  .textButton {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+  }
+
+  .spinner {
+    animation-duration: 2s;
+  }
+}

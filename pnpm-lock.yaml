@@ -1763,6 +1763,31 @@ importers:
         specifier: workspace:*
         version: link:../../tooling/typescript-config
 
+  packages/image-viewer:
+    dependencies:
+      '@rubenpazch/icons':
+        specifier: workspace:^
+        version: link:../icons
+      '@rubenpazch/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+      react:
+        specifier: 19.2.8
+        version: 19.2.8
+      react-dom:
+        specifier: 19.2.8
+        version: 19.2.8(react@19.2.8)
+    devDependencies:
+      '@rubenpazch/button':
+        specifier: workspace:^
+        version: link:../button
+      '@rubenpazch/eslint-config':
+        specifier: workspace:*
+        version: link:../../tooling/eslint-config
+      '@rubenpazch/typescript-config':
+        specifier: workspace:*
+        version: link:../../tooling/typescript-config
+
   packages/info-row:
     dependencies:
       '@rubenpazch/tokens':
@@ -2525,6 +2550,34 @@ importers:
         specifier: 19.2.8
         version: 19.2.8(react@19.2.8)
     devDependencies:
+      '@rubenpazch/typescript-config':
+        specifier: workspace:*
+        version: link:../../tooling/typescript-config
+
+  packages/phone-input:
+    dependencies:
+      '@rubenpazch/icons':
+        specifier: workspace:^
+        version: link:../icons
+      '@rubenpazch/select':
+        specifier: workspace:^
+        version: link:../select
+      '@rubenpazch/text-input':
+        specifier: workspace:^
+        version: link:../text-input
+      '@rubenpazch/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+      react:
+        specifier: 19.2.8
+        version: 19.2.8
+      react-dom:
+        specifier: 19.2.8
+        version: 19.2.8(react@19.2.8)
+    devDependencies:
+      '@rubenpazch/eslint-config':
+        specifier: workspace:*
+        version: link:../../tooling/eslint-config
       '@rubenpazch/typescript-config':
         specifier: workspace:*
         version: link:../../tooling/typescript-config
@@ -3873,6 +3926,9 @@ importers:
       '@rubenpazch/image-upload':
         specifier: workspace:^
         version: link:../image-upload
+      '@rubenpazch/image-viewer':
+        specifier: workspace:^
+        version: link:../image-viewer
       '@rubenpazch/info-row':
         specifier: workspace:^
         version: link:../info-row
@@ -3918,6 +3974,9 @@ importers:
       '@rubenpazch/patient-search':
         specifier: workspace:^
         version: link:../patient-search
+      '@rubenpazch/phone-input':
+        specifier: workspace:^
+        version: link:../phone-input
       '@rubenpazch/pin-input':
         specifier: workspace:^
         version: link:../pin-input

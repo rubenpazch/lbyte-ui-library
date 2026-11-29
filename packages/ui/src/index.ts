@@ -280,6 +280,15 @@ export type {
   ImageUploadProps,
   ImageUploadLabels,
 } from "@rubenpazch/image-upload";
+export {
+  default as ImageViewer,
+  DEFAULT_IMAGE_VIEWER_LABELS,
+} from "@rubenpazch/image-viewer";
+export type {
+  ImageViewerProps,
+  ImageViewerItem,
+  ImageViewerLabels,
+} from "@rubenpazch/image-viewer";
 export { default as InfoRow } from "@rubenpazch/info-row";
 export {
   default as Flex,
@@ -354,6 +363,19 @@ export type {
 } from "@rubenpazch/pagination";
 export { default as PatientDetails } from "@rubenpazch/patient-details";
 export { default as PatientSearch } from "@rubenpazch/patient-search";
+export {
+  default as PhoneInput,
+  DEFAULT_PHONE_INPUT_LABELS,
+  PHONE_COUNTRIES,
+  formatPhone,
+  isValidPhone,
+  phoneDigits,
+} from "@rubenpazch/phone-input";
+export type {
+  PhoneInputProps,
+  PhoneInputLabels,
+  PhoneCountry,
+} from "@rubenpazch/phone-input";
 export { default as PinInput } from "@rubenpazch/pin-input";
 export type { PinInputProps } from "@rubenpazch/pin-input";
 export { default as PrescriptionCard } from "@rubenpazch/prescription-card";
