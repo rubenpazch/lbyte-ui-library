@@ -1,4 +1,4 @@
-# Mejoras traídas de optica (0.15.0)
+# Mejoras traídas de optica (0.16.0)
 
 La librería nació de los componentes de optica (`rubenpazch/optica`, `frontend/src/components/`). Desde entonces
 las dos copias siguieron caminos distintos. Antes de migrar optica a `@rubenpazch/ui`, el 2026-11-29 se
@@ -6,8 +6,12 @@ compararon los 24 componentes que existen en los dos lados y se trajeron a la li
 tenía optica.
 
 - PRs: [#82](https://github.com/rubenpazch/lbyte-ui-library/pull/82) (mejoras y obsoletos) y
-  [#83](https://github.com/rubenpazch/lbyte-ui-library/pull/83) (componentes nuevos). Se publican juntos en
-  `@rubenpazch/ui` 0.15.0 (PR "chore: version packages").
+  [#83](https://github.com/rubenpazch/lbyte-ui-library/pull/83) (componentes nuevos), integrados el 2026-11-29.
+  **Publicados juntos en `@rubenpazch/ui` 0.16.0** (no hubo 0.15.0 en npm): `image-upload` 3.2.0,
+  `info-row` 3.1.0, `select` 1.4.0, `pagination` 3.3.0, `icons` 6.6.0, `image-viewer` 1.1.0 y
+  `phone-input` 1.1.0.
+- Siguiente paso de la misma migración: idiomas ([#88](https://github.com/rubenpazch/lbyte-ui-library/pull/88),
+  ver [textos-e-idiomas.md](textos-e-idiomas.md)); después, la app (fase 2, PRs a `pruebas` en optica).
 - Inventario completo y plan de la migración de la app: `lbyte-contexto/ui/migraciones/optica.md`.
 
 ## Resultado de la comparación
@@ -32,7 +36,7 @@ cambios. Las mejoras de optica eran pocas y concretas:
 | `ImageViewer` (presentación, paquete nuevo) | Visor a pantalla completa: zoom por botones, rueda, pellizco y doble clic/toque; arrastre ampliado; paso entre imágenes por flechas, teclado o deslizando. Escape cierra sin llegar a lo que está debajo | optica carga cada foto con la sesión (`useProtectedFile`). En la librería cada imagen trae su `src` o `status` (`loading`/`error`): la app resuelve la URL y la librería no sabe de sesiones. Se corrigieron dos reglas del lint de React que el código de optica no cumplía (`setState` en un efecto para volver al 100 %, y leer un `ref` en el render) |
 | `PhoneInput` (formularios, paquete nuevo)   | País con prefijo (+51 por defecto) y número formateado con la máscara del país; valida los dígitos y muestra el número internacional                                                                     | Cada país pasó de funciones repetidas (`format`, `validate` por país) a datos (`digits`, `mask`). Exporta `PHONE_COUNTRIES`, `formatPhone`, `isValidPhone` y `phoneDigits`, que reemplazan el `COUNTRY_CONFIGS` que optica usa en sus formularios de paciente                                                                                             |
 
-### Obsoletos
+### Obsoletos (desde 0.16.0)
 
 `PrescriptionCard`, `PrescriptionEyeCard`, `PatientDetails` y `PatientSearch` quedan `@deprecated` (aviso en el
 catálogo, "OBSOLETO" en el resumen). Solo los usa optica, reciben entidades del negocio y la versión de optica
@@ -44,7 +48,7 @@ se quitan en la próxima versión mayor.
 
 - ~~**Idiomas**: los textos nuevos están en `labels`, pero el castellano por defecto vive dentro de cada
   componente, y el resumen de `Pagination` formatea con `"es-PE"` fijo.~~ Resuelto con el proveedor de
-  idioma: [textos-e-idiomas.md](textos-e-idiomas.md) (rama `feat/idiomas`).
+  idioma: [textos-e-idiomas.md](textos-e-idiomas.md) ([#88](https://github.com/rubenpazch/lbyte-ui-library/pull/88)).
 - `onBlur`/`onFocus` de `PhoneInput` solo están en el campo del número (el selector de país los recibe desde
   `Select` 1.4.0; se pueden conectar cuando `phone-input` dependa de esa versión).
 

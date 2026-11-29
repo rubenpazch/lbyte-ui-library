@@ -9,7 +9,7 @@ Revisión del 2026-11-28 sobre `main` (`994e80e`, `@rubenpazch/ui` 0.14.0). Surg
 | 2026-11-28 | Revisión y propuesta (este documento). Gate 1 la registra como bloqueante en su decisión D9 (`gate1-contexto/decisiones.md`).                                                                                                                      |
 | 2026-11-29 | Se decide implementarla **antes de migrar optica** a `@rubenpazch/ui` (optica tiene `react-i18next` en `es` y `en`). Rama `feat/idiomas`.                                                                                                          |
 | 2026-11-29 | `pnpm textos:check` (`scripts/textos-check.mjs`) ya existe y mide el problema completo: **152 textos escritos en el código en 33 paquetes** (tabla 5). Al afinarlo (frases en variables, plantillas, palabras sueltas) subió a 194 en 38 paquetes. |
-| 2026-11-29 | **Implementado** en la rama `feat/idiomas`: `textos:check` en 0 y en el CI, los 4 criterios de aceptación cumplidos (ver "Cómo quedó").                                                                                                            |
+| 2026-11-29 | **Implementado** en [#88](https://github.com/rubenpazch/lbyte-ui-library/pull/88): `textos:check` en 0 y en el CI, los 4 criterios de aceptación cumplidos (ver "Cómo quedó").                                                                     |
 
 ## Cómo quedó (implementación del 2026-11-29)
 
@@ -52,7 +52,7 @@ Revisión del 2026-11-28 sobre `main` (`994e80e`, `@rubenpazch/ui` 0.14.0). Surg
   defecto: solo se muestran si la app los pasa) y el error de las flechas de `icons` (tabla 4), que va
   en un cambio aparte porque altera lo que ya se ve.
 
-Mejoras recientes relacionadas: [mejoras-desde-optica.md](mejoras-desde-optica.md) (0.15.0). `ImageViewer`, `PhoneInput` y los textos nuevos de `ImageUpload` y `Pagination` ya tienen `labels`, pero sus valores por defecto también deben pasar al diccionario.
+Mejoras recientes relacionadas: [mejoras-desde-optica.md](mejoras-desde-optica.md) (0.16.0). `ImageViewer`, `PhoneInput` y los textos nuevos de `ImageUpload` y `Pagination` ya tienen `labels`, pero sus valores por defecto también deben pasar al diccionario.
 
 ## Resumen
 
@@ -137,7 +137,7 @@ Paquetes con más hallazgos: `image-upload` 22, `NumericUpPicker` 15, `identific
 
 Los 97 de la primera fila ya se pueden cambiar con `labels`; el problema es que el castellano está escrito dentro de cada componente y no hay un lugar único con el inglés. Los otros 55 son los de las tablas 1 y 3 más los formatos nuevos.
 
-**Error nuevo, introducido en #82 (0.15.0):** el resumen de `Pagination` ("Mostrando 51–100 de 230") formatea los números con `toLocaleString("es-PE")` fijo. Los textos se cambian con `labels`, el separador de miles no. Se corrige con el proveedor.
+**Error nuevo, introducido en #82 (publicado en 0.16.0):** el resumen de `Pagination` ("Mostrando 51–100 de 230") formatea los números con `toLocaleString("es-PE")` fijo. Los textos se cambian con `labels`, el separador de miles no. Se corrige con el proveedor.
 
 ## Propuesta
 

@@ -31,7 +31,7 @@ docs/                   documentación interna (no se publica en npm)
 | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [docs/PUBLICAR.md](docs/PUBLICAR.md)                         | Cómo se publica en npm                                                                                                                           |
 | [docs/textos-e-idiomas.md](docs/textos-e-idiomas.md)         | Textos fijos e idiomas: problemas, medición con `textos:check`, propuesta del proveedor `es`/`en` y su estado                                    |
-| [docs/mejoras-desde-optica.md](docs/mejoras-desde-optica.md) | Qué se trajo de optica en 0.15.0 (ImageUpload, InfoRow, Select, Pagination, ImageViewer, PhoneInput), qué no y por qué, y los obsoletos de salud |
+| [docs/mejoras-desde-optica.md](docs/mejoras-desde-optica.md) | Qué se trajo de optica en 0.16.0 (ImageUpload, InfoRow, Select, Pagination, ImageViewer, PhoneInput), qué no y por qué, y los obsoletos de salud |
 
 Antes de cambiar un componente, revisa si alguno de estos documentos lo menciona.
 
