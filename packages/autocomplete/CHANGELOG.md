@@ -1,5 +1,12 @@
 # @rubenpazch/autocomplete
 
+## 5.3.2
+
+### Patch Changes
+
+- Updated dependencies [fc7b185]
+  - @rubenpazch/icons@6.6.0
+
 ## 5.3.1
 
 ### Patch Changes

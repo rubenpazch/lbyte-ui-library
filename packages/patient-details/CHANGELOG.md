@@ -1,5 +1,18 @@
 # @rubenpazch/patient-details
 
+## 3.1.4
+
+### Patch Changes
+
+- fc7b185: `PrescriptionCard`, `PrescriptionEyeCard`, `PatientDetails` y `PatientSearch` quedan **obsoletos**
+  (`@deprecated` y aviso en el catálogo). Son componentes de negocio que solo usa optica (criterio 0010):
+  optica mantiene su propia versión, construida con primitivas de la librería. Siguen funcionando igual;
+  se quitarán en una versión mayor.
+- Updated dependencies [fc7b185]
+- Updated dependencies [fc7b185]
+  - @rubenpazch/info-row@3.1.0
+  - @rubenpazch/icons@6.6.0
+
 ## 3.1.3
 
 ### Patch Changes
