@@ -1,5 +1,11 @@
 # @rubenpazch/patient-search
 
+## 3.0.9
+
+### Patch Changes
+
+- @rubenpazch/icons@6.6.1
+
 ## 3.0.8
 
 ### Patch Changes

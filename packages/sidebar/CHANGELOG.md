@@ -1,5 +1,44 @@
 # @rubenpazch/sidebar
 
+## 0.2.0
+
+### Minor Changes
+
+- 53d9644: **Idiomas: `UiLocaleProvider` (castellano e inglés).** Una app entera cambia de idioma con un solo
+  proveedor, sin pasar textos componente por componente:
+
+  ```tsx
+  import { UiLocaleProvider } from "@rubenpazch/ui";
+
+  <UiLocaleProvider locale="en">
+    <App />
+  </UiLocaleProvider>;
+  ```
+
+  - Cambia los textos visibles y accesibles de los 38 componentes con texto propio, y el formato de
+    números, fechas y orden alfabético (`es-PE` / `en-US`; `intlLocale` lo ajusta). Días y meses del
+    calendario salen de `Intl`; los países de `PhoneInput`, de `Intl.DisplayNames`.
+  - `messages` cambia un texto para toda la app; la prop `labels` (nueva en todos los componentes con
+    texto) lo cambia en un uso. Tipos: `UiMessages`; diccionarios: `uiMessagesEs`, `uiMessagesEn`.
+  - **Sin proveedor todo sigue en castellano**, como antes. Arreglados los 13 textos que no se podían
+    cambiar (migas de `PageHeader`, menú lateral de `AppShell` → nuevo `sidebarLabels`, `DataTable`,
+    botones de `Pagination`, `RadioGroup`, `MoneyInput`) y los formatos fijos (`Pagination` usaba
+    `"es-PE"` en su resumen).
+  - Obsoletas (siguen funcionando): `closeLabel` (Alert, Drawer, Modal), `closeAriaLabel` (Toast),
+    `deleteAriaLabel` (Chip), `passwordToggleLabels` (TextInput; ahora acepta solo `show` o `hide`) y
+    `openCalendarLabel` (DatePicker): usa `labels`.
+  - Cambios visibles: `ToastProvider` anuncia "Cerrar notificación" (antes "Cerrar mensaje");
+    `IdentificationInput` muestra las ayudas de cada documento en castellano (antes en inglés:
+    "Enter 8 digits"); `DatePicker` abrevia septiembre "Set" en `es-PE`. `PHONE_COUNTRIES` ya no trae
+    `name` (sale del idioma; `name` sigue aceptándose para cambiarlo) y se exporta `countryName`.
+  - Nuevo `pnpm textos:check` en el CI: falla si un componente tiene texto escrito en el código.
+    Detalle en `docs/textos-e-idiomas.md`.
+
+### Patch Changes
+
+- Updated dependencies [53d9644]
+  - @rubenpazch/shared@5.4.0
+
 ## 0.1.3
 
 ### Patch Changes
