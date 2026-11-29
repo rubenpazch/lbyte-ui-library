@@ -1,5 +1,27 @@
 # @rubenpazch/ui
 
+## 0.16.0
+
+### Minor Changes
+
+- db3c1a2: Dos componentes nuevos, traídos de optica:
+
+  - **ImageViewer** (presentación): visor de imágenes a pantalla completa con zoom por botones,
+    rueda, pellizco y doble clic/toque; arrastre cuando está ampliada; paso entre imágenes con
+    flechas, teclado o deslizando. Escape cierra sin llegar a lo que está debajo (un Drawer).
+    Cada imagen trae su `src`; si aún no está (URL protegida que se resuelve con la sesión), muestra
+    "Cargando…", y `status: "error"` o un fallo de carga muestran el aviso. Índice controlado
+    (`index` + `onIndexChange`) o no (`initialIndex`). `onDownload` y `onOpenInNewTab` opcionales.
+  - **PhoneInput** (formularios): país con prefijo (+51 por defecto) y número que se formatea al
+    escribir con la máscara del país; valida los dígitos y muestra el número internacional.
+    Exporta `PHONE_COUNTRIES`, `formatPhone`, `isValidPhone` y `phoneDigits` para validar en el envío.
+
+### Patch Changes
+
+- Updated dependencies [db3c1a2]
+  - @rubenpazch/image-viewer@1.1.0
+  - @rubenpazch/phone-input@1.1.0
+
 ## 0.15.0
 
 ### Minor Changes
