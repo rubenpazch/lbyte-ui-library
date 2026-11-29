@@ -979,6 +979,9 @@ importers:
       '@rubenpazch/modal':
         specifier: workspace:*
         version: link:../modal
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@rubenpazch/tokens':
         specifier: workspace:*
         version: link:../tokens
@@ -1236,6 +1239,9 @@ importers:
 
   packages/description-list:
     dependencies:
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@rubenpazch/tokens':
         specifier: workspace:*
         version: link:../tokens
@@ -1352,6 +1358,9 @@ importers:
       '@rubenpazch/icons':
         specifier: workspace:*
         version: link:../icons
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@rubenpazch/tokens':
         specifier: workspace:*
         version: link:../tokens
@@ -1456,6 +1465,9 @@ importers:
       '@rubenpazch/icons':
         specifier: workspace:*
         version: link:../icons
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@rubenpazch/tokens':
         specifier: workspace:*
         version: link:../tokens
@@ -1727,6 +1739,9 @@ importers:
       '@rubenpazch/autocomplete':
         specifier: workspace:^
         version: link:../autocomplete
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@rubenpazch/text-input':
         specifier: workspace:^
         version: link:../text-input
@@ -1749,6 +1764,9 @@ importers:
       '@rubenpazch/icons':
         specifier: workspace:^
         version: link:../icons
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@rubenpazch/tokens':
         specifier: workspace:*
         version: link:../tokens
@@ -1768,6 +1786,9 @@ importers:
       '@rubenpazch/icons':
         specifier: workspace:^
         version: link:../icons
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@rubenpazch/tokens':
         specifier: workspace:*
         version: link:../tokens
@@ -2272,6 +2293,9 @@ importers:
 
   packages/overlay-loader:
     dependencies:
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@rubenpazch/tokens':
         specifier: workspace:*
         version: link:../tokens
@@ -2562,6 +2586,9 @@ importers:
       '@rubenpazch/select':
         specifier: workspace:^
         version: link:../select
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@rubenpazch/text-input':
         specifier: workspace:^
         version: link:../text-input
@@ -2798,6 +2825,9 @@ importers:
 
   packages/radio-button:
     dependencies:
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@rubenpazch/tokens':
         specifier: workspace:*
         version: link:../tokens
@@ -3343,6 +3373,9 @@ importers:
 
   packages/tabs:
     dependencies:
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@rubenpazch/tokens':
         specifier: workspace:*
         version: link:../tokens
@@ -3532,6 +3565,9 @@ importers:
 
   packages/timeline:
     dependencies:
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@rubenpazch/tokens':
         specifier: workspace:*
         version: link:../tokens
@@ -3623,6 +3659,9 @@ importers:
       '@rubenpazch/icons':
         specifier: workspace:*
         version: link:../icons
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@rubenpazch/tokens':
         specifier: workspace:*
         version: link:../tokens
@@ -3757,6 +3796,9 @@ importers:
 
   packages/turnstile:
     dependencies:
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@rubenpazch/tokens':
         specifier: workspace:*
         version: link:../tokens
@@ -4074,6 +4116,9 @@ importers:
       '@rubenpazch/menu':
         specifier: workspace:*
         version: link:../menu
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@rubenpazch/tokens':
         specifier: workspace:*
         version: link:../tokens

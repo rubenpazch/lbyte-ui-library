@@ -1,5 +1,10 @@
 import React from "react";
-import { toLegacySize } from "@rubenpazch/shared";
+import {
+  toLegacySize,
+  uiMessagesEs,
+  useUiMessages,
+  useUiLocale,
+} from "@rubenpazch/shared";
 import PaginationItem from "./PaginationItem";
 import styles from "./Pagination.module.css";
 
@@ -9,6 +14,14 @@ export type PaginationSize = "small" | "medium" | "large" | "sm" | "md" | "lg";
 export type PaginationVariant = "text" | "outlined";
 
 export interface PaginationLabels {
+  /** Nombre del `<nav>` (si no se pasa `aria-label`). */
+  label: string;
+  /** Botones (lectores de pantalla); `page` lleva `{page}`. */
+  first: string;
+  last: string;
+  next: string;
+  previous: string;
+  page: string;
   /** Con `pageSize`: `{from}`, `{to}` y `{total}`. */
   summaryRange: string;
   /** Sin `pageSize`: `{total}`. */
@@ -17,11 +30,9 @@ export interface PaginationLabels {
   mobilePage: string;
 }
 
-export const DEFAULT_PAGINATION_LABELS: PaginationLabels = {
-  summaryRange: "Mostrando {from}–{to} de {total}",
-  summaryTotal: "{total} en total",
-  mobilePage: "{page} / {count}",
-};
+/** Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos. */
+export const DEFAULT_PAGINATION_LABELS: PaginationLabels =
+  uiMessagesEs.pagination;
 
 const interpolate = (
   template: string,
@@ -233,7 +244,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
       defaultPage = 1,
       onChange,
       onPageChange,
-      "aria-label": ariaLabel = "Paginación",
+      "aria-label": ariaLabelProp,
       disabled = false,
       hideNextButton = false,
       hidePrevButton = false,
@@ -283,7 +294,9 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
       hidePrevButton,
     });
 
-    const labels = { ...DEFAULT_PAGINATION_LABELS, ...labelsProp };
+    const labels = useUiMessages("pagination", labelsProp);
+    const { intlLocale } = useUiLocale();
+    const ariaLabel = ariaLabelProp ?? labels.label;
     const classes = classNames(
       styles.root,
       compactOnMobile ? styles.compactOnMobile : undefined,
@@ -298,13 +311,13 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
         const from = totalCount === 0 ? 0 : (currentPage - 1) * pageSize + 1;
         const to = Math.min(currentPage * pageSize, totalCount);
         summary = interpolate(labels.summaryRange, {
-          from: from.toLocaleString("es-PE"),
-          to: to.toLocaleString("es-PE"),
-          total: totalCount.toLocaleString("es-PE"),
+          from: from.toLocaleString(intlLocale),
+          to: to.toLocaleString(intlLocale),
+          total: totalCount.toLocaleString(intlLocale),
         });
       } else {
         summary = interpolate(labels.summaryTotal, {
-          total: totalCount.toLocaleString("es-PE"),
+          total: totalCount.toLocaleString(intlLocale),
         });
       }
     }
@@ -365,6 +378,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
                 <li className={itemClass}>
                   <PaginationItem
                     {...item}
+                    labels={labelsProp}
                     disabled={isDisabled}
                     shape={shape}
                     size={size}

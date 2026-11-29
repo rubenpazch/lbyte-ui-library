@@ -1,5 +1,10 @@
 import React, { useEffect, useRef } from "react";
-import { useFieldIds } from "@rubenpazch/shared";
+import {
+  useFieldIds,
+  useUiMessages,
+  formatMessage,
+  type UiMessages,
+} from "@rubenpazch/shared";
 import styles from "./PinInput.module.css";
 
 const cx = (...c: Array<string | false | undefined>) =>
@@ -42,6 +47,11 @@ export interface PinInputProps {
   boxLabel?: (index: number, length: number) => string;
   /** Clase extra del contenedor. */
   className?: string;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["pinInput"]>;
 }
 
 /**
@@ -65,9 +75,11 @@ export default function PinInput({
   autoFocus = false,
   groupSize,
   size = "md",
-  boxLabel = (i, n) => `Carácter ${i + 1} de ${n}`,
+  boxLabel,
   className,
+  labels,
 }: PinInputProps) {
+  const t = useUiMessages("pinInput", labels);
   const field = useFieldIds({ id, name, hint, error, required });
   const labelId = `${field.inputId}-etiqueta`;
   const refs = useRef<Array<HTMLInputElement | null>>([]);
@@ -223,7 +235,11 @@ export default function PinInput({
               // El primer input admite el código entero (autocompletado del SMS en iOS).
               maxLength={i === 0 ? length : 2}
               value={c}
-              aria-label={boxLabel(i, length)}
+              aria-label={
+                boxLabel
+                  ? boxLabel(i, length)
+                  : formatMessage(t.box, { index: i + 1, total: length })
+              }
               aria-invalid={error ? true : undefined}
               aria-required={required || undefined}
               aria-describedby={describedBy}

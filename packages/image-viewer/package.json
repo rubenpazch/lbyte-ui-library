@@ -39,7 +39,8 @@
     "react-dom": "^19.2.3"
   },
   "dependencies": {
-    "@rubenpazch/icons": "workspace:^"
+    "@rubenpazch/icons": "workspace:^",
+    "@rubenpazch/shared": "workspace:*"
   },
   "devDependencies": {
     "@rubenpazch/eslint-config": "workspace:*",

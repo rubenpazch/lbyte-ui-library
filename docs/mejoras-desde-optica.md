@@ -42,9 +42,9 @@ se quitan en la próxima versión mayor.
 
 ## Pendientes que dejó este trabajo
 
-- **Idiomas**: los textos nuevos están en `labels`, pero el castellano por defecto vive dentro de cada
-  componente, y el resumen de `Pagination` formatea con `"es-PE"` fijo. Se resuelve con el proveedor de idioma:
-  [textos-e-idiomas.md](textos-e-idiomas.md).
+- ~~**Idiomas**: los textos nuevos están en `labels`, pero el castellano por defecto vive dentro de cada
+  componente, y el resumen de `Pagination` formatea con `"es-PE"` fijo.~~ Resuelto con el proveedor de
+  idioma: [textos-e-idiomas.md](textos-e-idiomas.md) (rama `feat/idiomas`).
 - `onBlur`/`onFocus` de `PhoneInput` solo están en el campo del número (el selector de país los recibe desde
   `Select` 1.4.0; se pueden conectar cuando `phone-input` dependa de esa versión).
 

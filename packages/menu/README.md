@@ -18,12 +18,13 @@ npm install @rubenpazch/menu
 Menú de acciones (role="menu"): ⋮ con Editar, Duplicar, Eliminar… Flechas, Inicio, Fin,
 Enter y Escape; se cierra al elegir o al hacer clic fuera.
 
-| Prop      | Tipo               | Req. | Por defecto    | Descripción                                                                    |
-| --------- | ------------------ | ---- | -------------- | ------------------------------------------------------------------------------ |
-| `items`   | `MenuItem[]`       | sí   |                | Opciones del menú.                                                             |
-| `align`   | `"start" \| "end"` |      | `end`          | Alineación del panel respecto al botón: end (por defecto) o start.             |
-| `label`   | `string`           |      | `Más opciones` | Texto accesible del botón por defecto (por defecto "Más opciones").            |
-| `trigger` | `ReactNode`        |      |                | Botón que lo abre. Por defecto un botón "⋮" con el texto accesible de `label`. |
+| Prop      | Tipo                          | Req. | Por defecto | Descripción                                                                                                                                 |
+| --------- | ----------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`   | `MenuItem[]`                  | sí   |             | Opciones del menú.                                                                                                                          |
+| `align`   | `"start" \| "end"`            |      | `end`       | Alineación del panel respecto al botón: end (por defecto) o start.                                                                          |
+| `label`   | `string`                      |      |             | Texto accesible del botón por defecto (por defecto "Más opciones").                                                                         |
+| `labels`  | `Partial<{ label: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
+| `trigger` | `ReactNode`                   |      |             | Botón que lo abre. Por defecto un botón "⋮" con el texto accesible de `label`.                                                              |
 
 Tipos: `MenuProps`, `MenuItem`.
 

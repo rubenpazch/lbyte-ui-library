@@ -1,4 +1,5 @@
 import React from "react";
+import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import styles from "./DescriptionList.module.css";
 
 export interface DescriptionItem {
@@ -25,6 +26,11 @@ export interface DescriptionListProps {
   /** Nota al pie (fuente de los datos, aclaraciones). */
   footnote?: React.ReactNode;
   className?: string;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["descriptionList"]>;
 }
 
 const cx = (...c: Array<string | false | undefined>) =>
@@ -37,15 +43,17 @@ export default function DescriptionList({
   title,
   columns = 2,
   emptyValue = "—",
-  emptyText = "Sin datos.",
+  emptyText,
   footnote,
   className,
+  labels,
 }: DescriptionListProps) {
+  const t = useUiMessages("descriptionList", labels);
   return (
     <section className={cx(styles.wrapper, className)}>
       {title && <h3 className={styles.title}>{title}</h3>}
       {items.length === 0 ? (
-        <p className={styles.empty}>{emptyText}</p>
+        <p className={styles.empty}>{emptyText ?? t.empty}</p>
       ) : (
         <dl className={cx(styles.list, styles[`cols${columns}`])}>
           {items.map((item, i) => (

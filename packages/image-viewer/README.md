@@ -34,6 +34,8 @@ restablece y Escape cierra (sin llegar a lo que está debajo, como un Drawer).
 
 ## DEFAULT_IMAGE_VIEWER_LABELS
 
+Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.
+
 _Sin props documentadas._
 
 Tipos: `ImageViewerProps`, `ImageViewerItem`, `ImageViewerLabels`.

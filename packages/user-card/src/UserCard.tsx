@@ -1,4 +1,9 @@
 import React from "react";
+import {
+  useUiMessages,
+  formatMessage,
+  type UiMessages,
+} from "@rubenpazch/shared";
 import { Avatar } from "@rubenpazch/avatar";
 import Menu, { type MenuItem } from "@rubenpazch/menu";
 import styles from "./UserCard.module.css";
@@ -24,6 +29,11 @@ export interface UserCardProps {
   muted?: boolean;
   as?: "article" | "li" | "div";
   className?: string;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["userCard"]>;
 }
 
 /** Iniciales para el avatar: "Ana María Pérez" → "AP". */
@@ -52,7 +62,9 @@ export default function UserCard({
   muted = false,
   as: Tag = "article",
   className,
+  labels,
 }: UserCardProps) {
+  const t = useUiMessages("userCard", labels);
   const tieneMenu = (menuItems?.length ?? 0) > 0;
   return (
     <Tag
@@ -77,7 +89,7 @@ export default function UserCard({
           <div className={styles.menu}>
             <Menu
               items={menuItems!}
-              label={menuLabel ?? `Más acciones para ${name}`}
+              label={menuLabel ?? formatMessage(t.menu, { name })}
               align="end"
             />
           </div>

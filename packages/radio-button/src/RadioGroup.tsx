@@ -1,4 +1,5 @@
 import React from "react";
+import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import RadioButton, { RadioSize, RadioVariant } from "./RadioButton";
 import styles from "./RadioGroup.module.css";
 
@@ -33,6 +34,11 @@ export interface RadioGroupProps {
   groupLabel?: string;
   bordered?: boolean;
   borderLabel?: string;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["radioGroup"]>;
 }
 
 const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
@@ -53,13 +59,15 @@ const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
       id,
       className = "",
       showSelectedLabel = false,
-      selectedLabelText = "Seleccionado:",
+      selectedLabelText,
       groupLabel,
       bordered = false,
       borderLabel,
+      labels,
     },
     ref,
   ) {
+    const t = useUiMessages("radioGroup", labels);
     const generatedId = React.useId();
     const baseId = id ?? `${name}-${generatedId}`;
     const titulo = groupLabel ?? label;
@@ -149,8 +157,8 @@ const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
         )}
         {showSelectedLabel && (
           <div className={styles.selectedLabel}>
-            <strong>{selectedLabelText}</strong>{" "}
-            {selectedOption?.label || value || "Ninguno"}
+            <strong>{selectedLabelText ?? t.selected}</strong>{" "}
+            {selectedOption?.label || value || t.none}
           </div>
         )}
       </div>

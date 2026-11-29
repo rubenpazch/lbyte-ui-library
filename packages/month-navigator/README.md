@@ -17,16 +17,16 @@ npm install @rubenpazch/month-navigator
 
 Navegador de periodos: ‹ noviembre de 2026 › para finanzas, contabilidad y cronogramas.
 
-| Prop        | Tipo                                                          | Req. | Por defecto | Descripción                                         |
-| ----------- | ------------------------------------------------------------- | ---- | ----------- | --------------------------------------------------- |
-| `onChange`  | `(value: string) => void`                                     | sí   |             | Recibe el nuevo mes "AAAA-MM".                      |
-| `value`     | `string`                                                      | sí   |             | Mes actual en formato "AAAA-MM" (p. ej. "2026-11"). |
-| `className` | `string`                                                      |      |             | Clase extra.                                        |
-| `labels`    | `Partial<{ previous: string; next: string; today: string; }>` |      |             | Textos accesibles.                                  |
-| `locale`    | `string`                                                      |      | `es`        | Idioma del nombre del mes (por defecto "es").       |
-| `max`       | `string`                                                      |      |             | Último mes permitido "AAAA-MM".                     |
-| `min`       | `string`                                                      |      |             | Primer mes permitido "AAAA-MM".                     |
-| `showToday` | `boolean`                                                     |      | `false`     | Muestra el botón "Hoy" para volver al mes actual.   |
+| Prop        | Tipo                                                                          | Req. | Por defecto | Descripción                                                                         |
+| ----------- | ----------------------------------------------------------------------------- | ---- | ----------- | ----------------------------------------------------------------------------------- |
+| `onChange`  | `(value: string) => void`                                                     | sí   |             | Recibe el nuevo mes "AAAA-MM".                                                      |
+| `value`     | `string`                                                                      | sí   |             | Mes actual en formato "AAAA-MM" (p. ej. "2026-11").                                 |
+| `className` | `string`                                                                      |      |             | Clase extra.                                                                        |
+| `labels`    | `Partial<{ period: string; previous: string; next: string; today: string; }>` |      |             | Textos (por defecto, los del idioma activo): `period`, `previous`, `next`, `today`. |
+| `locale`    | `string`                                                                      |      |             | Idioma del nombre del mes (por defecto "es").                                       |
+| `max`       | `string`                                                                      |      |             | Último mes permitido "AAAA-MM".                                                     |
+| `min`       | `string`                                                                      |      |             | Primer mes permitido "AAAA-MM".                                                     |
+| `showToday` | `boolean`                                                                     |      | `false`     | Muestra el botón "Hoy" para volver al mes actual.                                   |
 
 Otras exportaciones: `addMonths`, `currentMonth`.
 

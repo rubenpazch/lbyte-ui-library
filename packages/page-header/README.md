@@ -17,16 +17,17 @@ npm install @rubenpazch/page-header
 
 Cabecera de página: migas, volver, título h1, subtítulo y acciones.
 
-| Prop            | Tipo                                                                                                | Req. | Por defecto | Descripción                                                     |
-| --------------- | --------------------------------------------------------------------------------------------------- | ---- | ----------- | --------------------------------------------------------------- |
-| `title`         | `ReactNode`                                                                                         | sí   |             | Título de la página (se renderiza como h1).                     |
-| `actions`       | `ReactNode`                                                                                         |      |             | Acciones a la derecha (botones). En móvil pasan abajo.          |
-| `back`          | `{ label?: string \| undefined; href?: string \| undefined; onClick?: (() => void) \| undefined; }` |      |             | Enlace o acción "Volver".                                       |
-| `breadcrumbs`   | `Breadcrumb[]`                                                                                      |      |             | Migas de pan: Inicio / Convocatorias / Editar.                  |
-| `children`      | `ReactNode`                                                                                         |      |             | Contenido extra bajo el título (filtros, pestañas).             |
-| `className`     | `string`                                                                                            |      |             | Clase extra.                                                    |
-| `linkComponent` | `ElementType<any, keyof IntrinsicElements>`                                                         |      | `a`         | Componente de enlace (p. ej. Link de Next.js). Por defecto <a>. |
-| `subtitle`      | `ReactNode`                                                                                         |      |             | Texto secundario bajo el título.                                |
+| Prop            | Tipo                                                                                                | Req. | Por defecto | Descripción                                                                                                                                 |
+| --------------- | --------------------------------------------------------------------------------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`         | `ReactNode`                                                                                         | sí   |             | Título de la página (se renderiza como h1).                                                                                                 |
+| `actions`       | `ReactNode`                                                                                         |      |             | Acciones a la derecha (botones). En móvil pasan abajo.                                                                                      |
+| `back`          | `{ label?: string \| undefined; href?: string \| undefined; onClick?: (() => void) \| undefined; }` |      |             | Enlace o acción "Volver".                                                                                                                   |
+| `breadcrumbs`   | `Breadcrumb[]`                                                                                      |      |             | Migas de pan: Inicio / Convocatorias / Editar.                                                                                              |
+| `children`      | `ReactNode`                                                                                         |      |             | Contenido extra bajo el título (filtros, pestañas).                                                                                         |
+| `className`     | `string`                                                                                            |      |             | Clase extra.                                                                                                                                |
+| `labels`        | `Partial<{ breadcrumbs: string; back: string; }>`                                                   |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
+| `linkComponent` | `ElementType<any, keyof IntrinsicElements>`                                                         |      | `a`         | Componente de enlace (p. ej. Link de Next.js). Por defecto <a>.                                                                             |
+| `subtitle`      | `ReactNode`                                                                                         |      |             | Texto secundario bajo el título.                                                                                                            |
 
 Tipos: `PageHeaderProps`, `Breadcrumb`.
 

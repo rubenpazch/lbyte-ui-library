@@ -46,5 +46,8 @@
     "resumen": "Pestañas para alternar entre secciones de una misma vista.",
     "usarCuando": "Separar contenido relacionado en la misma página (datos, historial, archivos).",
     "evitarCuando": "Procesos secuenciales: usa Stepper."
+  },
+  "dependencies": {
+    "@rubenpazch/shared": "workspace:*"
   }
 }

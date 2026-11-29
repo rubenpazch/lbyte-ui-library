@@ -36,6 +36,7 @@
   },
   "dependencies": {
     "@rubenpazch/autocomplete": "workspace:^",
+    "@rubenpazch/shared": "workspace:*",
     "@rubenpazch/text-input": "workspace:^"
   },
   "devDependencies": {

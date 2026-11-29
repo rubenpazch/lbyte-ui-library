@@ -1,4 +1,5 @@
 import React from "react";
+import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import styles from "./Alert.module.css";
 
 export type AlertVariant = "info" | "success" | "warning" | "danger";
@@ -16,7 +17,7 @@ export interface AlertProps {
   action?: React.ReactNode;
   /** Icono propio; `false` para ocultarlo. Por defecto uno según el tipo. */
   icon?: React.ReactNode | false;
-  /** Texto accesible del botón ×. */
+  /** Texto accesible del botón ×. @deprecated Usa `labels.close`. */
   closeLabel?: string;
   /** Clase extra. */
   className?: string;
@@ -25,6 +26,11 @@ export interface AlertProps {
    * aparecer. Para un aviso fijo que ya está en la página al cargar, usa `"note"`.
    */
   role?: "alert" | "status" | "note";
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["alert"]>;
 }
 
 const cx = (...c: Array<string | false | undefined>) =>
@@ -51,10 +57,12 @@ export default function Alert({
   onClose,
   action,
   icon,
-  closeLabel = "Cerrar aviso",
+  closeLabel,
   className,
   role,
+  labels,
 }: AlertProps) {
+  const t = useUiMessages("alert", labels, { close: closeLabel });
   const urgent = variant === "warning" || variant === "danger";
   return (
     <div
@@ -81,7 +89,7 @@ export default function Alert({
           type="button"
           className={styles.close}
           onClick={onClose}
-          aria-label={closeLabel}
+          aria-label={t.close}
         >
           <svg
             viewBox="0 0 20 20"

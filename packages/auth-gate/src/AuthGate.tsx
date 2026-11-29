@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useUiMessages } from "@rubenpazch/shared";
 import styles from "./AuthGate.module.css";
 
 type Fase<T> =
@@ -37,12 +38,6 @@ export interface AuthGateProps<T> {
   /** Textos; por defecto en español. */
   labels?: Partial<AuthGateLabels>;
 }
-
-const LABELS: AuthGateLabels = {
-  verifying: "Verificando sesión…",
-  redirecting: "Redirigiendo al inicio de sesión…",
-  expired: "Tu sesión terminó. Redirigiendo al inicio de sesión…",
-};
 
 /** Pantalla neutra a pantalla completa: sin datos ni estructura de la app. */
 export interface AuthScreenProps {
@@ -105,7 +100,7 @@ export default function AuthGate<T = unknown>({
   brand,
   labels,
 }: AuthGateProps<T>) {
-  const text = { ...LABELS, ...labels };
+  const text: AuthGateLabels = useUiMessages("authGate", labels);
   const [fase, setFase] = useState<Fase<T>>({ tipo: "comprobando" });
   // Las funciones de la app pueden cambiar en cada render: la comprobación corre una sola vez.
   const fns = useRef({ hasSession, verify, onUnauthenticated });

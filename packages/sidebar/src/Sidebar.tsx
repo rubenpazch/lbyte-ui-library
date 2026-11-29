@@ -3,6 +3,7 @@ import {
   useEscapeKey,
   useFocusTrap,
   useLockBodyScroll,
+  useUiMessages,
 } from "@rubenpazch/shared";
 import styles from "./Sidebar.module.css";
 
@@ -124,13 +125,7 @@ export default function Sidebar({
   labels,
   className,
 }: SidebarProps) {
-  const text: SidebarLabels = {
-    collapse: "Contraer menú",
-    expand: "Expandir menú",
-    close: "Cerrar menú",
-    navigation: "Navegación principal",
-    ...labels,
-  };
+  const text: SidebarLabels = useUiMessages("sidebar", labels);
   const baseId = useId();
   const panelRef = useRef<HTMLElement>(null);
   const controlled = collapsedProp !== undefined;

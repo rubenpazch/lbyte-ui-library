@@ -20,14 +20,15 @@ consumer decides when it is `visible` and which `message` it shows, so the
 same component can express every loading state (boot, sign-in, sign-out,…).
 It keeps no state and performs no side effects — the fade in/out is CSS only.
 
-| Prop           | Tipo                                 | Req. | Por defecto | Descripción                                                                               |
-| -------------- | ------------------------------------ | ---- | ----------- | ----------------------------------------------------------------------------------------- |
-| `visible`      | `boolean`                            | sí   |             | Whether the overlay is shown. When false it fades out and stops capturing pointer events. |
-| `className`    | `string`                             |      |             | Extra class applied to the root overlay element.                                          |
-| `message`      | `string`                             |      |             | Primary line describing what is happening (e.g. "Estamos cargando la aplicación").        |
-| `spinnerLabel` | `string`                             |      |             | Accessible label for the spinner (screen readers). Defaults to the message or "Cargando". |
-| `title`        | `string`                             |      |             | Optional emphasized heading rendered above the message.                                   |
-| `variant`      | `"default" \| "success" \| "danger"` |      | `default`   | Tone for the spinner accent.                                                              |
+| Prop           | Tipo                                 | Req. | Por defecto | Descripción                                                                                                                                 |
+| -------------- | ------------------------------------ | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `visible`      | `boolean`                            | sí   |             | Whether the overlay is shown. When false it fades out and stops capturing pointer events.                                                   |
+| `className`    | `string`                             |      |             | Extra class applied to the root overlay element.                                                                                            |
+| `labels`       | `Partial<{ loading: string; }>`      |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
+| `message`      | `string`                             |      |             | Primary line describing what is happening (e.g. "Estamos cargando la aplicación").                                                          |
+| `spinnerLabel` | `string`                             |      |             | Accessible label for the spinner (screen readers). Defaults to the message or "Cargando".                                                   |
+| `title`        | `string`                             |      |             | Optional emphasized heading rendered above the message.                                                                                     |
+| `variant`      | `"default" \| "success" \| "danger"` |      | `default`   | Tone for the spinner accent.                                                                                                                |
 
 ## InlineLoader
 
@@ -40,6 +41,7 @@ covering the rest of the shell (the sidebar stays interactive).
 | -------------- | ------------------------------------ | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `className`    | `string`                             |      |             | Extra class applied to the root element.                                                                                                                                                                      |
 | `fill`         | `boolean`                            |      | `false`     | Stretch to fill the available width and height of the parent and center its content, instead of rendering as a compact inline card. Use it when the loader owns a whole region (e.g. a route's content slot). |
+| `labels`       | `Partial<{ loading: string; }>`      |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`.                                                                   |
 | `message`      | `string`                             |      |             | Optional line describing what is loading (e.g. "Cargando módulo…").                                                                                                                                           |
 | `spinnerLabel` | `string`                             |      |             | Accessible label for the spinner. Defaults to the message or "Cargando".                                                                                                                                      |
 | `variant`      | `"default" \| "success" \| "danger"` |      | `default`   | Tone for the spinner accent.                                                                                                                                                                                  |

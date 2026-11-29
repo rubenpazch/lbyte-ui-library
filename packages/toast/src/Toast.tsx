@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import {
   CheckIcon,
   CloseIcon,
@@ -30,8 +31,14 @@ export type ToastItem = {
 export type ToastBannerProps = {
   toasts: ToastItem[];
   onClose: (id: string) => void;
+  /** @deprecated Usa `labels.close` (o `UiLocaleProvider`). */
   closeAriaLabel?: string;
   className?: string;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["toast"]>;
 };
 
 interface ToastBannerItemProps extends ToastItem {
@@ -130,9 +137,11 @@ const ToastBannerItem: React.FC<ToastBannerItemProps> = ({
 export const ToastBanner: React.FC<ToastBannerProps> = ({
   toasts,
   onClose,
-  closeAriaLabel = "Cerrar notificación",
+  closeAriaLabel,
   className,
+  labels,
 }) => {
+  const t = useUiMessages("toast", labels, { close: closeAriaLabel });
   if (toasts.length === 0) {
     return null;
   }
@@ -154,7 +163,7 @@ export const ToastBanner: React.FC<ToastBannerProps> = ({
           duration={toast.duration}
           action={toast.action}
           onClose={onClose}
-          closeAriaLabel={closeAriaLabel}
+          closeAriaLabel={t.close}
         />
       ))}
     </div>

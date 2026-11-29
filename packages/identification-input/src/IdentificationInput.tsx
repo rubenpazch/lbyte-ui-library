@@ -1,4 +1,5 @@
 import React from "react";
+import { uiMessagesEs, useUiMessages } from "@rubenpazch/shared";
 import Autocomplete from "@rubenpazch/autocomplete";
 import TextInput from "@rubenpazch/text-input";
 import styles from "./IdentificationInput.module.css";
@@ -6,7 +7,6 @@ import {
   PeruIdentificationType,
   PERU_IDENTIFICATION_DOCS,
   formatIdentificationInput,
-  getIdentificationHint,
   getIdentificationPlaceholder,
 } from "./peruvianIdentification";
 
@@ -15,14 +15,21 @@ export type IdentificationInputLabels = {
   selectDocumentType: string;
   documentTypeHint: string;
   identificationNumber: string;
+  /** Nombre, descripción y ayuda de cada tipo de documento. */
+  dni: string;
+  dniDescription: string;
+  dniHint: string;
+  ce: string;
+  ceDescription: string;
+  ceHint: string;
+  passport: string;
+  passportDescription: string;
+  passportHint: string;
 };
 
-export const DEFAULT_IDENTIFICATION_LABELS: IdentificationInputLabels = {
-  documentType: "Tipo de documento",
-  selectDocumentType: "Selecciona el tipo de documento",
-  documentTypeHint: "DNI, carné de extranjería, RUC o pasaporte",
-  identificationNumber: "Número de documento",
-};
+/** Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos. */
+export const DEFAULT_IDENTIFICATION_LABELS: IdentificationInputLabels =
+  uiMessagesEs.identificationInput;
 
 export interface IdentificationInputProps {
   documentType: PeruIdentificationType | null;
@@ -63,7 +70,13 @@ const IdentificationInput = React.forwardRef<
   },
   ref,
 ) {
-  const labels = { ...DEFAULT_IDENTIFICATION_LABELS, ...labelsProp };
+  const labels = useUiMessages("identificationInput", labelsProp);
+  // Textos de cada tipo en el idioma activo (los datos exportados quedan en castellano)
+  const docText = (type: PeruIdentificationType) => ({
+    label: labels[type],
+    description: labels[`${type}Description`],
+    hint: labels[`${type}Hint`],
+  });
   const generatedId = React.useId();
   const baseId = id ?? generatedId;
   const selectedDoc = documentType
@@ -83,8 +96,8 @@ const IdentificationInput = React.forwardRef<
   const documentTypeOptions = Object.values(PERU_IDENTIFICATION_DOCS).map(
     (doc) => ({
       value: doc.type,
-      label: doc.label,
-      description: doc.description,
+      label: docText(doc.type).label,
+      description: docText(doc.type).description,
     }),
   );
 
@@ -120,12 +133,12 @@ const IdentificationInput = React.forwardRef<
           ref={ref}
           id={`${baseId}-numero`}
           name={name}
-          label={`${labels.identificationNumber} - ${selectedDoc.label}`}
+          label={`${labels.identificationNumber} - ${docText(selectedDoc.type).label}`}
           value={identificationNumber}
           onChange={handleIdentificationChange}
           placeholder={getIdentificationPlaceholder(documentType)}
           error={identificationNumberError}
-          hint={getIdentificationHint(documentType)}
+          hint={docText(documentType).hint}
           required={required}
           disabled={disabled}
           maxLength={selectedDoc.maxLength}

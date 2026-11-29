@@ -15,6 +15,7 @@
  *   3. Valores por defecto de props de texto: closeLabel = "Cerrar"
  *   4. Propiedades de texto con un literal:  { close: "Cerrar" } (fuera de los diccionarios)
  *   5. Formatos con idioma fijo:             new Intl.NumberFormat("es-PE"), toLocaleString("es")
+ *   6. Otros literales que parecen frase:    const titulo = es ? "Elegir fecha" : "Select date"
  *
  * Una línea que de verdad no es texto para el usuario (un nombre de evento, un ejemplo de
  * código) se excluye con el comentario `// textos:permitido` en la misma línea o en la anterior.
@@ -51,7 +52,8 @@ const PARECE_TEXTO = (valor) =>
   /\p{L}/u.test(valor) &&
   !/^[a-z][a-zA-Z0-9]*$/.test(valor) && // camelCase/valor técnico: "primary", "md"
   !/^[a-z0-9]+(-[a-z0-9]+)+$/.test(valor) && // kebab-case: "image-viewer"
-  !/^(https?:|\/|\.|#|data:|blob:)/.test(valor);
+  !/^(https?:|\/|\.|#|data:|blob:)/.test(valor) &&
+  !/^[MmLlHhVvCcSsQqTtAaZz][\d\s.,\-MmLlHhVvCcSsQqTtAaZz]*$/.test(valor); // trazo SVG
 const LOCALE_FIJO = /^[a-z]{2}(-[A-Z]{2})?$/;
 
 const listarFuentes = () => {
@@ -66,7 +68,8 @@ const listarFuentes = () => {
         if (entrada.isDirectory()) recorrer(ruta);
         else if (
           /\.tsx?$/.test(entrada.name) &&
-          !/\.(test|stories|d)\.tsx?$/.test(entrada.name) &&
+          !/\.(test|d)\.tsx?$/.test(entrada.name) &&
+          !/\.stories\./.test(entrada.name) &&
           !/(^|\/)(a11y|setupTests)\./.test(entrada.name)
         )
           archivos.push(ruta);
@@ -89,6 +92,53 @@ const literal = (nodo) =>
   nodo && (ts.isStringLiteral(nodo) || ts.isNoSubstitutionTemplateLiteral(nodo))
     ? nodo.text
     : null;
+
+// Textos (literales y plantillas) dentro de una expresión: cond ? "A" : `Página ${n}`
+const textosEn = (expr) => {
+  const textos = [];
+  const recorrer = (nodo) => {
+    if (!nodo) return;
+    if (ts.isStringLiteral(nodo) || ts.isNoSubstitutionTemplateLiteral(nodo)) {
+      textos.push({ nodo, texto: nodo.text });
+      return;
+    }
+    if (ts.isTemplateExpression(nodo)) {
+      const texto =
+        nodo.head.text +
+        nodo.templateSpans.map((s) => "{}" + s.literal.text).join("");
+      textos.push({ nodo, texto });
+    }
+    // No entrar a llamadas de formato ni a funciones: sus argumentos no son texto visible.
+    // Tampoco a JSX anidado: el recorrido principal ya revisa sus textos y atributos.
+    if (
+      ts.isCallExpression(nodo) ||
+      ts.isArrowFunction(nodo) ||
+      ts.isJsxElement(nodo) ||
+      ts.isJsxSelfClosingElement(nodo) ||
+      ts.isJsxFragment(nodo)
+    )
+      return;
+    // En `cond ? a : b` la condición no se muestra; en `x === "PEN"` tampoco
+    if (ts.isConditionalExpression(nodo)) {
+      recorrer(nodo.whenTrue);
+      recorrer(nodo.whenFalse);
+      return;
+    }
+    if (
+      ts.isBinaryExpression(nodo) &&
+      [
+        ts.SyntaxKind.EqualsEqualsEqualsToken,
+        ts.SyntaxKind.ExclamationEqualsEqualsToken,
+        ts.SyntaxKind.EqualsEqualsToken,
+        ts.SyntaxKind.ExclamationEqualsToken,
+      ].includes(nodo.operatorToken.kind)
+    )
+      return;
+    ts.forEachChild(nodo, recorrer);
+  };
+  recorrer(expr);
+  return textos;
+};
 
 const revisar = (archivo) => {
   const codigo = fs.readFileSync(archivo, "utf8");
@@ -131,12 +181,27 @@ const revisar = (archivo) => {
         ts.isJsxExpression(nodo.initializer)
       )
         valor = literal(nodo.initializer.expression);
-      if (
-        valor !== null &&
-        (ATRIBUTOS_TEXTO.has(nombre) || NOMBRE_TEXTO.test(nombre)) &&
-        PARECE_TEXTO(valor)
-      )
+      const esTexto = ATRIBUTOS_TEXTO.has(nombre) || NOMBRE_TEXTO.test(nombre);
+      if (valor !== null && esTexto && PARECE_TEXTO(valor))
         agregar(nodo, "atributo", `${nombre}="${valor}"`);
+      else if (
+        esTexto &&
+        nodo.initializer &&
+        ts.isJsxExpression(nodo.initializer)
+      )
+        for (const t of textosEn(nodo.initializer.expression))
+          if (PARECE_TEXTO(t.texto))
+            agregar(t.nodo, "atributo", `${nombre}: "${t.texto}"`);
+    }
+    // 1b. Textos dentro de una expresión hija del JSX: {valor || "Ninguno"}
+    if (
+      ts.isJsxExpression(nodo) &&
+      nodo.expression &&
+      (ts.isJsxElement(nodo.parent) || ts.isJsxFragment(nodo.parent))
+    ) {
+      for (const t of textosEn(nodo.expression))
+        if (PARECE_TEXTO(t.texto) && /^\p{Lu}|[\s…áéíóúñ]/u.test(t.texto))
+          agregar(t.nodo, "jsx", t.texto);
     }
     // 3. Valores por defecto de props de texto: { closeLabel = "Cerrar" }
     if (
@@ -147,6 +212,13 @@ const revisar = (archivo) => {
       const valor = literal(nodo.initializer);
       if (valor !== null && NOMBRE_TEXTO.test(nombre) && PARECE_TEXTO(valor))
         agregar(nodo, "por-defecto", `${nombre} = "${valor}"`);
+      else if (
+        NOMBRE_TEXTO.test(nombre) &&
+        ts.isArrowFunction(nodo.initializer)
+      )
+        for (const t of textosEn(nodo.initializer.body))
+          if (PARECE_TEXTO(t.texto))
+            agregar(t.nodo, "por-defecto", `${nombre} = (…) => "${t.texto}"`);
     }
     // 4. Propiedades de texto con un literal: { close: "Cerrar" }
     if (ts.isPropertyAssignment(nodo)) {
@@ -155,7 +227,8 @@ const revisar = (archivo) => {
       if (
         valor !== null &&
         PARECE_TEXTO(valor) &&
-        /[\s…¿¡áéíóúñÁÉÍÓÚÑ]/u.test(valor) &&
+        (/[\s…¿¡áéíóúñÁÉÍÓÚÑ]/u.test(valor) ||
+          /^\p{Lu}\p{Ll}+$/u.test(valor)) &&
         !/^(className|style|d|viewBox|role|type|variant|color|size)$/.test(
           nombre,
         )
@@ -173,13 +246,33 @@ const revisar = (archivo) => {
       )
         agregar(nodo, "formato", `${llamado}("${primero}")`);
     }
+    // 6. Cualquier otro literal que parece una frase o lleva letras del castellano
+    //    (textos guardados en variables: const titulo = es ? "Elegir fecha" : "Select date")
+    if (
+      (ts.isStringLiteral(nodo) || ts.isNoSubstitutionTemplateLiteral(nodo)) &&
+      !ts.isImportDeclaration(nodo.parent) &&
+      !ts.isExportDeclaration(nodo.parent) &&
+      !ts.isLiteralTypeNode(nodo.parent) &&
+      PARECE_TEXTO(nodo.text) &&
+      (/[áéíóúñÁÉÍÓÚÑ¿¡…]/u.test(nodo.text) ||
+        /^\p{Lu}\p{Ll}+( \p{Ll}+)+[.:]?$/u.test(nodo.text))
+    )
+      agregar(nodo, "literal", nodo.text);
     ts.forEachChild(nodo, visitar);
   };
   visitar(fuente);
   return hallazgos;
 };
 
-const hallazgos = listarFuentes().flatMap(revisar);
+const vistos = new Set();
+const hallazgos = listarFuentes()
+  .flatMap(revisar)
+  .filter((h) => {
+    const clave = `${h.archivo}:${h.linea}`; // un hallazgo por línea
+    if (vistos.has(clave)) return false;
+    vistos.add(clave);
+    return true;
+  });
 
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify(hallazgos, null, 2));

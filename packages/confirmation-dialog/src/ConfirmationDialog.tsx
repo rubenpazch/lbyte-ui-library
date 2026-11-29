@@ -1,4 +1,5 @@
 import React from "react";
+import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import Button from "@rubenpazch/button";
 import Modal from "@rubenpazch/modal";
 
@@ -23,6 +24,11 @@ export interface ConfirmationDialogProps {
   onCancel: () => void;
   /** Contenido extra bajo el mensaje (p. ej. un campo "motivo"). */
   children?: React.ReactNode;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["confirmationDialog"]>;
 }
 
 /**
@@ -33,14 +39,19 @@ export default function ConfirmationDialog({
   isOpen,
   title,
   message,
-  confirmText = "Confirmar",
-  cancelText = "Cancelar",
+  confirmText,
+  cancelText,
   isDangerous = false,
   isLoading = false,
   onConfirm,
   onCancel,
   children,
+  labels,
 }: ConfirmationDialogProps) {
+  const t = useUiMessages("confirmationDialog", labels, {
+    confirm: confirmText,
+    cancel: cancelText,
+  });
   const cancel = () => {
     if (!isLoading) onCancel();
   };
@@ -63,7 +74,7 @@ export default function ConfirmationDialog({
             variant="outlined"
             color="secondary"
           >
-            {cancelText}
+            {t.cancel}
           </Button>
           <Button
             onClick={onConfirm}
@@ -71,7 +82,7 @@ export default function ConfirmationDialog({
             variant="contained"
             color={isDangerous ? "error" : "primary"}
           >
-            {confirmText}
+            {t.confirm}
           </Button>
         </>
       }

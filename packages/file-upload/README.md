@@ -40,6 +40,8 @@ No sube nada: entrega los `File` a la app, que decide cuándo y cómo enviarlos.
 
 ## DEFAULT_FILE_UPLOAD_LABELS
 
+Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.
+
 _Sin props documentadas._
 
 Otras exportaciones: `aceptaArchivo`.

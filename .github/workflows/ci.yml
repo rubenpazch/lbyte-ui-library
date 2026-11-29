@@ -48,6 +48,9 @@ jobs:
       - name: Catálogo al día (pnpm catalogo)
         run: pnpm catalogo:check
 
+      - name: Textos solo en los diccionarios (textos:check)
+        run: pnpm textos:check
+
       - name: Lint
         run: pnpm lint
 

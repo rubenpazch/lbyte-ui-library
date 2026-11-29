@@ -1,4 +1,10 @@
 import React from "react";
+import {
+  uiMessagesEs,
+  useUiMessages,
+  useUiLocale,
+  DEFAULT_INTL_LOCALE,
+} from "@rubenpazch/shared";
 import Select from "@rubenpazch/select";
 import TextInput from "@rubenpazch/text-input";
 import { CheckIcon } from "@rubenpazch/icons";
@@ -7,8 +13,11 @@ import styles from "./PhoneInput.module.css";
 export interface PhoneCountry {
   /** Código ISO 3166-1 alfa-2: `PE`, `MX`… */
   code: string;
-  /** Nombre que se muestra en el selector. */
-  name: string;
+  /**
+   * Nombre que se muestra. Por defecto sale de `Intl.DisplayNames` en el idioma
+   * activo ("Perú" / "Peru"); ponlo solo para cambiarlo.
+   */
+  name?: string;
   /** Prefijo internacional: `+51`. */
   dialCode: string;
   /** Dígitos del número nacional (sin prefijo). */
@@ -19,59 +28,51 @@ export interface PhoneCountry {
 
 /** Países disponibles por defecto. Perú primero. */
 export const PHONE_COUNTRIES: PhoneCountry[] = [
-  { code: "PE", name: "Perú", dialCode: "+51", digits: 9, mask: "### ### ###" },
+  { code: "PE", dialCode: "+51", digits: 9, mask: "### ### ###" },
   {
     code: "MX",
-    name: "México",
     dialCode: "+52",
     digits: 10,
     mask: "### ### ####",
   },
   {
     code: "CO",
-    name: "Colombia",
     dialCode: "+57",
     digits: 10,
     mask: "### ### ####",
   },
   {
     code: "CL",
-    name: "Chile",
     dialCode: "+56",
     digits: 9,
     mask: "# #### ####",
   },
   {
     code: "AR",
-    name: "Argentina",
     dialCode: "+54",
     digits: 10,
     mask: "### ### ####",
   },
   {
     code: "BR",
-    name: "Brasil",
     dialCode: "+55",
     digits: 11,
     mask: "(##) ##### ####",
   },
   {
     code: "ES",
-    name: "España",
     dialCode: "+34",
     digits: 9,
     mask: "### ### ###",
   },
   {
     code: "US",
-    name: "Estados Unidos",
     dialCode: "+1",
     digits: 10,
     mask: "(###) ###-####",
   },
   {
     code: "CA",
-    name: "Canadá",
     dialCode: "+1",
     digits: 10,
     mask: "(###) ###-####",
@@ -80,6 +81,23 @@ export const PHONE_COUNTRIES: PhoneCountry[] = [
 
 const findCountry = (code: string, countries: PhoneCountry[]) =>
   countries.find((country) => country.code === code) ?? countries[0];
+
+/** Nombre del país en el idioma indicado: `countryName({ code: "PE" }, "en-US")` → "Peru". */
+export const countryName = (
+  country: Pick<PhoneCountry, "code" | "name">,
+  intlLocale: string = DEFAULT_INTL_LOCALE,
+): string => {
+  if (country.name) return country.name;
+  try {
+    return (
+      new Intl.DisplayNames([intlLocale], { type: "region" }).of(
+        country.code,
+      ) ?? country.code
+    );
+  } catch {
+    return country.code;
+  }
+};
 
 /** Solo los dígitos de un número escrito con espacios, guiones o paréntesis. */
 export const phoneDigits = (value: string) => value.replace(/\D/g, "");
@@ -119,6 +137,8 @@ export const isValidPhone = (
   phoneDigits(value).length === findCountry(countryCode, countries).digits;
 
 export interface PhoneInputLabels {
+  /** Etiqueta del campo del número (si no se pasa `label`). */
+  label: string;
   /** Etiqueta del selector de país. */
   country: string;
   /** Error de formato, con `{country}` y `{digits}`. */
@@ -127,11 +147,9 @@ export interface PhoneInputLabels {
   digitsHint: string;
 }
 
-export const DEFAULT_PHONE_INPUT_LABELS: PhoneInputLabels = {
-  country: "País",
-  invalid: "Número no válido para {country}: deben ser {digits} dígitos",
-  digitsHint: "{digits} dígitos",
-};
+/** Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos. */
+export const DEFAULT_PHONE_INPUT_LABELS: PhoneInputLabels =
+  uiMessagesEs.phoneInput;
 
 const interpolate = (
   template: string,
@@ -180,7 +198,7 @@ export interface PhoneInputProps {
  * va arriba del número.
  */
 const PhoneInput: React.FC<PhoneInputProps> = ({
-  label = "Teléfono",
+  label,
   value,
   country,
   onChange,
@@ -199,7 +217,8 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
   className,
   labels: labelsProp,
 }) => {
-  const labels = { ...DEFAULT_PHONE_INPUT_LABELS, ...labelsProp };
+  const labels = useUiMessages("phoneInput", labelsProp);
+  const { intlLocale } = useUiLocale();
   const generatedId = React.useId();
   const inputId = id ?? generatedId;
   const selected = findCountry(country, countries);
@@ -207,7 +226,7 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
   const formatError =
     value && !valid
       ? interpolate(labels.invalid, {
-          country: selected.name,
+          country: countryName(selected, intlLocale),
           digits: selected.digits,
         })
       : undefined;
@@ -215,7 +234,7 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
 
   const options = countries.map((item) => ({
     value: item.code,
-    label: `${item.name} (${item.dialCode})`,
+    label: `${countryName(item, intlLocale)} (${item.dialCode})`,
   }));
 
   return (
@@ -240,7 +259,7 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
           <TextInput
             id={inputId}
             name={name}
-            label={label}
+            label={label ?? labels.label}
             type="tel"
             inputMode="tel"
             autoComplete="tel-national"

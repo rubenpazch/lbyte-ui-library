@@ -26,9 +26,13 @@ export function isDayFirst(locale = "es"): boolean {
   return !/^en(-US)?$/i.test(locale);
 }
 
-/** Placeholder del formato que espera `parseLocalDate`: "DD/MM/AAAA" o "MM/DD/YYYY". */
+/**
+ * Placeholder del formato que espera `parseLocalDate`: "DD/MM/AAAA" (castellano),
+ * "DD/MM/YYYY" (otros idiomas día/mes, p. ej. en-GB) o "MM/DD/YYYY" (en-US).
+ */
 export function datePlaceholder(locale = "es"): string {
-  return isDayFirst(locale) ? "DD/MM/AAAA" : "MM/DD/YYYY";
+  if (!isDayFirst(locale)) return "MM/DD/YYYY";
+  return /^es\b/i.test(locale) ? "DD/MM/AAAA" : "DD/MM/YYYY";
 }
 
 /**
@@ -66,6 +70,32 @@ export function formatMonthYear(date: Date, locale = "es"): string {
   return date.toLocaleDateString(locale === "es" ? "es-PE" : locale, {
     month: "long",
     year: "numeric",
+  });
+}
+
+/**
+ * Nombres cortos de los días, de domingo a sábado, según el idioma:
+ * `["Dom", "Lun", …, "Sáb"]` (es) o `["Sun", "Mon", …, "Sat"]` (en).
+ */
+export function shortWeekdays(locale = "es"): string[] {
+  const formato = new Intl.DateTimeFormat(locale === "es" ? "es-PE" : locale, {
+    weekday: "short",
+  });
+  // 1 de enero de 2023 fue domingo
+  return Array.from({ length: 7 }, (_, i) => {
+    const nombre = formato.format(new Date(2023, 0, 1 + i)).replace(/\.$/, "");
+    return nombre.charAt(0).toLocaleUpperCase(locale) + nombre.slice(1);
+  });
+}
+
+/** Nombres cortos de los meses: `["Ene", "Feb", …]` (es-PE usa "Set") o `["Jan", …]`. */
+export function shortMonths(locale = "es"): string[] {
+  const formato = new Intl.DateTimeFormat(locale === "es" ? "es-PE" : locale, {
+    month: "short",
+  });
+  return Array.from({ length: 12 }, (_, i) => {
+    const nombre = formato.format(new Date(2023, i, 1)).replace(/\.$/, "");
+    return nombre.charAt(0).toLocaleUpperCase(locale) + nombre.slice(1);
   });
 }
 

@@ -4,11 +4,53 @@ Revisión del 2026-11-28 sobre `main` (`994e80e`, `@rubenpazch/ui` 0.14.0). Surg
 
 ## Estado
 
-| Fecha      | Qué                                                                                                                                                    |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 2026-11-28 | Revisión y propuesta (este documento). Gate 1 la registra como bloqueante en su decisión D9 (`gate1-contexto/decisiones.md`).                          |
-| 2026-11-29 | Se decide implementarla **antes de migrar optica** a `@rubenpazch/ui` (optica tiene `react-i18next` en `es` y `en`). Rama `feat/idiomas`.              |
-| 2026-11-29 | `pnpm textos:check` (`scripts/textos-check.mjs`) ya existe y mide el problema completo: **152 textos escritos en el código en 33 paquetes** (tabla 5). |
+| Fecha      | Qué                                                                                                                                                                                                                                                |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-11-28 | Revisión y propuesta (este documento). Gate 1 la registra como bloqueante en su decisión D9 (`gate1-contexto/decisiones.md`).                                                                                                                      |
+| 2026-11-29 | Se decide implementarla **antes de migrar optica** a `@rubenpazch/ui` (optica tiene `react-i18next` en `es` y `en`). Rama `feat/idiomas`.                                                                                                          |
+| 2026-11-29 | `pnpm textos:check` (`scripts/textos-check.mjs`) ya existe y mide el problema completo: **152 textos escritos en el código en 33 paquetes** (tabla 5). Al afinarlo (frases en variables, plantillas, palabras sueltas) subió a 194 en 38 paquetes. |
+| 2026-11-29 | **Implementado** en la rama `feat/idiomas`: `textos:check` en 0 y en el CI, los 4 criterios de aceptación cumplidos (ver "Cómo quedó").                                                                                                            |
+
+## Cómo quedó (implementación del 2026-11-29)
+
+- **Proveedor** en `@rubenpazch/shared` (reexportado por `@rubenpazch/ui`): `UiLocaleProvider`
+  (`locale`, `intlLocale`, `messages`), `useUiLocale()`, `useUiMessages(seccion, ...capas)`,
+  `formatMessage`, `getUiMessages`, `uiLocaleOf`, `DEFAULT_INTL_LOCALE`. Diccionarios
+  `packages/shared/src/i18n/es.ts` y `en.ts`, exportados como `uiMessagesEs` y `uiMessagesEn`
+  (nombres largos a propósito: `es`/`en` sueltos chocarían en las apps).
+- **Prioridad**: diccionario del idioma < `messages` del proveedor < `labels` < prop vieja
+  (`closeLabel`…). Una clave `undefined` no tapa nada.
+- **38 paquetes** leen sus textos del diccionario y aceptan `labels`. Los `DEFAULT_*_LABELS`
+  exportados siguen existiendo (apuntan al diccionario `es`).
+- **Formatos**: `Pagination`, `MoneyInput`, `DataTable` (orden), `DateInput`, `DatePicker` y
+  `MonthNavigator` usan `intlLocale`. Días y meses del calendario salen de `Intl`
+  (`shortWeekdays`, `shortMonths` en `shared`); en `es-PE` septiembre abreviado es "Set".
+  Los países de `PhoneInput` salen de `Intl.DisplayNames` (`countryName`).
+- **Pruebas**: `shared` (proveedor, prioridad, mismas claves y marcadores en `es` y `en`) y
+  `packages/ui/test/idiomas.test.tsx`: con `locale="en"` una pantalla con `AppShell`, `PageHeader`,
+  `Tabs`, `DataTable`, `Pagination`, `FileUpload`, `DatePicker`, `PhoneInput`, `Drawer`, `Modal` e
+  `ImageViewer` no muestra ni anuncia ningún texto del diccionario `es`; sin proveedor, la misma
+  pantalla encuentra 21 (control).
+- **Storybook**: selector de idioma en la barra (decorador global con el proveedor).
+
+### Decisiones que se apartan de la propuesta
+
+- **Plantillas, no funciones**: los textos con datos siguen como `"Página {page}"` + `formatMessage`
+  (como los `labels` que ya existían): serializables y compatibles. La propuesta sugería funciones.
+- **Qué se marca `@deprecated`**: solo las props con nombre inconsistente para lo mismo:
+  `closeLabel` (Alert, Drawer, Modal), `closeAriaLabel` (Toast), `deleteAriaLabel` (Chip),
+  `passwordToggleLabels` (TextInput; además ya no reemplaza el objeto entero) y `openCalendarLabel`
+  (DatePicker). Las que nombran algo propio de cada uso siguen siendo normales: `confirmText`
+  ("Eliminar"), `ariaLabel` de unas pestañas, `emptyText`, `menuLabel`.
+- **Componentes de fecha con `locale` propio**: si un `DateInput`/`DatePicker` recibe `locale`, sus
+  textos son los de ese idioma aunque el proveedor diga otro (como antes de esta versión).
+- **Cambios visibles** (anotados en el changeset): `ToastProvider` anunciaba "Cerrar mensaje" y ahora
+  "Cerrar notificación", igual que `ToastBanner`. `IdentificationInput` mostraba en **inglés** las
+  ayudas de cada documento ("Enter 8 digits"): ahora en castellano ("Ingresa 8 dígitos").
+  `DatePicker` abrevia septiembre "Set" en `es-PE`.
+- **Fuera de alcance**: `strengthLabels` y `requirementsLabels` de `TextInput` (sin valores por
+  defecto: solo se muestran si la app los pasa) y el error de las flechas de `icons` (tabla 4), que va
+  en un cambio aparte porque altera lo que ya se ve.
 
 Mejoras recientes relacionadas: [mejoras-desde-optica.md](mejoras-desde-optica.md) (0.15.0). `ImageViewer`, `PhoneInput` y los textos nuevos de `ImageUpload` y `Pagination` ya tienen `labels`, pero sus valores por defecto también deben pasar al diccionario.
 

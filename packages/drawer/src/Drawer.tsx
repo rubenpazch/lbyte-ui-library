@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import { CloseIcon } from "@rubenpazch/icons";
 import styles from "./Drawer.module.css";
 
@@ -28,7 +29,7 @@ export interface DrawerProps {
   closeOnOverlayClick?: boolean;
   /** Whether pressing Escape closes the drawer */
   closeOnEscape?: boolean;
-  /** Texto accesible del botón de cerrar. */
+  /** Texto accesible del botón de cerrar. @deprecated Usa `labels.close`. */
   closeLabel?: string;
   /** Custom className for the drawer content */
   className?: string;
@@ -40,6 +41,11 @@ export interface DrawerProps {
   footerAlign?: DrawerAlign;
   /** Whether the content (header, body, footer) should be contained in a max-width container */
   contentContained?: boolean;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["drawer"]>;
 }
 
 const Drawer: React.FC<DrawerProps> = ({
@@ -52,13 +58,15 @@ const Drawer: React.FC<DrawerProps> = ({
   showOverlay = true,
   closeOnOverlayClick = true,
   closeOnEscape = true,
-  closeLabel = "Cerrar",
+  closeLabel,
   className = "",
   footer,
   headerAlign = "space-between",
   footerAlign = "right",
   contentContained = false,
+  labels,
 }) => {
+  const t = useUiMessages("drawer", labels, { close: closeLabel });
   const drawerRef = useRef<HTMLDivElement>(null);
   const [isAnimating, setIsAnimating] = useState(false);
   const [shouldRender, setShouldRender] = useState(isOpen);
@@ -224,7 +232,7 @@ const Drawer: React.FC<DrawerProps> = ({
               <button
                 onClick={onClose}
                 className={styles.closeButton}
-                aria-label={closeLabel}
+                aria-label={t.close}
               >
                 <CloseIcon size="md" />
               </button>

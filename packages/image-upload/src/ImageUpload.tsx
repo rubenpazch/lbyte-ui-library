@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { uiMessagesEs, useUiMessages, formatMessage } from "@rubenpazch/shared";
 import {
   CameraIcon,
   DocumentIcon,
@@ -37,6 +38,8 @@ export type ImageUploadLabels = {
   clickToUpload: string;
   dragAndDrop: string;
   upTo: string;
+  /** Tamaño máximo junto a "Hasta": "{size} MB". */
+  maxSize: string;
   uploadError: string;
   pdfDocument: string;
   previewAltText: string;
@@ -48,35 +51,9 @@ export type ImageUploadLabels = {
   cameraCaptureFailed: string;
 };
 
-export const DEFAULT_IMAGE_UPLOAD_LABELS: ImageUploadLabels = {
-  uploadImage: "Subir imagen",
-  uploading: "Subiendo…",
-  uploadingPercent: "Subiendo… {percent} %",
-  processing: "Procesando…",
-  progressLabel: "Avance de la subida",
-  invalidFileType: "Formato no permitido. Usa: {formats}",
-  fileSizeExceeded: "El archivo pesa {size} MB; el máximo es {maxSize} MB",
-  uploadFailed: "No se pudo subir el archivo",
-  removeFailed: "No se pudo quitar el archivo",
-  viewDocument: "Ver documento",
-  downloadDocument: "Descargar documento",
-  downloadImage: "Descargar imagen",
-  changeImage: "Cambiar",
-  remove: "Quitar",
-  clickToUpload: "Haz clic para subir",
-  dragAndDrop: "o arrastra y suelta",
-  upTo: "Hasta",
-  uploadError: "Error al subir",
-  pdfDocument: "Documento PDF",
-  previewAltText: "Vista previa",
-  takePhoto: "Tomar foto",
-  capturePhoto: "Capturar",
-  cancelCamera: "Cancelar",
-  cameraInstructions: "Encuadra el documento y captura la foto",
-  cameraError:
-    "No se pudo acceder a la cámara. Revisa los permisos del navegador.",
-  cameraCaptureFailed: "No se pudo capturar la foto. Intenta de nuevo.",
-};
+/** Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos. */
+export const DEFAULT_IMAGE_UPLOAD_LABELS: ImageUploadLabels =
+  uiMessagesEs.imageUpload;
 
 export interface ImageUploadProps {
   label?: string;
@@ -156,7 +133,7 @@ const ImageUpload = React.forwardRef<HTMLInputElement, ImageUploadProps>(
     },
     ref,
   ) {
-    const labels = { ...DEFAULT_IMAGE_UPLOAD_LABELS, ...labelsProp };
+    const labels = useUiMessages("imageUpload", labelsProp);
     const generatedId = React.useId();
     const inputId = id ?? generatedId;
     const hintId = `${inputId}-ayuda`;
@@ -599,7 +576,8 @@ const ImageUpload = React.forwardRef<HTMLInputElement, ImageUploadProps>(
                   {acceptedFormats
                     .map((format) => format.split("/")[1].toUpperCase())
                     .join(", ")}{" "}
-                  {labels.upTo} {maxSizeMB}MB
+                  {labels.upTo}{" "}
+                  {formatMessage(labels.maxSize, { size: maxSizeMB })}
                 </p>
                 {cameraButton && (
                   <div className={styles.cameraPrompt}>{cameraButton}</div>

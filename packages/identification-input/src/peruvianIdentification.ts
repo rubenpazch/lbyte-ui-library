@@ -1,3 +1,8 @@
+import { uiMessagesEs } from "@rubenpazch/shared";
+
+// Textos en castellano; el componente los toma del idioma activo.
+const textos = uiMessagesEs.identificationInput;
+
 export type PeruIdentificationType = "dni" | "ce" | "passport";
 
 export type PeruIdentificationDoc = {
@@ -16,30 +21,30 @@ export const PERU_IDENTIFICATION_DOCS: Record<
 > = {
   dni: {
     type: "dni",
-    label: "DNI",
-    description: "National ID (8 digits)",
+    label: textos.dni,
+    description: textos.dniDescription,
     maxLength: 8,
     alphanumeric: false,
     placeholder: "12345678",
-    hint: "Enter 8 digits",
+    hint: textos.dniHint,
   },
   ce: {
     type: "ce",
-    label: "CE",
-    description: "Foreign ID (9 digits)",
+    label: textos.ce,
+    description: textos.ceDescription,
     maxLength: 9,
     alphanumeric: false,
     placeholder: "123456789",
-    hint: "Enter 9 digits",
+    hint: textos.ceHint,
   },
   passport: {
     type: "passport",
-    label: "Passport",
-    description: "Passport (alphanumeric)",
+    label: textos.passport,
+    description: textos.passportDescription,
     maxLength: 12,
     alphanumeric: true,
     placeholder: "A1234567",
-    hint: "Enter the passport number",
+    hint: textos.passportHint,
   },
 };
 

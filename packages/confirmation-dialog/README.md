@@ -20,18 +20,19 @@ npm install @rubenpazch/confirmation-dialog
 Diálogo de confirmación (alertdialog) sobre Modal: foco retenido, Escape para cancelar y
 el foco inicial en "Cancelar", la opción segura.
 
-| Prop          | Tipo         | Req. | Por defecto | Descripción                                                          |
-| ------------- | ------------ | ---- | ----------- | -------------------------------------------------------------------- |
-| `isOpen`      | `boolean`    | sí   |             | Si el diálogo está abierto.                                          |
-| `message`     | `ReactNode`  | sí   |             | Explicación de la consecuencia.                                      |
-| `onCancel`    | `() => void` | sí   |             | Al cancelar, pulsar Escape o hacer clic fuera (si no está cargando). |
-| `onConfirm`   | `() => void` | sí   |             | Al confirmar.                                                        |
-| `title`       | `string`     | sí   |             | Pregunta o título: "¿Eliminar la convocatoria?".                     |
-| `cancelText`  | `string`     |      | `Cancelar`  | Texto del botón de cancelar (por defecto "Cancelar").                |
-| `children`    | `ReactNode`  |      |             | Contenido extra bajo el mensaje (p. ej. un campo "motivo").          |
-| `confirmText` | `string`     |      | `Confirmar` | Texto del botón de confirmar (por defecto "Confirmar").              |
-| `isDangerous` | `boolean`    |      | `false`     | Acción destructiva: botón rojo.                                      |
-| `isLoading`   | `boolean`    |      | `false`     | Muestra el botón de confirmar cargando y bloquea los botones.        |
+| Prop          | Tipo                                            | Req. | Por defecto | Descripción                                                                                                                                 |
+| ------------- | ----------------------------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `isOpen`      | `boolean`                                       | sí   |             | Si el diálogo está abierto.                                                                                                                 |
+| `message`     | `ReactNode`                                     | sí   |             | Explicación de la consecuencia.                                                                                                             |
+| `onCancel`    | `() => void`                                    | sí   |             | Al cancelar, pulsar Escape o hacer clic fuera (si no está cargando).                                                                        |
+| `onConfirm`   | `() => void`                                    | sí   |             | Al confirmar.                                                                                                                               |
+| `title`       | `string`                                        | sí   |             | Pregunta o título: "¿Eliminar la convocatoria?".                                                                                            |
+| `cancelText`  | `string`                                        |      |             | Texto del botón de cancelar (por defecto "Cancelar").                                                                                       |
+| `children`    | `ReactNode`                                     |      |             | Contenido extra bajo el mensaje (p. ej. un campo "motivo").                                                                                 |
+| `confirmText` | `string`                                        |      |             | Texto del botón de confirmar (por defecto "Confirmar").                                                                                     |
+| `isDangerous` | `boolean`                                       |      | `false`     | Acción destructiva: botón rojo.                                                                                                             |
+| `isLoading`   | `boolean`                                       |      | `false`     | Muestra el botón de confirmar cargando y bloquea los botones.                                                                               |
+| `labels`      | `Partial<{ confirm: string; cancel: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
 
 Tipos: `ConfirmationDialogProps`.
 

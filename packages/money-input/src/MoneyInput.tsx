@@ -1,5 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useFieldIds } from "@rubenpazch/shared";
+import {
+  useFieldIds,
+  useUiMessages,
+  useUiLocale,
+  DEFAULT_INTL_LOCALE,
+  type UiMessages,
+} from "@rubenpazch/shared";
 import type { FieldProps } from "@rubenpazch/shared";
 import styles from "./MoneyInput.module.css";
 
@@ -8,27 +14,33 @@ export type Currency = "PEN" | "USD";
 const SYMBOL: Record<Currency, string> = { PEN: "S/", USD: "US$" };
 
 /**
- * Formatea un monto como en Perú: `formatMoney(1250.5, "PEN")` -> "S/ 1,250.50".
+ * Formatea un monto: `formatMoney(1250.5, "PEN")` -> "S/ 1,250.50". El cuarto argumento es
+ * la etiqueta de `Intl` (por defecto la de Perú; dentro de un componente usa `useUiLocale()`).
  * Usa coma de miles y punto decimal (es-PE).
  */
 export function formatMoney(
   amount: number | null | undefined,
   currency: Currency = "PEN",
   decimals = 2,
+  intlLocale: string = DEFAULT_INTL_LOCALE,
 ): string {
   if (amount === null || amount === undefined || Number.isNaN(amount))
     return "";
-  const n = new Intl.NumberFormat("es-PE", {
+  const n = new Intl.NumberFormat(intlLocale, {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   }).format(amount);
   return `${SYMBOL[currency]} ${n}`;
 }
 
-const toText = (n: number | null | undefined, decimals: number) =>
+const toText = (
+  n: number | null | undefined,
+  decimals: number,
+  intlLocale: string,
+) =>
   n === null || n === undefined || Number.isNaN(n)
     ? ""
-    : new Intl.NumberFormat("es-PE", {
+    : new Intl.NumberFormat(intlLocale, {
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals,
       }).format(n);
@@ -68,6 +80,11 @@ export interface MoneyInputProps extends FieldProps {
   allowNegative?: boolean;
   /** Texto de ejemplo. */
   placeholder?: string;
+  /**
+   * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
+   * también se cambian para toda la app con su prop `messages`.
+   */
+  labels?: Partial<UiMessages["moneyInput"]>;
 }
 
 const cx = (...c: Array<string | false | undefined>) =>
@@ -97,6 +114,7 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
       id,
       name,
       className,
+      labels,
     },
     ref,
   ) {
@@ -108,12 +126,14 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
       warning: !error ? warning : undefined,
       hint,
     });
-    const [text, setText] = useState(() => toText(value, decimals));
+    const t = useUiMessages("moneyInput", labels);
+    const { intlLocale } = useUiLocale();
+    const [text, setText] = useState(() => toText(value, decimals, intlLocale));
     const editing = useRef(false);
 
     useEffect(() => {
-      if (!editing.current) setText(toText(value, decimals));
-    }, [value, decimals]);
+      if (!editing.current) setText(toText(value, decimals, intlLocale));
+    }, [value, decimals, intlLocale]);
 
     const clamp = (n: number) => {
       let v = n;
@@ -151,9 +171,7 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
             ref={ref}
             {...field.controlProps}
             aria-label={
-              label
-                ? undefined
-                : `Monto en ${currency === "PEN" ? "soles" : "dólares"}`
+              label ? undefined : currency === "PEN" ? t.amountPEN : t.amountUSD
             }
             name={name}
             required={required}
@@ -188,7 +206,7 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
                 return;
               }
               const v = clamp(n);
-              setText(toText(v, decimals));
+              setText(toText(v, decimals, intlLocale));
               if (v !== value) onChange(v);
             }}
           />

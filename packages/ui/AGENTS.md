@@ -231,11 +231,34 @@ function GuardarUsuario() {
 - `TextInput` con `maxLength` muestra un contador de caracteres. Úsalo cuando el límite importa al
   usuario, no como validación de seguridad (esa va en el servidor).
 
-## Textos
+## Textos e idioma
 
-La interfaz va en **español**. Varios componentes reciben un objeto `labels` con todos sus textos
-(por ejemplo `ImageUpload`, `IdentificationInput`, `PatientDetails`, `PrescriptionCard`):
-pásalo siempre completo y en español.
+Sin configurar nada, todos los textos de la librería están en **castellano** y los números y fechas
+con formato peruano (`es-PE`). Para otro idioma, envuelve la app **una vez**:
+
+```tsx
+import { UiLocaleProvider } from "@rubenpazch/ui";
+
+<UiLocaleProvider locale="en">
+  {" "}
+  {/* "es" (por defecto) o "en" */}
+  <App />
+</UiLocaleProvider>;
+```
+
+- Cambia los textos de todos los componentes (botones, `aria-label`, mensajes, días y meses del
+  calendario, nombres de países) y el formato de números, fechas y orden (`en-US`).
+  `intlLocale="en-GB"` cambia solo el formato.
+- Un texto para toda la app: `messages={{ drawer: { close: "Dismiss" } }}`.
+- Un texto en un solo uso: la prop `labels` del componente (`<Drawer labels={{ close: "…" }} />`).
+  Gana sobre el proveedor. Basta con las claves que cambias.
+- Las secciones y claves son las de `UiMessages` (tipado); los textos por defecto se ven en
+  `uiMessagesEs` y `uiMessagesEn`.
+- Si la app usa `react-i18next` u otra librería, pasa su idioma al proveedor
+  (`<UiLocaleProvider locale={i18n.language.startsWith("es") ? "es" : "en"}>`), no `labels` con
+  `t()` en cada componente.
+- Props viejas como `closeLabel`, `closeAriaLabel`, `deleteAriaLabel`, `passwordToggleLabels` u
+  `openCalendarLabel` siguen funcionando, pero están obsoletas: usa `labels`.
 
 ## Si falta un componente
 

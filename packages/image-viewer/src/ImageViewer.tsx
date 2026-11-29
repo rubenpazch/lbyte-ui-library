@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { uiMessagesEs, useUiMessages } from "@rubenpazch/shared";
 import { createPortal } from "react-dom";
 import {
   ChevronIcon,
@@ -43,24 +44,9 @@ export interface ImageViewerLabels {
   hintMouse: string;
 }
 
-export const DEFAULT_IMAGE_VIEWER_LABELS: ImageViewerLabels = {
-  title: "Vista previa de {name}",
-  counter: "{current} de {total}",
-  close: "Cerrar",
-  download: "Descargar",
-  openInNewTab: "Abrir en una pestaña nueva",
-  zoomIn: "Acercar",
-  zoomOut: "Alejar",
-  reset: "Restablecer zoom",
-  previous: "Imagen anterior",
-  next: "Imagen siguiente",
-  loading: "Cargando imagen…",
-  loadFailed: "No se pudo cargar la imagen.",
-  hintTouch:
-    "Pellizca o haz doble toque para hacer zoom. Arrastra para moverte.",
-  hintMouse:
-    "Usa la rueda del mouse, doble clic o los botones para hacer zoom. Arrastra para moverte.",
-};
+/** Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos. */
+export const DEFAULT_IMAGE_VIEWER_LABELS: ImageViewerLabels =
+  uiMessagesEs.imageViewer;
 
 export interface ImageViewerProps {
   /** Imágenes que se pueden recorrer. */
@@ -199,7 +185,7 @@ const ImageViewer: React.FC<ImageViewerProps> = ({
   onOpenInNewTab,
   labels: labelsProp,
 }) => {
-  const labels = { ...DEFAULT_IMAGE_VIEWER_LABELS, ...labelsProp };
+  const labels = useUiMessages("imageViewer", labelsProp);
   const last = Math.max(0, images.length - 1);
   const [ownIndex, setOwnIndex] = useState(() => clamp(initialIndex, 0, last));
   const index = clamp(controlledIndex ?? ownIndex, 0, last);

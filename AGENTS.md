@@ -66,7 +66,16 @@ Luego, en `packages/<nombre>/`:
 
 ## Reglas
 
-- Textos por defecto en español; si el componente tiene muchos textos, recibe un objeto `labels`.
+- **Ningún texto en el JSX ni en el código del componente.** Todo texto que se ve o se anuncia
+  (`aria-label`, `title`, `placeholder`, mensajes) vive en los diccionarios
+  `packages/shared/src/i18n/es.ts` y `en.ts` (una sección por componente; TypeScript exige las
+  mismas claves en los dos) y se lee con `useUiMessages("<seccion>", labels)`.
+- Cada componente con textos acepta `labels?: Partial<UiMessages["<seccion>"]>`. Los textos con
+  datos usan marcadores `{nombre}` y `formatMessage`. Números, fechas y orden alfabético usan
+  `useUiLocale().intlLocale`, nunca un `"es-PE"` escrito a mano.
+- `pnpm textos:check` corre en el CI y falla si queda un texto escrito en el código. Si una línea de
+  verdad no es para el usuario (un error para quien programa), márcala con `// textos:permitido`.
+  Detalle: [docs/textos-e-idiomas.md](docs/textos-e-idiomas.md).
 - Accesibilidad: roles y `aria-*`, foco visible (`--lb-color-ring`), navegable con teclado.
 - Sin dependencias nuevas sin necesidad: cada una la instalan todas las apps.
 - No edites a mano lo generado: `packages/ui/src/index.ts`, `packages/ui/docs/*`,

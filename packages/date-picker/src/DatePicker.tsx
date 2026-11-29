@@ -10,6 +10,15 @@ import {
   useFocusTrap,
   useLockBodyScroll,
   useMediaQuery,
+  datePlaceholder,
+  formatLocalDate,
+  shortMonths,
+  shortWeekdays,
+  useUiLocale,
+  useUiMessages,
+  getUiMessages,
+  uiLocaleOf,
+  type UiMessages,
 } from "@rubenpazch/shared";
 import styles from "./DatePicker.module.css";
 
@@ -18,7 +27,7 @@ export interface DatePickerProps {
   id?: string;
   /** name del input. */
   name?: string;
-  /** Texto del botón que abre el calendario (accesibilidad). */
+  /** Texto del botón que abre el calendario (accesibilidad). @deprecated Usa `labels.openCalendar`. */
   openCalendarLabel?: string;
   label?: string;
   value: string;
@@ -32,7 +41,13 @@ export interface DatePickerProps {
   className?: string;
   hint?: string;
   readOnly?: boolean;
+  /**
+   * Idioma y formato: `es` (día/mes) o `en` (mes/día). Por defecto, el de
+   * `UiLocaleProvider` (sin proveedor, `es-PE`).
+   */
   locale?: string;
+  /** Textos de la interfaz; por defecto en el idioma de `locale` o del proveedor. */
+  labels?: Partial<UiMessages["datePicker"]>;
   /**
    * En pantallas pequeñas (< 640 px) el calendario se abre a pantalla completa y vuelve al
    * campo al elegir la fecha. Por defecto true.
@@ -61,11 +76,21 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
       className = "",
       hint,
       readOnly = false,
-      locale = "es",
+      locale: localeProp,
+      labels,
       mobileFullScreen = true,
     },
     ref,
   ) {
+    // Sin `locale` propio, el idioma y el formato del proveedor (UiLocaleProvider)
+    const ui = useUiLocale();
+    const locale = localeProp ?? ui.intlLocale;
+    const t = useUiMessages(
+      "datePicker",
+      localeProp ? getUiMessages(uiLocaleOf(localeProp)).datePicker : undefined,
+      labels,
+      { openCalendar: openCalendarLabel },
+    );
     const field = useFieldIds({
       id,
       name,
@@ -89,63 +114,27 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
     // Pantalla completa: sin scroll detrás, foco dentro y, al cerrar, de vuelta al campo.
     useLockBodyScroll(abiertoCompleto);
     useFocusTrap(calendarRef, abiertoCompleto);
-    const closeLabel = locale.startsWith("es") ? "Cerrar" : "Close";
-    const titleLabel =
-      label || (locale.startsWith("es") ? "Elegir fecha" : "Select date");
+    const closeLabel = t.close;
+    const titleLabel = label || t.title;
 
-    const getLocaleLabels = () => {
-      if (locale.startsWith("es")) {
-        return {
-          placeholder: "DD/MM/AAAA",
-          today: "Hoy",
-          clear: "Limpiar",
-          required: "Este campo es obligatorio",
-        };
-      }
-      return {
-        placeholder: "MM/DD/YYYY",
-        today: "Today",
-        clear: "Clear",
-        required: "This field is required",
-      };
+    const localeLabels = {
+      placeholder: datePlaceholder(locale),
+      today: t.today,
+      clear: t.clear,
+      required: t.required,
     };
-
-    const localeLabels = getLocaleLabels();
 
     // Texto accesible de las flechas según la vista (días -> mes, meses -> año, años -> década).
     const navLabel = (dir: "prev" | "next") => {
-      const es = locale.startsWith("es");
-      const unidad =
-        viewMode === "days"
-          ? es
-            ? "Mes"
-            : "month"
-          : viewMode === "months"
-            ? es
-              ? "Año"
-              : "year"
-            : es
-              ? "Década"
-              : "decade";
-      if (es) return `${unidad} ${dir === "prev" ? "anterior" : "siguiente"}`;
-      return `${dir === "prev" ? "Previous" : "Next"} ${unidad}`;
+      if (viewMode === "days")
+        return dir === "prev" ? t.previousMonth : t.nextMonth;
+      if (viewMode === "months")
+        return dir === "prev" ? t.previousYear : t.nextYear;
+      return dir === "prev" ? t.previousDecade : t.nextDecade;
     };
 
     // Format date based on locale
-    const formatDate = (date: Date): string => {
-      if (locale.startsWith("es")) {
-        return date.toLocaleDateString("es-ES", {
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-        });
-      }
-      return date.toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-      });
-    };
+    const formatDate = (date: Date): string => formatLocalDate(date, locale);
 
     const toIsoDateString = (date: Date): string => {
       const y = date.getFullYear();
@@ -343,54 +332,15 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
     };
 
     // Get day names
-    const getDayNames = (): string[] => {
-      if (locale.startsWith("es")) {
-        return ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
-      }
-      return ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
-    };
+    const getDayNames = (): string[] =>
+      shortWeekdays(locale).map((dia) => dia.slice(0, 2));
 
     // Get month names
-    const getMonthNames = (): string[] => {
-      if (locale.startsWith("es")) {
-        return [
-          "Ene",
-          "Feb",
-          "Mar",
-          "Abr",
-          "May",
-          "Jun",
-          "Jul",
-          "Ago",
-          "Sep",
-          "Oct",
-          "Nov",
-          "Dic",
-        ];
-      }
-      return [
-        "Jan",
-        "Feb",
-        "Mar",
-        "Apr",
-        "May",
-        "Jun",
-        "Jul",
-        "Aug",
-        "Sep",
-        "Oct",
-        "Nov",
-        "Dec",
-      ];
-    };
+    const getMonthNames = (): string[] => shortMonths(locale);
 
     // Get month name
-    const getMonthName = (date: Date): string => {
-      if (locale.startsWith("es")) {
-        return date.toLocaleDateString("es-ES", { month: "long" });
-      }
-      return date.toLocaleDateString("en-US", { month: "long" });
-    };
+    const getMonthName = (date: Date): string =>
+      date.toLocaleDateString(locale, { month: "long" });
 
     // Check if date is selectable
     const isDateSelectable = (day: number): boolean => {
@@ -560,10 +510,7 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
             <IconButton
               shape="square"
               icon={<CalendarIcon size="md" className={styles.icon} />}
-              aria-label={
-                openCalendarLabel ??
-                (locale.startsWith("es") ? "Abrir calendario" : "Open calendar")
-              }
+              aria-label={t.openCalendar}
               onClick={() => !disabled && !readOnly && setIsOpen(!isOpen)}
               disabled={disabled || readOnly}
               size="small"
