@@ -1,5 +1,12 @@
 # @rubenpazch/file-upload
 
+## 0.1.2
+
+### Patch Changes
+
+- Updated dependencies [fc7b185]
+  - @rubenpazch/icons@6.6.0
+
 ## 0.1.1
 
 ### Patch Changes

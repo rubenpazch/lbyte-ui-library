@@ -1,5 +1,12 @@
 # @rubenpazch/chip
 
+## 4.0.9
+
+### Patch Changes
+
+- Updated dependencies [fc7b185]
+  - @rubenpazch/icons@6.6.0
+
 ## 4.0.8
 
 ### Patch Changes

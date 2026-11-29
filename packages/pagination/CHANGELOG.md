@@ -1,5 +1,23 @@
 # @rubenpazch/pagination
 
+## 3.3.0
+
+### Minor Changes
+
+- fc7b185: Mejoras traídas de optica, compatibles con el uso actual:
+
+  - **InfoRow**: `size="responsive"` (chico en el celular, `md` desde 768 px) y
+    `compactVerticalPadding`. El layout `horizontal` ahora usa siempre el relleno vertical reducido.
+  - **Select**: `warning` (aviso que no bloquea; se oculta si hay `error`), `onBlur` y `onFocus`.
+  - **Pagination**: resumen con `totalCount` ("230 en total", o "Mostrando 51–100 de 230" con
+    `pageSize`), `compactOnMobile` (en < 640 px solo anterior/siguiente y "3 / 10") y
+    `hideWhenSinglePage`. Textos en `labels` (`summaryRange`, `summaryTotal`, `mobilePage`).
+
+### Patch Changes
+
+- Updated dependencies [fc7b185]
+  - @rubenpazch/icons@6.6.0
+
 ## 3.2.5
 
 ### Patch Changes

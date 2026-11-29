@@ -1,5 +1,12 @@
 # @rubenpazch/numeric-up-picker
 
+## 6.1.6
+
+### Patch Changes
+
+- Updated dependencies [fc7b185]
+  - @rubenpazch/icons@6.6.0
+
 ## 6.1.5
 
 ### Patch Changes

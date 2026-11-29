@@ -1,5 +1,62 @@
 # @rubenpazch/ui
 
+## 0.15.0
+
+### Minor Changes
+
+- fc7b185: Mejoras traídas de optica, compatibles con el uso actual:
+
+  - **InfoRow**: `size="responsive"` (chico en el celular, `md` desde 768 px) y
+    `compactVerticalPadding`. El layout `horizontal` ahora usa siempre el relleno vertical reducido.
+  - **Select**: `warning` (aviso que no bloquea; se oculta si hay `error`), `onBlur` y `onFocus`.
+  - **Pagination**: resumen con `totalCount` ("230 en total", o "Mostrando 51–100 de 230" con
+    `pageSize`), `compactOnMobile` (en < 640 px solo anterior/siguiente y "3 / 10") y
+    `hideWhenSinglePage`. Textos en `labels` (`summaryRange`, `summaryTotal`, `mobilePage`).
+
+- fc7b185: ImageUpload (mejoras traídas de optica):
+
+  - **Avance de la subida**: `onUpload(file, onProgress)` recibe un segundo argumento opcional; si
+    quien llama informa la fracción enviada (0..1), se ve una barra con el porcentaje y "Procesando…"
+    al llegar al 100 %. Quien ignora `onProgress` sigue viendo el indicador de carga de siempre.
+  - **Tomar foto en escritorio** (`allowCameraCapture`, apagado por defecto): abre la cámara del equipo
+    con `getUserMedia`, captura y sube la foto. En celulares y tablets no aparece, porque el selector
+    de archivos ya ofrece la cámara nativa. Se cierra con Escape y apaga la cámara al cerrar.
+  - `currentFileIsPdf` para URLs `blob:` sin extensión y `currentFileName` como nombre de descarga.
+  - Textos nuevos en `labels`: `uploadingPercent`, `processing`, `progressLabel`, `takePhoto`,
+    `capturePhoto`, `cancelCamera`, `cameraInstructions`, `cameraError`, `cameraCaptureFailed`.
+
+  Icons: nuevo `CameraIcon` (Lucide `camera`).
+
+### Patch Changes
+
+- fc7b185: `PrescriptionCard`, `PrescriptionEyeCard`, `PatientDetails` y `PatientSearch` quedan **obsoletos**
+  (`@deprecated` y aviso en el catálogo). Son componentes de negocio que solo usa optica (criterio 0010):
+  optica mantiene su propia versión, construida con primitivas de la librería. Siguen funcionando igual;
+  se quitarán en una versión mayor.
+- Updated dependencies [fc7b185]
+- Updated dependencies [fc7b185]
+- Updated dependencies [fc7b185]
+  - @rubenpazch/info-row@3.1.0
+  - @rubenpazch/select@1.4.0
+  - @rubenpazch/pagination@3.3.0
+  - @rubenpazch/image-upload@3.2.0
+  - @rubenpazch/icons@6.6.0
+  - @rubenpazch/prescription-card@3.0.6
+  - @rubenpazch/prescription-eye-card@3.0.10
+  - @rubenpazch/patient-details@3.1.4
+  - @rubenpazch/patient-search@3.0.8
+  - @rubenpazch/numeric-up-picker@6.1.6
+  - @rubenpazch/autocomplete@5.3.2
+  - @rubenpazch/chip@4.0.9
+  - @rubenpazch/date-input@3.2.4
+  - @rubenpazch/date-picker@3.2.4
+  - @rubenpazch/drawer@4.2.7
+  - @rubenpazch/file-upload@0.1.2
+  - @rubenpazch/text-input@6.6.1
+  - @rubenpazch/toast@4.1.3
+  - @rubenpazch/date-range-picker@0.1.4
+  - @rubenpazch/app-shell@0.4.1
+
 ## 0.14.0
 
 ### Minor Changes
