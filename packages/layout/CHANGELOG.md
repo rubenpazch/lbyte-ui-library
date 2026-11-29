@@ -1,5 +1,12 @@
 # @rubenpazch/layout
 
+## 0.1.1
+
+### Patch Changes
+
+- Updated dependencies [53d9644]
+  - @rubenpazch/shared@5.4.0
+
 ## 0.1.0
 
 ### Minor Changes

@@ -1,5 +1,100 @@
 # @rubenpazch/ui
 
+## 0.17.0
+
+### Minor Changes
+
+- 53d9644: **Idiomas: `UiLocaleProvider` (castellano e inglés).** Una app entera cambia de idioma con un solo
+  proveedor, sin pasar textos componente por componente:
+
+  ```tsx
+  import { UiLocaleProvider } from "@rubenpazch/ui";
+
+  <UiLocaleProvider locale="en">
+    <App />
+  </UiLocaleProvider>;
+  ```
+
+  - Cambia los textos visibles y accesibles de los 38 componentes con texto propio, y el formato de
+    números, fechas y orden alfabético (`es-PE` / `en-US`; `intlLocale` lo ajusta). Días y meses del
+    calendario salen de `Intl`; los países de `PhoneInput`, de `Intl.DisplayNames`.
+  - `messages` cambia un texto para toda la app; la prop `labels` (nueva en todos los componentes con
+    texto) lo cambia en un uso. Tipos: `UiMessages`; diccionarios: `uiMessagesEs`, `uiMessagesEn`.
+  - **Sin proveedor todo sigue en castellano**, como antes. Arreglados los 13 textos que no se podían
+    cambiar (migas de `PageHeader`, menú lateral de `AppShell` → nuevo `sidebarLabels`, `DataTable`,
+    botones de `Pagination`, `RadioGroup`, `MoneyInput`) y los formatos fijos (`Pagination` usaba
+    `"es-PE"` en su resumen).
+  - Obsoletas (siguen funcionando): `closeLabel` (Alert, Drawer, Modal), `closeAriaLabel` (Toast),
+    `deleteAriaLabel` (Chip), `passwordToggleLabels` (TextInput; ahora acepta solo `show` o `hide`) y
+    `openCalendarLabel` (DatePicker): usa `labels`.
+  - Cambios visibles: `ToastProvider` anuncia "Cerrar notificación" (antes "Cerrar mensaje");
+    `IdentificationInput` muestra las ayudas de cada documento en castellano (antes en inglés:
+    "Enter 8 digits"); `DatePicker` abrevia septiembre "Set" en `es-PE`. `PHONE_COUNTRIES` ya no trae
+    `name` (sale del idioma; `name` sigue aceptándose para cambiarlo) y se exporta `countryName`.
+  - Nuevo `pnpm textos:check` en el CI: falla si un componente tiene texto escrito en el código.
+    Detalle en `docs/textos-e-idiomas.md`.
+
+### Patch Changes
+
+- Updated dependencies [53d9644]
+  - @rubenpazch/alert@0.3.0
+  - @rubenpazch/app-shell@0.5.0
+  - @rubenpazch/auth-gate@0.3.0
+  - @rubenpazch/autocomplete@5.4.0
+  - @rubenpazch/bottom-navigation@0.2.0
+  - @rubenpazch/checkbox-input@3.4.0
+  - @rubenpazch/chip@4.1.0
+  - @rubenpazch/confirmation-dialog@3.2.0
+  - @rubenpazch/data-table@0.2.0
+  - @rubenpazch/date-input@3.3.0
+  - @rubenpazch/date-picker@3.3.0
+  - @rubenpazch/date-range-picker@0.2.0
+  - @rubenpazch/description-list@0.2.0
+  - @rubenpazch/drawer@4.3.0
+  - @rubenpazch/file-upload@0.2.0
+  - @rubenpazch/identification-input@2.2.0
+  - @rubenpazch/image-upload@3.3.0
+  - @rubenpazch/image-viewer@1.2.0
+  - @rubenpazch/menu@0.2.0
+  - @rubenpazch/modal@0.2.0
+  - @rubenpazch/money-input@0.2.0
+  - @rubenpazch/month-navigator@0.2.0
+  - @rubenpazch/numeric-picker@5.2.0
+  - @rubenpazch/numeric-up-picker@6.2.0
+  - @rubenpazch/overlay-loader@1.2.0
+  - @rubenpazch/page-header@0.2.0
+  - @rubenpazch/pagination@3.4.0
+  - @rubenpazch/phone-input@1.2.0
+  - @rubenpazch/pin-input@0.2.0
+  - @rubenpazch/radio-button@4.3.0
+  - @rubenpazch/shared@5.4.0
+  - @rubenpazch/sidebar@0.2.0
+  - @rubenpazch/stepper@4.2.0
+  - @rubenpazch/tabs@3.3.0
+  - @rubenpazch/text-input@6.7.0
+  - @rubenpazch/timeline@0.2.0
+  - @rubenpazch/toast@4.2.0
+  - @rubenpazch/turnstile@0.2.0
+  - @rubenpazch/user-card@0.2.0
+  - @rubenpazch/prescription-eye-card@3.0.11
+  - @rubenpazch/badge@0.1.3
+  - @rubenpazch/button@6.2.6
+  - @rubenpazch/card@0.1.3
+  - @rubenpazch/collapsible@0.1.1
+  - @rubenpazch/empty-state@0.1.3
+  - @rubenpazch/form-field@0.1.3
+  - @rubenpazch/icon-button@4.2.3
+  - @rubenpazch/icons@6.6.1
+  - @rubenpazch/layout@0.1.1
+  - @rubenpazch/list@0.1.1
+  - @rubenpazch/progress-bar@0.1.3
+  - @rubenpazch/segmented-control@0.1.3
+  - @rubenpazch/skeleton@0.1.3
+  - @rubenpazch/switch@0.1.3
+  - @rubenpazch/textarea@0.1.3
+  - @rubenpazch/tooltip@0.1.3
+  - @rubenpazch/patient-search@3.0.9
+
 ## 0.16.0
 
 ### Minor Changes

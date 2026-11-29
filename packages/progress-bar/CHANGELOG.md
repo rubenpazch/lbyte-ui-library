@@ -1,5 +1,12 @@
 # @rubenpazch/progress-bar
 
+## 0.1.3
+
+### Patch Changes
+
+- Updated dependencies [53d9644]
+  - @rubenpazch/shared@5.4.0
+
 ## 0.1.2
 
 ### Patch Changes
