@@ -31,7 +31,8 @@
     "catalogo": "node ./scripts/catalogo.mjs",
     "catalogo:check": "node ./scripts/catalogo.mjs --check",
     "icono:nuevo": "node scripts/nuevo-icono.mjs",
-    "trusted-publishing": "node scripts/trusted-publishing.mjs"
+    "trusted-publishing": "node scripts/trusted-publishing.mjs",
+    "textos:check": "node ./scripts/textos-check.mjs"
   },
   "lint-staged": {
     "*.{ts,tsx}": [
