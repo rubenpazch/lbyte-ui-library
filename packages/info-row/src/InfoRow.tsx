@@ -11,7 +11,8 @@ type InfoRowVariant =
   | "indigo"
   | "gray";
 
-type InfoRowSize = "xs" | "sm" | "md" | "lg";
+/** `responsive`: texto y espacios chicos en el celular, tamaño `md` desde 768 px. */
+type InfoRowSize = "xs" | "sm" | "md" | "lg" | "responsive";
 type InfoRowLayout = "vertical" | "horizontal" | "inline" | "compact";
 
 interface InfoRowProps {
@@ -25,6 +26,11 @@ interface InfoRowProps {
   hideLabel?: boolean;
   className?: string;
   action?: React.ReactNode; // Optional action element (link, button, icon button)
+  /**
+   * Reduce el relleno vertical y conserva el horizontal (filas densas).
+   * En `layout="horizontal"` se aplica siempre.
+   */
+  compactVerticalPadding?: boolean;
 }
 
 function classNames(...classes: (string | boolean | undefined)[]): string {
@@ -46,7 +52,9 @@ function classNames(...classes: (string | boolean | undefined)[]): string {
  *   - 'indigo': Indigo background
  *   - 'gray': Gray background
  *
- * @param size - Size variant. Options: 'xs' | 'sm' | 'md' | 'lg'
+ * @param size - Size variant. Options: 'xs' | 'sm' | 'md' | 'lg' | 'responsive'
+ *   ('responsive': small on phones, 'md' from 768px up)
+ * @param compactVerticalPadding - Less vertical padding (always on in the horizontal layout)
  * @param layout - Layout variant. Options:
  *   - 'vertical': Icon and text stacked (default)
  *   - 'horizontal': All elements in one line
@@ -68,6 +76,7 @@ const InfoRow: React.FC<InfoRowProps> = ({
   hideLabel = false,
   className = "",
   action,
+  compactVerticalPadding = false,
 }) => {
   // Get variant classes
   const variantClass =
@@ -98,7 +107,9 @@ const InfoRow: React.FC<InfoRowProps> = ({
     spacingClass,
     variant !== "default" ? variantClass : undefined,
     variant !== "default" ? styles.rounded : undefined,
-    variant !== "default" ? paddingClass : paddingClass,
+    paddingClass,
+    (layout === "horizontal" || compactVerticalPadding) &&
+      styles[`compact${size.charAt(0).toUpperCase() + size.slice(1)}`],
     className,
   );
 
@@ -112,7 +123,11 @@ const InfoRow: React.FC<InfoRowProps> = ({
 
     return (
       <div
-        className={classNames(iconContainerClass, iconColorClass)}
+        className={classNames(
+          iconContainerClass,
+          iconColorClass,
+          size === "responsive" && styles.sizeResponsiveIcon,
+        )}
         data-testid="info-row-icon"
       >
         {icon}

@@ -89,4 +89,52 @@ describe("Select", () => {
 
     expect(screen.getByLabelText("Role")).toBeDisabled();
   });
+
+  it("shows a warning only when there is no error", () => {
+    const { rerender } = render(
+      <Select
+        label="Tipo"
+        value=""
+        onChange={() => {}}
+        options={[{ value: "a", label: "A" }]}
+        warning="Revisa el tipo"
+      />,
+    );
+    const select = screen.getByLabelText("Tipo");
+    expect(screen.getByText("Revisa el tipo")).toBeInTheDocument();
+    expect(select).toHaveAccessibleDescription("Revisa el tipo");
+
+    rerender(
+      <Select
+        label="Tipo"
+        value=""
+        onChange={() => {}}
+        options={[{ value: "a", label: "A" }]}
+        warning="Revisa el tipo"
+        error="Obligatorio"
+      />,
+    );
+    expect(screen.queryByText("Revisa el tipo")).not.toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("Obligatorio");
+  });
+
+  it("calls onFocus and onBlur", () => {
+    const onFocus = jest.fn();
+    const onBlur = jest.fn();
+    render(
+      <Select
+        label="Tipo"
+        value=""
+        onChange={() => {}}
+        options={[{ value: "a", label: "A" }]}
+        onFocus={onFocus}
+        onBlur={onBlur}
+      />,
+    );
+    const select = screen.getByLabelText("Tipo");
+    fireEvent.focus(select);
+    fireEvent.blur(select);
+    expect(onFocus).toHaveBeenCalledTimes(1);
+    expect(onBlur).toHaveBeenCalledTimes(1);
+  });
 });

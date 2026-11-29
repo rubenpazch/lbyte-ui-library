@@ -46,8 +46,8 @@
   },
   "lbyte": {
     "categoria": "salud",
-    "resumen": "Datos de un ojo de la receta óptica (PrescriptionEyeCard) y campo individual (PrescriptionFieldCard).",
+    "resumen": "OBSOLETO. Datos de un ojo de la receta óptica (PrescriptionEyeCard) y campo individual (PrescriptionFieldCard).",
     "usarCuando": "Mostrar o comparar los valores de un ojo en apps de óptica.",
-    "evitarCuando": "Cualquier dato que no sea una receta óptica."
+    "evitarCuando": "Siempre en apps nuevas: está obsoleto. Arma la vista con Card, DescriptionList, Badge y Menu. Cualquier dato que no sea una receta óptica."
   }
 }

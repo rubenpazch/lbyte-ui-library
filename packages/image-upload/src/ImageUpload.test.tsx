@@ -1,4 +1,10 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import {
+  act,
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ImageUpload, { type ImageUploadLabels } from "./ImageUpload";
 import styles from "./ImageUpload.module.css";
@@ -39,6 +45,15 @@ describe("ImageUpload", () => {
     uploadError: "Upload error",
     pdfDocument: "PDF Document",
     previewAltText: "Preview",
+    uploadingPercent: "Uploading {percent} %",
+    processing: "Processing…",
+    progressLabel: "Upload progress",
+    takePhoto: "Take photo",
+    capturePhoto: "Capture",
+    cancelCamera: "Cancel",
+    cameraInstructions: "Frame the document",
+    cameraError: "Camera unavailable",
+    cameraCaptureFailed: "Capture failed",
   };
 
   beforeEach(() => {
@@ -256,7 +271,7 @@ describe("ImageUpload", () => {
       await userEvent.upload(input, file);
 
       await waitFor(() => {
-        expect(mockOnUpload).toHaveBeenCalledWith(file);
+        expect(mockOnUpload).toHaveBeenCalledWith(file, expect.any(Function));
       });
     });
   });
@@ -371,7 +386,7 @@ describe("ImageUpload", () => {
       });
 
       await waitFor(() => {
-        expect(mockOnUpload).toHaveBeenCalledWith(file);
+        expect(mockOnUpload).toHaveBeenCalledWith(file, expect.any(Function));
       });
     });
   });
@@ -535,5 +550,152 @@ describe("ImageUpload", () => {
     fireEvent.change(input, { target: { files: [] } });
 
     expect(mockOnUpload).not.toHaveBeenCalled();
+  });
+
+  describe("Upload progress", () => {
+    it("shows a progress bar when onUpload reports progress", async () => {
+      let report: ((fraction: number) => void) | undefined;
+      let finish: (() => void) | undefined;
+      const onUpload = jest.fn(
+        (_file: File, onProgress?: (fraction: number) => void) =>
+          new Promise<void>((resolve) => {
+            report = onProgress;
+            finish = resolve;
+          }),
+      );
+      render(<ImageUpload onUpload={onUpload} labels={labels} />);
+      await userEvent.upload(
+        getFileInput(),
+        new File(["img"], "foto.jpg", { type: "image/jpeg" }),
+      );
+
+      expect(screen.getByText("Uploading...")).toBeInTheDocument();
+      expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
+
+      await act(async () => report?.(0.42));
+      const bar = screen.getByRole("progressbar", { name: "Upload progress" });
+      expect(bar).toHaveAttribute("aria-valuenow", "42");
+      expect(screen.getByText("Uploading 42 %")).toBeInTheDocument();
+
+      await act(async () => report?.(1.5));
+      expect(screen.getByText("Processing…")).toBeInTheDocument();
+      expect(bar).toHaveAttribute("aria-valuenow", "100");
+
+      await act(async () => finish?.());
+      expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
+    });
+
+    it("keeps working with callers that ignore onProgress", async () => {
+      mockOnUpload.mockResolvedValue(undefined);
+      render(<ImageUpload onUpload={mockOnUpload} labels={labels} />);
+      const file = new File(["img"], "foto.jpg", { type: "image/jpeg" });
+      await userEvent.upload(getFileInput(), file);
+      await waitFor(() =>
+        expect(mockOnUpload).toHaveBeenCalledWith(file, expect.any(Function)),
+      );
+    });
+  });
+
+  describe("Current file", () => {
+    it("treats a blob: URL as PDF when currentFileIsPdf is set", () => {
+      render(
+        <ImageUpload
+          onUpload={mockOnUpload}
+          labels={labels}
+          currentImageUrl="blob:https://app.test/123"
+          currentFileIsPdf
+          currentFileName="receta.pdf"
+        />,
+      );
+      expect(screen.getByText(labels.pdfDocument)).toBeInTheDocument();
+      expect(
+        screen.getByText(labels.downloadDocument).closest("a"),
+      ).toHaveAttribute("download", "receta.pdf");
+    });
+  });
+
+  describe("Camera capture", () => {
+    const desktopUA =
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36";
+    const setUserAgent = (ua: string) =>
+      Object.defineProperty(window.navigator, "userAgent", {
+        value: ua,
+        configurable: true,
+      });
+    const setMediaDevices = (getUserMedia?: jest.Mock) =>
+      Object.defineProperty(window.navigator, "mediaDevices", {
+        value: getUserMedia ? { getUserMedia } : undefined,
+        configurable: true,
+      });
+
+    afterEach(() => {
+      setMediaDevices(undefined);
+    });
+
+    it("is hidden unless allowCameraCapture is set", () => {
+      setUserAgent(desktopUA);
+      setMediaDevices(jest.fn());
+      render(<ImageUpload onUpload={mockOnUpload} labels={labels} />);
+      expect(
+        screen.queryByRole("button", { name: "Take photo" }),
+      ).not.toBeInTheDocument();
+    });
+
+    it("is hidden on phones, where the file picker offers the camera", () => {
+      setUserAgent("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)");
+      setMediaDevices(jest.fn());
+      render(
+        <ImageUpload
+          onUpload={mockOnUpload}
+          labels={labels}
+          allowCameraCapture
+        />,
+      );
+      expect(
+        screen.queryByRole("button", { name: "Take photo" }),
+      ).not.toBeInTheDocument();
+    });
+
+    it("opens a dialog and reports when the camera is not available", async () => {
+      setUserAgent(desktopUA);
+      const getUserMedia = jest.fn().mockRejectedValue(new Error("denied"));
+      setMediaDevices(getUserMedia);
+      render(
+        <ImageUpload
+          onUpload={mockOnUpload}
+          labels={labels}
+          allowCameraCapture
+        />,
+      );
+
+      await userEvent.click(screen.getByRole("button", { name: "Take photo" }));
+      expect(getUserMedia).toHaveBeenCalled();
+      expect(await screen.findByText("Camera unavailable")).toBeInTheDocument();
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(mockOnUpload).not.toHaveBeenCalled();
+    });
+
+    it("closes the dialog with Escape and stops the stream", async () => {
+      setUserAgent(desktopUA);
+      const stop = jest.fn();
+      const getUserMedia = jest
+        .fn()
+        .mockResolvedValue({ getTracks: () => [{ stop }] });
+      setMediaDevices(getUserMedia);
+      render(
+        <ImageUpload
+          onUpload={mockOnUpload}
+          labels={labels}
+          allowCameraCapture
+        />,
+      );
+
+      await userEvent.click(screen.getByRole("button", { name: "Take photo" }));
+      const dialog = await screen.findByRole("dialog", { name: "Take photo" });
+      await waitFor(() => expect(getUserMedia).toHaveBeenCalled());
+      fireEvent.keyDown(dialog, { key: "Escape" });
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      await waitFor(() => expect(stop).toHaveBeenCalled());
+    });
   });
 });

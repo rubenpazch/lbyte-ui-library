@@ -264,6 +264,7 @@ export {
   FootballIcon,
   UserIcon,
   RectangleVerticalIcon,
+  CameraIcon,
   ICONOS,
 } from "@rubenpazch/icons";
 export type { IconoInfo, CategoriaIcono } from "@rubenpazch/icons";
@@ -348,6 +349,7 @@ export type {
   PaginationSize,
   PaginationVariant,
   PaginationItemType,
+  PaginationLabels,
   PaginationItemProps,
 } from "@rubenpazch/pagination";
 export { default as PatientDetails } from "@rubenpazch/patient-details";

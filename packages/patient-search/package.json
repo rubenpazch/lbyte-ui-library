@@ -46,8 +46,8 @@
   },
   "lbyte": {
     "categoria": "salud",
-    "resumen": "Buscador de pacientes con resultados y selección.",
+    "resumen": "OBSOLETO. Buscador de pacientes con resultados y selección.",
     "usarCuando": "Elegir un paciente existente en apps clínicas u ópticas.",
-    "evitarCuando": "Buscar otro tipo de registros: usa Autocomplete."
+    "evitarCuando": "Siempre en apps nuevas: está obsoleto. Arma la vista con Card, DescriptionList, Badge y Menu. Buscar otro tipo de registros: usa Autocomplete."
   }
 }

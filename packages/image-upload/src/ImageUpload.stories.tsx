@@ -578,3 +578,51 @@ export const LoadingState = {
     );
   },
 };
+
+/** Simula una subida que informa su avance con `onProgress` (como `onUploadProgress` de axios). */
+const subidaConAvance = (
+  _file: File,
+  onProgress?: (fraction: number) => void,
+) =>
+  new Promise<void>((resolve) => {
+    let enviado = 0;
+    const timer = setInterval(() => {
+      enviado = Math.min(1, enviado + 0.1);
+      onProgress?.(enviado);
+      if (enviado >= 1) {
+        clearInterval(timer);
+        // El servidor tarda un poco más en responder: se ve "Procesando…"
+        setTimeout(resolve, 1200);
+      }
+    }, 300);
+  });
+
+export const ConAvance: Story = {
+  name: "Con barra de avance",
+  args: {
+    label: "Foto de la receta",
+    onUpload: subidaConAvance,
+  },
+};
+
+export const ConCamara: Story = {
+  name: "Con cámara (escritorio)",
+  args: {
+    label: "Foto del documento",
+    allowCameraCapture: true,
+    onUpload: subidaConAvance,
+    hint: "En el celular, el selector de archivos ya ofrece la cámara.",
+  },
+};
+
+export const PdfDesdeBlob: Story = {
+  name: "PDF con URL blob:",
+  args: {
+    label: "Documento",
+    currentImageUrl: "blob:https://ui.lbyte.pe/ejemplo",
+    currentFileIsPdf: true,
+    currentFileName: "receta.pdf",
+    acceptedFormats: ["application/pdf", "image/jpeg"],
+    onUpload: mockUpload,
+  },
+};
