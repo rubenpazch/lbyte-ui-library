@@ -3926,6 +3926,9 @@ importers:
       '@rubenpazch/image-upload':
         specifier: workspace:^
         version: link:../image-upload
+      '@rubenpazch/image-viewer':
+        specifier: workspace:^
+        version: link:../image-viewer
       '@rubenpazch/info-row':
         specifier: workspace:^
         version: link:../info-row
@@ -3971,6 +3974,9 @@ importers:
       '@rubenpazch/patient-search':
         specifier: workspace:^
         version: link:../patient-search
+      '@rubenpazch/phone-input':
+        specifier: workspace:^
+        version: link:../phone-input
       '@rubenpazch/pin-input':
         specifier: workspace:^
         version: link:../pin-input
