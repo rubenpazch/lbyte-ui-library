@@ -404,7 +404,7 @@ export type {
   SegmentedOption,
 } from "@rubenpazch/segmented-control";
 export { Select } from "@rubenpazch/select";
-export type { SelectOption, SelectProps } from "@rubenpazch/select";
+export type { SelectOption, SelectProps, SelectSize } from "@rubenpazch/select";
 export {
   classList,
   normalizeSize,

@@ -2929,6 +2929,9 @@ importers:
 
   packages/select:
     dependencies:
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@rubenpazch/tokens':
         specifier: workspace:*
         version: link:../tokens

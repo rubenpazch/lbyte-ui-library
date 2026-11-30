@@ -35,6 +35,19 @@
     box-shadow 0.15s ease;
 }
 
+.sizeSm {
+  padding: var(--lb-space-1) var(--lb-space-6) var(--lb-space-1)
+    var(--lb-space-2);
+  font-size: var(--lb-font-size-sm);
+  background-position: right var(--lb-space-2) center;
+}
+
+.sizeLg {
+  padding: var(--lb-space-3) var(--lb-space-10) var(--lb-space-3)
+    var(--lb-space-4);
+  font-size: var(--lb-font-size-lg);
+}
+
 .select:focus {
   outline: none;
   border-color: var(--lb-color-primary);

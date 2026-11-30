@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import { CloseIcon } from "@rubenpazch/icons";
 import styles from "./Drawer.module.css";
@@ -42,6 +42,12 @@ export interface DrawerProps {
   /** Whether the content (header, body, footer) should be contained in a max-width container */
   contentContained?: boolean;
   /**
+   * Mantiene el contenido en la página mientras está cerrado (oculto, fuera del
+   * teclado y de los lectores de pantalla): lo que el usuario escribió o eligió
+   * dentro sigue ahí al volver a abrirlo. Por defecto se quita al cerrar.
+   */
+  keepMounted?: boolean;
+  /**
    * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
    * también se cambian para toda la app con su prop `messages`.
    */
@@ -64,12 +70,15 @@ const Drawer: React.FC<DrawerProps> = ({
   headerAlign = "space-between",
   footerAlign = "right",
   contentContained = false,
+  keepMounted = false,
   labels,
 }) => {
   const t = useUiMessages("drawer", labels, { close: closeLabel });
   const drawerRef = useRef<HTMLDivElement>(null);
   const [isAnimating, setIsAnimating] = useState(false);
   const [shouldRender, setShouldRender] = useState(isOpen);
+  // Uno por drawer: con varios en la página cada uno se nombra con su título
+  const titleId = useId();
 
   // Handle mount/unmount with animation
   useEffect(() => {
@@ -183,7 +192,8 @@ const Drawer: React.FC<DrawerProps> = ({
   };
 
   // Don't render if not open and animation is complete
-  if (!shouldRender) return null;
+  if (!shouldRender && !keepMounted) return null;
+  const hidden = !isOpen && !shouldRender;
 
   const footerAlignClass = {
     left: styles.footerStart,
@@ -194,10 +204,12 @@ const Drawer: React.FC<DrawerProps> = ({
 
   return (
     <div
-      className={styles.root}
+      className={classNames(styles.root, hidden && styles.rootHidden)}
       role="dialog"
       aria-modal="true"
-      aria-labelledby={title ? "drawer-title" : undefined}
+      aria-labelledby={title ? titleId : undefined}
+      aria-hidden={hidden || undefined}
+      inert={hidden || undefined}
     >
       {showOverlay && (
         <div
@@ -226,10 +238,11 @@ const Drawer: React.FC<DrawerProps> = ({
             )}
           >
             <div className={styles.headerContent}>
-              <h2 id="drawer-title" className={styles.title}>
+              <h2 id={titleId} className={styles.title}>
                 {title}
               </h2>
               <button
+                type="button"
                 onClick={onClose}
                 className={styles.closeButton}
                 aria-label={t.close}

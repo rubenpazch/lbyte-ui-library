@@ -643,3 +643,29 @@ export const ScrollableContent: Story = {
     );
   },
 };
+
+/**
+ * Conserva el contenido al cerrar (filtros, formularios a medio llenar):
+ * escribe algo, ciérralo y ábrelo de nuevo.
+ */
+export const KeepMounted: Story = {
+  render: () => {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <div className="p-8">
+        <StoryButton onClick={() => setIsOpen(true)}>Abrir filtros</StoryButton>
+        <Drawer
+          isOpen={isOpen}
+          onClose={() => setIsOpen(false)}
+          title="Filtros"
+          keepMounted
+        >
+          <label>
+            Apellido <input defaultValue="" />
+          </label>
+        </Drawer>
+      </div>
+    );
+  },
+};

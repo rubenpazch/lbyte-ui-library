@@ -53,3 +53,13 @@ export const ConError: Story = {
 export const Deshabilitado: Story = {
   render: (a) => <Controlado {...a} value="factura" disabled />,
 };
+export const Tamanos: Story = {
+  name: "Tamaños",
+  render: (a) => (
+    <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
+      <Controlado {...a} value="boleta" size="sm" label="Pequeño (sm)" />
+      <Controlado {...a} value="boleta" label="Mediano (md)" />
+      <Controlado {...a} value="boleta" size="lg" label="Grande (lg)" />
+    </div>
+  ),
+};

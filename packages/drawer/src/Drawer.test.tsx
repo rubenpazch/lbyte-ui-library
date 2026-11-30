@@ -327,4 +327,94 @@ describe("Drawer Component", () => {
       });
     });
   });
+
+  describe("keepMounted", () => {
+    const Field = () => {
+      const [value, setValue] = React.useState("");
+      return (
+        <input
+          aria-label="Nombre"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+        />
+      );
+    };
+
+    const renderDrawer = (isOpen: boolean, keepMounted?: boolean) => (
+      <Drawer
+        isOpen={isOpen}
+        onClose={mockOnClose}
+        title="Filtros"
+        keepMounted={keepMounted}
+      >
+        <Field />
+      </Drawer>
+    );
+
+    it("keeps what was typed when it opens again", async () => {
+      const { rerender } = render(renderDrawer(true, true));
+      fireEvent.change(screen.getByLabelText("Nombre"), {
+        target: { value: "Quispe" },
+      });
+
+      rerender(renderDrawer(false, true));
+      await waitFor(() =>
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+      );
+      rerender(renderDrawer(true, true));
+
+      expect(screen.getByLabelText("Nombre")).toHaveValue("Quispe");
+    });
+
+    it("hides the closed drawer from the keyboard and screen readers", async () => {
+      const { rerender, container } = render(renderDrawer(true, true));
+
+      rerender(renderDrawer(false, true));
+
+      await waitFor(() =>
+        expect(container.firstChild).toHaveAttribute("aria-hidden", "true"),
+      );
+      expect(container.firstChild).toHaveAttribute("inert");
+    });
+
+    it("still removes the content on close by default", async () => {
+      const { rerender, container } = render(renderDrawer(true));
+
+      rerender(renderDrawer(false));
+
+      await waitFor(() => expect(container.firstChild).toBeNull());
+    });
+  });
+
+  it("names each open drawer after its own title", () => {
+    render(
+      <>
+        <Drawer isOpen onClose={mockOnClose} title="Filtrar">
+          a
+        </Drawer>
+        <Drawer isOpen onClose={mockOnClose} title="Ordenar">
+          b
+        </Drawer>
+      </>,
+    );
+
+    expect(screen.getByRole("dialog", { name: "Filtrar" })).toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: "Ordenar" })).toBeInTheDocument();
+  });
+
+  it("does not submit the form it is in when closed", () => {
+    const onSubmit = jest.fn((e: React.FormEvent) => e.preventDefault());
+    render(
+      <form onSubmit={onSubmit}>
+        <Drawer isOpen onClose={mockOnClose} title="Cliente">
+          contenido
+        </Drawer>
+      </form>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Cerrar" }));
+
+    expect(mockOnClose).toHaveBeenCalled();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
 });
