@@ -4,6 +4,12 @@
   z-index: 50;
 }
 
+/* Cerrado con keepMounted: sigue en la página pero no se ve ni se toca */
+.rootHidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .overlay {
   position: fixed;
   inset: 0;

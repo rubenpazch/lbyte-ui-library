@@ -13,7 +13,7 @@ const packageJson = JSON.parse(
 export default [
   {
     input: "src/index.ts",
-    external: ["react", "react-dom"],
+    external: ["react", "react-dom", "@rubenpazch/shared"],
     output: [
       {
         file: packageJson.main,

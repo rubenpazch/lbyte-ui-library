@@ -137,4 +137,26 @@ describe("Select", () => {
     expect(onFocus).toHaveBeenCalledTimes(1);
     expect(onBlur).toHaveBeenCalledTimes(1);
   });
+
+  test.each([
+    [undefined, "md"],
+    ["sm", "sm"],
+    ["small", "sm"],
+    ["large", "lg"],
+  ] as const)("size %s renders the %s field", (size, expected) => {
+    render(
+      <Select
+        label="Método"
+        value=""
+        onChange={() => {}}
+        options={options}
+        size={size}
+      />,
+    );
+
+    expect(screen.getByLabelText("Método")).toHaveAttribute(
+      "data-size",
+      expected,
+    );
+  });
 });

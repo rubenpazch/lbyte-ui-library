@@ -1,4 +1,6 @@
 import React from "react";
+import { normalizeSize } from "@rubenpazch/shared";
+import type { SizeProp } from "@rubenpazch/shared";
 import styles from "./Select.module.css";
 
 export interface SelectOption {
@@ -29,7 +31,11 @@ export interface SelectProps {
   id?: string;
   name?: string;
   className?: string;
+  /** Tamaño: sm (en filas compactas, p. ej. dentro de un panel), md (por defecto) o lg; también small, medium, large. */
+  size?: SelectSize;
 }
+
+export type SelectSize = SizeProp;
 
 const classNames = (...classes: Array<string | undefined | false>) =>
   classes.filter(Boolean).join(" ");
@@ -52,9 +58,16 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(function Select(
     id,
     name,
     className,
+    size,
   },
   ref,
 ) {
+  const normalizedSize = normalizeSize(size);
+  const sizeClass = {
+    sm: styles.sizeSm,
+    md: undefined,
+    lg: styles.sizeLg,
+  }[normalizedSize];
   const generatedId = React.useId();
   const selectId = id ?? name ?? generatedId;
   const errorId = `${selectId}-error`;
@@ -97,10 +110,12 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(function Select(
         name={name}
         className={classNames(
           styles.select,
+          sizeClass,
           error && styles.selectError,
           shownWarning && styles.selectWarning,
         )}
         value={value}
+        data-size={normalizedSize}
         required={required}
         disabled={disabled}
         aria-invalid={error ? true : undefined}

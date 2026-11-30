@@ -2438,6 +2438,13 @@
               "descripcion": "Header alignment (how to position title and close button)"
             },
             {
+              "nombre": "keepMounted",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "false",
+              "descripcion": "Mantiene el contenido en la página mientras está cerrado (oculto, fuera del\nteclado y de los lectores de pantalla): lo que el usuario escribió o eligió\ndentro sigue ahí al volver a abrirlo. Por defecto se quita al cerrar."
+            },
+            {
               "nombre": "labels",
               "tipo": "Partial<{ close: string; }>",
               "requerido": false,
@@ -9475,6 +9482,13 @@
               "descripcion": ""
             },
             {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\" | \"small\" | \"medium\" | \"large\"",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Tamaño: sm (en filas compactas, p. ej. dentro de un panel), md (por defecto) o lg; también small, medium, large."
+            },
+            {
               "nombre": "warning",
               "tipo": "string",
               "requerido": false,
@@ -9485,7 +9499,7 @@
         }
       ],
       "otrosValores": [],
-      "tipos": ["SelectOption", "SelectProps"]
+      "tipos": ["SelectOption", "SelectProps", "SelectSize"]
     },
     {
       "paquete": "@rubenpazch/shared",
