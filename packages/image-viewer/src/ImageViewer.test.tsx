@@ -98,6 +98,41 @@ describe("ImageViewer", () => {
     expect(zoomLevel()).toHaveTextContent("100 %");
   });
 
+  // The view used to remember the image it belonged to: back on that image
+  // (without zooming in another one) the old zoom came back
+  it("stays at 100 % when coming back to an image already seen", () => {
+    render(<ImageViewer images={images} onClose={() => {}} />);
+    fireEvent.keyDown(window, { key: "+" });
+    fireEvent.keyDown(window, { key: "ArrowRight" });
+    fireEvent.keyDown(window, { key: "ArrowLeft" });
+    expect(caption()).toBe("OT 101 · 12/11/2026");
+    expect(zoomLevel()).toHaveTextContent("100 %");
+
+    fireEvent.keyDown(window, { key: "+" });
+    expect(zoomLevel()).toHaveTextContent("150 %");
+  });
+
+  it("stays at 100 % when a controlled index comes back to the same image", () => {
+    const Controlled = () => {
+      const [index, setIndex] = React.useState(0);
+      return (
+        <ImageViewer
+          images={images}
+          index={index}
+          onIndexChange={setIndex}
+          onClose={() => {}}
+        />
+      );
+    };
+    render(<Controlled />);
+    fireEvent.keyDown(window, { key: "+" });
+    fireEvent.keyDown(window, { key: "ArrowRight" });
+    fireEvent.keyDown(window, { key: "ArrowRight" });
+    fireEvent.keyDown(window, { key: "ArrowRight" });
+    expect(caption()).toBe("OT 101 · 12/11/2026");
+    expect(zoomLevel()).toHaveTextContent("100 %");
+  });
+
   it("closes with Escape without letting the key reach the page", () => {
     const onClose = jest.fn();
     const underneath = jest.fn();
