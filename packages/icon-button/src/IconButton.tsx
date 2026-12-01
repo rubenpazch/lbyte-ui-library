@@ -139,6 +139,7 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
             onFocus={() => tooltip && setShowTooltip(true)}
             onBlur={() => setShowTooltip(false)}
             {...props}
+            type={type}
           >
             <span className={iconSizeClass}>{icon}</span>
           </button>

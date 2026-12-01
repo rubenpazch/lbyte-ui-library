@@ -57,12 +57,12 @@ opciones de una lista corta (permisos, días, especialidades).
 | `labels`      | `Partial<{ selectAll: string; }>`                              |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`.   |
 | `maxSelected` | `number`                                                       |      |             | Máximo de opciones marcadas: al llegar, las demás se deshabilitan.                                                                            |
 | `name`        | `string`                                                       |      |             | name de cada casilla (formularios nativos: se envía una vez por valor marcado).                                                               |
-| `orientation` | `"vertical" \| "horizontal"`                                   |      | `vertical`  | `vertical` (por defecto) o `horizontal` (se ajusta a la siguiente línea).                                                                     |
+| `orientation` | `"horizontal" \| "vertical"`                                   |      | `vertical`  | `vertical` (por defecto) o `horizontal` (se ajusta a la siguiente línea).                                                                     |
 | `required`    | `boolean`                                                      |      | `false`     | Marca el grupo como obligatorio (muestra *); la validación "al menos uno" va en `error`.                                                      |
 | `selectAll`   | `boolean \| string`                                            |      | `false`     | Agrega una casilla "Seleccionar todos" (queda indeterminada si hay algunas marcadas). `true` usa el texto por defecto; un texto lo reemplaza. |
 | `size`        | `"sm" \| "md" \| "lg"`                                         |      | `md`        | Tamaño de las casillas.                                                                                                                       |
 | `variant`     | `"default" \| "primary" \| "success" \| "warning" \| "danger"` |      | `primary`   | Color de las casillas marcadas.                                                                                                               |
 
-Tipos: `CheckboxInputProps`, `CheckboxGroupProps`, `CheckboxOption`.
+Tipos: `CheckboxInputProps`, `CheckboxInputNativeProps`, `CheckboxGroupProps`, `CheckboxOption`.
 
 <!-- catalogo:fin -->

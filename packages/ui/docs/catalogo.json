@@ -1330,7 +1330,7 @@
             },
             {
               "nombre": "orientation",
-              "tipo": "\"vertical\" | \"horizontal\"",
+              "tipo": "\"horizontal\" | \"vertical\"",
               "requerido": false,
               "porDefecto": "vertical",
               "descripcion": "`vertical` (por defecto) o `horizontal` (se ajusta a la siguiente línea)."
@@ -1367,7 +1367,12 @@
         }
       ],
       "otrosValores": [],
-      "tipos": ["CheckboxInputProps", "CheckboxGroupProps", "CheckboxOption"]
+      "tipos": [
+        "CheckboxInputProps",
+        "CheckboxInputNativeProps",
+        "CheckboxGroupProps",
+        "CheckboxOption"
+      ]
     },
     {
       "paquete": "@rubenpazch/chip",
@@ -9235,7 +9240,7 @@
             },
             {
               "nombre": "orientation",
-              "tipo": "\"vertical\" | \"horizontal\"",
+              "tipo": "\"horizontal\" | \"vertical\"",
               "requerido": false,
               "porDefecto": "vertical",
               "descripcion": ""
@@ -9288,6 +9293,7 @@
       "otrosValores": [],
       "tipos": [
         "RadioButtonProps",
+        "RadioButtonNativeProps",
         "RadioSize",
         "RadioVariant",
         "RadioGroupProps",
@@ -10295,7 +10301,7 @@
             },
             {
               "nombre": "type",
-              "tipo": "\"number\" | \"text\" | \"email\" | \"tel\" | \"password\" | \"url\"",
+              "tipo": "\"number\" | \"text\" | \"email\" | \"tel\" | \"password\" | \"url\" | \"search\"",
               "requerido": false,
               "porDefecto": "text",
               "descripcion": ""

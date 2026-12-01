@@ -50,7 +50,7 @@ npm install @rubenpazch/radio-button
 | `id`                | `string`                                                       |      |             |                                                                                                                                             |
 | `label`             | `string`                                                       |      |             | Etiqueta del grupo (alias de `groupLabel`).                                                                                                 |
 | `labels`            | `Partial<{ selected: string; none: string; }>`                 |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
-| `orientation`       | `"vertical" \| "horizontal"`                                   |      | `vertical`  |                                                                                                                                             |
+| `orientation`       | `"horizontal" \| "vertical"`                                   |      | `vertical`  |                                                                                                                                             |
 | `required`          | `boolean`                                                      |      | `false`     |                                                                                                                                             |
 | `selectedLabelText` | `string`                                                       |      |             |                                                                                                                                             |
 | `showSelectedLabel` | `boolean`                                                      |      | `false`     |                                                                                                                                             |
@@ -58,6 +58,6 @@ npm install @rubenpazch/radio-button
 | `value`             | `string`                                                       |      |             |                                                                                                                                             |
 | `variant`           | `"default" \| "primary" \| "success" \| "warning" \| "danger"` |      | `default`   |                                                                                                                                             |
 
-Tipos: `RadioButtonProps`, `RadioSize`, `RadioVariant`, `RadioGroupProps`, `RadioOption`, `RadioGroupOrientation`.
+Tipos: `RadioButtonProps`, `RadioButtonNativeProps`, `RadioSize`, `RadioVariant`, `RadioGroupProps`, `RadioOption`, `RadioGroupOrientation`.
 
 <!-- catalogo:fin -->
