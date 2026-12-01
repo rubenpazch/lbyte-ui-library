@@ -243,6 +243,13 @@
               "descripcion": "Clave de localStorage para recordar si estaba colapsado."
             },
             {
+              "nombre": "subheader",
+              "tipo": "ReactNode",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Barra bajo la cabecera que sigue fija al bajar (migas de pan, datos del registro abierto).\nOcupa el ancho de la columna del contenido; los mensajes de `useToast()` salen debajo."
+            },
+            {
               "nombre": "title",
               "tipo": "ReactNode",
               "requerido": false,

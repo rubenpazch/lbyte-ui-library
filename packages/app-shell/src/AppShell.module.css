@@ -120,6 +120,11 @@
   }
 }
 
+/* Barra fija bajo la cabecera (migas, datos del registro abierto). */
+.subheader {
+  background: var(--lb-color-background);
+}
+
 /* Mensajes (useToast) bajo la cabecera: mismo ancho que el contenido. */
 .toasts {
   border-bottom: 1px solid var(--lb-color-border);
