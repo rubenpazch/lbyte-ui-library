@@ -29,6 +29,10 @@ export const en: UiMessages = {
   bottomNavigation: {
     label: "Main navigation",
   },
+  breadcrumbs: {
+    navigation: "Breadcrumbs",
+    showMore: "Show more",
+  },
   checkboxGroup: {
     selectAll: "Select all",
   },

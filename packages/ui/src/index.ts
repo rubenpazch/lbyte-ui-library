@@ -31,6 +31,8 @@ export type {
   BottomNavigationItem,
   BottomNavigationProps,
 } from "@rubenpazch/bottom-navigation";
+export { default as Breadcrumbs } from "@rubenpazch/breadcrumbs";
+export type { BreadcrumbsProps, BreadcrumbItem } from "@rubenpazch/breadcrumbs";
 export { default as Button } from "@rubenpazch/button";
 export type {
   ButtonVariant,

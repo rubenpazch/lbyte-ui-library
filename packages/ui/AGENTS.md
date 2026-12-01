@@ -132,6 +132,7 @@ Todos aceptan `as` (`section`, `ul`, `nav`, `main`…) para usar la etiqueta HTM
 | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
 | El layout de un panel (menú lateral, cabecera, contenido)          | `AppShell` (o solo `Sidebar`) en `app/(panel)/layout.tsx`, con `currentPath={usePathname()}` y `linkComponent={Link}`                   |
 | La cabecera de cada página                                         | `PageHeader` (migas, título h1, acciones)                                                                                               |
+| Migas de pan globales, fijas bajo la cabecera                      | `Breadcrumbs` en el `subheader` de `AppShell` (la app arma `items`; en el teléfono se pliegan en «…»)                                   |
 | Un listado de registros                                            | `DataTable` + `Pagination` (`onPageChange`) + `EmptyState`                                                                              |
 | Alinear, centrar o distribuir bloques de una pantalla              | `Stack`, `Inline`, `Center`, `Grid`, `Container` (ver **Maquetación**)                                                                  |
 | Un formulario                                                      | `FormRow` (columnas) + campos (`TextInput`, `Textarea`, `Select`, `Autocomplete`, `DateInput`, `MoneyInput`, `Switch`…) + `FormActions` |
