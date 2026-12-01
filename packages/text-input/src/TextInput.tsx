@@ -50,7 +50,7 @@ export interface TextInputProps extends TextInputNativeProps {
   warning?: string;
   required?: boolean;
   disabled?: boolean;
-  type?: "text" | "email" | "tel" | "password" | "number" | "url";
+  type?: "text" | "email" | "tel" | "password" | "number" | "url" | "search";
   className?: string;
   hint?: string;
   maxLength?: number;
@@ -450,6 +450,7 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
             {icon && !isFocused && <div className={styles.icon}>{icon}</div>}
 
             <input
+              data-testid="input-field"
               {...nativeProps}
               ref={ref}
               {...field.controlProps}
@@ -488,7 +489,6 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
                   ? styles.inputSuccess
                   : undefined,
               )}
-              data-testid="input-field"
               data-error={!!error || !!isEmailInvalid || isMinLengthInvalid}
             />
 

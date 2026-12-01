@@ -27,3 +27,37 @@ it("pasa los atributos nativos al input sin romper la accesibilidad", () => {
   // La ayuda sigue asociada: los props propios del componente ganan.
   expect(input).toHaveAccessibleDescription("6 dígitos");
 });
+
+it("respeta el data-testid que le pasas (sin él usa input-field)", () => {
+  const { rerender } = render(
+    <TextInput
+      label="N° de OT"
+      value=""
+      onChange={() => {}}
+      data-testid="upload-work-order-number"
+    />,
+  );
+  expect(screen.getByLabelText("N° de OT")).toHaveAttribute(
+    "data-testid",
+    "upload-work-order-number",
+  );
+  rerender(<TextInput label="N° de OT" value="" onChange={() => {}} />);
+  expect(screen.getByLabelText("N° de OT")).toHaveAttribute(
+    "data-testid",
+    "input-field",
+  );
+});
+
+it('con type="search" es un cuadro de búsqueda', () => {
+  render(
+    <TextInput
+      type="search"
+      label="Buscar en la guía"
+      value=""
+      onChange={() => {}}
+    />,
+  );
+  expect(
+    screen.getByRole("searchbox", { name: "Buscar en la guía" }),
+  ).toHaveAttribute("type", "search");
+});

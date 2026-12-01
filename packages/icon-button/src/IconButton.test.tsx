@@ -794,7 +794,7 @@ describe("IconButton Component", () => {
             <IconButton icon={<MockIcon />} shape="square" type={type} />,
           );
           const button = container.querySelector("button");
-          // Icon-only buttons may not have explicit type in DOM, so we check for className instead
+          expect(button).toHaveAttribute("type", type);
           expect(button).toHaveClass(styles.shapeSquare);
         });
       });
@@ -992,5 +992,29 @@ describe("IconButton Component", () => {
         expect(button).toHaveClass(styles.focusFilled);
       });
     });
+  });
+});
+
+describe("IconButton dentro de un formulario", () => {
+  it("solo con icono no envía el formulario (type=button por defecto)", async () => {
+    const onSubmit = jest.fn((e: React.FormEvent) => e.preventDefault());
+    render(
+      <form onSubmit={onSubmit}>
+        <IconButton icon={<span />} aria-label="Descargar" />
+      </form>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Descargar" }));
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('solo con icono y type="submit" sí lo envía', async () => {
+    const onSubmit = jest.fn((e: React.FormEvent) => e.preventDefault());
+    render(
+      <form onSubmit={onSubmit}>
+        <IconButton icon={<span />} aria-label="Buscar" type="submit" />
+      </form>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Buscar" }));
+    expect(onSubmit).toHaveBeenCalledTimes(1);
   });
 });

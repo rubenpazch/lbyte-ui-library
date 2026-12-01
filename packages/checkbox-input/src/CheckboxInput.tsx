@@ -5,7 +5,23 @@ import styles from "./CheckboxInput.module.css";
 type CheckboxSize = "sm" | "md" | "lg";
 type CheckboxVariant = "default" | "primary" | "success" | "warning" | "danger";
 
-export interface CheckboxInputProps {
+/** Atributos nativos del <input> que se pasan tal cual (aria-*, data-*, autoFocus, form…). */
+export type CheckboxInputNativeProps = Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  | "id"
+  | "name"
+  | "value"
+  | "checked"
+  | "defaultChecked"
+  | "onChange"
+  | "disabled"
+  | "className"
+  | "required"
+  | "size"
+  | "type"
+>;
+
+export interface CheckboxInputProps extends CheckboxInputNativeProps {
   /** id del input; si no se pasa se genera uno estable. */
   id?: string;
   /** name del input (formularios nativos, react-hook-form…). */
@@ -83,6 +99,7 @@ const CheckboxInput = React.forwardRef<HTMLInputElement, CheckboxInputProps>(
       size = "md",
       variant = "default",
       indeterminate = false,
+      ...nativeProps
     },
     ref,
   ) {
@@ -103,6 +120,7 @@ const CheckboxInput = React.forwardRef<HTMLInputElement, CheckboxInputProps>(
           className={classNames(styles.checkboxContainer, sizeConfig.container)}
         >
           <input
+            {...nativeProps}
             ref={mergeRefs(checkboxRef, ref)}
             {...field.controlProps}
             name={name}

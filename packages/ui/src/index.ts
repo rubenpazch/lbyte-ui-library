@@ -52,6 +52,7 @@ export {
 } from "@rubenpazch/checkbox-input";
 export type {
   CheckboxInputProps,
+  CheckboxInputNativeProps,
   CheckboxGroupProps,
   CheckboxOption,
 } from "@rubenpazch/checkbox-input";
@@ -392,6 +393,7 @@ export type { ProgressBarProps } from "@rubenpazch/progress-bar";
 export { default as RadioButton, RadioGroup } from "@rubenpazch/radio-button";
 export type {
   RadioButtonProps,
+  RadioButtonNativeProps,
   RadioSize,
   RadioVariant,
   RadioGroupProps,

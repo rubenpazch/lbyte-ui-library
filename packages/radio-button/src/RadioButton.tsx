@@ -5,7 +5,23 @@ export type RadioSize = "sm" | "md" | "lg";
 export type RadioVariant =
   "default" | "primary" | "success" | "warning" | "danger";
 
-export interface RadioButtonProps {
+/** Atributos nativos del <input> que se pasan tal cual (aria-*, data-*, autoFocus, form…). */
+export type RadioButtonNativeProps = Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  | "id"
+  | "name"
+  | "value"
+  | "checked"
+  | "defaultChecked"
+  | "onChange"
+  | "disabled"
+  | "className"
+  | "required"
+  | "size"
+  | "type"
+>;
+
+export interface RadioButtonProps extends RadioButtonNativeProps {
   id?: string;
   name: string;
   label: string;
@@ -88,6 +104,7 @@ const RadioButton = React.forwardRef<HTMLInputElement, RadioButtonProps>(
       required = false,
       size = "md",
       variant = "default",
+      ...nativeProps
     },
     ref,
   ) {
@@ -153,6 +170,7 @@ const RadioButton = React.forwardRef<HTMLInputElement, RadioButtonProps>(
       >
         <div className={classNames(styles.radioWrapper, sizes.container)}>
           <input
+            {...nativeProps}
             ref={ref}
             id={radioId}
             name={name}
