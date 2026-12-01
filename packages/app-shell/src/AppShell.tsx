@@ -25,6 +25,11 @@ export interface AppShellProps extends Pick<
   title?: React.ReactNode;
   /** Acciones a la derecha de la cabecera: notificaciones, usuario. */
   headerActions?: React.ReactNode;
+  /**
+   * Barra bajo la cabecera que sigue fija al bajar (migas de pan, datos del registro abierto).
+   * Ocupa el ancho de la columna del contenido; los mensajes de `useToast()` salen debajo.
+   */
+  subheader?: React.ReactNode;
   /** Contenido de la página. */
   children: React.ReactNode;
   /** Ancho máximo del contenido: none, lg (72rem, por defecto) o md (56rem). */
@@ -80,6 +85,7 @@ export default function AppShell({
   sidebarFooter,
   title,
   headerActions,
+  subheader,
   children,
   maxWidth = "lg",
   labels,
@@ -144,6 +150,7 @@ export default function AppShell({
               <div className={styles.actions}>{headerActions}</div>
             )}
           </header>
+          {subheader && <div className={styles.subheader}>{subheader}</div>}
           {toasts && <ToastRegion className={styles.toasts} />}
         </div>
         <main id={mainId} tabIndex={-1} className={styles.main}>

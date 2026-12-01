@@ -157,3 +157,45 @@ it('"Más" queda activo cuando la página actual no está en la barra inferior',
     "page",
   );
 });
+
+describe("AppShell: subheader", () => {
+  function Guardar() {
+    const toast = useToast();
+    return (
+      <button onClick={() => toast.error("No se pudo guardar")}>Guardar</button>
+    );
+  }
+
+  it("va bajo la cabecera, fuera del contenido (no se va con el scroll), y los mensajes salen debajo", () => {
+    render(
+      <AppShell
+        title="Receta"
+        sections={sections}
+        subheader={
+          <nav aria-label="Migas de pan">Pacientes / Ana / Receta</nav>
+        }
+      >
+        <Guardar />
+      </AppShell>,
+    );
+    const migas = screen.getByRole("navigation", { name: "Migas de pan" });
+    const header = screen.getByRole("banner");
+    expect(screen.getByRole("main")).not.toContainElement(migas);
+    // Mismo bloque fijo que la cabecera, justo después de ella
+    expect(migas.closest("div")?.parentElement).toBe(header.parentElement);
+    expect(
+      header.compareDocumentPosition(migas) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Guardar" }));
+    const alerta = screen.getByRole("alert");
+    expect(
+      migas.compareDocumentPosition(alerta) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it("sin subheader no agrega nada bajo la cabecera", () => {
+    render(<AppShell sections={sections}>x</AppShell>);
+    expect(screen.getByRole("banner").nextElementSibling).toBeNull();
+  });
+});
