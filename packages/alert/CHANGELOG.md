@@ -1,5 +1,12 @@
 # @rubenpazch/alert
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [9de54f9]
+  - @rubenpazch/shared@5.5.0
+
 ## 0.3.0
 
 ### Minor Changes

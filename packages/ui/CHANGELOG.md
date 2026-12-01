@@ -1,5 +1,80 @@
 # @rubenpazch/ui
 
+## 0.22.0
+
+### Minor Changes
+
+- 9de54f9: Nuevo `Breadcrumbs`: migas de pan sueltas (sin el título h1 de `PageHeader`), pensadas para el `subheader` de `AppShell`. La app arma `items` (el primero es el inicio y el último la página actual, con `aria-current="page"` y nunca enlace); un nivel sin `href` se muestra como texto. Acepta el `Link` del router (`linkComponent`) y no se muestra con un solo nivel.
+
+  En tablet y escritorio (≥ 768 px) se ve la ruta completa. En el teléfono queda en una línea: el inicio como icono (`homeIcon`, por defecto una casa), «…» con los niveles del medio en un menú (Escape, clic fuera o elegir lo cierran), el padre (se corta primero) y la página actual (hasta el 60 % del ancho). `collapse={false}` muestra la ruta completa también en el teléfono. Textos en `es` y `en` (`labels`: `navigation`, `showMore`).
+
+  Traído de optica (fase 2e de su migración): reemplaza su `Breadcrumb` propio; la lógica de la app (de la ruta a los textos, recetas en curso) se queda en optica.
+
+  `@rubenpazch/shared`: sección `breadcrumbs` en los diccionarios `es` y `en` (la usa el paquete nuevo).
+
+### Patch Changes
+
+- Updated dependencies [9de54f9]
+  - @rubenpazch/breadcrumbs@0.1.0
+  - @rubenpazch/shared@5.5.0
+  - @rubenpazch/numeric-picker@5.2.1
+  - @rubenpazch/numeric-up-picker@6.2.1
+  - @rubenpazch/alert@0.3.1
+  - @rubenpazch/app-shell@0.6.1
+  - @rubenpazch/auth-gate@0.3.1
+  - @rubenpazch/autocomplete@5.4.1
+  - @rubenpazch/badge@0.1.4
+  - @rubenpazch/bottom-navigation@0.2.1
+  - @rubenpazch/button@6.2.7
+  - @rubenpazch/card@0.1.4
+  - @rubenpazch/checkbox-input@3.5.1
+  - @rubenpazch/chip@4.1.1
+  - @rubenpazch/collapsible@0.1.2
+  - @rubenpazch/confirmation-dialog@3.2.1
+  - @rubenpazch/data-table@0.2.1
+  - @rubenpazch/date-input@3.3.2
+  - @rubenpazch/date-picker@3.3.2
+  - @rubenpazch/date-range-picker@0.2.2
+  - @rubenpazch/description-list@0.2.1
+  - @rubenpazch/drawer@4.4.2
+  - @rubenpazch/empty-state@0.1.4
+  - @rubenpazch/file-upload@0.2.1
+  - @rubenpazch/form-field@0.1.4
+  - @rubenpazch/icon-button@4.2.5
+  - @rubenpazch/icons@6.6.2
+  - @rubenpazch/identification-input@2.2.1
+  - @rubenpazch/image-upload@3.3.1
+  - @rubenpazch/image-viewer@1.2.2
+  - @rubenpazch/layout@0.1.2
+  - @rubenpazch/list@0.1.2
+  - @rubenpazch/menu@0.3.1
+  - @rubenpazch/modal@0.2.1
+  - @rubenpazch/money-input@0.2.1
+  - @rubenpazch/month-navigator@0.2.1
+  - @rubenpazch/overlay-loader@1.2.1
+  - @rubenpazch/page-header@0.2.1
+  - @rubenpazch/pagination@3.4.1
+  - @rubenpazch/phone-input@1.3.1
+  - @rubenpazch/pin-input@0.2.1
+  - @rubenpazch/progress-bar@0.1.4
+  - @rubenpazch/radio-button@4.4.1
+  - @rubenpazch/segmented-control@0.1.4
+  - @rubenpazch/select@1.5.1
+  - @rubenpazch/sidebar@0.2.1
+  - @rubenpazch/skeleton@0.1.4
+  - @rubenpazch/stepper@4.2.1
+  - @rubenpazch/switch@0.1.4
+  - @rubenpazch/tabs@3.3.1
+  - @rubenpazch/text-input@6.8.1
+  - @rubenpazch/textarea@0.1.4
+  - @rubenpazch/timeline@0.2.1
+  - @rubenpazch/toast@4.2.1
+  - @rubenpazch/tooltip@0.1.4
+  - @rubenpazch/turnstile@0.2.1
+  - @rubenpazch/user-card@0.2.2
+  - @rubenpazch/prescription-eye-card@3.0.13
+  - @rubenpazch/patient-search@3.0.10
+
 ## 0.21.0
 
 ### Minor Changes
