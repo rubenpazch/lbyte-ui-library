@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/textarea",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Área de texto con contador y crecimiento automático",
   "repository": {
     "type": "git",
