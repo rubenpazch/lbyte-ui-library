@@ -59,9 +59,16 @@
   opacity: 1;
 }
 
-/* Full width */
+/* Full width: un texto largo baja de línea en vez de salirse del botón (y de la pantalla) */
 .fullWidth {
   width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+.fullWidth .content {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* No elevation */

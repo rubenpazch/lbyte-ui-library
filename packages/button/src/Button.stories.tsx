@@ -394,3 +394,15 @@ export const Playground: Story = {
     disableElevation: false,
   },
 };
+
+/** Con fullWidth, un texto largo baja de línea dentro del botón en vez de salirse. */
+export const FullWidthLongText: Story = {
+  render: () => (
+    <div style={{ width: 280, border: "1px dashed var(--lb-color-border)" }}>
+      <Button variant="outlined" color="primary" fullWidth>
+        + Agregar nueva cotización (reposición): copia lunas y montura de la
+        nota original
+      </Button>
+    </div>
+  ),
+};
