@@ -1,5 +1,13 @@
 # @rubenpazch/ui
 
+## 0.20.1
+
+### Patch Changes
+
+- c9ffda3: `Drawer`: al abrirse ya no le quita el foco a un campo de adentro que ya lo tiene. Antes enfocaba su panel dos cuadros después de abrir; si en ese momento el usuario ya estaba en un campo con el texto seleccionado, el campo perdía el foco y lo que escribía entraba en otro lugar. En optica, un adelanto de 70 se guardaba como 700 y luego como el total. Si el foco está fuera del panel, se sigue enfocando el panel como antes.
+- Updated dependencies [c9ffda3]
+  - @rubenpazch/drawer@4.4.1
+
 ## 0.20.0
 
 ### Minor Changes
