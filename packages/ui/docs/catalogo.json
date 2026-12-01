@@ -931,6 +931,67 @@
       "tipos": ["BottomNavigationItem", "BottomNavigationProps"]
     },
     {
+      "paquete": "@rubenpazch/breadcrumbs",
+      "carpeta": "packages/breadcrumbs",
+      "categoria": "navegacion",
+      "resumen": "Migas de pan sueltas (nav + ol, página actual con aria-current): en el teléfono quedan en una línea (casa › … › padre › actual) y los niveles del medio se abren desde «…»; acepta el Link del router.",
+      "usarCuando": "La ruta global de la app, p. ej. en el subheader de AppShell, o cuando no hay un título h1 junto a las migas.",
+      "evitarCuando": "Arriba de una página con su título: usa PageHeader (trae sus propias migas). Para pasos de un proceso: usa Stepper.",
+      "componentes": [
+        {
+          "nombre": "Breadcrumbs",
+          "importar": "import { Breadcrumbs } from \"@rubenpazch/ui\";",
+          "descripcion": "Migas de pan (`nav` + `ol`): Inicio › Pacientes › María › Receta #218. La página actual lleva\n`aria-current=\"page\"` y no es enlace. En tablet y escritorio se ve la ruta completa; en el\nteléfono, una sola línea: casa › «…» › padre › actual, con los niveles del medio en un menú.\nNo se muestra si solo hay un nivel.",
+          "props": [
+            {
+              "nombre": "items",
+              "tipo": "BreadcrumbItem[]",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": "Niveles de la ruta: el primero es el inicio y el último la página actual."
+            },
+            {
+              "nombre": "className",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Clase extra para márgenes o posición."
+            },
+            {
+              "nombre": "collapse",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "true",
+              "descripcion": "En el teléfono (< 768 px), deja la ruta en una línea y pliega los niveles del medio en «…».\nCon `false` se muestra la ruta completa también en el teléfono."
+            },
+            {
+              "nombre": "homeIcon",
+              "tipo": "ReactNode",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Icono del inicio en el teléfono, donde el primer nivel muestra solo el icono. Por defecto una casa."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ navigation: string; showMore: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
+            },
+            {
+              "nombre": "linkComponent",
+              "tipo": "ElementType<any, keyof IntrinsicElements>",
+              "requerido": false,
+              "porDefecto": "a",
+              "descripcion": "Componente de enlace (p. ej. Link de Next.js o de React Router); recibe `href`. Por defecto <a>."
+            }
+          ]
+        }
+      ],
+      "otrosValores": [],
+      "tipos": ["BreadcrumbsProps", "BreadcrumbItem"]
+    },
+    {
       "paquete": "@rubenpazch/button",
       "carpeta": "packages/button",
       "categoria": "acciones",

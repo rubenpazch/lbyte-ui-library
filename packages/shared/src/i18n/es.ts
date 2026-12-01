@@ -33,6 +33,10 @@ export const es = {
   bottomNavigation: {
     label: "Navegación principal",
   },
+  breadcrumbs: {
+    navigation: "Migas de pan",
+    showMore: "Mostrar más",
+  },
   checkboxGroup: {
     selectAll: "Seleccionar todos",
   },

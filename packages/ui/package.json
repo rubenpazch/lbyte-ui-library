@@ -49,6 +49,7 @@
     "@rubenpazch/avatar": "workspace:^",
     "@rubenpazch/badge": "workspace:^",
     "@rubenpazch/bottom-navigation": "workspace:^",
+    "@rubenpazch/breadcrumbs": "workspace:^",
     "@rubenpazch/button": "workspace:^",
     "@rubenpazch/card": "workspace:^",
     "@rubenpazch/checkbox-input": "workspace:^",

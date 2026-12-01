@@ -22,6 +22,7 @@ librería (ver AGENTS.md del repo lbyte-ui-library), no lo copies en la app.
 | [`@rubenpazch/avatar`](#rubenpazchavatar)                               | Presentación de datos      | Avatar, AvatarGroup                                                                                | Avatar de persona (imagen, iniciales o icono) y AvatarGroup para varios.                                                                                                                                                                                                                                                                                             |
 | [`@rubenpazch/badge`](#rubenpazchbadge)                                 | Presentación de datos      | Badge                                                                                              | Insignia de estado o categoría (Pagado, Vencido, Borrador) con colores semánticos, variantes soft/solid/outline y punto.                                                                                                                                                                                                                                             |
 | [`@rubenpazch/bottom-navigation`](#rubenpazchbottom-navigation)         | Navegación                 | BottomNavigation                                                                                   | Barra fija abajo en el celular con 3 a 5 secciones principales (icono y texto); se oculta en pantallas anchas.                                                                                                                                                                                                                                                       |
+| [`@rubenpazch/breadcrumbs`](#rubenpazchbreadcrumbs)                     | Navegación                 | Breadcrumbs                                                                                        | Migas de pan sueltas (nav + ol, página actual con aria-current): en el teléfono quedan en una línea (casa › … › padre › actual) y los niveles del medio se abren desde «…»; acepta el Link del router.                                                                                                                                                               |
 | [`@rubenpazch/button`](#rubenpazchbutton)                               | Acciones                   | Button                                                                                             | Botón con variantes text/contained/outlined, colores, tamaños, estado de carga e iconos; puede renderizar un enlace (href).                                                                                                                                                                                                                                          |
 | [`@rubenpazch/card`](#rubenpazchcard)                                   | Presentación de datos      | Card, CardHeader, CardBody, CardFooter                                                             | Tarjeta (outlined o elevated) con CardHeader (título, subtítulo, acciones), CardBody y CardFooter; puede ser clicable.                                                                                                                                                                                                                                               |
 | [`@rubenpazch/checkbox-input`](#rubenpazchcheckbox-input)               | Formularios                | CheckboxInput, CheckboxGroup                                                                       | Casilla de verificación con etiqueta, ayuda y error (CheckboxInput) y grupo de casillas con título, "Seleccionar todos" y máximo (CheckboxGroup).                                                                                                                                                                                                                    |
@@ -1424,6 +1425,35 @@ import { BottomNavigation } from "@rubenpazch/ui";
 | `linkComponent` | `ElementType<any, keyof IntrinsicElements>` |      | `a`         | Componente de enlace (p. ej. Link de Next.js). Por defecto <a>.                                                                             |
 
 Tipos: `BottomNavigationItem`, `BottomNavigationProps`.
+
+### @rubenpazch/breadcrumbs
+
+Migas de pan sueltas (nav + ol, página actual con aria-current): en el teléfono quedan en una línea (casa › … › padre › actual) y los niveles del medio se abren desde «…»; acepta el Link del router.
+
+- **Usar cuando:** La ruta global de la app, p. ej. en el subheader de AppShell, o cuando no hay un título h1 junto a las migas.
+- **Evitar cuando:** Arriba de una página con su título: usa PageHeader (trae sus propias migas). Para pasos de un proceso: usa Stepper.
+
+#### Breadcrumbs
+
+Migas de pan (`nav` + `ol`): Inicio › Pacientes › María › Receta #218. La página actual lleva
+`aria-current="page"` y no es enlace. En tablet y escritorio se ve la ruta completa; en el
+teléfono, una sola línea: casa › «…» › padre › actual, con los niveles del medio en un menú.
+No se muestra si solo hay un nivel.
+
+```tsx
+import { Breadcrumbs } from "@rubenpazch/ui";
+```
+
+| Prop            | Tipo                                                 | Req. | Por defecto | Descripción                                                                                                                                                 |
+| --------------- | ---------------------------------------------------- | ---- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`         | `BreadcrumbItem[]`                                   | sí   |             | Niveles de la ruta: el primero es el inicio y el último la página actual.                                                                                   |
+| `className`     | `string`                                             |      |             | Clase extra para márgenes o posición.                                                                                                                       |
+| `collapse`      | `boolean`                                            |      | `true`      | En el teléfono (< 768 px), deja la ruta en una línea y pliega los niveles del medio en «…». Con `false` se muestra la ruta completa también en el teléfono. |
+| `homeIcon`      | `ReactNode`                                          |      |             | Icono del inicio en el teléfono, donde el primer nivel muestra solo el icono. Por defecto una casa.                                                         |
+| `labels`        | `Partial<{ navigation: string; showMore: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`.                 |
+| `linkComponent` | `ElementType<any, keyof IntrinsicElements>`          |      | `a`         | Componente de enlace (p. ej. Link de Next.js o de React Router); recibe `href`. Por defecto <a>.                                                            |
+
+Tipos: `BreadcrumbsProps`, `BreadcrumbItem`.
 
 ### @rubenpazch/drawer
 

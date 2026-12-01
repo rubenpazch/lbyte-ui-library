@@ -1,0 +1,13 @@
+---
+"@rubenpazch/breadcrumbs": minor
+"@rubenpazch/shared": minor
+"@rubenpazch/ui": minor
+---
+
+Nuevo `Breadcrumbs`: migas de pan sueltas (sin el título h1 de `PageHeader`), pensadas para el `subheader` de `AppShell`. La app arma `items` (el primero es el inicio y el último la página actual, con `aria-current="page"` y nunca enlace); un nivel sin `href` se muestra como texto. Acepta el `Link` del router (`linkComponent`) y no se muestra con un solo nivel.
+
+En tablet y escritorio (≥ 768 px) se ve la ruta completa. En el teléfono queda en una línea: el inicio como icono (`homeIcon`, por defecto una casa), «…» con los niveles del medio en un menú (Escape, clic fuera o elegir lo cierran), el padre (se corta primero) y la página actual (hasta el 60 % del ancho). `collapse={false}` muestra la ruta completa también en el teléfono. Textos en `es` y `en` (`labels`: `navigation`, `showMore`).
+
+Traído de optica (fase 2e de su migración): reemplaza su `Breadcrumb` propio; la lógica de la app (de la ruta a los textos, recetas en curso) se queda en optica.
+
+`@rubenpazch/shared`: sección `breadcrumbs` en los diccionarios `es` y `en` (la usa el paquete nuevo).
