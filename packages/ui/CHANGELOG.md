@@ -1,5 +1,34 @@
 # @rubenpazch/ui
 
+## 0.19.0
+
+### Minor Changes
+
+- f2de1a1: `PhoneInput`: cada país puede tener `example`, un número de ejemplo (solo dígitos) que se muestra con la máscara como guía en el campo vacío ("912 345 678" en vez de "000 000 000"). Los 9 países por defecto lo traen. Un país sin `example` sigue mostrando la máscara con ceros. Traído de optica (fase 2c de su migración).
+- 84ab4cf: Traído de optica (fase 2c de su migración):
+
+  - `CheckboxInput` y `RadioButton` pasan al `<input>` los atributos nativos (`aria-label`, `aria-*`, `data-*`, `autoFocus`, `form`…). Sirve para nombrar una casilla distinto de su texto visible («Usar la nota» → «Usar la nota para la esfera del ojo derecho») y para encontrarla en pruebas. Sus props propios (`id`, `name`, `checked`, `onChange`, la descripción y el error) siguen ganando.
+  - `TextInput` respeta el `data-testid` que le pasas; sin él sigue siendo `input-field`.
+  - `TextInput` acepta `type="search"`: el campo es un cuadro de búsqueda (`searchbox`) para los lectores de pantalla.
+  - `IconButton` solo con icono aplica su `type` (por defecto `button`). Antes no lo ponía y, dentro de un formulario, lo enviaba.
+
+### Patch Changes
+
+- dce2077: `ImageViewer`: al volver a una imagen ya vista ya no reaparece el zoom que tenía. La vista guardaba la imagen a la que pertenecía: de ida y vuelta sin hacer zoom en la otra, recuperaba el zoom anterior (y `+` seguía desde ahí). Ahora cada cambio de imagen empieza al 100 %, también con `index` controlado.
+- Updated dependencies [dce2077]
+- Updated dependencies [f2de1a1]
+- Updated dependencies [84ab4cf]
+  - @rubenpazch/image-viewer@1.2.1
+  - @rubenpazch/phone-input@1.3.0
+  - @rubenpazch/text-input@6.8.0
+  - @rubenpazch/checkbox-input@3.5.0
+  - @rubenpazch/radio-button@4.4.0
+  - @rubenpazch/icon-button@4.2.4
+  - @rubenpazch/prescription-eye-card@3.0.12
+  - @rubenpazch/date-input@3.3.1
+  - @rubenpazch/date-picker@3.3.1
+  - @rubenpazch/date-range-picker@0.2.1
+
 ## 0.18.0
 
 ### Minor Changes
