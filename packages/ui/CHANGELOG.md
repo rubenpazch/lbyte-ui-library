@@ -1,5 +1,16 @@
 # @rubenpazch/ui
 
+## 0.20.0
+
+### Minor Changes
+
+- 91878b2: `AppShell`: `subheader`, una barra bajo la cabecera que sigue fija al bajar (migas de pan, datos del registro abierto). Ocupa el ancho de la columna del contenido y los mensajes de `useToast()` salen debajo. Traído de optica (fase 2d de su migración): sus migas y la barra de la receta abierta no se iban con el scroll.
+
+### Patch Changes
+
+- Updated dependencies [91878b2]
+  - @rubenpazch/app-shell@0.6.0
+
 ## 0.19.0
 
 ### Minor Changes
