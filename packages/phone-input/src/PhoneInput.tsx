@@ -24,58 +24,77 @@ export interface PhoneCountry {
   digits: number;
   /** Máscara de presentación: cada `#` es un dígito. */
   mask: string;
+  /**
+   * Número de ejemplo, solo dígitos (`"912345678"`): se muestra con la máscara
+   * como guía en el campo vacío. Sin él, la máscara con ceros.
+   */
+  example?: string;
 }
 
 /** Países disponibles por defecto. Perú primero. */
 export const PHONE_COUNTRIES: PhoneCountry[] = [
-  { code: "PE", dialCode: "+51", digits: 9, mask: "### ### ###" },
+  {
+    code: "PE",
+    dialCode: "+51",
+    digits: 9,
+    mask: "### ### ###",
+    example: "912345678",
+  },
   {
     code: "MX",
     dialCode: "+52",
     digits: 10,
     mask: "### ### ####",
+    example: "5551234567",
   },
   {
     code: "CO",
     dialCode: "+57",
     digits: 10,
     mask: "### ### ####",
+    example: "3001234567",
   },
   {
     code: "CL",
     dialCode: "+56",
     digits: 9,
     mask: "# #### ####",
+    example: "912345678",
   },
   {
     code: "AR",
     dialCode: "+54",
     digits: 10,
     mask: "### ### ####",
+    example: "9112345678",
   },
   {
     code: "BR",
     dialCode: "+55",
     digits: 11,
     mask: "(##) ##### ####",
+    example: "11999998888",
   },
   {
     code: "ES",
     dialCode: "+34",
     digits: 9,
     mask: "### ### ###",
+    example: "612345678",
   },
   {
     code: "US",
     dialCode: "+1",
     digits: 10,
     mask: "(###) ###-####",
+    example: "2015550123",
   },
   {
     code: "CA",
     dialCode: "+1",
     digits: 10,
     mask: "(###) ###-####",
+    example: "2015550123",
   },
 ];
 
@@ -267,7 +286,11 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
             onChange={(next) =>
               onChange(formatPhone(next, selected.code, countries))
             }
-            placeholder={selected.mask.replace(/#/g, "0")}
+            placeholder={
+              selected.example
+                ? formatPhone(selected.example, selected.code, countries)
+                : selected.mask.replace(/#/g, "0")
+            }
             error={shownError}
             warning={shownError ? undefined : warning}
             hint={

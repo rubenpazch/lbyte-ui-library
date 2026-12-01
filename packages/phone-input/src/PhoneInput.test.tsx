@@ -137,4 +137,46 @@ describe("PhoneInput", () => {
     render(<Campo inicial="912 345 678" showInternational={false} />);
     expect(screen.queryByText("+51 912 345 678")).not.toBeInTheDocument();
   });
+
+  it("shows the country's example number as a guide while empty", () => {
+    render(<Campo label="Teléfono" />);
+    expect(screen.getByLabelText(/Teléfono/)).toHaveAttribute(
+      "placeholder",
+      "912 345 678",
+    );
+  });
+
+  it("changes the example with the country", async () => {
+    render(<Campo label="Teléfono" />);
+    await userEvent.selectOptions(screen.getByLabelText("País"), "BR");
+    expect(screen.getByLabelText(/Teléfono/)).toHaveAttribute(
+      "placeholder",
+      "(11) 99999 8888",
+    );
+  });
+
+  it("falls back to the mask with zeros for a country without an example", () => {
+    render(
+      <Campo
+        label="Teléfono"
+        countries={[
+          { code: "PE", dialCode: "+51", digits: 9, mask: "### ### ###" },
+        ]}
+      />,
+    );
+    expect(screen.getByLabelText(/Teléfono/)).toHaveAttribute(
+      "placeholder",
+      "000 000 000",
+    );
+  });
+});
+
+describe("PHONE_COUNTRIES examples", () => {
+  it.each(PHONE_COUNTRIES.map((country) => [country.code, country]))(
+    "%s has a valid example number",
+    (_code, country) => {
+      expect(country.example).toMatch(/^\d+$/);
+      expect(isValidPhone(country.example ?? "", country.code)).toBe(true);
+    },
+  );
 });
