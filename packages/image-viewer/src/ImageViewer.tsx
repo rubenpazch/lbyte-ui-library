@@ -189,14 +189,21 @@ const ImageViewer: React.FC<ImageViewerProps> = ({
   const last = Math.max(0, images.length - 1);
   const [ownIndex, setOwnIndex] = useState(() => clamp(initialIndex, 0, last));
   const index = clamp(controlledIndex ?? ownIndex, 0, last);
-  // La vista (zoom y posición) guarda a qué imagen pertenece: al cambiar de
-  // imagen vuelve sola al 100 %, sin efectos que reinicien el estado.
-  const [stored, setStored] = useState<{ index: number; view: ViewState }>({
-    index,
+  // Cada vez que cambia la imagen visible es una visita nueva, y la vista (zoom
+  // y posición) guarda a qué visita pertenece: al cambiar de imagen vuelve sola
+  // al 100 %, también al regresar a una ya vista (antes guardaba la imagen y,
+  // de vuelta en ella sin hacer zoom en otra, recuperaba el zoom anterior).
+  const [visit, setVisit] = useState({ index, number: 0 });
+  if (visit.index !== index) setVisit({ index, number: visit.number + 1 });
+  const [stored, setStored] = useState<{ visit: number; view: ViewState }>({
+    visit: 0,
     view: IDENTITY,
   });
-  const view = stored.index === index ? stored.view : IDENTITY;
-  const viewRef = useRef<{ index: number; view: ViewState }>(stored);
+  const view =
+    visit.index === index && stored.visit === visit.number
+      ? stored.view
+      : IDENTITY;
+  const viewRef = useRef<{ visit: number; view: ViewState }>(stored);
   // Mientras hay un gesto, el zoom sigue al dedo sin animación
   const [dragging, setDragging] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -228,8 +235,9 @@ const ImageViewer: React.FC<ImageViewerProps> = ({
   };
 
   const currentView = useCallback(
-    () => (viewRef.current.index === index ? viewRef.current.view : IDENTITY),
-    [index],
+    () =>
+      viewRef.current.visit === visit.number ? viewRef.current.view : IDENTITY,
+    [visit.number],
   );
 
   const setView = useCallback(
@@ -246,10 +254,10 @@ const ImageViewer: React.FC<ImageViewerProps> = ({
           : next.scale <= MIN_SCALE
             ? IDENTITY
             : { ...next, scale: clamp(next.scale, MIN_SCALE, MAX_SCALE) };
-      viewRef.current = { index, view: clamped };
-      setStored({ index, view: clamped });
+      viewRef.current = { visit: visit.number, view: clamped };
+      setStored({ visit: visit.number, view: clamped });
     },
-    [index],
+    [visit.number],
   );
 
   const zoomBy = useCallback(
