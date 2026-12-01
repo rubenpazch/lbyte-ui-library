@@ -7162,7 +7162,7 @@
         {
           "nombre": "Menu",
           "importar": "import { Menu } from \"@rubenpazch/ui\";",
-          "descripcion": "Menú de acciones (role=\"menu\"): ⋮ con Editar, Duplicar, Eliminar… Flechas, Inicio, Fin,\nEnter y Escape; se cierra al elegir o al hacer clic fuera.",
+          "descripcion": "Menú de acciones (role=\"menu\"): ⋮ con Editar, Duplicar, Eliminar… Flechas, Inicio, Fin,\nEnter y Escape; se cierra al elegir o al hacer clic fuera. El panel se abre en un portal\n(`document.body`, posición fija): una tarjeta con `overflow: hidden` no lo recorta, queda\nsobre Drawer y Modal, y se abre hacia arriba si abajo no hay lugar. Sigue al botón al\ndesplazar la página o cambiar el tamaño de la ventana, y se cierra si el botón sale de la vista.",
           "props": [
             {
               "nombre": "items",
@@ -7176,7 +7176,7 @@
               "tipo": "\"start\" | \"end\"",
               "requerido": false,
               "porDefecto": "end",
-              "descripcion": "Alineación del panel respecto al botón: end (por defecto) o start."
+              "descripcion": "Alineación del panel respecto al botón: end (por defecto, bordes derechos) o start (bordes izquierdos)."
             },
             {
               "nombre": "label",

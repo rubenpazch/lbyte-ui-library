@@ -1,5 +1,4 @@
 .root {
-  position: relative;
   display: inline-flex;
 }
 
@@ -28,9 +27,12 @@
   outline-offset: 1px;
 }
 
+/* En un portal sobre body; top y left los calcula el componente junto al botón.
+   z-index 1050: sobre Drawer (50) y Modal (1000), bajo Tooltip (1100) y Toast (1200). */
 .menu {
-  position: absolute;
-  top: calc(100% + 4px);
+  position: fixed;
+  top: 0;
+  left: 0;
   z-index: 1050;
   min-width: 11rem;
   padding: var(--lb-space-1);
@@ -40,9 +42,6 @@
   box-shadow: var(--lb-shadow-lg);
   font-family: var(--lb-font-sans);
 }
-
-.end { right: 0; }
-.start { left: 0; }
 
 .item {
   display: flex;
