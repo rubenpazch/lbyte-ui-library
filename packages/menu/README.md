@@ -16,12 +16,15 @@ npm install @rubenpazch/menu
 ## Menu
 
 Menú de acciones (role="menu"): ⋮ con Editar, Duplicar, Eliminar… Flechas, Inicio, Fin,
-Enter y Escape; se cierra al elegir o al hacer clic fuera.
+Enter y Escape; se cierra al elegir o al hacer clic fuera. El panel se abre en un portal
+(`document.body`, posición fija): una tarjeta con `overflow: hidden` no lo recorta, queda
+sobre Drawer y Modal, y se abre hacia arriba si abajo no hay lugar. Sigue al botón al
+desplazar la página o cambiar el tamaño de la ventana, y se cierra si el botón sale de la vista.
 
 | Prop      | Tipo                          | Req. | Por defecto | Descripción                                                                                                                                 |
 | --------- | ----------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `items`   | `MenuItem[]`                  | sí   |             | Opciones del menú.                                                                                                                          |
-| `align`   | `"start" \| "end"`            |      | `end`       | Alineación del panel respecto al botón: end (por defecto) o start.                                                                          |
+| `align`   | `"start" \| "end"`            |      | `end`       | Alineación del panel respecto al botón: end (por defecto, bordes derechos) o start (bordes izquierdos).                                     |
 | `label`   | `string`                      |      |             | Texto accesible del botón por defecto (por defecto "Más opciones").                                                                         |
 | `labels`  | `Partial<{ label: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
 | `trigger` | `ReactNode`                   |      |             | Botón que lo abre. Por defecto un botón "⋮" con el texto accesible de `label`.                                                              |

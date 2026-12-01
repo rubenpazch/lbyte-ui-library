@@ -1,6 +1,14 @@
-import React, { useId, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { createPortal } from "react-dom";
 import {
-  useClickOutside,
   useEscapeKey,
   useUiMessages,
   type UiMessages,
@@ -28,7 +36,7 @@ export interface MenuProps {
   trigger?: React.ReactElement;
   /** Texto accesible del botón por defecto (por defecto "Más opciones"). */
   label?: string;
-  /** Alineación del panel respecto al botón: end (por defecto) o start. */
+  /** Alineación del panel respecto al botón: end (por defecto, bordes derechos) o start (bordes izquierdos). */
   align?: "start" | "end";
   /**
    * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
@@ -40,9 +48,18 @@ export interface MenuProps {
 const cx = (...c: Array<string | false | undefined>) =>
   c.filter(Boolean).join(" ");
 
+// Separación entre el botón y el panel, y margen mínimo con los bordes de la ventana.
+const GAP = 6;
+const MARGIN = 8;
+
+const suscribirNada = () => () => {};
+
 /**
  * Menú de acciones (role="menu"): ⋮ con Editar, Duplicar, Eliminar… Flechas, Inicio, Fin,
- * Enter y Escape; se cierra al elegir o al hacer clic fuera.
+ * Enter y Escape; se cierra al elegir o al hacer clic fuera. El panel se abre en un portal
+ * (`document.body`, posición fija): una tarjeta con `overflow: hidden` no lo recorta, queda
+ * sobre Drawer y Modal, y se abre hacia arriba si abajo no hay lugar. Sigue al botón al
+ * desplazar la página o cambiar el tamaño de la ventana, y se cierra si el botón sale de la vista.
  */
 export default function Menu({
   items,
@@ -55,15 +72,83 @@ export default function Menu({
   const id = useId();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
   const itemRefs = useRef<Array<HTMLElement | null>>([]);
+  // El portal necesita document: se monta después del primer render (seguro con SSR).
+  const mounted = useSyncExternalStore(
+    suscribirNada,
+    () => true,
+    () => false,
+  );
 
-  const close = (focusTrigger = true) => {
+  const close = useCallback((focusTrigger = true) => {
     setOpen(false);
     if (focusTrigger) triggerRef.current?.focus();
-  };
-  useClickOutside(root, () => setOpen(false), open);
+  }, []);
   useEscapeKey(() => close(), open);
+
+  // Junto al botón y dentro de la ventana; hacia arriba si abajo no cabe y arriba hay más lugar.
+  const place = useCallback(() => {
+    const anchor = triggerRef.current ?? root.current;
+    const el = panel.current;
+    if (!anchor || !el) return;
+    const r = anchor.getBoundingClientRect();
+    const m = el.getBoundingClientRect();
+    const spaceBelow = window.innerHeight - r.bottom - GAP - MARGIN;
+    const spaceAbove = r.top - GAP - MARGIN;
+    const up = m.height > spaceBelow && spaceAbove > spaceBelow;
+    const top = up ? Math.max(MARGIN, r.top - GAP - m.height) : r.bottom + GAP;
+    const preferred = align === "end" ? r.right - m.width : r.left;
+    const left = Math.min(
+      Math.max(MARGIN, preferred),
+      Math.max(MARGIN, window.innerWidth - m.width - MARGIN),
+    );
+    el.style.top = `${top}px`;
+    el.style.left = `${left}px`;
+    el.dataset.side = up ? "top" : "bottom";
+  }, [align]);
+
+  // Antes de pintar: el panel aparece ya en su lugar, sin saltos.
+  useLayoutEffect(() => {
+    if (open && mounted) place();
+  }, [open, mounted, place, items]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: MouseEvent | TouchEvent) => {
+      const target = event.target as Node;
+      if (root.current?.contains(target) || panel.current?.contains(target))
+        return;
+      setOpen(false);
+    };
+    // Desplazar cualquier contenedor (captura) mueve el botón: el panel lo sigue, y se
+    // cierra si el botón ya no se ve. El desplazamiento dentro del propio panel no cuenta.
+    const onScroll = (event: Event) => {
+      if (event.target instanceof Node && panel.current?.contains(event.target))
+        return;
+      const anchor = triggerRef.current ?? root.current;
+      if (!anchor) return;
+      const r = anchor.getBoundingClientRect();
+      const outOfView =
+        r.bottom < 0 ||
+        r.top > window.innerHeight ||
+        r.right < 0 ||
+        r.left > window.innerWidth;
+      if (outOfView) close(false);
+      else place();
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("touchstart", onPointerDown);
+    window.addEventListener("scroll", onScroll, true);
+    window.addEventListener("resize", place);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("touchstart", onPointerDown);
+      window.removeEventListener("scroll", onScroll, true);
+      window.removeEventListener("resize", place);
+    };
+  }, [open, close, place]);
 
   const enabledIdx = items
     .map((it, i) => (it.disabled ? -1 : i))
@@ -76,6 +161,13 @@ export default function Menu({
         which === "first" ? enabledIdx[0] : enabledIdx[enabledIdx.length - 1],
       ),
     );
+  };
+
+  // Escape cierra solo el menú: no llega a un Drawer o Modal que lo contenga.
+  const closeOnEscape = (e: React.KeyboardEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    close();
   };
 
   const triggerProps = {
@@ -93,6 +185,8 @@ export default function Menu({
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         openAndFocus("last");
+      } else if (e.key === "Escape" && open) {
+        closeOnEscape(e);
       }
     },
   };
@@ -106,7 +200,9 @@ export default function Menu({
       target = enabledIdx[(pos - 1 + enabledIdx.length) % enabledIdx.length];
     else if (e.key === "Home") target = enabledIdx[0];
     else if (e.key === "End") target = enabledIdx[enabledIdx.length - 1];
-    else if (e.key === "Tab") setOpen(false);
+    else if (e.key === "Escape") closeOnEscape(e);
+    // El panel está al final de body: el foco vuelve al botón y Tab sigue desde ahí.
+    else if (e.key === "Tab") close();
     if (target !== undefined) {
       e.preventDefault();
       focusItem(target);
@@ -138,53 +234,62 @@ export default function Menu({
           </svg>
         </button>
       )}
-      {open && (
-        <div id={id} role="menu" className={cx(styles.menu, styles[align])}>
-          {items.map((item, i) => {
-            const common = {
-              ref: (el: HTMLElement | null) => {
-                itemRefs.current[i] = el;
-              },
-              role: "menuitem",
-              tabIndex: -1,
-              "aria-disabled": item.disabled || undefined,
-              className: cx(
-                styles.item,
-                item.danger && styles.danger,
-                item.disabled && styles.disabled,
-              ),
-              onKeyDown: (e: React.KeyboardEvent) => onItemKey(e, i),
-              onClick: (e: React.MouseEvent) => {
-                if (item.disabled) {
-                  e.preventDefault();
-                  return;
-                }
-                item.onSelect?.();
-                close();
-              },
-            };
-            const body = (
-              <>
-                {item.icon && (
-                  <span className={styles.icon} aria-hidden="true">
-                    {item.icon}
-                  </span>
-                )}
-                {item.label}
-              </>
-            );
-            return item.href ? (
-              <a key={i} href={item.href} {...common}>
-                {body}
-              </a>
-            ) : (
-              <button key={i} type="button" {...common}>
-                {body}
-              </button>
-            );
-          })}
-        </div>
-      )}
+      {open &&
+        mounted &&
+        createPortal(
+          <div
+            ref={panel}
+            id={id}
+            role="menu"
+            className={styles.menu}
+            data-align={align}
+          >
+            {items.map((item, i) => {
+              const common = {
+                ref: (el: HTMLElement | null) => {
+                  itemRefs.current[i] = el;
+                },
+                role: "menuitem",
+                tabIndex: -1,
+                "aria-disabled": item.disabled || undefined,
+                className: cx(
+                  styles.item,
+                  item.danger && styles.danger,
+                  item.disabled && styles.disabled,
+                ),
+                onKeyDown: (e: React.KeyboardEvent) => onItemKey(e, i),
+                onClick: (e: React.MouseEvent) => {
+                  if (item.disabled) {
+                    e.preventDefault();
+                    return;
+                  }
+                  item.onSelect?.();
+                  close();
+                },
+              };
+              const body = (
+                <>
+                  {item.icon && (
+                    <span className={styles.icon} aria-hidden="true">
+                      {item.icon}
+                    </span>
+                  )}
+                  {item.label}
+                </>
+              );
+              return item.href ? (
+                <a key={i} href={item.href} {...common}>
+                  {body}
+                </a>
+              ) : (
+                <button key={i} type="button" {...common}>
+                  {body}
+                </button>
+              );
+            })}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }
