@@ -418,3 +418,41 @@ describe("Drawer Component", () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 });
+
+describe("Drawer: foco al abrirse", () => {
+  const nextFrames = () =>
+    new Promise<void>((done) =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => setTimeout(done, 0)),
+      ),
+    );
+
+  it("enfoca el panel al abrirse si el foco está fuera", async () => {
+    render(
+      <Drawer isOpen onClose={() => {}} title="Presupuesto">
+        <input aria-label="Adelanto" />
+      </Drawer>,
+    );
+    // El panel (tabindex -1, dentro del diálogo) recibe el foco
+    await waitFor(() =>
+      expect(document.activeElement).toHaveAttribute("tabindex", "-1"),
+    );
+    expect(screen.getByRole("dialog")).toContainElement(
+      document.activeElement as HTMLElement,
+    );
+  });
+
+  it("no le quita el foco a un campo de adentro que ya lo tiene (lo escrito no se corre)", async () => {
+    render(
+      <Drawer isOpen onClose={() => {}} title="Presupuesto">
+        <input aria-label="Adelanto" defaultValue="0" />
+      </Drawer>,
+    );
+    const field = screen.getByRole("textbox", { name: "Adelanto" });
+    field.focus();
+    // Pasa el momento en que el panel se enfocaría (dos cuadros tras abrir)
+    await nextFrames();
+    await nextFrames();
+    expect(field).toHaveFocus();
+  });
+});

@@ -180,8 +180,11 @@ const Drawer: React.FC<DrawerProps> = ({
   }, [isOpen]);
 
   useEffect(() => {
-    if (isAnimating && drawerRef.current) {
-      drawerRef.current.focus();
+    const panel = drawerRef.current;
+    // Si ya hay foco adentro (un campo enfocado al abrir), no se lo quita: con el texto
+    // seleccionado, lo que se escriba después entraría en otro lugar.
+    if (isAnimating && panel && !panel.contains(document.activeElement)) {
+      panel.focus();
     }
   }, [isAnimating]);
 
