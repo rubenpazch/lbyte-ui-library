@@ -16,6 +16,9 @@
 }
 
 .navContainerVertical {
+  /* La columna de pestañas toma su ancho natural; el contenido se queda con el resto */
+  width: auto;
+  flex-shrink: 0;
   border-right: 1px solid var(--lb-color-neutral-200);
   padding-right: 1.5rem;
 }
@@ -27,6 +30,14 @@
 .navHorizontal {
   margin-bottom: -1px;
   gap: 2rem;
+  /* Si las pestañas no caben, la fila se desliza de lado en vez de ensanchar la página */
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.navHorizontal .tabButton {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .navVertical {
@@ -139,6 +150,8 @@
 
 .contentVertical {
   flex: 1;
+  /* Una tabla ancha se ajusta a su columna en vez de empujar el diseño */
+  min-width: 0;
 }
 
 .loadingWrapper {

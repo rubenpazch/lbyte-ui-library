@@ -813,3 +813,33 @@ export const RenderContentOverride: Story = {
     ),
   },
 };
+
+const muchas = [
+  "Tipo de lunas",
+  "Material de lunas",
+  "Tratamientos",
+  "Marcas de montura",
+  "Material de montura",
+  "Colores",
+  "Métodos de pago",
+].map((label, i) => ({
+  id: `t${i}`,
+  label,
+  badge: i + 3,
+  content: <p>Contenido de {label}</p>,
+}));
+
+/**
+ * Muchas pestañas en una pantalla angosta (celular): la fila se desliza de lado y la página no
+ * se ensancha.
+ */
+export const ManyTabsNarrow: Story = {
+  args: { onChange: noop, onLoad: noop, tabs: muchas },
+  decorators: [
+    (Story) => (
+      <div style={{ width: 360, border: "1px dashed var(--lb-color-border)" }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
