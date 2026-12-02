@@ -1,5 +1,19 @@
 # @rubenpazch/ui
 
+## 0.22.2
+
+### Patch Changes
+
+- 9c83997: `Tabs` ya no ensancha la página en pantallas angostas:
+
+  - Horizontales: si las pestañas no caben, la fila se desliza de lado (las pestañas no se encogen). Antes la fila hacía la página más ancha que la pantalla; en un celular eso corre todo de lado y los toques caen en otro lugar.
+  - Verticales: la columna de pestañas toma su ancho natural y el contenido se queda con el resto (`min-width: 0`), así una tabla ancha se ajusta a su columna en vez de empujar el diseño. Antes la columna tenía `width: 100%` y solo el ancho del contenido la contenía.
+
+  Traído de optica (fase 2e): «Configurar Categorías» con trece tipos de categoría.
+
+- Updated dependencies [9c83997]
+  - @rubenpazch/tabs@3.3.2
+
 ## 0.22.1
 
 ### Patch Changes
