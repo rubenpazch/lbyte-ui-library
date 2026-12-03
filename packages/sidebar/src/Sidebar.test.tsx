@@ -122,4 +122,30 @@ describe("Sidebar", () => {
       "next",
     );
   });
+
+  it("el pie puede ser una función que sabe si la barra se ve colapsada", () => {
+    const footer = ({ collapsed }: { collapsed: boolean }) => (
+      <span>{collapsed ? "compacto" : "completo"}</span>
+    );
+    const { rerender } = render(
+      <Sidebar sections={sections} footer={footer} />,
+    );
+    expect(screen.getByText("completo")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Contraer menú" }));
+    expect(screen.getByText("compacto")).toBeInTheDocument();
+
+    // En el celular el cajón siempre se abre ancho
+    rerender(
+      <Sidebar sections={sections} footer={footer} collapsed mobileOpen />,
+    );
+    expect(screen.getByText("completo")).toBeInTheDocument();
+  });
+
+  it("un pie que no es función se muestra igual, colapsada o no (compatibilidad)", () => {
+    render(<Sidebar sections={sections} footer={<small>Ana Quispe</small>} />);
+    expect(screen.getByText("Ana Quispe")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Contraer menú" }));
+    expect(screen.getByText("Ana Quispe")).toBeInTheDocument();
+  });
 });

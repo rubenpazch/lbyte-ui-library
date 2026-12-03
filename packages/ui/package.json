@@ -96,6 +96,7 @@
     "@rubenpazch/select": "workspace:^",
     "@rubenpazch/shared": "workspace:^",
     "@rubenpazch/sidebar": "workspace:^",
+    "@rubenpazch/sidebar-user": "workspace:^",
     "@rubenpazch/skeleton": "workspace:^",
     "@rubenpazch/stepper": "workspace:^",
     "@rubenpazch/switch": "workspace:^",

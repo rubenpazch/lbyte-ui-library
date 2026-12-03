@@ -35,6 +35,17 @@ export interface SidebarLabels {
   expand: string;
   close: string;
   navigation: string;
+  /** Botón de SidebarUser. */
+  signOut: string;
+}
+
+/** Lo que el pie necesita saber para acomodarse. */
+export interface SidebarFooterState {
+  /**
+   * La barra se ve colapsada (solo iconos). En el celular el cajón siempre se abre ancho,
+   * así que ahí es `false` aunque la preferencia guardada sea colapsada.
+   */
+  collapsed: boolean;
 }
 
 export interface SidebarProps {
@@ -46,8 +57,12 @@ export interface SidebarProps {
   brand?: React.ReactNode;
   /** Versión compacta del logo para el modo colapsado (por defecto se oculta `brand`). */
   brandCollapsed?: React.ReactNode;
-  /** Contenido al pie: usuario, "Cerrar sesión". */
-  footer?: React.ReactNode;
+  /**
+   * Contenido al pie: usuario, "Cerrar sesión". Si es una función, recibe `{ collapsed }` para
+   * mostrar una versión compacta con la barra colapsada (p. ej. `SidebarUser`):
+   * `footer={({ collapsed }) => <SidebarUser name="Ana" collapsed={collapsed} />}`.
+   */
+  footer?: React.ReactNode | ((state: SidebarFooterState) => React.ReactNode);
   /** Colapsado (controlado). */
   collapsed?: boolean;
   /** Colapsado inicial (no controlado). */
@@ -330,7 +345,13 @@ export default function Sidebar({
 
         {(footer || collapsible) && (
           <div className={styles.bottom}>
-            {footer && <div className={styles.footer}>{footer}</div>}
+            {footer && (
+              <div className={styles.footer}>
+                {typeof footer === "function"
+                  ? footer({ collapsed: collapsed && !mobileOpen })
+                  : footer}
+              </div>
+            )}
             {collapsible && (
               <button
                 type="button"

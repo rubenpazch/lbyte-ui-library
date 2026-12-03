@@ -19,8 +19,12 @@ export interface AppShellProps extends Pick<
   | "collapsed"
   | "onCollapsedChange"
 > {
-  /** Contenido al pie de la barra lateral (usuario, "Cerrar sesión"). */
-  sidebarFooter?: React.ReactNode;
+  /**
+   * Contenido al pie de la barra lateral (usuario, "Cerrar sesión"). Si es una función, recibe
+   * `{ collapsed }` para acomodarse a la barra colapsada:
+   * `sidebarFooter={({ collapsed }) => <SidebarUser name="Ana" collapsed={collapsed} onSignOut={salir} />}`.
+   */
+  sidebarFooter?: SidebarProps["footer"];
   /** Título en la cabecera (en móvil se ve junto al botón ☰). */
   title?: React.ReactNode;
   /** Acciones a la derecha de la cabecera: notificaciones, usuario. */

@@ -224,6 +224,7 @@ export const en: UiMessages = {
     expand: "Expand menu",
     close: "Close menu",
     navigation: "Main navigation",
+    signOut: "Sign out",
   },
   stepper: {
     label: "Progress",
