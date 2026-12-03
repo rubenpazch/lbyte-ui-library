@@ -4,4 +4,5 @@ export type {
   SidebarItem,
   SidebarSection,
   SidebarLabels,
+  SidebarFooterState,
 } from "./Sidebar";

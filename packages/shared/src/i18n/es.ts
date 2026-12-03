@@ -229,6 +229,7 @@ export const es = {
     expand: "Expandir menú",
     close: "Cerrar menú",
     navigation: "Navegación principal",
+    signOut: "Cerrar sesión",
   },
   stepper: {
     label: "Progreso",

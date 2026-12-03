@@ -34,6 +34,22 @@ describe("AppShell", () => {
     expect(screen.getByRole("button", { name: "Salir" })).toBeInTheDocument();
   });
 
+  it("el pie de la barra recibe si está colapsada", () => {
+    render(
+      <AppShell
+        sections={sections}
+        sidebarFooter={({ collapsed }) => (
+          <span>{collapsed ? "pie compacto" : "pie completo"}</span>
+        )}
+      >
+        <p>contenido</p>
+      </AppShell>,
+    );
+    expect(screen.getByText("pie completo")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Contraer menú" }));
+    expect(screen.getByText("pie compacto")).toBeInTheDocument();
+  });
+
   it("el enlace 'Saltar al contenido' apunta al main", () => {
     render(<AppShell sections={sections}>x</AppShell>);
     const skip = screen.getByRole("link", { name: "Saltar al contenido" });

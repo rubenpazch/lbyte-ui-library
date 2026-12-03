@@ -226,7 +226,7 @@
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Contenido al pie de la barra lateral (usuario, \"Cerrar sesión\")."
+              "descripcion": "Contenido al pie de la barra lateral (usuario, \"Cerrar sesión\"). Si es una función, recibe\n`{ collapsed }` para acomodarse a la barra colapsada:\n`sidebarFooter={({ collapsed }) => <SidebarUser name=\"Ana\" collapsed={collapsed} onSignOut={salir} />}`."
             },
             {
               "nombre": "sidebarLabels",
@@ -9635,8 +9635,8 @@
       "paquete": "@rubenpazch/sidebar",
       "carpeta": "packages/sidebar",
       "categoria": "navegacion",
-      "resumen": "Barra de navegación vertical: secciones, subniveles plegables, insignias y página activa (también subrutas); en escritorio se colapsa a iconos y lo recuerda (storageKey); en móvil es un cajón con foco retenido y Escape. Acepta el Link de Next.js.",
-      "usarCuando": "Menú principal de un panel de administración. Normalmente a través de AppShell; úsala sola si ya tienes tu propia cabecera.",
+      "resumen": "Barra de navegación vertical: secciones, subniveles plegables, insignias y página activa (también subrutas); en escritorio se colapsa a iconos y lo recuerda (storageKey); en móvil es un cajón con foco retenido y Escape. Acepta el Link de Next.js. El pie puede ser una función que recibe { collapsed } para acomodarse a la barra colapsada; el pie listo es SidebarUser (@rubenpazch/sidebar-user).",
+      "usarCuando": "Menú principal de un panel de administración. Normalmente a través de AppShell; úsala sola si ya tienes tu propia cabecera. SidebarUser en el pie (sidebarFooter de AppShell) para el usuario y «Cerrar sesión».",
       "evitarCuando": "Pestañas dentro de una página: usa Tabs. Acciones de un registro: usa Menu.",
       "componentes": [
         {
@@ -9705,7 +9705,7 @@
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Contenido al pie: usuario, \"Cerrar sesión\"."
+              "descripcion": "Contenido al pie: usuario, \"Cerrar sesión\". Si es una función, recibe `{ collapsed }` para\nmostrar una versión compacta con la barra colapsada (p. ej. `SidebarUser`):\n`footer={({ collapsed }) => <SidebarUser name=\"Ana\" collapsed={collapsed} />}`."
             },
             {
               "nombre": "labels",
@@ -9757,8 +9757,77 @@
         "SidebarProps",
         "SidebarItem",
         "SidebarSection",
-        "SidebarLabels"
+        "SidebarLabels",
+        "SidebarFooterState"
       ]
+    },
+    {
+      "paquete": "@rubenpazch/sidebar-user",
+      "carpeta": "packages/sidebar-user",
+      "categoria": "navegacion",
+      "resumen": "SidebarUser: quién tiene la sesión (avatar o iniciales, nombre y rol) y el botón «Cerrar sesión», para el pie de Sidebar o AppShell. Con la barra colapsada se reduce al avatar y un botón con icono, sin desbordar.",
+      "usarCuando": "Pie del menú lateral de un panel: sidebarFooter={({ collapsed }) => <SidebarUser collapsed={collapsed} … />} en AppShell (o footer en Sidebar).",
+      "evitarCuando": "Personas en una lista o cuadrícula: usa UserCard. Solo la foto o las iniciales: usa Avatar.",
+      "componentes": [
+        {
+          "nombre": "SidebarUser",
+          "importar": "import { SidebarUser } from \"@rubenpazch/ui\";",
+          "descripcion": "Quién tiene la sesión y \"Cerrar sesión\", para el pie de Sidebar o AppShell. Con la barra\ncolapsada se reduce al avatar y un botón con icono, sin desbordar la barra.",
+          "props": [
+            {
+              "nombre": "name",
+              "tipo": "string",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": "Nombre de la persona con sesión."
+            },
+            {
+              "nombre": "avatar",
+              "tipo": "ReactNode",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Imagen propia (p. ej. `<img>` o `Avatar`). Por defecto, las iniciales del nombre."
+            },
+            {
+              "nombre": "className",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Clase extra."
+            },
+            {
+              "nombre": "collapsed",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "false",
+              "descripcion": "Versión compacta para la barra colapsada: solo el avatar y el botón con icono. Llega del pie\nde Sidebar o AppShell: `footer={({ collapsed }) => <SidebarUser collapsed={collapsed} … />}`."
+            },
+            {
+              "nombre": "detail",
+              "tipo": "ReactNode",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Dato secundario bajo el nombre: rol, correo, organización."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ collapse: string; expand: string; close: string; navigation: string; signOut: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz (sección `sidebar`). Por defecto, los del idioma activo\n(`UiLocaleProvider`): `signOut`."
+            },
+            {
+              "nombre": "onSignOut",
+              "tipo": "() => void",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Cerrar sesión. Sin esta función no se muestra el botón."
+            }
+          ]
+        }
+      ],
+      "otrosValores": [],
+      "tipos": ["SidebarUserProps"]
     },
     {
       "paquete": "@rubenpazch/skeleton",

@@ -462,7 +462,10 @@ export type {
   SidebarItem,
   SidebarSection,
   SidebarLabels,
+  SidebarFooterState,
 } from "@rubenpazch/sidebar";
+export { default as SidebarUser } from "@rubenpazch/sidebar-user";
+export type { SidebarUserProps } from "@rubenpazch/sidebar-user";
 export { default as Skeleton } from "@rubenpazch/skeleton";
 export type { SkeletonProps } from "@rubenpazch/skeleton";
 export { default as Stepper } from "@rubenpazch/stepper";

@@ -1,0 +1,119 @@
+import React from "react";
+import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
+import styles from "./SidebarUser.module.css";
+
+export interface SidebarUserProps {
+  /** Nombre de la persona con sesión. */
+  name: string;
+  /** Dato secundario bajo el nombre: rol, correo, organización. */
+  detail?: React.ReactNode;
+  /** Imagen propia (p. ej. `<img>` o `Avatar`). Por defecto, las iniciales del nombre. */
+  avatar?: React.ReactNode;
+  /**
+   * Versión compacta para la barra colapsada: solo el avatar y el botón con icono. Llega del pie
+   * de Sidebar o AppShell: `footer={({ collapsed }) => <SidebarUser collapsed={collapsed} … />}`.
+   */
+  collapsed?: boolean;
+  /** Cerrar sesión. Sin esta función no se muestra el botón. */
+  onSignOut?: () => void;
+  /**
+   * Textos de la interfaz (sección `sidebar`). Por defecto, los del idioma activo
+   * (`UiLocaleProvider`): `signOut`.
+   */
+  labels?: Partial<UiMessages["sidebar"]>;
+  /** Clase extra. */
+  className?: string;
+}
+
+const cx = (...c: Array<string | false | undefined>) =>
+  c.filter(Boolean).join(" ");
+
+/** Iniciales del nombre (primera y última palabra), como UserCard. */
+const initialsOf = (name: string) => {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "?";
+  const last = parts.length > 1 ? (parts[parts.length - 1][0] ?? "") : "";
+  return ((parts[0][0] ?? "") + last).toUpperCase();
+};
+
+const SignOutIcon = () => (
+  <svg
+    viewBox="0 0 20 20"
+    fill="currentColor"
+    width="18"
+    height="18"
+    aria-hidden="true"
+  >
+    <path
+      fillRule="evenodd"
+      d="M3 4.25A2.25 2.25 0 0 1 5.25 2h5.5A2.25 2.25 0 0 1 13 4.25v2a.75.75 0 0 1-1.5 0v-2a.75.75 0 0 0-.75-.75h-5.5a.75.75 0 0 0-.75.75v11.5c0 .414.336.75.75.75h5.5a.75.75 0 0 0 .75-.75v-2a.75.75 0 0 1 1.5 0v2A2.25 2.25 0 0 1 10.75 18h-5.5A2.25 2.25 0 0 1 3 15.75V4.25Z"
+      clipRule="evenodd"
+    />
+    <path
+      fillRule="evenodd"
+      d="M19 10a.75.75 0 0 0-.75-.75H8.704l1.048-.943a.75.75 0 1 0-1.004-1.114l-2.5 2.25a.75.75 0 0 0 0 1.114l2.5 2.25a.75.75 0 1 0 1.004-1.114l-1.048-.943h9.546A.75.75 0 0 0 19 10Z"
+      clipRule="evenodd"
+    />
+  </svg>
+);
+
+/**
+ * Quién tiene la sesión y "Cerrar sesión", para el pie de Sidebar o AppShell. Con la barra
+ * colapsada se reduce al avatar y un botón con icono, sin desbordar la barra.
+ */
+export default function SidebarUser({
+  name,
+  detail,
+  avatar,
+  collapsed = false,
+  onSignOut,
+  labels,
+  className,
+}: SidebarUserProps) {
+  const text = useUiMessages("sidebar", labels);
+  const picture = (
+    <span className={styles.avatar} aria-hidden="true">
+      {avatar ?? initialsOf(name)}
+    </span>
+  );
+
+  if (collapsed) {
+    return (
+      <div className={cx(styles.user, styles.collapsed, className)}>
+        <span className={styles.identity} title={name}>
+          {picture}
+          <span className={styles.visuallyHidden}>{name}</span>
+        </span>
+        {onSignOut && (
+          <button
+            type="button"
+            className={styles.iconButton}
+            onClick={onSignOut}
+            aria-label={text.signOut}
+            title={text.signOut}
+          >
+            <SignOutIcon />
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className={cx(styles.user, className)}>
+      <div className={styles.identity}>
+        {picture}
+        <span className={styles.text}>
+          <span className={styles.name}>{name}</span>
+          {detail && <span className={styles.detail}>{detail}</span>}
+        </span>
+      </div>
+      {onSignOut && (
+        <button type="button" className={styles.signOut} onClick={onSignOut}>
+          <SignOutIcon />
+          <span>{text.signOut}</span>
+        </button>
+      )}
+    </div>
+  );
+}

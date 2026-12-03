@@ -71,8 +71,8 @@
   },
   "lbyte": {
     "categoria": "navegacion",
-    "resumen": "Barra de navegación vertical: secciones, subniveles plegables, insignias y página activa (también subrutas); en escritorio se colapsa a iconos y lo recuerda (storageKey); en móvil es un cajón con foco retenido y Escape. Acepta el Link de Next.js.",
-    "usarCuando": "Menú principal de un panel de administración. Normalmente a través de AppShell; úsala sola si ya tienes tu propia cabecera.",
+    "resumen": "Barra de navegación vertical: secciones, subniveles plegables, insignias y página activa (también subrutas); en escritorio se colapsa a iconos y lo recuerda (storageKey); en móvil es un cajón con foco retenido y Escape. Acepta el Link de Next.js. El pie puede ser una función que recibe { collapsed } para acomodarse a la barra colapsada; el pie listo es SidebarUser (@rubenpazch/sidebar-user).",
+    "usarCuando": "Menú principal de un panel de administración. Normalmente a través de AppShell; úsala sola si ya tienes tu propia cabecera. SidebarUser en el pie (sidebarFooter de AppShell) para el usuario y «Cerrar sesión».",
     "evitarCuando": "Pestañas dentro de una página: usa Tabs. Acciones de un registro: usa Menu."
   }
 }

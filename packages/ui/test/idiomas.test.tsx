@@ -17,6 +17,7 @@ import {
   PageHeader,
   Pagination,
   PhoneInput,
+  SidebarUser,
   Tabs,
   UiLocaleProvider,
   uiMessagesEn,
@@ -64,6 +65,13 @@ const Pantalla = () => (
     currentPath="/"
     loading
     bottomNav={{ items: [{ label: "Home", href: "/", icon: null }] }}
+    sidebarFooter={({ collapsed }) => (
+      <SidebarUser
+        name="Ana Quispe"
+        collapsed={collapsed}
+        onSignOut={() => {}}
+      />
+    )}
   >
     <PageHeader
       title="Patients"
