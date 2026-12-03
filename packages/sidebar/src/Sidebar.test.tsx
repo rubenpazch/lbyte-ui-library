@@ -141,4 +141,11 @@ describe("Sidebar", () => {
     );
     expect(screen.getByText("completo")).toBeInTheDocument();
   });
+
+  it("un pie que no es función se muestra igual, colapsada o no (compatibilidad)", () => {
+    render(<Sidebar sections={sections} footer={<small>Ana Quispe</small>} />);
+    expect(screen.getByText("Ana Quispe")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Contraer menú" }));
+    expect(screen.getByText("Ana Quispe")).toBeInTheDocument();
+  });
 });

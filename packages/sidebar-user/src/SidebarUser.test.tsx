@@ -64,4 +64,13 @@ describe("SidebarUser", () => {
     );
     expect(screen.getByRole("button", { name: "Log out" })).toBeInTheDocument();
   });
+
+  it("iniciales: una palabra da una letra, espacios de más no cuentan y sin nombre queda «?»", () => {
+    const { rerender } = render(<SidebarUser name="  ana  " />);
+    expect(screen.getByText("A")).toBeInTheDocument();
+    rerender(<SidebarUser name="rosa  del   carmen" />);
+    expect(screen.getByText("RC")).toBeInTheDocument();
+    rerender(<SidebarUser name="" />);
+    expect(screen.getByText("?")).toBeInTheDocument();
+  });
 });
