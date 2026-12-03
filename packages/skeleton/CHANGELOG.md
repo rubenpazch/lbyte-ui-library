@@ -1,5 +1,12 @@
 # @rubenpazch/skeleton
 
+## 0.1.5
+
+### Patch Changes
+
+- Updated dependencies [5f9a2be]
+  - @rubenpazch/shared@5.6.0
+
 ## 0.1.4
 
 ### Patch Changes

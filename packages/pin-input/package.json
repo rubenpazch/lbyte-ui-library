@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/pin-input",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Campo de código de verificación (OTP / PIN) en casillas",
   "repository": {
     "type": "git",
