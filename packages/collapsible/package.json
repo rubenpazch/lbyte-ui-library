@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/collapsible",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Sección plegable (details/summary)",
   "private": false,
   "main": "dist/index.cjs.js",

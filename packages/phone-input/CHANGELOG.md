@@ -1,5 +1,15 @@
 # @rubenpazch/phone-input
 
+## 1.3.2
+
+### Patch Changes
+
+- Updated dependencies [5f9a2be]
+  - @rubenpazch/shared@5.6.0
+  - @rubenpazch/icons@6.6.3
+  - @rubenpazch/select@1.5.2
+  - @rubenpazch/text-input@6.8.2
+
 ## 1.3.1
 
 ### Patch Changes

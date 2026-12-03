@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/user-card",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Tarjeta de una persona: avatar, nombre, dato secundario, etiquetas y acciones",
   "repository": {
     "type": "git",

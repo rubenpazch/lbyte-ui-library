@@ -1,5 +1,83 @@
 # @rubenpazch/ui
 
+## 0.23.0
+
+### Minor Changes
+
+- 5f9a2be: feat(sidebar): el pie sabe si la barra está colapsada, y SidebarUser nuevo
+
+  - `Sidebar.footer` y `AppShell.sidebarFooter` aceptan una función que recibe `{ collapsed }`
+    (en el celular siempre `false`: el cajón se abre ancho). Antes el pie no se enteraba y, con la
+    barra colapsada, el nombre y el botón «Cerrar sesión» se salían de la barra.
+  - `SidebarUser` (paquete `@rubenpazch/sidebar-user`): quién tiene la sesión (avatar o iniciales,
+    nombre y rol) y «Cerrar sesión»; colapsado, el avatar y un botón con icono.
+    `sidebarFooter={({ collapsed }) => <SidebarUser name="Ana" detail="Admin" collapsed={collapsed} onSignOut={salir} />}`
+  - Texto nuevo `sidebar.signOut` en los diccionarios (`es`: «Cerrar sesión», `en`: «Sign out»).
+
+### Patch Changes
+
+- Updated dependencies [5f9a2be]
+  - @rubenpazch/sidebar-user@0.1.0
+  - @rubenpazch/sidebar@0.3.0
+  - @rubenpazch/app-shell@0.7.0
+  - @rubenpazch/shared@5.6.0
+  - @rubenpazch/numeric-picker@5.2.2
+  - @rubenpazch/numeric-up-picker@6.2.2
+  - @rubenpazch/alert@0.3.2
+  - @rubenpazch/auth-gate@0.3.2
+  - @rubenpazch/autocomplete@5.4.2
+  - @rubenpazch/badge@0.1.5
+  - @rubenpazch/bottom-navigation@0.2.2
+  - @rubenpazch/breadcrumbs@0.1.1
+  - @rubenpazch/button@6.2.9
+  - @rubenpazch/card@0.1.5
+  - @rubenpazch/checkbox-input@3.5.3
+  - @rubenpazch/chip@4.1.2
+  - @rubenpazch/collapsible@0.1.3
+  - @rubenpazch/confirmation-dialog@3.2.3
+  - @rubenpazch/data-table@0.2.2
+  - @rubenpazch/date-input@3.3.4
+  - @rubenpazch/date-picker@3.3.4
+  - @rubenpazch/date-range-picker@0.2.4
+  - @rubenpazch/description-list@0.2.2
+  - @rubenpazch/drawer@4.4.3
+  - @rubenpazch/empty-state@0.1.5
+  - @rubenpazch/file-upload@0.2.2
+  - @rubenpazch/form-field@0.1.5
+  - @rubenpazch/icon-button@4.2.6
+  - @rubenpazch/icons@6.6.3
+  - @rubenpazch/identification-input@2.2.2
+  - @rubenpazch/image-upload@3.3.2
+  - @rubenpazch/image-viewer@1.2.3
+  - @rubenpazch/layout@0.1.3
+  - @rubenpazch/list@0.1.3
+  - @rubenpazch/menu@0.3.2
+  - @rubenpazch/modal@0.2.2
+  - @rubenpazch/money-input@0.2.2
+  - @rubenpazch/month-navigator@0.2.2
+  - @rubenpazch/overlay-loader@1.2.2
+  - @rubenpazch/page-header@0.2.2
+  - @rubenpazch/pagination@3.4.2
+  - @rubenpazch/phone-input@1.3.2
+  - @rubenpazch/pin-input@0.2.2
+  - @rubenpazch/progress-bar@0.1.5
+  - @rubenpazch/radio-button@4.4.2
+  - @rubenpazch/segmented-control@0.1.5
+  - @rubenpazch/select@1.5.2
+  - @rubenpazch/skeleton@0.1.5
+  - @rubenpazch/stepper@4.2.2
+  - @rubenpazch/switch@0.1.5
+  - @rubenpazch/tabs@3.3.3
+  - @rubenpazch/text-input@6.8.2
+  - @rubenpazch/textarea@0.1.5
+  - @rubenpazch/timeline@0.2.2
+  - @rubenpazch/toast@4.2.2
+  - @rubenpazch/tooltip@0.1.5
+  - @rubenpazch/turnstile@0.2.2
+  - @rubenpazch/user-card@0.2.3
+  - @rubenpazch/prescription-eye-card@3.0.15
+  - @rubenpazch/patient-search@3.0.11
+
 ## 0.22.2
 
 ### Patch Changes

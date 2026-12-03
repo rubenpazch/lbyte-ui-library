@@ -1,5 +1,14 @@
 # @rubenpazch/identification-input
 
+## 2.2.2
+
+### Patch Changes
+
+- Updated dependencies [5f9a2be]
+  - @rubenpazch/shared@5.6.0
+  - @rubenpazch/autocomplete@5.4.2
+  - @rubenpazch/text-input@6.8.2
+
 ## 2.2.1
 
 ### Patch Changes

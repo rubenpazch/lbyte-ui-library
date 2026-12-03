@@ -1,5 +1,13 @@
 # @rubenpazch/autocomplete
 
+## 5.4.2
+
+### Patch Changes
+
+- Updated dependencies [5f9a2be]
+  - @rubenpazch/shared@5.6.0
+  - @rubenpazch/icons@6.6.3
+
 ## 5.4.1
 
 ### Patch Changes

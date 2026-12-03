@@ -1,5 +1,19 @@
 # @rubenpazch/shared
 
+## 5.6.0
+
+### Minor Changes
+
+- 5f9a2be: feat(sidebar): el pie sabe si la barra está colapsada, y SidebarUser nuevo
+
+  - `Sidebar.footer` y `AppShell.sidebarFooter` aceptan una función que recibe `{ collapsed }`
+    (en el celular siempre `false`: el cajón se abre ancho). Antes el pie no se enteraba y, con la
+    barra colapsada, el nombre y el botón «Cerrar sesión» se salían de la barra.
+  - `SidebarUser` (paquete `@rubenpazch/sidebar-user`): quién tiene la sesión (avatar o iniciales,
+    nombre y rol) y «Cerrar sesión»; colapsado, el avatar y un botón con icono.
+    `sidebarFooter={({ collapsed }) => <SidebarUser name="Ana" detail="Admin" collapsed={collapsed} onSignOut={salir} />}`
+  - Texto nuevo `sidebar.signOut` en los diccionarios (`es`: «Cerrar sesión», `en`: «Sign out»).
+
 ## 5.5.0
 
 ### Minor Changes
