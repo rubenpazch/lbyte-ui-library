@@ -18,6 +18,7 @@ export interface AppShellProps extends Pick<
   | "defaultCollapsed"
   | "collapsed"
   | "onCollapsedChange"
+  | "collapsePosition"
 > {
   /**
    * Contenido al pie de la barra lateral (usuario, "Cerrar sesión"). Si es una función, recibe
@@ -86,6 +87,7 @@ export default function AppShell({
   defaultCollapsed,
   collapsed,
   onCollapsedChange,
+  collapsePosition,
   sidebarFooter,
   title,
   headerActions,
@@ -118,6 +120,7 @@ export default function AppShell({
         defaultCollapsed={defaultCollapsed}
         collapsed={collapsed}
         onCollapsedChange={onCollapsedChange}
+        collapsePosition={collapsePosition}
         footer={sidebarFooter}
         mobileOpen={mobileOpen}
         onMobileOpenChange={setMobileOpen}

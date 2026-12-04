@@ -35,6 +35,12 @@
   padding-inline: var(--lb-space-2);
 }
 
+/* Botón para colapsar arriba: con la barra colapsada va bajo el logo compacto. */
+.collapsed .topWithCollapse {
+  flex-direction: column;
+  gap: var(--lb-space-1);
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -117,7 +123,9 @@
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 120ms ease, color 120ms ease;
+  transition:
+    background 120ms ease,
+    color 120ms ease;
 }
 
 .link:hover {
@@ -327,11 +335,33 @@
   }
 
   /* En móvil nunca se muestra colapsado. */
-  .collapsed .label { position: static; width: auto; height: auto; clip: auto; }
-  .collapsed .link { justify-content: flex-start; padding-inline: var(--lb-space-3); }
-  .collapsed .sectionTitle { height: auto; margin: 0 0 var(--lb-space-2); padding-inline: var(--lb-space-3); background: none; color: var(--lb-color-muted-foreground); }
-  .collapsed .chevron { display: inline; }
-  .collapsed .badge { position: static; width: auto; height: auto; padding: 0.125rem 0.375rem; color: var(--lb-color-primary-foreground); }
+  .collapsed .label {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+  }
+  .collapsed .link {
+    justify-content: flex-start;
+    padding-inline: var(--lb-space-3);
+  }
+  .collapsed .sectionTitle {
+    height: auto;
+    margin: 0 0 var(--lb-space-2);
+    padding-inline: var(--lb-space-3);
+    background: none;
+    color: var(--lb-color-muted-foreground);
+  }
+  .collapsed .chevron {
+    display: inline;
+  }
+  .collapsed .badge {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0.125rem 0.375rem;
+    color: var(--lb-color-primary-foreground);
+  }
 
   .collapseButton {
     display: none;

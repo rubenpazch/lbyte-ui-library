@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React, { useState } from "react";
 import Sidebar from "./Sidebar";
+import type { SidebarProps } from "./Sidebar";
 import {
   HomeIcon,
   DocumentIcon,
@@ -16,7 +17,7 @@ const meta: Meta<typeof Sidebar> = {
 };
 export default meta;
 
-const Demo = () => {
+const Demo = ({ collapsePosition }: Pick<SidebarProps, "collapsePosition">) => {
   const [path, setPath] = useState("/obligaciones");
   const sections = [
     {
@@ -75,6 +76,7 @@ const Demo = () => {
         brandCollapsed={<strong>LB</strong>}
         footer={<small>Ruben Paz</small>}
         storageKey="storybook-sidebar"
+        collapsePosition={collapsePosition}
       />
       <div style={{ padding: 24 }}>Página: {path}</div>
     </div>
@@ -82,3 +84,8 @@ const Demo = () => {
 };
 
 export const Ejemplo: StoryObj<typeof Sidebar> = { render: () => <Demo /> };
+
+/** El botón para colapsar arriba, junto al logo; el pie queda solo para el usuario. */
+export const ColapsarArriba: StoryObj<typeof Sidebar> = {
+  render: () => <Demo collapsePosition="top" />,
+};

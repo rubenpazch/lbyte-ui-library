@@ -73,6 +73,45 @@ describe("Sidebar", () => {
     ).toBeInTheDocument();
   });
 
+  it("collapsePosition top: el botón para colapsar va arriba, junto al logo, y no en el pie", () => {
+    render(
+      <Sidebar
+        sections={sections}
+        brand="L BYTE"
+        brandCollapsed="LB"
+        footer={<span>pie</span>}
+        collapsePosition="top"
+      />,
+    );
+    const boton = screen.getByRole("button", { name: "Contraer menú" });
+    const nav = screen.getByRole("navigation", {
+      name: "Navegación principal",
+    });
+    // Antes de la navegación en el documento (arriba), con el logo; el pie queda sin el botón
+    expect(
+      boton.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(boton.parentElement).toContainElement(screen.getByText("L BYTE"));
+    expect(screen.getByText("pie").parentElement).not.toContainElement(boton);
+    fireEvent.click(boton);
+    expect(
+      screen.getByRole("button", { name: "Expandir menú" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("LB")).toBeInTheDocument();
+  });
+
+  it("collapsePosition top sin pie: no deja una barra vacía abajo", () => {
+    const { container } = render(
+      <Sidebar sections={sections} collapsePosition="top" />,
+    );
+    expect(
+      screen.getAllByRole("button", { name: "Contraer menú" }),
+    ).toHaveLength(1);
+    expect(container.querySelector("aside")?.lastElementChild?.tagName).toBe(
+      "NAV",
+    );
+  });
+
   it("en modo colapsado, un grupo expande la barra", () => {
     const onCollapsedChange = jest.fn();
     render(

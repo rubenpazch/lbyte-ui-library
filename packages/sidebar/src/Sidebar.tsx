@@ -71,6 +71,12 @@ export interface SidebarProps {
   onCollapsedChange?: (collapsed: boolean) => void;
   /** Muestra el botón para colapsar (por defecto sí). */
   collapsible?: boolean;
+  /**
+   * Dónde va el botón para colapsar: `bottom` (por defecto), al pie junto al usuario; `top`, arriba
+   * junto al logo, donde se busca primero y lejos de "Cerrar sesión". Con la barra colapsada, en
+   * `top` queda bajo el logo compacto.
+   */
+  collapsePosition?: "top" | "bottom";
   /** Clave de localStorage para recordar si estaba colapsado. */
   storageKey?: string;
   /** Abierto en móvil (lo controla el botón ☰ de AppShell o de tu cabecera). */
@@ -133,6 +139,7 @@ export default function Sidebar({
   defaultCollapsed = false,
   onCollapsedChange,
   collapsible = true,
+  collapsePosition = "bottom",
   storageKey,
   mobileOpen = false,
   onMobileOpenChange,
@@ -227,6 +234,32 @@ export default function Sidebar({
     );
   };
 
+  const collapseButton = collapsible && (
+    <button
+      type="button"
+      className={cx(styles.iconButton, styles.collapseButton)}
+      onClick={() => setCollapsed(!collapsed)}
+      aria-label={collapsed ? text.expand : text.collapse}
+      aria-expanded={!collapsed}
+    >
+      <svg
+        className={cx(styles.collapseIcon, collapsed && styles.flip)}
+        viewBox="0 0 20 20"
+        fill="currentColor"
+        width="18"
+        height="18"
+        aria-hidden="true"
+      >
+        <path
+          fillRule="evenodd"
+          d="M15.79 14.77a.75.75 0 0 1-1.06.02l-4.5-4.25a.75.75 0 0 1 0-1.08l4.5-4.25a.75.75 0 1 1 1.04 1.08L11.832 10l3.938 3.71a.75.75 0 0 1 .02 1.06Zm-6 0a.75.75 0 0 1-1.06.02l-4.5-4.25a.75.75 0 0 1 0-1.08l4.5-4.25a.75.75 0 1 1 1.04 1.08L5.832 10l3.938 3.71a.75.75 0 0 1 .02 1.06Z"
+          clipRule="evenodd"
+        />
+      </svg>
+    </button>
+  );
+  const collapseOnTop = collapsePosition === "top";
+
   return (
     <>
       {mobileOpen && (
@@ -246,7 +279,9 @@ export default function Sidebar({
         )}
         data-collapsed={collapsed}
       >
-        <div className={styles.top}>
+        <div
+          className={cx(styles.top, collapseOnTop && styles.topWithCollapse)}
+        >
           {brand && (
             <div className={styles.brand}>
               {collapsed ? (brandCollapsed ?? null) : brand}
@@ -270,6 +305,7 @@ export default function Sidebar({
               </svg>
             </button>
           )}
+          {collapseOnTop && collapseButton}
         </div>
 
         <nav className={styles.nav} aria-label={text.navigation}>
@@ -343,7 +379,7 @@ export default function Sidebar({
           ))}
         </nav>
 
-        {(footer || collapsible) && (
+        {(footer || (collapsible && !collapseOnTop)) && (
           <div className={styles.bottom}>
             {footer && (
               <div className={styles.footer}>
@@ -352,30 +388,7 @@ export default function Sidebar({
                   : footer}
               </div>
             )}
-            {collapsible && (
-              <button
-                type="button"
-                className={cx(styles.iconButton, styles.collapseButton)}
-                onClick={() => setCollapsed(!collapsed)}
-                aria-label={collapsed ? text.expand : text.collapse}
-                aria-expanded={!collapsed}
-              >
-                <svg
-                  className={cx(styles.collapseIcon, collapsed && styles.flip)}
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  width="18"
-                  height="18"
-                  aria-hidden="true"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M15.79 14.77a.75.75 0 0 1-1.06.02l-4.5-4.25a.75.75 0 0 1 0-1.08l4.5-4.25a.75.75 0 1 1 1.04 1.08L11.832 10l3.938 3.71a.75.75 0 0 1 .02 1.06Zm-6 0a.75.75 0 0 1-1.06.02l-4.5-4.25a.75.75 0 0 1 0-1.08l4.5-4.25a.75.75 0 1 1 1.04 1.08L5.832 10l3.938 3.71a.75.75 0 0 1 .02 1.06Z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </button>
-            )}
+            {!collapseOnTop && collapseButton}
           </div>
         )}
       </aside>
