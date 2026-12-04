@@ -1,5 +1,17 @@
 # @rubenpazch/ui
 
+## 0.24.0
+
+### Minor Changes
+
+- d82d8c4: Sidebar y AppShell: `collapsePosition` (`"top"` | `"bottom"`, por defecto `"bottom"`) elige dónde va el botón para colapsar la barra. Con `"top"` queda arriba junto al logo (bajo el logo compacto si la barra está colapsada) y el pie queda solo para el usuario y «Cerrar sesión», sin confundir los dos botones. Sin cambios para quien no lo use.
+
+### Patch Changes
+
+- Updated dependencies [d82d8c4]
+  - @rubenpazch/sidebar@0.4.0
+  - @rubenpazch/app-shell@0.8.0
+
 ## 0.23.0
 
 ### Minor Changes
