@@ -50,6 +50,24 @@ describe("AppShell", () => {
     expect(screen.getByText("pie compacto")).toBeInTheDocument();
   });
 
+  it("collapsePosition llega a la barra: el botón para colapsar va arriba, fuera del pie", () => {
+    render(
+      <AppShell
+        sections={sections}
+        brand="Panel"
+        collapsePosition="top"
+        sidebarFooter={<span>solo salir</span>}
+      >
+        <p>contenido</p>
+      </AppShell>,
+    );
+    const boton = screen.getByRole("button", { name: "Contraer menú" });
+    expect(boton.parentElement).toContainElement(screen.getByText("Panel"));
+    expect(screen.getByText("solo salir").parentElement).not.toContainElement(
+      boton,
+    );
+  });
+
   it("el enlace 'Saltar al contenido' apunta al main", () => {
     render(<AppShell sections={sections}>x</AppShell>);
     const skip = screen.getByRole("link", { name: "Saltar al contenido" });
