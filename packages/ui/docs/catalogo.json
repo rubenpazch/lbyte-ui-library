@@ -2771,6 +2771,95 @@
       "tipos": ["FileRejection", "FileUploadLabels", "FileUploadProps"]
     },
     {
+      "paquete": "@rubenpazch/filters",
+      "carpeta": "packages/filters",
+      "categoria": "datos",
+      "resumen": "Filtros de una lista: botón «Filtros (n)» que abre un cajón a la derecha con los campos, y en la vista solo los filtros aplicados como chips que se quitan uno por uno y «Quitar todos los filtros».",
+      "usarCuando": "Listas o tablas con varios filtros que no deben llenar la pantalla; con la búsqueda o el agrupar a la vista en `leading`.",
+      "evitarCuando": "Uno o dos filtros que se cambian a cada rato: ponlos a la vista con Select o SegmentedControl.",
+      "componentes": [
+        {
+          "nombre": "Filters",
+          "importar": "import { Filters } from \"@rubenpazch/ui\";",
+          "descripcion": "Filtros de una lista: los campos van en un cajón que se abre desde la derecha y la vista\nsolo muestra los filtros aplicados (chips que se quitan uno por uno) y \"Quitar todos\".",
+          "props": [
+            {
+              "nombre": "applied",
+              "tipo": "AppliedFilter[]",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": "Filtros aplicados: la vista solo muestra estos, como chips que se quitan uno por uno."
+            },
+            {
+              "nombre": "children",
+              "tipo": "ReactNode",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": "Los campos de los filtros (Select, DateInput…). Se muestran en el cajón de la derecha."
+            },
+            {
+              "nombre": "onClearAll",
+              "tipo": "() => void",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": "Quita todos los filtros (botón en la vista y en el cajón)."
+            },
+            {
+              "nombre": "className",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Clase extra para márgenes o posición."
+            },
+            {
+              "nombre": "defaultOpen",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "false",
+              "descripcion": "Abierto al inicio (no controlado)."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ open: string; openCount: string; title: string; applied: string; remove: string; clearAll: string; done: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`):\n`open`, `openCount`, `title`, `applied`, `remove`, `clearAll` y `done`."
+            },
+            {
+              "nombre": "leading",
+              "tipo": "ReactNode",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Controles que van antes del botón \"Filtros\" en la misma fila (búsqueda, agrupar).\nLo que se escribe a cada rato queda a la vista; los filtros, en el cajón."
+            },
+            {
+              "nombre": "onOpenChange",
+              "tipo": "(open: boolean) => void",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Al abrir o cerrar el cajón."
+            },
+            {
+              "nombre": "open",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Cajón abierto (controlado, p. ej. desde la URL)."
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Título del cajón (por defecto \"Filtros\")."
+            }
+          ]
+        }
+      ],
+      "otrosValores": [],
+      "tipos": ["FiltersProps", "AppliedFilter"]
+    },
+    {
       "paquete": "@rubenpazch/form-field",
       "carpeta": "packages/form-field",
       "categoria": "formularios",

@@ -1642,6 +1642,40 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
 
+  packages/filters:
+    dependencies:
+      '@rubenpazch/button':
+        specifier: workspace:*
+        version: link:../button
+      '@rubenpazch/chip':
+        specifier: workspace:*
+        version: link:../chip
+      '@rubenpazch/drawer':
+        specifier: workspace:*
+        version: link:../drawer
+      '@rubenpazch/icons':
+        specifier: workspace:*
+        version: link:../icons
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@rubenpazch/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+      react:
+        specifier: 19.2.8
+        version: 19.2.8
+      react-dom:
+        specifier: 19.2.8
+        version: 19.2.8(react@19.2.8)
+    devDependencies:
+      '@rubenpazch/eslint-config':
+        specifier: workspace:*
+        version: link:../../tooling/eslint-config
+      '@rubenpazch/typescript-config':
+        specifier: workspace:*
+        version: link:../../tooling/typescript-config
+
   packages/form-field:
     dependencies:
       '@rubenpazch/shared':
@@ -4135,6 +4169,9 @@ importers:
       '@rubenpazch/file-upload':
         specifier: workspace:^
         version: link:../file-upload
+      '@rubenpazch/filters':
+        specifier: workspace:^
+        version: link:../filters
       '@rubenpazch/form-field':
         specifier: workspace:^
         version: link:../form-field

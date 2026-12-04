@@ -119,6 +119,8 @@ export type {
   FileUploadLabels,
   FileUploadProps,
 } from "@rubenpazch/file-upload";
+export { default as Filters } from "@rubenpazch/filters";
+export type { FiltersProps, AppliedFilter } from "@rubenpazch/filters";
 export {
   default as FormField,
   FormRow,
