@@ -65,6 +65,7 @@
     "@rubenpazch/drawer": "workspace:^",
     "@rubenpazch/empty-state": "workspace:^",
     "@rubenpazch/file-upload": "workspace:^",
+    "@rubenpazch/filters": "workspace:^",
     "@rubenpazch/form-field": "workspace:^",
     "@rubenpazch/icon-button": "workspace:^",
     "@rubenpazch/icons": "workspace:^",

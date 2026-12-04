@@ -1,0 +1,61 @@
+{
+  "name": "@rubenpazch/filters",
+  "version": "0.0.0",
+  "description": "Filtros de una lista: campos en un cajón a la derecha y, en la vista, solo los filtros aplicados",
+  "private": false,
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rubenpazch/lbyte-ui-library.git",
+    "directory": "packages/filters"
+  },
+  "author": "Ruben Paz Chuspe <rubenpazchuspe@outlook.com>",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.cjs.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "rollup -c",
+    "test": "jest --passWithNoTests",
+    "test:watch": "jest --watch",
+    "lint": "eslint src",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "@rubenpazch/tokens": "workspace:*",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "dependencies": {
+    "@rubenpazch/shared": "workspace:*",
+    "@rubenpazch/button": "workspace:*",
+    "@rubenpazch/chip": "workspace:*",
+    "@rubenpazch/drawer": "workspace:*",
+    "@rubenpazch/icons": "workspace:*"
+  },
+  "devDependencies": {
+    "@rubenpazch/eslint-config": "workspace:*",
+    "@rubenpazch/typescript-config": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "lbyte": {
+    "categoria": "datos",
+    "resumen": "Filtros de una lista: botón «Filtros (n)» que abre un cajón a la derecha con los campos, y en la vista solo los filtros aplicados como chips que se quitan uno por uno y «Quitar todos los filtros».",
+    "usarCuando": "Listas o tablas con varios filtros que no deben llenar la pantalla; con la búsqueda o el agrupar a la vista en `leading`.",
+    "evitarCuando": "Uno o dos filtros que se cambian a cada rato: ponlos a la vista con Select o SegmentedControl."
+  }
+}

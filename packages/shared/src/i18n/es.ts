@@ -105,6 +105,15 @@ export const es = {
     list: "Archivos elegidos",
     listNamed: "{label}: archivos elegidos",
   },
+  filters: {
+    open: "Filtros",
+    openCount: "Filtros ({count})",
+    title: "Filtros",
+    applied: "Filtros aplicados",
+    remove: "Quitar filtro: {label}",
+    clearAll: "Quitar todos los filtros",
+    done: "Listo",
+  },
   identificationInput: {
     documentType: "Tipo de documento",
     selectDocumentType: "Selecciona el tipo de documento",

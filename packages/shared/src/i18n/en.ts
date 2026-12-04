@@ -101,6 +101,15 @@ export const en: UiMessages = {
     list: "Chosen files",
     listNamed: "{label}: chosen files",
   },
+  filters: {
+    open: "Filters",
+    openCount: "Filters ({count})",
+    title: "Filters",
+    applied: "Applied filters",
+    remove: "Remove filter: {label}",
+    clearAll: "Clear all filters",
+    done: "Done",
+  },
   identificationInput: {
     documentType: "Document type",
     selectDocumentType: "Select the document type",
