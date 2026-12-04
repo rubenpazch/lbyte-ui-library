@@ -1,5 +1,12 @@
 # @rubenpazch/sidebar-user
 
+## 0.1.1
+
+### Patch Changes
+
+- Updated dependencies [c06d102]
+  - @rubenpazch/shared@5.7.0
+
 ## 0.1.0
 
 ### Minor Changes

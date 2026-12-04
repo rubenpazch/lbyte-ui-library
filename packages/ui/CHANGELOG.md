@@ -1,5 +1,76 @@
 # @rubenpazch/ui
 
+## 0.25.0
+
+### Minor Changes
+
+- c06d102: Filters nuevo (`@rubenpazch/filters`): los campos de los filtros van en un cajón que se abre desde la derecha con el botón «Filtros (n)», y la vista solo muestra los filtros aplicados como chips que se quitan uno por uno y «Quitar todos los filtros». `leading` deja a la vista la búsqueda o el agrupar; el cajón puede ser controlado (`open`, `onOpenChange`) para guardarlo en la URL. Textos nuevos `filters` en es y en.
+
+### Patch Changes
+
+- Updated dependencies [c06d102]
+  - @rubenpazch/filters@0.1.0
+  - @rubenpazch/shared@5.7.0
+  - @rubenpazch/numeric-picker@5.2.3
+  - @rubenpazch/numeric-up-picker@6.2.3
+  - @rubenpazch/alert@0.3.3
+  - @rubenpazch/app-shell@0.8.1
+  - @rubenpazch/auth-gate@0.3.3
+  - @rubenpazch/autocomplete@5.4.3
+  - @rubenpazch/badge@0.1.6
+  - @rubenpazch/bottom-navigation@0.2.3
+  - @rubenpazch/breadcrumbs@0.1.2
+  - @rubenpazch/button@6.2.10
+  - @rubenpazch/card@0.1.6
+  - @rubenpazch/checkbox-input@3.5.4
+  - @rubenpazch/chip@4.1.3
+  - @rubenpazch/collapsible@0.1.4
+  - @rubenpazch/confirmation-dialog@3.2.4
+  - @rubenpazch/data-table@0.2.3
+  - @rubenpazch/date-input@3.3.5
+  - @rubenpazch/date-picker@3.3.5
+  - @rubenpazch/date-range-picker@0.2.5
+  - @rubenpazch/description-list@0.2.3
+  - @rubenpazch/drawer@4.4.4
+  - @rubenpazch/empty-state@0.1.6
+  - @rubenpazch/file-upload@0.2.3
+  - @rubenpazch/form-field@0.1.6
+  - @rubenpazch/icon-button@4.2.7
+  - @rubenpazch/icons@6.6.4
+  - @rubenpazch/identification-input@2.2.3
+  - @rubenpazch/image-upload@3.3.3
+  - @rubenpazch/image-viewer@1.2.4
+  - @rubenpazch/layout@0.1.4
+  - @rubenpazch/list@0.1.4
+  - @rubenpazch/menu@0.3.3
+  - @rubenpazch/modal@0.2.3
+  - @rubenpazch/money-input@0.2.3
+  - @rubenpazch/month-navigator@0.2.3
+  - @rubenpazch/overlay-loader@1.2.3
+  - @rubenpazch/page-header@0.2.3
+  - @rubenpazch/pagination@3.4.3
+  - @rubenpazch/phone-input@1.3.3
+  - @rubenpazch/pin-input@0.2.3
+  - @rubenpazch/progress-bar@0.1.6
+  - @rubenpazch/radio-button@4.4.3
+  - @rubenpazch/segmented-control@0.1.6
+  - @rubenpazch/select@1.5.3
+  - @rubenpazch/sidebar@0.4.1
+  - @rubenpazch/sidebar-user@0.1.1
+  - @rubenpazch/skeleton@0.1.6
+  - @rubenpazch/stepper@4.2.3
+  - @rubenpazch/switch@0.1.6
+  - @rubenpazch/tabs@3.3.4
+  - @rubenpazch/text-input@6.8.3
+  - @rubenpazch/textarea@0.1.6
+  - @rubenpazch/timeline@0.2.3
+  - @rubenpazch/toast@4.2.3
+  - @rubenpazch/tooltip@0.1.6
+  - @rubenpazch/turnstile@0.2.3
+  - @rubenpazch/user-card@0.2.4
+  - @rubenpazch/prescription-eye-card@3.0.16
+  - @rubenpazch/patient-search@3.0.12
+
 ## 0.24.0
 
 ### Minor Changes

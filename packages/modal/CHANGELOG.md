@@ -1,5 +1,12 @@
 # @rubenpazch/modal
 
+## 0.2.3
+
+### Patch Changes
+
+- Updated dependencies [c06d102]
+  - @rubenpazch/shared@5.7.0
+
 ## 0.2.2
 
 ### Patch Changes
