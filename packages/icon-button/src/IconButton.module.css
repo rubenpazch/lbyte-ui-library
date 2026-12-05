@@ -422,3 +422,31 @@
 .whitespaceNowrap {
   white-space: nowrap;
 }
+
+/* Variants - Danger (errors: something to fix before going on) */
+.variantDangerOutlined {
+  color: var(--lb-color-danger);
+  border: 2px solid var(--lb-color-danger);
+}
+
+.variantDangerOutlined:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--lb-color-danger) 10%, white);
+}
+
+.variantDangerFilled {
+  background-color: var(--lb-color-danger);
+  color: var(--lb-color-danger-foreground);
+}
+
+.variantDangerFilled:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--lb-color-danger), black 12%);
+}
+
+.variantDangerQuiet {
+  color: var(--lb-color-danger);
+}
+
+.variantDangerQuiet:hover:not(:disabled) {
+  color: color-mix(in srgb, var(--lb-color-danger), black 12%);
+  background-color: color-mix(in srgb, var(--lb-color-danger) 10%, white);
+}

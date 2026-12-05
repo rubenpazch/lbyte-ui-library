@@ -262,6 +262,9 @@ export const AllVariants: Story = {
         <IconButton variant="warning" icon={editIcon}>
           Warning
         </IconButton>
+        <IconButton variant="danger" icon={editIcon}>
+          Danger
+        </IconButton>
       </div>
     </div>
   ),
