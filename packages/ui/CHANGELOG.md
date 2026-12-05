@@ -1,5 +1,16 @@
 # @rubenpazch/ui
 
+## 0.28.0
+
+### Minor Changes
+
+- 65a7600: DataTable: `nowrap` deja cada celda en una sola línea (con scroll horizontal si no cabe). Junto con `dense`, filas compactas en vertical.
+
+### Patch Changes
+
+- Updated dependencies [65a7600]
+  - @rubenpazch/data-table@0.3.0
+
 ## 0.27.0
 
 ### Minor Changes
