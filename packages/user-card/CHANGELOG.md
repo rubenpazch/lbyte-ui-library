@@ -1,5 +1,13 @@
 # @rubenpazch/user-card
 
+## 0.2.5
+
+### Patch Changes
+
+- Updated dependencies [7ae3d92]
+  - @rubenpazch/shared@5.8.0
+  - @rubenpazch/menu@0.3.4
+
 ## 0.2.4
 
 ### Patch Changes
