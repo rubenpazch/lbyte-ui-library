@@ -1,5 +1,12 @@
 # @rubenpazch/month-navigator
 
+## 0.2.4
+
+### Patch Changes
+
+- Updated dependencies [7ae3d92]
+  - @rubenpazch/shared@5.8.0
+
 ## 0.2.3
 
 ### Patch Changes

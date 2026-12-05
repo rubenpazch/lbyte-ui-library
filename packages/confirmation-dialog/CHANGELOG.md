@@ -1,5 +1,14 @@
 # @rubenpazch/confirmation-dialog
 
+## 3.2.5
+
+### Patch Changes
+
+- Updated dependencies [7ae3d92]
+  - @rubenpazch/shared@5.8.0
+  - @rubenpazch/button@6.2.11
+  - @rubenpazch/modal@0.2.4
+
 ## 3.2.4
 
 ### Patch Changes
