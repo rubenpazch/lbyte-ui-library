@@ -1,5 +1,12 @@
 # @rubenpazch/sidebar
 
+## 0.4.2
+
+### Patch Changes
+
+- Updated dependencies [7ae3d92]
+  - @rubenpazch/shared@5.8.0
+
 ## 0.4.1
 
 ### Patch Changes

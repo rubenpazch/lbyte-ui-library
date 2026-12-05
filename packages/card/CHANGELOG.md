@@ -1,5 +1,12 @@
 # @rubenpazch/card
 
+## 0.1.7
+
+### Patch Changes
+
+- Updated dependencies [7ae3d92]
+  - @rubenpazch/shared@5.8.0
+
 ## 0.1.6
 
 ### Patch Changes

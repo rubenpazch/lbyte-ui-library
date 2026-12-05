@@ -1,5 +1,77 @@
 # @rubenpazch/ui
 
+## 0.29.0
+
+### Minor Changes
+
+- 7ae3d92: DensityToggle (nuevo): Cómoda | Compacta con icono y texto, la opción activa resaltada, para la densidad de una tabla (compacta = DataTable `dense` + `nowrap`). Filters: `trailing` pone controles al final de la misma fila, a la derecha. Select: misma separación entre etiqueta y campo que TextInput, para que queden alineados en una fila.
+
+### Patch Changes
+
+- Updated dependencies [7ae3d92]
+  - @rubenpazch/density-toggle@1.1.0
+  - @rubenpazch/filters@0.2.0
+  - @rubenpazch/select@1.5.4
+  - @rubenpazch/shared@5.8.0
+  - @rubenpazch/numeric-picker@5.2.4
+  - @rubenpazch/numeric-up-picker@6.2.4
+  - @rubenpazch/alert@0.3.4
+  - @rubenpazch/app-shell@0.8.2
+  - @rubenpazch/auth-gate@0.3.4
+  - @rubenpazch/autocomplete@5.4.4
+  - @rubenpazch/badge@0.1.7
+  - @rubenpazch/bottom-navigation@0.2.4
+  - @rubenpazch/breadcrumbs@0.1.3
+  - @rubenpazch/button@6.2.11
+  - @rubenpazch/card@0.1.7
+  - @rubenpazch/checkbox-input@3.5.5
+  - @rubenpazch/chip@4.1.4
+  - @rubenpazch/collapsible@0.1.5
+  - @rubenpazch/confirmation-dialog@3.2.5
+  - @rubenpazch/data-table@0.3.1
+  - @rubenpazch/date-input@3.3.6
+  - @rubenpazch/date-picker@3.3.6
+  - @rubenpazch/date-range-picker@0.2.6
+  - @rubenpazch/description-list@0.2.4
+  - @rubenpazch/drawer@4.5.1
+  - @rubenpazch/empty-state@0.1.7
+  - @rubenpazch/file-upload@0.2.4
+  - @rubenpazch/form-field@0.1.7
+  - @rubenpazch/icon-button@4.2.8
+  - @rubenpazch/icons@6.6.5
+  - @rubenpazch/identification-input@2.2.4
+  - @rubenpazch/image-upload@3.3.4
+  - @rubenpazch/image-viewer@1.2.5
+  - @rubenpazch/layout@0.1.5
+  - @rubenpazch/list@0.2.1
+  - @rubenpazch/menu@0.3.4
+  - @rubenpazch/modal@0.2.4
+  - @rubenpazch/money-input@0.2.4
+  - @rubenpazch/month-navigator@0.2.4
+  - @rubenpazch/overlay-loader@1.2.4
+  - @rubenpazch/page-header@0.2.4
+  - @rubenpazch/pagination@3.4.4
+  - @rubenpazch/phone-input@1.3.4
+  - @rubenpazch/pin-input@0.2.4
+  - @rubenpazch/progress-bar@0.1.7
+  - @rubenpazch/radio-button@4.4.4
+  - @rubenpazch/segmented-control@0.1.7
+  - @rubenpazch/sidebar@0.4.2
+  - @rubenpazch/sidebar-user@0.1.2
+  - @rubenpazch/skeleton@0.1.7
+  - @rubenpazch/stepper@4.2.4
+  - @rubenpazch/switch@0.1.7
+  - @rubenpazch/tabs@3.3.5
+  - @rubenpazch/text-input@6.8.4
+  - @rubenpazch/textarea@0.1.7
+  - @rubenpazch/timeline@0.2.4
+  - @rubenpazch/toast@4.2.4
+  - @rubenpazch/tooltip@0.1.7
+  - @rubenpazch/turnstile@0.2.4
+  - @rubenpazch/user-card@0.2.5
+  - @rubenpazch/prescription-eye-card@3.0.17
+  - @rubenpazch/patient-search@3.0.13
+
 ## 0.28.0
 
 ### Minor Changes

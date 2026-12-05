@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/segmented-control",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Selector de una opción entre pocas como botones unidos",
   "repository": {
     "type": "git",
