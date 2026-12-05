@@ -23,6 +23,7 @@ declare module "expect" {
   interface Matchers<R = void, T = unknown> {
     toBeInTheDocument(): R;
     toHaveAttribute(attr: string, value?: unknown): R;
+    toContainElement(element: HTMLElement | null): R;
   }
 }
 
@@ -103,6 +104,36 @@ describe("Drawer Component", () => {
       await waitFor(() => {
         expect(screen.getByTestId("close-icon")).toBeInTheDocument();
       });
+    });
+  });
+
+  describe("Header actions", () => {
+    it("puts the actions in the header, after the title and before closing", async () => {
+      const onSave = jest.fn();
+      render(
+        <Drawer
+          isOpen={true}
+          onClose={mockOnClose}
+          title="Editar pasajero"
+          headerActions={<button onClick={onSave}>Guardar</button>}
+        >
+          <div>Formulario</div>
+        </Drawer>,
+      );
+
+      const save = await screen.findByRole("button", { name: "Guardar" });
+      const title = screen.getByRole("heading", { name: "Editar pasajero" });
+      const close = screen.getByRole("button", { name: "Cerrar" });
+      // Same row as the title: title, actions, close
+      expect(title.parentElement).toContainElement(save);
+      expect(
+        title.compareDocumentPosition(save) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(
+        save.compareDocumentPosition(close) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      fireEvent.click(save);
+      expect(onSave).toHaveBeenCalled();
     });
   });
 

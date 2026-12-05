@@ -308,6 +308,38 @@ export const Interactive: Story = {
 };
 
 /**
+ * Acciones en la cabecera: un formulario largo guarda sin bajar hasta el final.
+ */
+export const HeaderActions: Story = {
+  render: (args) => {
+    const [isOpen, setIsOpen] = useState(false);
+    return (
+      <div className="p-8">
+        <StoryButton onClick={() => setIsOpen(true)}>Editar</StoryButton>
+        <Drawer
+          {...args}
+          isOpen={isOpen}
+          onClose={() => setIsOpen(false)}
+          headerActions={
+            <>
+              <StoryButton onClick={() => setIsOpen(false)}>
+                Descartar
+              </StoryButton>
+              <StoryButton onClick={() => setIsOpen(false)}>
+                Guardar
+              </StoryButton>
+            </>
+          }
+        >
+          <p>Formulario largo…</p>
+        </Drawer>
+      </div>
+    );
+  },
+  args: { title: "Editar · QUISPE, ANA", position: "bottom", size: "lg" },
+};
+
+/**
  * Right Drawer (Default)
  * Most common position for drawers
  */

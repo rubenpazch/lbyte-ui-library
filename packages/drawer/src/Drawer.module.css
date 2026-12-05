@@ -141,6 +141,16 @@
   flex: 1;
 }
 
+/* Acciones de la cabecera: en la fila del título, antes de cerrar */
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--lb-space-2);
+  margin-left: var(--lb-space-4);
+}
+
 .closeButton {
   margin-left: 1rem;
   padding: 0.25rem;
