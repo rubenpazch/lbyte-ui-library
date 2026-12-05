@@ -35,6 +35,8 @@ export interface FiltersProps {
    * Lo que se escribe a cada rato queda a la vista; los filtros, en el cajón.
    */
   leading?: React.ReactNode;
+  /** Controles al final de la misma fila, a la derecha (densidad de la tabla, exportar). */
+  trailing?: React.ReactNode;
   /** Cajón abierto (controlado, p. ej. desde la URL). */
   open?: boolean;
   /** Abierto al inicio (no controlado). */
@@ -61,6 +63,7 @@ export default function Filters({
   onClearAll,
   children,
   leading,
+  trailing,
   open: openProp,
   defaultOpen = false,
   onOpenChange,
@@ -91,6 +94,7 @@ export default function Filters({
         >
           {count ? formatMessage(text.openCount, { count }) : text.open}
         </Button>
+        {trailing && <div className={styles.trailing}>{trailing}</div>}
       </div>
       {count > 0 && (
         <div className={styles.applied} role="group" aria-label={text.applied}>

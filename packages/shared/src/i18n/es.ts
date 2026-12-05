@@ -86,6 +86,11 @@ export const es = {
     previousMonth: "Mes anterior",
     thisYear: "Este año",
   },
+  densityToggle: {
+    label: "Densidad de las filas",
+    comfortable: "Cómoda",
+    compact: "Compacta",
+  },
   descriptionList: {
     empty: "Sin datos.",
   },

@@ -94,3 +94,23 @@ describe("Filters", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 });
+
+it("trailing va en la misma fila, después del botón Filtros", () => {
+  render(
+    <Filters
+      applied={[]}
+      onClearAll={() => {}}
+      leading={<input aria-label="Buscar" />}
+      trailing={<button>Compacta</button>}
+    >
+      <span>Campos</span>
+    </Filters>,
+  );
+  const filtros = screen.getByRole("button", { name: "Filtros" });
+  const compacta = screen.getByRole("button", { name: "Compacta" });
+  expect(filtros.parentElement).toBe(compacta.parentElement?.parentElement);
+  expect(
+    filtros.compareDocumentPosition(compacta) &
+      Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+});

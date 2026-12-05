@@ -11,6 +11,13 @@
   gap: var(--lb-space-3);
 }
 
+.trailing {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--lb-space-2);
+  margin-left: auto;
+}
+
 .applied {
   display: flex;
   flex-wrap: wrap;

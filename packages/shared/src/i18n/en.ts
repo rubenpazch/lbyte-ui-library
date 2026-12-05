@@ -82,6 +82,11 @@ export const en: UiMessages = {
     previousMonth: "Last month",
     thisYear: "This year",
   },
+  densityToggle: {
+    label: "Row density",
+    comfortable: "Comfortable",
+    compact: "Compact",
+  },
   descriptionList: {
     empty: "No data.",
   },
