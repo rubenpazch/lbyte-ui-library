@@ -2832,6 +2832,13 @@
               "requerido": false,
               "porDefecto": "false",
               "descripcion": ""
+            },
+            {
+              "nombre": "showFileList",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "true",
+              "descripcion": "Muestra la lista de archivos elegidos con su botón para quitarlos (por defecto sí). Apágala\ncuando la pantalla ya muestra cada archivo a su manera (con su propio botón para quitarlo)."
             }
           ]
         },

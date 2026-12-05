@@ -56,6 +56,11 @@ export interface FileUploadProps {
   maxSizeMB?: number;
   /** Permitir varios archivos (por defecto sí). */
   multiple?: boolean;
+  /**
+   * Muestra la lista de archivos elegidos con su botón para quitarlos (por defecto sí). Apágala
+   * cuando la pantalla ya muestra cada archivo a su manera (con su propio botón para quitarlo).
+   */
+  showFileList?: boolean;
   disabled?: boolean;
   required?: boolean;
   id?: string;
@@ -107,6 +112,7 @@ export default function FileUpload({
   maxFiles,
   maxSizeMB,
   multiple = true,
+  showFileList = true,
   disabled = false,
   required = false,
   id,
@@ -253,7 +259,7 @@ export default function FileUpload({
         </div>
       )}
 
-      {value.length > 0 && (
+      {showFileList && value.length > 0 && (
         <ul
           className={styles.list}
           aria-label={label ? formatMessage(t.listNamed, { label }) : t.list}
