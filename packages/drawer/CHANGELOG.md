@@ -1,5 +1,11 @@
 # @rubenpazch/drawer
 
+## 4.5.0
+
+### Minor Changes
+
+- 7a0bac3: Drawer: `headerActions` pone acciones en la cabecera, en la misma fila que el título y antes del botón de cerrar (p. ej. «Guardar» de un formulario largo, siempre a la vista).
+
 ## 4.4.4
 
 ### Patch Changes

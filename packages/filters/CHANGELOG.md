@@ -1,5 +1,12 @@
 # @rubenpazch/filters
 
+## 0.1.2
+
+### Patch Changes
+
+- Updated dependencies [7a0bac3]
+  - @rubenpazch/drawer@4.5.0
+
 ## 0.1.1
 
 ### Patch Changes
