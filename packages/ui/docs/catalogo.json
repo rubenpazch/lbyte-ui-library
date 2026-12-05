@@ -3176,7 +3176,7 @@
             },
             {
               "nombre": "variant",
-              "tipo": "\"default\" | \"secondary\" | \"black\" | \"gradient-green\" | \"solid-green\" | \"blue\" | \"pink\" | \"warning\"",
+              "tipo": "\"default\" | \"secondary\" | \"black\" | \"gradient-green\" | \"solid-green\" | \"blue\" | \"pink\" | \"warning\" | \"danger\"",
               "requerido": false,
               "porDefecto": "default",
               "descripcion": ""

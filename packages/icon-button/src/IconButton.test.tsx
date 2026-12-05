@@ -115,6 +115,7 @@ describe("IconButton Component", () => {
       "blue",
       "pink",
       "warning",
+      "danger",
     ] as const;
 
     variants.forEach((variant) => {
@@ -579,6 +580,7 @@ describe("IconButton Component", () => {
           | "blue"
           | "pink"
           | "warning"
+          | "danger"
         > = [
           "default",
           "secondary",
@@ -588,6 +590,7 @@ describe("IconButton Component", () => {
           "blue",
           "pink",
           "warning",
+          "danger",
         ];
 
         variants.forEach((variant) => {

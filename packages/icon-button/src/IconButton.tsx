@@ -10,7 +10,8 @@ export type IconButtonVariant =
   | "solid-green"
   | "blue"
   | "pink"
-  | "warning";
+  | "warning"
+  | "danger";
 /** Tamaño: sm o md (estándar); también small o medium. */
 export type IconButtonSize = "small" | "medium" | "sm" | "md";
 export type IconButtonShape = "rounded" | "square";
