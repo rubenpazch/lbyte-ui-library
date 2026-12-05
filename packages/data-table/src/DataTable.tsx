@@ -62,6 +62,8 @@ export interface DataTableProps<T> {
   onRowClick?: (row: T) => void;
   /** Filas más compactas. */
   dense?: boolean;
+  /** Celdas en una sola línea: los textos no se parten y, si no caben, la tabla se desplaza en horizontal. */
+  nowrap?: boolean;
   /** Encabezado fijo al hacer scroll vertical. */
   stickyHeader?: boolean;
   /** Clase extra del contenedor. */
@@ -95,6 +97,7 @@ export default function DataTable<T>({
   emptyAction,
   onRowClick,
   dense = false,
+  nowrap = false,
   stickyHeader = false,
   className,
   labels,
@@ -161,7 +164,11 @@ export default function DataTable<T>({
         aria-label={caption}
       >
         <table
-          className={cx(styles.table, dense && styles.dense)}
+          className={cx(
+            styles.table,
+            dense && styles.dense,
+            nowrap && styles.nowrap,
+          )}
           aria-busy={loading || undefined}
         >
           <caption className={showCaption ? styles.caption : styles.srOnly}>

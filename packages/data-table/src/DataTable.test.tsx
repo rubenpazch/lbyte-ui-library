@@ -25,6 +25,34 @@ const nombres = () =>
     .map((r) => within(r).getAllByRole("cell")[0].textContent);
 
 describe("DataTable", () => {
+  it("con nowrap las celdas no se parten en varias líneas", () => {
+    const { rerender } = render(
+      <DataTable
+        caption="Gastos"
+        columns={columnas}
+        rows={filas}
+        getRowId={(f) => f.id}
+      />,
+    );
+    expect(screen.getByRole("table", { name: "Gastos" })).not.toHaveClass(
+      "nowrap",
+    );
+    rerender(
+      <DataTable
+        caption="Gastos"
+        columns={columnas}
+        rows={filas}
+        getRowId={(f) => f.id}
+        dense
+        nowrap
+      />,
+    );
+    expect(screen.getByRole("table", { name: "Gastos" })).toHaveClass(
+      "dense",
+      "nowrap",
+    );
+  });
+
   it("tabla con caption accesible y celdas renderizadas", () => {
     render(
       <DataTable

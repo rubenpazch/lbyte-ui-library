@@ -36,3 +36,36 @@ export const Ejemplo: StoryObj<typeof DataTable> = {
     </>
   ),
 };
+
+export const Compacta: StoryObj<typeof DataTable> = {
+  name: "Compacta (dense + nowrap)",
+  render: () => (
+    <div style={{ maxWidth: 360 }}>
+      <DataTable
+        caption="Pasajeros"
+        dense
+        nowrap
+        getRowId={(r: { id: number }) => r.id}
+        columns={[
+          { key: "nombre", header: "Pasajero" },
+          { key: "habitacion", header: "Habitación" },
+          { key: "llegada", header: "Llegada" },
+        ]}
+        rows={[
+          {
+            id: 1,
+            nombre: "BLAKE, CHRISTOPHER SCOTT",
+            habitacion: "double_single_use 06",
+            llegada: "4 ene. 2027",
+          },
+          {
+            id: 2,
+            nombre: "CAYABYAB, MARY ANN TRIAS",
+            habitacion: "twin 03",
+            llegada: "5 ene. 2027",
+          },
+        ]}
+      />
+    </div>
+  ),
+};

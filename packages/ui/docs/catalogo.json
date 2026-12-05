@@ -1814,6 +1814,13 @@
               "descripcion": "Filas de carga a mostrar (por defecto 5)."
             },
             {
+              "nombre": "nowrap",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "false",
+              "descripcion": "Celdas en una sola línea: los textos no se parten y, si no caben, la tabla se desplaza en horizontal."
+            },
+            {
               "nombre": "onRowClick",
               "tipo": "(row: T) => void",
               "requerido": false,
