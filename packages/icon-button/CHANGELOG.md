@@ -1,5 +1,11 @@
 # @rubenpazch/icon-button
 
+## 4.3.0
+
+### Minor Changes
+
+- bcc06a4: IconButton: variante `danger` (rojo) para acciones o estados con errores, junto a `solid-green` (bien) y `warning` (avisos).
+
 ## 4.2.8
 
 ### Patch Changes

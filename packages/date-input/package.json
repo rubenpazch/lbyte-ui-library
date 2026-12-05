@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/date-input",
-  "version": "3.3.6",
+  "version": "3.3.7",
   "description": "DateInput component",
   "private": false,
   "main": "dist/index.cjs.js",

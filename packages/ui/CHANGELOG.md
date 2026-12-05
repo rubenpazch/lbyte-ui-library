@@ -1,5 +1,19 @@
 # @rubenpazch/ui
 
+## 0.30.0
+
+### Minor Changes
+
+- bcc06a4: IconButton: variante `danger` (rojo) para acciones o estados con errores, junto a `solid-green` (bien) y `warning` (avisos).
+
+### Patch Changes
+
+- Updated dependencies [bcc06a4]
+  - @rubenpazch/icon-button@4.3.0
+  - @rubenpazch/date-input@3.3.7
+  - @rubenpazch/date-picker@3.3.7
+  - @rubenpazch/date-range-picker@0.2.7
+
 ## 0.29.0
 
 ### Minor Changes
