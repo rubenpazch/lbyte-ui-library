@@ -17,12 +17,13 @@ npm install @rubenpazch/card
 
 Contenedor con borde o sombra para agrupar información. Usa CardHeader, CardBody y CardFooter.
 
-| Prop      | Tipo                                      | Req. | Por defecto | Descripción                                                                             |
-| --------- | ----------------------------------------- | ---- | ----------- | --------------------------------------------------------------------------------------- |
-| `as`      | `"div" \| "section" \| "article" \| "li"` |      | `div`       | Etiqueta HTML: div (por defecto), section, article o li.                                |
-| `onClick` | `MouseEventHandler<HTMLElement>`          |      |             | Si se pasa, la tarjeta es clicable (sombra al pasar y foco con teclado).                |
-| `padding` | `"none" \| "sm" \| "md" \| "lg"`          |      | `none`      | Relleno interno cuando no se usan CardHeader/CardBody: none, sm, md (por defecto) o lg. |
-| `variant` | `"outlined" \| "elevated"`                |      | `outlined`  | outlined (borde, por defecto) o elevated (sombra).                                      |
+| Prop       | Tipo                                      | Req. | Por defecto | Descripción                                                                                                                                                         |
+| ---------- | ----------------------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `as`       | `"div" \| "section" \| "article" \| "li"` |      | `div`       | Etiqueta HTML: div (por defecto), section, article o li.                                                                                                            |
+| `onClick`  | `MouseEventHandler<HTMLElement>`          |      |             | Si se pasa, la tarjeta es clicable (sombra al pasar y foco con teclado).                                                                                            |
+| `overflow` | `"hidden" \| "visible"`                   |      | `hidden`    | hidden (por defecto) recorta el contenido en las esquinas redondeadas; visible deja salir lo que se despliega dentro (calendario de un DateInput, tooltips, menús). |
+| `padding`  | `"none" \| "sm" \| "md" \| "lg"`          |      | `none`      | Relleno interno cuando no se usan CardHeader/CardBody: none, sm, md (por defecto) o lg.                                                                             |
+| `variant`  | `"outlined" \| "elevated"`                |      | `outlined`  | outlined (borde, por defecto) o elevated (sombra).                                                                                                                  |
 
 ## CardHeader
 

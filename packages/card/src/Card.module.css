@@ -7,6 +7,8 @@
   overflow: hidden;
 }
 
+.overflowVisible { overflow: visible; }
+
 .outlined { border: 1px solid var(--lb-color-border); }
 .elevated { border: 1px solid transparent; box-shadow: var(--lb-shadow-md); }
 

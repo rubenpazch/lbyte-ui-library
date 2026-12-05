@@ -33,6 +33,17 @@ describe("Card", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
+  it("con overflow visible deja salir lo que se despliega dentro (calendario, tooltip)", () => {
+    const { rerender } = render(<Card aria-label="Salida">Contenido</Card>);
+    expect(screen.getByLabelText("Salida")).not.toHaveClass("overflowVisible");
+    rerender(
+      <Card aria-label="Salida" overflow="visible">
+        Contenido
+      </Card>,
+    );
+    expect(screen.getByLabelText("Salida")).toHaveClass("overflowVisible");
+  });
+
   it("reenvía la ref", () => {
     const ref = React.createRef<HTMLElement>();
     render(<Card ref={ref}>x</Card>);

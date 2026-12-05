@@ -1128,6 +1128,13 @@
               "descripcion": "Si se pasa, la tarjeta es clicable (sombra al pasar y foco con teclado)."
             },
             {
+              "nombre": "overflow",
+              "tipo": "\"hidden\" | \"visible\"",
+              "requerido": false,
+              "porDefecto": "hidden",
+              "descripcion": "hidden (por defecto) recorta el contenido en las esquinas redondeadas; visible deja salir\nlo que se despliega dentro (calendario de un DateInput, tooltips, menús)."
+            },
+            {
               "nombre": "padding",
               "tipo": "\"none\" | \"sm\" | \"md\" | \"lg\"",
               "requerido": false,
