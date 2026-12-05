@@ -1,5 +1,11 @@
 # @rubenpazch/card
 
+## 0.2.0
+
+### Minor Changes
+
+- 7ede472: Card: `overflow="visible"` deja salir lo que se despliega dentro (calendario de un DateInput, tooltips, menús), que con el recorte de las esquinas (`hidden`, por defecto) quedaba oculto.
+
 ## 0.1.7
 
 ### Patch Changes
