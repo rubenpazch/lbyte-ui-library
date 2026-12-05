@@ -1,5 +1,12 @@
 # @rubenpazch/date-picker
 
+## 3.3.7
+
+### Patch Changes
+
+- Updated dependencies [bcc06a4]
+  - @rubenpazch/icon-button@4.3.0
+
 ## 3.3.6
 
 ### Patch Changes
