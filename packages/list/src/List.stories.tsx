@@ -56,3 +56,21 @@ export const SinBorde: Story = {
     </List>
   ),
 };
+
+export const TituloCompleto: Story = {
+  name: "Título completo (wrap)",
+  render: () => (
+    <List aria-label="Problemas">
+      <ListItem
+        wrap
+        title="International arrival flight pending with Gate 1 Air: confirm it before the order"
+        trailing={<span>Aviso</span>}
+      />
+      <ListItem
+        title="International arrival flight pending with Gate 1 Air: confirm it before the order"
+        description="Sin wrap: el título se recorta con «…»"
+        trailing={<span>Aviso</span>}
+      />
+    </List>
+  ),
+};

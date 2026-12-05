@@ -53,3 +53,16 @@ it("con href la fila es un enlace (y acepta un componente de enlace propio)", ()
   expect(enlace).toHaveAttribute("href", "/partidos/1");
   expect(enlace).toHaveAttribute("data-propio", "si");
 });
+
+it("con wrap el título largo se muestra completo en vez de recortarse", () => {
+  const largo =
+    "International arrival flight pending with Gate 1 Air: confirm it before the order";
+  render(
+    <List>
+      <ListItem title={largo} wrap />
+      <ListItem title="Recortado" />
+    </List>,
+  );
+  expect(screen.getByText(largo)).toHaveClass("wrap");
+  expect(screen.getByText("Recortado")).not.toHaveClass("wrap");
+});

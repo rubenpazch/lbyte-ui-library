@@ -7247,6 +7247,13 @@
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Contenido a la derecha: estado (Badge), monto, acciones."
+            },
+            {
+              "nombre": "wrap",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "false",
+              "descripcion": "Muestra el título completo en varias líneas en vez de recortarlo con \"…\" (mensajes, descripciones largas)."
             }
           ]
         }
