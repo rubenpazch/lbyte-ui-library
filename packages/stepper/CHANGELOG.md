@@ -1,5 +1,12 @@
 # @rubenpazch/stepper
 
+## 4.2.3
+
+### Patch Changes
+
+- Updated dependencies [c06d102]
+  - @rubenpazch/shared@5.7.0
+
 ## 4.2.2
 
 ### Patch Changes

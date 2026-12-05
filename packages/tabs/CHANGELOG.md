@@ -1,5 +1,12 @@
 # @rubenpazch/tabs
 
+## 3.3.4
+
+### Patch Changes
+
+- Updated dependencies [c06d102]
+  - @rubenpazch/shared@5.7.0
+
 ## 3.3.3
 
 ### Patch Changes
