@@ -1,5 +1,16 @@
 # @rubenpazch/ui
 
+## 0.27.0
+
+### Minor Changes
+
+- 0ea3b1e: ListItem: `wrap` muestra el título completo en varias líneas en vez de recortarlo con «…» (mensajes o detalles largos, p. ej. en un cajón).
+
+### Patch Changes
+
+- Updated dependencies [0ea3b1e]
+  - @rubenpazch/list@0.2.0
+
 ## 0.26.0
 
 ### Minor Changes
