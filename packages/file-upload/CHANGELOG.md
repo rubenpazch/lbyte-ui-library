@@ -1,5 +1,11 @@
 # @rubenpazch/file-upload
 
+## 0.3.0
+
+### Minor Changes
+
+- cb64ba5: FileUpload: `showFileList={false}` no muestra su lista de archivos, para pantallas que ya muestran cada archivo a su manera con su propio botón para quitarlo (no se repite).
+
 ## 0.2.4
 
 ### Patch Changes
