@@ -35,6 +35,11 @@ export interface DrawerProps {
   className?: string;
   /** Footer content (typically action buttons) */
   footer?: React.ReactNode;
+  /**
+   * Acciones en la cabecera, en la misma fila que el título y antes del botón de cerrar
+   * (p. ej. «Guardar» de un formulario largo: siempre a la vista, sin bajar hasta el final).
+   */
+  headerActions?: React.ReactNode;
   /** Header alignment (how to position title and close button) */
   headerAlign?: DrawerAlign;
   /** Footer alignment */
@@ -67,6 +72,7 @@ const Drawer: React.FC<DrawerProps> = ({
   closeLabel,
   className = "",
   footer,
+  headerActions,
   headerAlign = "space-between",
   footerAlign = "right",
   contentContained = false,
@@ -244,6 +250,9 @@ const Drawer: React.FC<DrawerProps> = ({
               <h2 id={titleId} className={styles.title}>
                 {title}
               </h2>
+              {headerActions && (
+                <div className={styles.headerActions}>{headerActions}</div>
+              )}
               <button
                 type="button"
                 onClick={onClose}

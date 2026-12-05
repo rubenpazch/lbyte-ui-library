@@ -2511,6 +2511,13 @@
               "descripcion": "Footer alignment"
             },
             {
+              "nombre": "headerActions",
+              "tipo": "ReactNode",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Acciones en la cabecera, en la misma fila que el título y antes del botón de cerrar\n(p. ej. «Guardar» de un formulario largo: siempre a la vista, sin bajar hasta el final)."
+            },
+            {
               "nombre": "headerAlign",
               "tipo": "\"left\" | \"right\" | \"center\" | \"space-between\"",
               "requerido": false,
