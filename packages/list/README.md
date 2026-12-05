@@ -42,6 +42,7 @@ Fila de una `List`: icono, título y detalle a la izquierda; estado o acciones a
 | `muted`         | `boolean`                                   |      | `false`     | Atenúa la fila (registro inactivo u oculto).                                                                                  |
 | `onClick`       | `() => void`                                |      |             | Hace la fila clicable (botón). Si la fila lleva botones propios, no la hagas clicable: pon un `<li>` propio dentro de `List`. |
 | `trailing`      | `ReactNode`                                 |      |             | Contenido a la derecha: estado (Badge), monto, acciones.                                                                      |
+| `wrap`          | `boolean`                                   |      | `false`     | Muestra el título completo en varias líneas en vez de recortarlo con "…" (mensajes, descripciones largas).                    |
 
 Tipos: `ListProps`, `ListItemProps`.
 

@@ -82,6 +82,12 @@
   white-space: nowrap;
 }
 
+.wrap {
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
 .description {
   display: block;
   margin-top: var(--lb-space-1);

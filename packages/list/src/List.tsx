@@ -54,6 +54,8 @@ export interface ListItemProps {
   linkComponent?: React.ElementType;
   /** Atenúa la fila (registro inactivo u oculto). */
   muted?: boolean;
+  /** Muestra el título completo en varias líneas en vez de recortarlo con "…" (mensajes, descripciones largas). */
+  wrap?: boolean;
   /** Nombre accesible si el título no basta. */
   "aria-label"?: string;
   /** Clase extra. */
@@ -71,6 +73,7 @@ export function ListItem({
   href,
   linkComponent: LinkComponent = "a",
   muted = false,
+  wrap = false,
   "aria-label": ariaLabel,
   className,
 }: ListItemProps) {
@@ -82,7 +85,7 @@ export function ListItem({
         </span>
       )}
       <span className={styles.text}>
-        <span className={styles.title}>{title}</span>
+        <span className={cx(styles.title, wrap && styles.wrap)}>{title}</span>
         {description && (
           <span className={styles.description}>{description}</span>
         )}
