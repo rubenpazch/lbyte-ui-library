@@ -9,6 +9,11 @@ export interface CardProps extends React.HTMLAttributes<HTMLElement> {
   variant?: "outlined" | "elevated";
   /** Relleno interno cuando no se usan CardHeader/CardBody: none, sm, md (por defecto) o lg. */
   padding?: "none" | "sm" | "md" | "lg";
+  /**
+   * hidden (por defecto) recorta el contenido en las esquinas redondeadas; visible deja salir
+   * lo que se despliega dentro (calendario de un DateInput, tooltips, menús).
+   */
+  overflow?: "hidden" | "visible";
   /** Etiqueta HTML: div (por defecto), section, article o li. */
   as?: "div" | "section" | "article" | "li";
   /** Si se pasa, la tarjeta es clicable (sombra al pasar y foco con teclado). */
@@ -21,6 +26,7 @@ const Card = React.forwardRef<HTMLElement, CardProps>(function Card(
   {
     variant = "outlined",
     padding = "none",
+    overflow = "hidden",
     as: Tag = "div",
     onClick,
     onKeyDown,
@@ -42,6 +48,7 @@ const Card = React.forwardRef<HTMLElement, CardProps>(function Card(
         styles.card,
         styles[variant],
         padding !== "none" && styles[`pad-${padding}`],
+        overflow === "visible" && styles.overflowVisible,
         interactive && styles.interactive,
         className,
       ),
