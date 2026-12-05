@@ -24,8 +24,10 @@
   gap: var(--lb-space-4);
 }
 
+/* Los dos botones del pie no se salen del cajón: si no caben, «Listo» baja de línea. */
 .footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--lb-space-2);
   width: 100%;

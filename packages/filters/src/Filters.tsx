@@ -116,7 +116,7 @@ export default function Filters({
         isOpen={open}
         onClose={() => setOpen(false)}
         position="right"
-        size="sm"
+        size="md"
         title={title ?? text.title}
         footer={
           <div className={styles.footer}>
