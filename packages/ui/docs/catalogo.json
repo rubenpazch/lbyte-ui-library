@@ -2920,6 +2920,13 @@
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Título del cajón (por defecto \"Filtros\")."
+            },
+            {
+              "nombre": "trailing",
+              "tipo": "ReactNode",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Controles al final de la misma fila, a la derecha (densidad de la tabla, exportar)."
             }
           ]
         }

@@ -2591,6 +2591,7 @@ import { Filters } from "@rubenpazch/ui";
 | `onOpenChange` | `(open: boolean) => void`                                                                                                       |      |             | Al abrir o cerrar el cajón.                                                                                                                                 |
 | `open`         | `boolean`                                                                                                                       |      |             | Cajón abierto (controlado, p. ej. desde la URL).                                                                                                            |
 | `title`        | `string`                                                                                                                        |      |             | Título del cajón (por defecto "Filtros").                                                                                                                   |
+| `trailing`     | `ReactNode`                                                                                                                     |      |             | Controles al final de la misma fila, a la derecha (densidad de la tabla, exportar).                                                                         |
 
 Tipos: `FiltersProps`, `AppliedFilter`.
 
