@@ -101,3 +101,9 @@ it("con multiple={false} se queda solo con el último", () => {
   expect(screen.queryByText("uno.pdf")).toBeNull();
   expect(screen.getByText("dos.pdf")).toBeInTheDocument();
 });
+
+it("con showFileList={false} no repite la lista: la pantalla muestra los archivos a su manera", () => {
+  render(<Controlado accept=".pdf" showFileList={false} />);
+  elegir([archivo("oficio.pdf", "application/pdf")]);
+  expect(screen.queryByRole("list")).not.toBeInTheDocument();
+});

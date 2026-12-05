@@ -44,3 +44,8 @@ export const ConError: StoryObj = {
   name: "Con error del formulario",
   render: () => <Demo required error="Adjunta al menos un documento." />,
 };
+
+export const SinLista: StoryObj = {
+  name: "Sin lista (la pantalla muestra los archivos)",
+  render: () => <Demo label="Listas CSV" accept=".csv" showFileList={false} />,
+};

@@ -19,24 +19,25 @@ Zona para subir uno o varios archivos: arrastrar y soltar o "Elegir archivos" (t
 Valida tipo, tamaño, cantidad y duplicados; los rechazados se informan en la zona y por `onReject`.
 No sube nada: entrega los `File` a la app, que decide cuándo y cómo enviarlos.
 
-| Prop        | Tipo                                    | Req. | Por defecto | Descripción                                                                           |
-| ----------- | --------------------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------- |
-| `onChange`  | `(files: File[]) => void`               | sí   |             | Nueva lista de archivos (agregados o quitados).                                       |
-| `value`     | `File[]`                                | sí   |             | Archivos elegidos (controlado).                                                       |
-| `accept`    | `string`                                |      |             | Tipos aceptados como en `<input accept>`: ".pdf,.docx", "image/*", "application/pdf". |
-| `className` | `string`                                |      |             |                                                                                       |
-| `disabled`  | `boolean`                               |      | `false`     |                                                                                       |
-| `error`     | `string`                                |      |             | Error externo (validación del formulario).                                            |
-| `hint`      | `string`                                |      |             |                                                                                       |
-| `id`        | `string`                                |      |             |                                                                                       |
-| `label`     | `string`                                |      |             |                                                                                       |
-| `labels`    | `Partial<FileUploadLabels>`             |      |             |                                                                                       |
-| `maxFiles`  | `number`                                |      |             | Máximo de archivos (por defecto sin límite).                                          |
-| `maxSizeMB` | `number`                                |      |             | Tamaño máximo por archivo en MB.                                                      |
-| `multiple`  | `boolean`                               |      | `true`      | Permitir varios archivos (por defecto sí).                                            |
-| `name`      | `string`                                |      |             |                                                                                       |
-| `onReject`  | `(rejections: FileRejection[]) => void` |      |             | Archivos que no se aceptaron y por qué (para avisar o registrar).                     |
-| `required`  | `boolean`                               |      | `false`     |                                                                                       |
+| Prop           | Tipo                                    | Req. | Por defecto | Descripción                                                                                                                                                                             |
+| -------------- | --------------------------------------- | ---- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `onChange`     | `(files: File[]) => void`               | sí   |             | Nueva lista de archivos (agregados o quitados).                                                                                                                                         |
+| `value`        | `File[]`                                | sí   |             | Archivos elegidos (controlado).                                                                                                                                                         |
+| `accept`       | `string`                                |      |             | Tipos aceptados como en `<input accept>`: ".pdf,.docx", "image/*", "application/pdf".                                                                                                   |
+| `className`    | `string`                                |      |             |                                                                                                                                                                                         |
+| `disabled`     | `boolean`                               |      | `false`     |                                                                                                                                                                                         |
+| `error`        | `string`                                |      |             | Error externo (validación del formulario).                                                                                                                                              |
+| `hint`         | `string`                                |      |             |                                                                                                                                                                                         |
+| `id`           | `string`                                |      |             |                                                                                                                                                                                         |
+| `label`        | `string`                                |      |             |                                                                                                                                                                                         |
+| `labels`       | `Partial<FileUploadLabels>`             |      |             |                                                                                                                                                                                         |
+| `maxFiles`     | `number`                                |      |             | Máximo de archivos (por defecto sin límite).                                                                                                                                            |
+| `maxSizeMB`    | `number`                                |      |             | Tamaño máximo por archivo en MB.                                                                                                                                                        |
+| `multiple`     | `boolean`                               |      | `true`      | Permitir varios archivos (por defecto sí).                                                                                                                                              |
+| `name`         | `string`                                |      |             |                                                                                                                                                                                         |
+| `onReject`     | `(rejections: FileRejection[]) => void` |      |             | Archivos que no se aceptaron y por qué (para avisar o registrar).                                                                                                                       |
+| `required`     | `boolean`                               |      | `false`     |                                                                                                                                                                                         |
+| `showFileList` | `boolean`                               |      | `true`      | Muestra la lista de archivos elegidos con su botón para quitarlos (por defecto sí). Apágala cuando la pantalla ya muestra cada archivo a su manera (con su propio botón para quitarlo). |
 
 ## DEFAULT_FILE_UPLOAD_LABELS
 
