@@ -51,6 +51,11 @@
   padding: var(--lb-space-2) var(--lb-space-3);
 }
 
+.nowrap th,
+.nowrap td {
+  white-space: nowrap;
+}
+
 .table th {
   background: var(--lb-color-muted);
   color: var(--lb-color-muted-foreground);
