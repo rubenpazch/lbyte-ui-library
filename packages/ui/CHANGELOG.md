@@ -1,5 +1,13 @@
 # @rubenpazch/ui
 
+## 0.25.1
+
+### Patch Changes
+
+- a8e319d: Filters: el cajón es un poco más ancho (`md`) y su pie baja «Listo» de línea si no cabe, para que no se salga del borde junto a «Quitar todos los filtros».
+- Updated dependencies [a8e319d]
+  - @rubenpazch/filters@0.1.1
+
 ## 0.25.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/filters",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Filtros de una lista: campos en un cajón a la derecha y, en la vista, solo los filtros aplicados",
   "private": false,
   "main": "dist/index.cjs.js",
