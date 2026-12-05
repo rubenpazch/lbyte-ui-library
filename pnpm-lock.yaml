@@ -1325,6 +1325,31 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
 
+  packages/density-toggle:
+    dependencies:
+      '@rubenpazch/segmented-control':
+        specifier: workspace:*
+        version: link:../segmented-control
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@rubenpazch/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+      react:
+        specifier: 19.2.8
+        version: 19.2.8
+      react-dom:
+        specifier: 19.2.8
+        version: 19.2.8(react@19.2.8)
+    devDependencies:
+      '@rubenpazch/eslint-config':
+        specifier: workspace:*
+        version: link:../../tooling/eslint-config
+      '@rubenpazch/typescript-config':
+        specifier: workspace:*
+        version: link:../../tooling/typescript-config
+
   packages/description-list:
     dependencies:
       '@rubenpazch/shared':
@@ -4154,6 +4179,9 @@ importers:
       '@rubenpazch/date-range-picker':
         specifier: workspace:^
         version: link:../date-range-picker
+      '@rubenpazch/density-toggle':
+        specifier: workspace:^
+        version: link:../density-toggle
       '@rubenpazch/description-list':
         specifier: workspace:^
         version: link:../description-list

@@ -2278,6 +2278,60 @@
       ]
     },
     {
+      "paquete": "@rubenpazch/density-toggle",
+      "carpeta": "packages/density-toggle",
+      "categoria": "datos",
+      "resumen": "Dos botones unidos (Cómoda | Compacta) con icono y texto para elegir la densidad de una tabla o lista; la opción activa queda resaltada.",
+      "usarCuando": "Tablas largas donde unos quieren ver más filas a la vez (compacta: DataTable con `dense` y `nowrap`) y otros leer con aire.",
+      "evitarCuando": "Para elegir entre vistas distintas de los datos (Hoy | Línea de tiempo) usa SegmentedControl.",
+      "componentes": [
+        {
+          "nombre": "DensityToggle",
+          "importar": "import { DensityToggle } from \"@rubenpazch/ui\";",
+          "descripcion": "Elige la densidad de una tabla o lista: cómoda o compacta. Dos botones unidos con icono y\ntexto; la opción activa queda resaltada (radiogroup, flechas del teclado).",
+          "props": [
+            {
+              "nombre": "onChange",
+              "tipo": "(value: Density) => void",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": "Recibe la densidad elegida."
+            },
+            {
+              "nombre": "value",
+              "tipo": "\"comfortable\" | \"compact\"",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": "Densidad elegida: comfortable (filas holgadas) o compact (una línea por fila)."
+            },
+            {
+              "nombre": "className",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Clase extra."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ label: string; comfortable: string; compact: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
+            },
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\"",
+              "requerido": false,
+              "porDefecto": "sm",
+              "descripcion": "sm (por defecto, junto a filtros y tablas) o md."
+            }
+          ]
+        }
+      ],
+      "otrosValores": [],
+      "tipos": ["DensityToggleProps", "Density"]
+    },
+    {
       "paquete": "@rubenpazch/description-list",
       "carpeta": "packages/description-list",
       "categoria": "presentacion",

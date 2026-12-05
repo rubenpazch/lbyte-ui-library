@@ -1,0 +1,58 @@
+{
+  "name": "@rubenpazch/density-toggle",
+  "version": "1.0.0",
+  "description": "Elige la densidad de una tabla o lista: cómoda o compacta",
+  "private": false,
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rubenpazch/lbyte-ui-library.git",
+    "directory": "packages/density-toggle"
+  },
+  "author": "Ruben Paz Chuspe <rubenpazchuspe@outlook.com>",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.cjs.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "rollup -c",
+    "test": "jest --passWithNoTests",
+    "test:watch": "jest --watch",
+    "lint": "eslint src",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "@rubenpazch/tokens": "workspace:*",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "dependencies": {
+    "@rubenpazch/shared": "workspace:*",
+    "@rubenpazch/segmented-control": "workspace:*"
+  },
+  "devDependencies": {
+    "@rubenpazch/eslint-config": "workspace:*",
+    "@rubenpazch/typescript-config": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "lbyte": {
+    "categoria": "datos",
+    "resumen": "Dos botones unidos (Cómoda | Compacta) con icono y texto para elegir la densidad de una tabla o lista; la opción activa queda resaltada.",
+    "usarCuando": "Tablas largas donde unos quieren ver más filas a la vez (compacta: DataTable con `dense` y `nowrap`) y otros leer con aire.",
+    "evitarCuando": "Para elegir entre vistas distintas de los datos (Hoy | Línea de tiempo) usa SegmentedControl."
+  }
+}

@@ -1,11 +1,13 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--lb-space-1);
+  /* Igual que TextInput: en una misma fila, etiquetas y campos quedan alineados */
+  gap: var(--lb-space-2);
 }
 
 .label {
   font-size: var(--lb-font-size-sm);
+  line-height: 1.25rem;
   font-weight: var(--lb-font-weight-medium);
   color: var(--lb-color-neutral-700);
 }

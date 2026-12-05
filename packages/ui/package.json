@@ -60,6 +60,7 @@
     "@rubenpazch/date-input": "workspace:^",
     "@rubenpazch/date-picker": "workspace:^",
     "@rubenpazch/date-range-picker": "workspace:^",
+    "@rubenpazch/density-toggle": "workspace:^",
     "@rubenpazch/description-list": "workspace:^",
     "@rubenpazch/draggable-list": "workspace:^",
     "@rubenpazch/drawer": "workspace:^",

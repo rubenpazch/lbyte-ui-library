@@ -40,6 +40,7 @@ function Demo() {
         setRoom("");
       }}
       leading={<input placeholder="Buscar" aria-label="Buscar" />}
+      trailing={<button type="button">Compacta</button>}
     >
       <label>
         Estado{" "}

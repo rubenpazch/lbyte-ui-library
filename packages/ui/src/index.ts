@@ -93,6 +93,8 @@ export type {
   DateRangePreset,
   DateRangePresetId,
 } from "@rubenpazch/date-range-picker";
+export { default as DensityToggle } from "@rubenpazch/density-toggle";
+export type { DensityToggleProps, Density } from "@rubenpazch/density-toggle";
 export { default as DescriptionList } from "@rubenpazch/description-list";
 export type {
   DescriptionItem,

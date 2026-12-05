@@ -33,6 +33,7 @@ librería (ver AGENTS.md del repo lbyte-ui-library), no lo copies en la app.
 | [`@rubenpazch/date-input`](#rubenpazchdate-input)                       | Formularios                | DateInput                                                                                          | Campo de fecha con formato local, mínimo/máximo, ayuda y error.                                                                                                                                                                                                                                                                                                                                            |
 | [`@rubenpazch/date-picker`](#rubenpazchdate-picker)                     | Formularios                | DatePicker                                                                                         | Selector de fecha con calendario desplegable.                                                                                                                                                                                                                                                                                                                                                              |
 | [`@rubenpazch/date-range-picker`](#rubenpazchdate-range-picker)         | Formularios                | DateRangePicker, DEFAULT_DATE_RANGE_LABELS, DEFAULT_DATE_RANGE_PRESETS, rangoValido                | Dos fechas (desde y hasta) con validación del orden y atajos (este mes, mes anterior, últimos 30 días…). Valores ISO AAAA-MM-DD.                                                                                                                                                                                                                                                                           |
+| [`@rubenpazch/density-toggle`](#rubenpazchdensity-toggle)               | Datos                      | DensityToggle                                                                                      | Dos botones unidos (Cómoda \| Compacta) con icono y texto para elegir la densidad de una tabla o lista; la opción activa queda resaltada.                                                                                                                                                                                                                                                                  |
 | [`@rubenpazch/description-list`](#rubenpazchdescription-list)           | Presentación de datos      | DescriptionList                                                                                    | Pares etiqueta/valor en columnas: resumen de un registro (datos de un trámite, de un cliente, de un pago).                                                                                                                                                                                                                                                                                                 |
 | [`@rubenpazch/draggable-list`](#rubenpazchdraggable-list)               | Datos                      | DraggableList                                                                                      | Lista reordenable arrastrando (también con teclado), basada en dnd-kit.                                                                                                                                                                                                                                                                                                                                    |
 | [`@rubenpazch/drawer`](#rubenpazchdrawer)                               | Navegación                 | Drawer                                                                                             | Panel lateral (izquierda/derecha/arriba/abajo) con animación y fondo.                                                                                                                                                                                                                                                                                                                                      |
@@ -2508,6 +2509,32 @@ import { DataTable } from "@rubenpazch/ui";
 | `stickyHeader`     | `boolean`                                      |      | `false`     | Encabezado fijo al hacer scroll vertical.                                                                                                   |
 
 Tipos: `DataTableProps`, `DataTableColumn`, `SortState`, `SortDirection`.
+
+### @rubenpazch/density-toggle
+
+Dos botones unidos (Cómoda | Compacta) con icono y texto para elegir la densidad de una tabla o lista; la opción activa queda resaltada.
+
+- **Usar cuando:** Tablas largas donde unos quieren ver más filas a la vez (compacta: DataTable con `dense` y `nowrap`) y otros leer con aire.
+- **Evitar cuando:** Para elegir entre vistas distintas de los datos (Hoy | Línea de tiempo) usa SegmentedControl.
+
+#### DensityToggle
+
+Elige la densidad de una tabla o lista: cómoda o compacta. Dos botones unidos con icono y
+texto; la opción activa queda resaltada (radiogroup, flechas del teclado).
+
+```tsx
+import { DensityToggle } from "@rubenpazch/ui";
+```
+
+| Prop        | Tipo                                                                | Req. | Por defecto | Descripción                                                                                                                                 |
+| ----------- | ------------------------------------------------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `onChange`  | `(value: Density) => void`                                          | sí   |             | Recibe la densidad elegida.                                                                                                                 |
+| `value`     | `"comfortable" \| "compact"`                                        | sí   |             | Densidad elegida: comfortable (filas holgadas) o compact (una línea por fila).                                                              |
+| `className` | `string`                                                            |      |             | Clase extra.                                                                                                                                |
+| `labels`    | `Partial<{ label: string; comfortable: string; compact: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
+| `size`      | `"sm" \| "md"`                                                      |      | `sm`        | sm (por defecto, junto a filtros y tablas) o md.                                                                                            |
+
+Tipos: `DensityToggleProps`, `Density`.
 
 ### @rubenpazch/draggable-list
 
