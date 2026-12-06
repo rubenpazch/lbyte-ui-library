@@ -29,6 +29,29 @@ jobs:
       name: storybook
       url: https://ui.lbyte.pe
     steps:
+      # Red privada (opcional): si el repo expone la variable HESTIA_TAILNET_HOST (IP de Tailscale del
+      # servidor) y los secrets TS_OAUTH_*, la CI entra a la tailnet con tag:ci y ssh/sftp/lftp llegan a
+      # DEPLOY_HOST por ahí. La huella se sigue verificando contra DEPLOY_HOST (HostKeyAlias), así que los
+      # secrets del environment no cambian. Sin la variable, todo sigue igual.
+      - name: Entrar a la red privada (Tailscale)
+        if: vars.HESTIA_TAILNET_HOST != ''
+        uses: tailscale/github-action@99a8333667fff04fdd6cffb46dfd409f8329a7bf # v4.3.0
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+          ping: ${{ vars.HESTIA_TAILNET_HOST }}
+      - name: Llegar a DEPLOY_HOST por la tailnet
+        if: vars.HESTIA_TAILNET_HOST != ''
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST || vars.DEPLOY_HOST }}
+          TAILNET_HOST: ${{ vars.HESTIA_TAILNET_HOST }}
+        run: |
+          set -euo pipefail
+          [[ "$TAILNET_HOST" =~ ^100\.[0-9.]+$ && "$DEPLOY_HOST" =~ ^[a-zA-Z0-9.-]+$ ]]
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf 'Host %s\n  HostName %s\n  HostKeyAlias %s\n' "$DEPLOY_HOST" "$TAILNET_HOST" "$DEPLOY_HOST" >> ~/.ssh/config
+          chmod 600 ~/.ssh/config
       - name: Checkout
         uses: actions/checkout@v4
 
