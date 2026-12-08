@@ -2490,11 +2490,32 @@
               "descripcion": ""
             },
             {
+              "nombre": "getItemLabel",
+              "tipo": "(item: T) => string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Con `handle`: el nombre de cada elemento, para el de su asa (\"Mover «Visita a Pisac»\")."
+            },
+            {
+              "nombre": "handle",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "false",
+              "descripcion": "Asa para arrastrar al inicio de cada elemento: solo ella lo mueve (con el ratón, o con\nEspacio y las flechas). Úsala cuando los elementos tienen campos o botones."
+            },
+            {
               "nombre": "itemClassName",
               "tipo": "string",
               "requerido": false,
               "porDefecto": "",
               "descripcion": ""
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ handle: string; handleNamed: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz; por defecto, los del idioma activo (`UiLocaleProvider`)."
             },
             {
               "nombre": "size",

@@ -147,3 +147,45 @@ export const SpaciousOutline: Story = {
     );
   },
 };
+
+/** Con asa: solo ella mueve la fila; los campos y botones de la fila funcionan normal. */
+export const ConAsa: Story = {
+  name: "Con asa (filas con campos)",
+  render: () => {
+    const [items, setItems] = useState([
+      { id: "1", hora: "07:15", servicio: "Traslado hotel - aeropuerto" },
+      {
+        id: "2",
+        hora: "11:45",
+        servicio: "Traslado aeropuerto - Valle Sagrado",
+      },
+      { id: "3", hora: "", servicio: "Visita a Pisac" },
+    ]);
+    const cambiar = (id: string, servicio: string) =>
+      setItems((all) => all.map((i) => (i.id === id ? { ...i, servicio } : i)));
+    return (
+      <div style={{ maxWidth: 560 }}>
+        <DraggableList
+          items={items}
+          onReorder={setItems}
+          getItemId={(item) => item.id}
+          getItemLabel={(item) => item.servicio}
+          handle
+          variant="outline"
+          size="sm"
+          renderItem={(item) => (
+            <div style={{ display: "flex", gap: 8 }}>
+              <span style={{ width: 48 }}>{item.hora}</span>
+              <input
+                aria-label={item.servicio}
+                value={item.servicio}
+                onChange={(e) => cambiar(item.id, e.target.value)}
+                style={{ flex: 1 }}
+              />
+            </div>
+          )}
+        />
+      </div>
+    );
+  },
+};

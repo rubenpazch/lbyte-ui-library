@@ -94,6 +94,10 @@ export const es = {
   descriptionList: {
     empty: "Sin datos.",
   },
+  draggableList: {
+    handle: "Arrastrar para mover",
+    handleNamed: "Mover «{label}»",
+  },
   drawer: {
     close: "Cerrar",
   },

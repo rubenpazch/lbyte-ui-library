@@ -66,3 +66,39 @@
   box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
   z-index: 10;
 }
+
+/* Asa: con ella, el resto del elemento queda para sus campos y botones */
+.handle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  margin-right: var(--lb-space-2);
+  padding: 0 var(--lb-space-1);
+  border: 0;
+  border-radius: var(--lb-radius-sm);
+  background: transparent;
+  color: var(--lb-color-neutral-400);
+  cursor: grab;
+  touch-action: none;
+}
+
+.handle:hover {
+  color: var(--lb-color-neutral-700);
+  background: var(--lb-color-neutral-100);
+}
+
+.handle:focus-visible {
+  outline: 2px solid var(--lb-color-ring);
+  outline-offset: 2px;
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}

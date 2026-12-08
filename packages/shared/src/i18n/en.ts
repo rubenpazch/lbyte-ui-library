@@ -90,6 +90,10 @@ export const en: UiMessages = {
   descriptionList: {
     empty: "No data.",
   },
+  draggableList: {
+    handle: "Drag to move",
+    handleNamed: "Move “{label}”",
+  },
   drawer: {
     close: "Close",
   },
