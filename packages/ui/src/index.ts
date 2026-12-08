@@ -15,6 +15,7 @@ export { default as Autocomplete } from "@rubenpazch/autocomplete";
 export type {
   AutocompleteOption,
   AutocompleteProps,
+  AutocompleteSize,
 } from "@rubenpazch/autocomplete";
 export { Avatar, AvatarGroup } from "@rubenpazch/avatar";
 export type {
@@ -486,6 +487,8 @@ export type {
 } from "@rubenpazch/text-input";
 export { default as Textarea } from "@rubenpazch/textarea";
 export type { TextareaProps } from "@rubenpazch/textarea";
+export { default as TimeInput, normalizeTime } from "@rubenpazch/time-input";
+export type { TimeInputProps } from "@rubenpazch/time-input";
 export { default as Timeline } from "@rubenpazch/timeline";
 export type {
   TimelineItem,
@@ -517,6 +520,7 @@ export {
   color,
   space,
   radius,
+  controlHeight,
   shadow,
   tokens,
 } from "@rubenpazch/tokens";

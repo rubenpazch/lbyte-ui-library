@@ -105,6 +105,7 @@
     "@rubenpazch/tabs": "workspace:^",
     "@rubenpazch/text-input": "workspace:^",
     "@rubenpazch/textarea": "workspace:^",
+    "@rubenpazch/time-input": "workspace:^",
     "@rubenpazch/timeline": "workspace:^",
     "@rubenpazch/toast": "workspace:^",
     "@rubenpazch/tokens": "workspace:^",

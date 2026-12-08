@@ -1,0 +1,4 @@
+/* Las horas con dígitos del mismo ancho: 08:00 y 11:11 se alinean en la lista */
+.timeInput {
+  font-variant-numeric: tabular-nums;
+}

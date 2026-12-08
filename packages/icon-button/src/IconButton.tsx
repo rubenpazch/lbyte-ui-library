@@ -13,7 +13,7 @@ export type IconButtonVariant =
   | "warning"
   | "danger";
 /** Tamaño: sm o md (estándar); también small o medium. */
-export type IconButtonSize = "small" | "medium" | "sm" | "md";
+export type IconButtonSize = "small" | "medium" | "large" | "sm" | "md" | "lg";
 export type IconButtonShape = "rounded" | "square";
 export type IconButtonFocusStyle = "filled" | "outline" | "underline";
 export type IconButtonFocusTrigger =
@@ -67,8 +67,7 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
     },
     ref,
   ) => {
-    // IconButton solo tiene small y medium: sm/small -> small; el resto -> medium.
-    const size = toLegacySize(sizeProp) === "small" ? "small" : "medium";
+    const size = toLegacySize(sizeProp);
     const [showTooltip, setShowTooltip] = useState(false);
 
     // Inverted styles (outline becomes filled and vice versa)
@@ -97,13 +96,23 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
     };
 
     const variantClass = getVariantClass();
-    const sizeClass = size === "small" ? styles.sizeSmall : styles.sizeMedium;
-    const textSizeClass =
-      size === "small" ? styles.textSmall : styles.textMedium;
+    const sizeClass = {
+      small: styles.sizeSmall,
+      medium: styles.sizeMedium,
+      large: styles.sizeLarge,
+    }[size];
+    const textSizeClass = {
+      small: styles.textSmall,
+      medium: styles.textMedium,
+      large: styles.textLarge,
+    }[size];
     const shapeClass =
       shape === "square" ? styles.shapeSquare : styles.shapeRounded;
-    const iconSizeClass =
-      size === "small" ? styles.iconSmall : styles.iconMedium;
+    const iconSizeClass = {
+      small: styles.iconSmall,
+      medium: styles.iconMedium,
+      large: styles.iconLarge,
+    }[size];
     const focusClass =
       styles[
         `focus${focusStyleType.charAt(0).toUpperCase() + focusStyleType.slice(1)}`

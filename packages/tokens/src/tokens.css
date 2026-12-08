@@ -70,10 +70,26 @@
   --lb-color-primary-foreground: #ffffff;
   /* Tonos del color principal, derivados de él: para personalizar la marca basta con
      redefinir --lb-color-primary (y opcionalmente -hover). Funcionan también en modo oscuro. */
-  --lb-color-primary-subtle: color-mix(in srgb, var(--lb-color-primary) 10%, var(--lb-color-background));
-  --lb-color-primary-border: color-mix(in srgb, var(--lb-color-primary) 35%, var(--lb-color-background));
-  --lb-color-primary-accent: color-mix(in srgb, var(--lb-color-primary) 85%, var(--lb-color-background));
-  --lb-color-primary-strong: color-mix(in srgb, var(--lb-color-primary) 75%, var(--lb-color-foreground));
+  --lb-color-primary-subtle: color-mix(
+    in srgb,
+    var(--lb-color-primary) 10%,
+    var(--lb-color-background)
+  );
+  --lb-color-primary-border: color-mix(
+    in srgb,
+    var(--lb-color-primary) 35%,
+    var(--lb-color-background)
+  );
+  --lb-color-primary-accent: color-mix(
+    in srgb,
+    var(--lb-color-primary) 85%,
+    var(--lb-color-background)
+  );
+  --lb-color-primary-strong: color-mix(
+    in srgb,
+    var(--lb-color-primary) 75%,
+    var(--lb-color-foreground)
+  );
 
   --lb-color-success: #16a34a;
   --lb-color-success-foreground: #ffffff;
@@ -151,6 +167,15 @@
   --lb-space-10: 2.5rem;
   --lb-space-12: 3rem;
   --lb-space-16: 4rem;
+
+  /* ----- Form controls (borde incluido) -----
+   * Todo campo del mismo tamaño mide lo mismo: en una fila, las cajas de
+   * TextInput, Select, Autocomplete, NumericUpPicker, DateInput, MoneyInput y
+   * PhoneInput quedan alineadas. La etiqueta no cambia con el tamaño. */
+  --lb-control-height-sm: 2.125rem;
+  --lb-control-height-md: 2.75rem;
+  --lb-control-height-lg: 3.5rem;
+  --lb-control-label-gap: var(--lb-space-2);
 
   /* ----- Radii ----- */
   --lb-radius-sm: 0.25rem;

@@ -4,11 +4,15 @@ import { ChevronIcon, CheckIcon, CloseIcon } from "@rubenpazch/icons";
 import LoadingSpinner from "@rubenpazch/loading-spinner";
 import {
   mergeRefs,
+  normalizeSize,
   useFieldIds,
   useUiMessages,
+  type SizeProp,
   type UiMessages,
 } from "@rubenpazch/shared";
 import styles from "./Autocomplete.module.css";
+
+export type AutocompleteSize = SizeProp;
 
 const classNames = (...classes: Array<string | undefined | false>) =>
   classes.filter(Boolean).join(" ");
@@ -79,6 +83,16 @@ export interface AutocompleteProps {
    * lista o un nombre externo. Escape, Tab y salir del campo no borran lo escrito.
    */
   freeSolo?: boolean;
+  /**
+   * Tamaño: `sm` (filas compactas, tablas), `md` (por defecto) o `lg`. Mide lo mismo que
+   * TextInput y Select del mismo tamaño.
+   */
+  size?: AutocompleteSize;
+  /**
+   * Nombre accesible cuando no hay `label` visible (una celda de tabla, por ejemplo). Con
+   * `label`, la etiqueta manda.
+   */
+  "aria-label"?: string;
 }
 // Helper function to highlight matching text
 const highlightMatchText = (
@@ -118,6 +132,8 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
       label,
       labelAction,
       freeSolo = false,
+      size,
+      "aria-label": ariaLabel,
       value,
       onChange,
       options = [],
@@ -164,6 +180,11 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
       warning: !error ? warning : undefined,
       hint: hint && !error && !warning ? hint : undefined,
     });
+    const sizeClass = {
+      sm: styles.sizeSm,
+      md: undefined,
+      lg: styles.sizeLg,
+    }[normalizeSize(size)];
     const listboxId = `${field.inputId}-opciones`;
     const optionId = (i: number) => `${field.inputId}-opcion-${i}`;
     const [isOpen, setIsOpen] = useState(false);
@@ -376,6 +397,13 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
       }
     };
 
+    // Texto libre: sin sugerencias que mostrar, la lista no se abre
+    const listShown =
+      isOpen &&
+      !disabled &&
+      !readOnly &&
+      !(freeSolo && !loading && filteredOptions.length === 0);
+
     const getInputClassName = () => {
       return classNames(
         styles.input,
@@ -389,7 +417,10 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
     };
 
     return (
-      <div className={classNames(styles.container, className)}>
+      <div
+        className={classNames(styles.container, sizeClass, className)}
+        data-size={normalizeSize(size)}
+      >
         {/* Label */}
         {label &&
           (() => {
@@ -422,10 +453,11 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
           <input
             ref={mergeRefs(inputRef, forwardedRef)}
             {...field.controlProps}
+            aria-label={label ? undefined : ariaLabel}
             name={name}
             required={required}
             role="combobox"
-            aria-expanded={isOpen && !disabled && !readOnly}
+            aria-expanded={listShown}
             aria-controls={listboxId}
             aria-autocomplete="list"
             aria-activedescendant={
@@ -488,7 +520,7 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
           </div>
 
           {/* Dropdown */}
-          {isOpen && !disabled && !readOnly && (
+          {listShown && (
             <div
               ref={dropdownRef}
               className={classNames(
@@ -514,7 +546,7 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
               <div
                 id={listboxId}
                 role="listbox"
-                aria-label={label}
+                aria-label={label ?? ariaLabel}
                 className={styles.dropdownContent}
               >
                 {!loading && filteredOptions.length > 0 && (

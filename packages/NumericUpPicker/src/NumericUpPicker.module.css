@@ -5,25 +5,19 @@
 }
 
 /* Label */
+/* La etiqueta es la de todo campo: no cambia con el tamaño */
 .label {
   display: block;
-  font-weight: 500;
-  margin-bottom: 0.5rem;
-}
-
-.labelSmall {
-  font-size: 0.75rem;
-  line-height: 1rem;
-}
-
-.labelMedium {
-  font-size: 0.875rem;
+  font-size: var(--lb-font-size-sm);
   line-height: 1.25rem;
+  font-weight: 500;
+  margin-bottom: var(--lb-control-label-gap);
 }
 
+.labelSmall,
+.labelMedium,
 .labelLarge {
-  font-size: 1rem;
-  line-height: 1.5rem;
+  font-size: var(--lb-font-size-sm);
 }
 
 .labelError {
@@ -41,6 +35,8 @@
 
 /* Stepper container */
 .stepper {
+  box-sizing: border-box;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -49,16 +45,17 @@
   transition: all 150ms ease;
 }
 
+/* La altura es la de todo campo del mismo tamaño (--lb-control-height-*) */
 .stepperSmall {
-  height: 2rem;
+  height: var(--lb-control-height-sm);
 }
 
 .stepperMedium {
-  height: 3rem;
+  height: var(--lb-control-height-md);
 }
 
 .stepperLarge {
-  height: 4rem;
+  height: var(--lb-control-height-lg);
 }
 
 .stepperNormal {
@@ -97,15 +94,15 @@
 }
 
 .buttonSmall {
-  width: 2rem;
+  width: var(--lb-control-height-sm);
 }
 
 .buttonMedium {
-  width: 3rem;
+  width: var(--lb-control-height-md);
 }
 
 .buttonLarge {
-  width: 4rem;
+  width: var(--lb-control-height-lg);
 }
 
 .buttonLeft {
@@ -141,6 +138,7 @@
 /* Input */
 .inputWrapper {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -150,8 +148,9 @@
 
 .input {
   width: 100%;
-  min-width: 5.5rem;
+  min-width: 2.5rem;
   height: 100%;
+  box-sizing: border-box;
   padding-left: 1rem;
   padding-right: 1rem;
   text-align: center;
@@ -166,8 +165,8 @@
 }
 
 .inputSmall {
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: var(--lb-font-size-sm);
+  line-height: 1.25rem;
 }
 
 .inputMedium {
@@ -176,8 +175,8 @@
 }
 
 .inputLarge {
-  font-size: 1.5rem;
-  line-height: 2rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
 }
 
 .inputError {

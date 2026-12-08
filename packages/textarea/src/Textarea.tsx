@@ -1,5 +1,10 @@
 import React, { useLayoutEffect, useRef } from "react";
-import { mergeRefs, useFieldIds } from "@rubenpazch/shared";
+import {
+  mergeRefs,
+  normalizeSize,
+  useFieldIds,
+  type SizeProp,
+} from "@rubenpazch/shared";
 import type { FieldProps } from "@rubenpazch/shared";
 import styles from "./Textarea.module.css";
 
@@ -28,6 +33,11 @@ export interface TextareaProps
   maxRows?: number;
   /** Muestra el contador "120/500" cuando hay maxLength. */
   showCount?: boolean;
+  /**
+   * Tamaño del texto y del relleno: `sm` (paneles compactos), `md` (por defecto) o `lg`, como
+   * los demás campos. La etiqueta no cambia.
+   */
+  size?: SizeProp;
 }
 
 const cx = (...c: Array<string | false | undefined>) =>
@@ -53,6 +63,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       maxRows = 12,
       showCount = true,
       maxLength,
+      size,
       ...rest
     },
     ref,
@@ -78,7 +89,16 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     const near = maxLength ? value.length / maxLength > 0.9 : false;
 
     return (
-      <div className={cx(styles.field, className)}>
+      <div
+        className={cx(
+          styles.field,
+          { sm: styles.sizeSm, md: undefined, lg: styles.sizeLg }[
+            normalizeSize(size)
+          ],
+          className,
+        )}
+        data-size={normalizeSize(size)}
+      >
         {label && (
           <label htmlFor={field.inputId} className={styles.label}>
             {label}

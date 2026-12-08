@@ -1452,6 +1452,12 @@ importers:
       '@dnd-kit/utilities':
         specifier: ^3.2.2
         version: 3.2.2(react@19.2.8)
+      '@rubenpazch/icons':
+        specifier: workspace:^
+        version: link:../icons
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@rubenpazch/tokens':
         specifier: workspace:*
         version: link:../tokens
@@ -3801,6 +3807,31 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
 
+  packages/time-input:
+    dependencies:
+      '@rubenpazch/autocomplete':
+        specifier: workspace:^
+        version: link:../autocomplete
+      '@rubenpazch/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@rubenpazch/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+      react:
+        specifier: 19.2.8
+        version: 19.2.8
+      react-dom:
+        specifier: 19.2.8
+        version: 19.2.8(react@19.2.8)
+    devDependencies:
+      '@rubenpazch/eslint-config':
+        specifier: workspace:*
+        version: link:../../tooling/eslint-config
+      '@rubenpazch/typescript-config':
+        specifier: workspace:*
+        version: link:../../tooling/typescript-config
+
   packages/timeline:
     dependencies:
       '@rubenpazch/shared':
@@ -4314,6 +4345,9 @@ importers:
       '@rubenpazch/textarea':
         specifier: workspace:^
         version: link:../textarea
+      '@rubenpazch/time-input':
+        specifier: workspace:^
+        version: link:../time-input
       '@rubenpazch/timeline':
         specifier: workspace:^
         version: link:../timeline

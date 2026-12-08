@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  type SizeProp,
   uiMessagesEs,
   useUiMessages,
   useUiLocale,
@@ -208,6 +209,11 @@ export interface PhoneInputProps {
   className?: string;
   /** Textos de la interfaz; por defecto en español. */
   labels?: Partial<PhoneInputLabels>;
+  /**
+   * Tamaño del selector de país y del número: `sm`, `md` (por defecto) o `lg`. Miden lo
+   * mismo que TextInput y Select del mismo tamaño.
+   */
+  size?: SizeProp;
 }
 
 /**
@@ -235,6 +241,7 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
   onFocus,
   className,
   labels: labelsProp,
+  size,
 }) => {
   const labels = useUiMessages("phoneInput", labelsProp);
   const { intlLocale } = useUiLocale();
@@ -272,6 +279,7 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
             }}
             options={options}
             disabled={disabled}
+            size={size}
           />
         </div>
         <div className={styles.number}>
@@ -280,6 +288,7 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
             name={name}
             label={label ?? labels.label}
             type="tel"
+            size={size}
             inputMode="tel"
             autoComplete="tel-national"
             value={value}

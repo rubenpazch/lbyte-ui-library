@@ -739,4 +739,36 @@ describe("TextInput Component", () => {
       expect(screen.queryByText(/¿Quisiste decir/)).not.toBeInTheDocument();
     });
   });
+
+  describe("size", () => {
+    it.each([
+      [undefined, "md"],
+      ["sm", "sm"],
+      ["small", "sm"],
+      ["lg", "lg"],
+      ["large", "lg"],
+    ] as const)("size=%s → data-size %s", (size, expected) => {
+      render(
+        <TextInput label="Noches" value="" onChange={() => {}} size={size} />,
+      );
+      expect(screen.getByTestId("text-input")).toHaveAttribute(
+        "data-size",
+        expected,
+      );
+    });
+
+    it("applies the size class to the field, not to the label", () => {
+      render(
+        <TextInput label="Noches" value="2" onChange={() => {}} size="sm" />,
+      );
+      expect(screen.getByTestId("text-input")).toHaveClass(styles.sizeSm);
+      expect(screen.getByLabelText("Noches")).toHaveValue("2");
+    });
+
+    it("md adds no size class", () => {
+      render(<TextInput label="Noches" value="" onChange={() => {}} />);
+      expect(screen.getByTestId("text-input")).not.toHaveClass(styles.sizeSm);
+      expect(screen.getByTestId("text-input")).not.toHaveClass(styles.sizeLg);
+    });
+  });
 });

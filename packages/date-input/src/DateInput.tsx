@@ -7,6 +7,7 @@ import {
   formatLocalDate,
   formatMonthYear,
   mergeRefs,
+  normalizeSize,
   parseISODate,
   parseLocalDate,
   toISODate,
@@ -22,6 +23,7 @@ import {
   useUiMessages,
   getUiMessages,
   uiLocaleOf,
+  type SizeProp,
 } from "@rubenpazch/shared";
 import styles from "./DateInput.module.css";
 
@@ -76,6 +78,11 @@ export interface DateInputProps {
    * campo al elegir la fecha. Por defecto true.
    */
   mobileFullScreen?: boolean;
+  /**
+   * Tamaño: `sm` (filas compactas, tablas), `md` (por defecto) o `lg`. Mide lo mismo que
+   * TextInput y Select del mismo tamaño.
+   */
+  size?: SizeProp;
 }
 
 const classNames = (...classes: Array<string | undefined | false>) =>
@@ -104,6 +111,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
       locale: localeProp,
       labels,
       mobileFullScreen = true,
+      size,
     },
     ref,
   ) {
@@ -245,7 +253,17 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
       a.getDate() === b.getDate();
 
     return (
-      <div className={classNames(styles.wrapper, className)} ref={containerRef}>
+      <div
+        className={classNames(
+          styles.wrapper,
+          { sm: styles.sizeSm, md: undefined, lg: styles.sizeLg }[
+            normalizeSize(size)
+          ],
+          className,
+        )}
+        data-size={normalizeSize(size)}
+        ref={containerRef}
+      >
         {label && (
           <label htmlFor={field.inputId} className={styles.label}>
             {label}

@@ -2,7 +2,7 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--lb-control-label-gap);
 }
 
 /* Label */
@@ -40,6 +40,7 @@
 .input {
   width: 100%;
   box-sizing: border-box;
+  height: var(--lb-control-height-md);
   padding: 0.5rem 1rem;
   border-radius: var(--lb-radius-md);
   border: 2px solid var(--lb-color-neutral-300);
@@ -56,6 +57,49 @@
 
 .inputWithIcon {
   padding-left: 2.5rem;
+}
+
+/* Tamaños: sm y lg (md es el de arriba). La altura es la de todo campo del mismo tamaño (--lb-control-height-*). */
+.sizeSm .input {
+  height: var(--lb-control-height-sm);
+  padding-block: var(--lb-space-1);
+  font-size: var(--lb-font-size-sm);
+}
+
+.sizeSm .input:not(.inputWithIcon) {
+  padding-left: var(--lb-space-2);
+}
+
+.sizeSm .input:not(.inputWithToggle, .inputWithCharCount) {
+  padding-right: var(--lb-space-2);
+}
+
+.sizeSm .icon {
+  left: var(--lb-space-2);
+}
+
+.sizeSm .inputWithIcon {
+  padding-left: var(--lb-space-8);
+}
+
+.sizeSm .addon {
+  padding: 0 var(--lb-space-2);
+  font-size: var(--lb-font-size-xs);
+}
+
+.sizeSm .passwordToggle {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.sizeLg .input {
+  height: var(--lb-control-height-lg);
+  padding-block: var(--lb-space-3);
+  font-size: var(--lb-font-size-lg);
+}
+
+.sizeLg .addon {
+  font-size: var(--lb-font-size-md);
 }
 
 .inputWithCharCount {

@@ -90,6 +90,10 @@ export const en: UiMessages = {
   descriptionList: {
     empty: "No data.",
   },
+  draggableList: {
+    handle: "Drag to move",
+    handleNamed: "Move “{label}”",
+  },
   drawer: {
     close: "Close",
   },
@@ -252,6 +256,9 @@ export const en: UiMessages = {
     passwordRulesTitle: "The password must have:",
     ruleMet: "met",
     ruleUnmet: "pending",
+  },
+  timeInput: {
+    placeholder: "HH:MM",
   },
   timeline: {
     empty: "No events yet.",

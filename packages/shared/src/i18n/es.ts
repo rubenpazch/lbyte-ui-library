@@ -94,6 +94,10 @@ export const es = {
   descriptionList: {
     empty: "Sin datos.",
   },
+  draggableList: {
+    handle: "Arrastrar para mover",
+    handleNamed: "Mover «{label}»",
+  },
   drawer: {
     close: "Cerrar",
   },
@@ -257,6 +261,9 @@ export const es = {
     passwordRulesTitle: "La contraseña debe tener:",
     ruleMet: "cumplido",
     ruleUnmet: "pendiente",
+  },
+  timeInput: {
+    placeholder: "HH:MM",
   },
   timeline: {
     empty: "Sin eventos todavía.",

@@ -16,6 +16,12 @@ import {
   useSortable,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { DragHandleIcon } from "@rubenpazch/icons";
+import {
+  formatMessage,
+  useUiMessages,
+  type UiMessages,
+} from "@rubenpazch/shared";
 import styles from "./DraggableList.module.css";
 
 interface DraggableItemProps {
@@ -24,6 +30,8 @@ interface DraggableItemProps {
   className?: string;
   variant: "default" | "outline" | "subtle";
   size: "sm" | "md" | "lg";
+  /** Con asa: solo ella mueve el elemento; su nombre accesible */
+  handleLabel?: string;
 }
 
 const DraggableItem: React.FC<DraggableItemProps> = ({
@@ -32,6 +40,7 @@ const DraggableItem: React.FC<DraggableItemProps> = ({
   className = "",
   variant,
   size,
+  handleLabel,
 }) => {
   const toPascal = (value: string) =>
     value.charAt(0).toUpperCase() + value.slice(1);
@@ -50,15 +59,16 @@ const DraggableItem: React.FC<DraggableItemProps> = ({
     transform: CSS.Transform.toString(transform),
     transition,
     opacity: isDragging ? 0.5 : 1,
-    cursor: "grab",
+    cursor: handleLabel ? undefined : "grab",
   };
+  // Con asa, el resto del elemento queda libre para sus campos y botones
+  const dragProps = handleLabel ? {} : { ...attributes, ...listeners };
 
   return (
     <div
       ref={setNodeRef}
       style={style}
-      {...attributes}
-      {...listeners}
+      {...dragProps}
       data-testid={`draggable-item-${id}`}
       className={[
         styles.item,
@@ -72,7 +82,24 @@ const DraggableItem: React.FC<DraggableItemProps> = ({
         .filter(Boolean)
         .join(" ")}
     >
-      {children}
+      {handleLabel && (
+        <button
+          type="button"
+          className={styles.handle}
+          {...attributes}
+          {...listeners}
+          aria-label={handleLabel}
+          title={handleLabel}
+          data-testid={`draggable-handle-${id}`}
+        >
+          <DragHandleIcon size="sm" />
+        </button>
+      )}
+      {handleLabel ? (
+        <div className={styles.content}>{children}</div>
+      ) : (
+        children
+      )}
     </div>
   );
 };
@@ -87,6 +114,15 @@ export interface DraggableListProps<T> {
   variant?: "default" | "outline" | "subtle";
   size?: "sm" | "md" | "lg";
   gap?: "sm" | "md" | "lg";
+  /**
+   * Asa para arrastrar al inicio de cada elemento: solo ella lo mueve (con el ratón, o con
+   * Espacio y las flechas). Úsala cuando los elementos tienen campos o botones.
+   */
+  handle?: boolean;
+  /** Con `handle`: el nombre de cada elemento, para el de su asa ("Mover «Visita a Pisac»"). */
+  getItemLabel?: (item: T) => string;
+  /** Textos de la interfaz; por defecto, los del idioma activo (`UiLocaleProvider`). */
+  labels?: Partial<UiMessages["draggableList"]>;
 }
 
 function DraggableList<T>({
@@ -99,7 +135,16 @@ function DraggableList<T>({
   variant = "default",
   size = "md",
   gap = "md",
+  handle = false,
+  getItemLabel,
+  labels,
 }: DraggableListProps<T>) {
+  const t = useUiMessages("draggableList", labels);
+  const handleLabel = (item: T) => {
+    if (!handle) return undefined;
+    const label = getItemLabel?.(item);
+    return label ? formatMessage(t.handleNamed, { label }) : t.handle;
+  };
   const classNames = (...classes: Array<string | undefined | false>) =>
     classes.filter(Boolean).join(" ");
 
@@ -158,6 +203,7 @@ function DraggableList<T>({
               className={itemClassName}
               variant={variant}
               size={size}
+              handleLabel={handleLabel(item)}
             >
               {renderItem(item)}
             </DraggableItem>

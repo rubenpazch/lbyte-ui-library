@@ -1,12 +1,13 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--lb-space-1);
+  gap: var(--lb-control-label-gap);
   font-family: var(--lb-font-sans);
 }
 
 .label {
   font-size: var(--lb-font-size-sm);
+  line-height: 1.25rem;
   font-weight: var(--lb-font-weight-medium);
   color: var(--lb-color-foreground);
 }
@@ -44,6 +45,17 @@
   cursor: not-allowed;
 }
 
+/* Tamaños: sm y lg (md es el de arriba) */
+.sizeSm .textarea {
+  padding: var(--lb-space-1) var(--lb-space-2);
+  font-size: var(--lb-font-size-sm);
+}
+
+.sizeLg .textarea {
+  padding: var(--lb-space-3) var(--lb-space-4);
+  font-size: var(--lb-font-size-lg);
+}
+
 .autoResize {
   resize: none;
   overflow-y: auto;
@@ -76,9 +88,15 @@
   font-size: var(--lb-font-size-xs);
 }
 
-.hint { color: var(--lb-color-muted-foreground); }
-.error { color: var(--lb-color-danger); }
-.warning { color: var(--lb-color-amber-strong); }
+.hint {
+  color: var(--lb-color-muted-foreground);
+}
+.error {
+  color: var(--lb-color-danger);
+}
+.warning {
+  color: var(--lb-color-amber-strong);
+}
 
 .count {
   flex: none;

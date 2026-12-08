@@ -7,8 +7,10 @@ import {
   InfoIcon,
 } from "@rubenpazch/icons";
 import {
+  normalizeSize,
   useFieldIds,
   useUiMessages,
+  type SizeProp,
   type UiMessages,
 } from "@rubenpazch/shared";
 import styles from "./TextInput.module.css";
@@ -116,7 +118,14 @@ export interface TextInputProps extends TextInputNativeProps {
   startAddon?: React.ReactNode;
   /** Bloque pegado a la derecha del campo: un texto (".pe", "kg") o un botón ("Buscar"). */
   endAddon?: React.ReactNode;
+  /**
+   * Tamaño: sm (filas compactas: varios campos en una línea, tablas, paneles), md (por defecto)
+   * o lg; también small, medium, large. Con la misma altura que Select del mismo tamaño.
+   */
+  size?: TextInputSize;
 }
+
+export type TextInputSize = SizeProp;
 
 const classNames = (...classes: Array<string | undefined | false>) =>
   classes.filter(Boolean).join(" ");
@@ -248,6 +257,7 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
       labelAction,
       startAddon,
       endAddon,
+      size,
       ...nativeProps
     },
     ref,
@@ -396,10 +406,16 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
       error || isEmailInvalid || isMinLengthInvalid,
     );
 
+    const normalizedSize = normalizeSize(size);
+    const sizeClass = { sm: styles.sizeSm, md: undefined, lg: styles.sizeLg }[
+      normalizedSize
+    ];
+
     return (
       <div
-        className={classNames(styles.container, className)}
+        className={classNames(styles.container, sizeClass, className)}
         data-testid="text-input"
+        data-size={normalizedSize}
       >
         {/* Label */}
         {label &&

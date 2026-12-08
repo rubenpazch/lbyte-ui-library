@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
+  normalizeSize,
   useFieldIds,
   useUiMessages,
   useUiLocale,
   DEFAULT_INTL_LOCALE,
+  type SizeProp,
   type UiMessages,
 } from "@rubenpazch/shared";
 import type { FieldProps } from "@rubenpazch/shared";
@@ -85,6 +87,11 @@ export interface MoneyInputProps extends FieldProps {
    * también se cambian para toda la app con su prop `messages`.
    */
   labels?: Partial<UiMessages["moneyInput"]>;
+  /**
+   * Tamaño: `sm` (filas compactas, tablas), `md` (por defecto) o `lg`. Mide lo mismo que
+   * TextInput y Select del mismo tamaño.
+   */
+  size?: SizeProp;
 }
 
 const cx = (...c: Array<string | false | undefined>) =>
@@ -115,6 +122,7 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
       name,
       className,
       labels,
+      size,
     },
     ref,
   ) {
@@ -145,7 +153,16 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
     };
 
     return (
-      <div className={cx(styles.field, className)}>
+      <div
+        className={cx(
+          styles.field,
+          { sm: styles.sizeSm, md: undefined, lg: styles.sizeLg }[
+            normalizeSize(size)
+          ],
+          className,
+        )}
+        data-size={normalizeSize(size)}
+      >
         {label && (
           <label htmlFor={field.inputId} className={styles.label}>
             {label}

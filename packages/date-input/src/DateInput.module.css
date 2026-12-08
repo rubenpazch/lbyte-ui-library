@@ -1,12 +1,13 @@
 .wrapper {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--lb-control-label-gap);
 }
 
 .label {
   display: block;
   font-size: 0.875rem;
+  line-height: 1.25rem;
   font-weight: 500;
   color: var(--lb-color-neutral-700);
 }
@@ -21,6 +22,8 @@
 }
 
 .inputContainer {
+  box-sizing: border-box;
+  height: var(--lb-control-height-md);
   display: flex;
   align-items: center;
   border: 1px solid var(--lb-color-neutral-300);
@@ -57,6 +60,27 @@
   border: none;
   outline: none;
   background: transparent;
+}
+
+/* Tamaños: sm y lg (md es el de arriba). La altura es la de todo campo del mismo tamaño. */
+.sizeSm .inputContainer {
+  height: var(--lb-control-height-sm);
+}
+
+.sizeSm .input {
+  padding: 0 var(--lb-space-2);
+}
+
+.sizeSm .iconButton {
+  padding: 0 var(--lb-space-2);
+}
+
+.sizeLg .inputContainer {
+  height: var(--lb-control-height-lg);
+}
+
+.sizeLg .input {
+  font-size: var(--lb-font-size-lg);
 }
 
 .input::placeholder {
