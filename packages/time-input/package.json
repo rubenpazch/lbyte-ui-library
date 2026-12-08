@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/time-input",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Hora con lista desplegable",
   "private": false,
   "main": "dist/index.cjs.js",

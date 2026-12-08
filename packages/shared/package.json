@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/shared",
-  "version": "5.8.0",
+  "version": "5.9.0",
   "repository": "https://github.com/rubenpazch/lbyte-ui-library.git",
   "publishConfig": {
     "access": "public"

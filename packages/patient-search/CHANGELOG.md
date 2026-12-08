@@ -1,5 +1,13 @@
 # @rubenpazch/patient-search
 
+## 3.0.14
+
+### Patch Changes
+
+- Updated dependencies [c608944]
+  - @rubenpazch/tokens@0.6.0
+  - @rubenpazch/icons@6.6.6
+
 ## 3.0.13
 
 ### Patch Changes

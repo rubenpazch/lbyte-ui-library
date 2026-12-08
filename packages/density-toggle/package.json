@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/density-toggle",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Elige la densidad de una tabla o lista: cómoda o compacta",
   "private": false,
   "main": "dist/index.cjs.js",

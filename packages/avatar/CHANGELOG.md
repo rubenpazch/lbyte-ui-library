@@ -1,5 +1,12 @@
 # @rubenpazch/avatar
 
+## 3.1.4
+
+### Patch Changes
+
+- Updated dependencies [c608944]
+  - @rubenpazch/tokens@0.6.0
+
 ## 3.1.3
 
 ### Patch Changes

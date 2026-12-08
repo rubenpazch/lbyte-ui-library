@@ -1,5 +1,14 @@
 # @rubenpazch/sidebar-user
 
+## 0.1.3
+
+### Patch Changes
+
+- Updated dependencies [f18f271]
+- Updated dependencies [c608944]
+  - @rubenpazch/shared@5.9.0
+  - @rubenpazch/tokens@0.6.0
+
 ## 0.1.2
 
 ### Patch Changes

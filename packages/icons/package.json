@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/icons",
-  "version": "6.6.5",
+  "version": "6.6.6",
   "description": "Icon components for Lbyte UI library",
   "main": "dist/index.cjs.js",
   "module": "dist/esm/index.js",

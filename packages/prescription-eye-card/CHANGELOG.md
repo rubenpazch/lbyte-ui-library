@@ -1,5 +1,13 @@
 # @rubenpazch/prescription-eye-card
 
+## 3.0.18
+
+### Patch Changes
+
+- Updated dependencies [c608944]
+  - @rubenpazch/tokens@0.6.0
+  - @rubenpazch/checkbox-input@3.5.6
+
 ## 3.0.17
 
 ### Patch Changes
