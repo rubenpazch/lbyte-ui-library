@@ -13,7 +13,7 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/tokens
 ```
 
-Otras exportaciones: `cssVar`, `fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, `letterSpacing`, `color`, `space`, `radius`, `shadow`, `tokens`.
+Otras exportaciones: `cssVar`, `fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, `letterSpacing`, `color`, `space`, `radius`, `controlHeight`, `shadow`, `tokens`.
 
 Tipos: `Tokens`.
 

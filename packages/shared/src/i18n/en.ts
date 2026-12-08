@@ -253,6 +253,9 @@ export const en: UiMessages = {
     ruleMet: "met",
     ruleUnmet: "pending",
   },
+  timeInput: {
+    placeholder: "HH:MM",
+  },
   timeline: {
     empty: "No events yet.",
   },

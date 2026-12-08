@@ -1,12 +1,13 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--lb-space-1);
+  gap: var(--lb-control-label-gap);
   font-family: var(--lb-font-sans);
 }
 
 .label {
   font-size: var(--lb-font-size-sm);
+  line-height: 1.25rem;
   font-weight: var(--lb-font-weight-medium);
   color: var(--lb-color-foreground);
 }
@@ -16,6 +17,8 @@
 }
 
 .box {
+  box-sizing: border-box;
+  height: var(--lb-control-height-md);
   display: flex;
   align-items: center;
   border: 1px solid var(--lb-color-border);
@@ -72,6 +75,24 @@
   cursor: not-allowed;
 }
 
+/* Tamaños: sm y lg (md es el de arriba). La altura es la de todo campo del mismo tamaño. */
+.sizeSm .box {
+  height: var(--lb-control-height-sm);
+}
+
+.sizeSm .symbol,
+.sizeSm .code {
+  padding: 0 var(--lb-space-2);
+}
+
+.sizeLg .box {
+  height: var(--lb-control-height-lg);
+}
+
+.sizeLg .input {
+  font-size: var(--lb-font-size-lg);
+}
+
 .hint,
 .error,
 .warning {
@@ -79,6 +100,12 @@
   font-size: var(--lb-font-size-xs);
 }
 
-.hint { color: var(--lb-color-muted-foreground); }
-.error { color: var(--lb-color-danger); }
-.warning { color: var(--lb-color-amber-strong); }
+.hint {
+  color: var(--lb-color-muted-foreground);
+}
+.error {
+  color: var(--lb-color-danger);
+}
+.warning {
+  color: var(--lb-color-amber-strong);
+}

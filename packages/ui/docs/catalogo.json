@@ -421,6 +421,13 @@
               "descripcion": ""
             },
             {
+              "nombre": "aria-label",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Nombre accesible cuando no hay `label` visible (una celda de tabla, por ejemplo). Con\n`label`, la etiqueta manda."
+            },
+            {
               "nombre": "className",
               "tipo": "string",
               "requerido": false,
@@ -645,6 +652,13 @@
               "descripcion": ""
             },
             {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\" | \"small\" | \"medium\" | \"large\"",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Tamaño: `sm` (filas compactas, tablas), `md` (por defecto) o `lg`. Mide lo mismo que\nTextInput y Select del mismo tamaño."
+            },
+            {
               "nombre": "warning",
               "tipo": "string",
               "requerido": false,
@@ -655,7 +669,7 @@
         }
       ],
       "otrosValores": [],
-      "tipos": ["AutocompleteOption", "AutocompleteProps"]
+      "tipos": ["AutocompleteOption", "AutocompleteProps", "AutocompleteSize"]
     },
     {
       "paquete": "@rubenpazch/avatar",
@@ -1997,6 +2011,13 @@
               "requerido": false,
               "porDefecto": "false",
               "descripcion": "Campo obligatorio."
+            },
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\" | \"small\" | \"medium\" | \"large\"",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Tamaño: `sm` (filas compactas, tablas), `md` (por defecto) o `lg`. Mide lo mismo que\nTextInput y Select del mismo tamaño."
             }
           ]
         }
@@ -3169,7 +3190,7 @@
             },
             {
               "nombre": "size",
-              "tipo": "\"small\" | \"medium\" | \"sm\" | \"md\"",
+              "tipo": "\"small\" | \"medium\" | \"large\" | \"sm\" | \"md\" | \"lg\"",
               "requerido": false,
               "porDefecto": "medium",
               "descripcion": ""
@@ -7708,6 +7729,13 @@
               "descripcion": "Campo obligatorio: muestra * y marca el control como requerido."
             },
             {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\" | \"small\" | \"medium\" | \"large\"",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Tamaño: `sm` (filas compactas, tablas), `md` (por defecto) o `lg`. Mide lo mismo que\nTextInput y Select del mismo tamaño."
+            },
+            {
               "nombre": "warning",
               "tipo": "string",
               "requerido": false,
@@ -8870,6 +8898,13 @@
               "requerido": false,
               "porDefecto": "true",
               "descripcion": "Muestra el número completo con prefijo (\"+51 912 345 678\") cuando es\nválido. Por defecto `true`."
+            },
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\" | \"small\" | \"medium\" | \"large\"",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Tamaño del selector de país y del número: `sm`, `md` (por defecto) o `lg`. Miden lo\nmismo que TextInput y Select del mismo tamaño."
             },
             {
               "nombre": "warning",
@@ -10786,6 +10821,13 @@
               "descripcion": "Muestra el contador \"120/500\" cuando hay maxLength."
             },
             {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\" | \"small\" | \"medium\" | \"large\"",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Tamaño del texto y del relleno: `sm` (paneles compactos), `md` (por defecto) o `lg`, como\nlos demás campos. La etiqueta no cambia."
+            },
+            {
               "nombre": "warning",
               "tipo": "string",
               "requerido": false,
@@ -10797,6 +10839,165 @@
       ],
       "otrosValores": [],
       "tipos": ["TextareaProps"]
+    },
+    {
+      "paquete": "@rubenpazch/time-input",
+      "carpeta": "packages/time-input",
+      "categoria": "formularios",
+      "resumen": "Hora (HH:MM) con lista desplegable de horas cada pocos minutos, filtrada mientras se escribe.",
+      "usarCuando": "Pedir una hora del día: la de un servicio, una cita, una salida. Acepta también valores fijos que no son hora (\"Several\").",
+      "evitarCuando": "Fecha con hora o rangos: usa DateInput o DateRangePicker; una duración: usa NumericUpPicker.",
+      "componentes": [
+        {
+          "nombre": "TimeInput",
+          "importar": "import { TimeInput } from \"@rubenpazch/ui\";",
+          "descripcion": "Hora con lista desplegable: se escribe (\"830\", \"17:45\") o se elige de la lista de horas cada\n`step` minutos, que se filtra mientras se escribe. Acepta también valores que no son una hora\n(`extraOptions`, como \"Several\"). Al salir del campo deja la hora como \"HH:MM\".",
+          "props": [
+            {
+              "nombre": "onChange",
+              "tipo": "(value: string) => void",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": "Recibe lo escrito o elegido; al salir del campo, la hora ya normalizada (\"830\" → \"08:30\")."
+            },
+            {
+              "nombre": "value",
+              "tipo": "string",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": "Hora \"HH:MM\" (24 h), uno de `extraOptions` o \"\" (vacío). Lo escrito se respeta tal cual."
+            },
+            {
+              "nombre": "aria-label",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Nombre accesible cuando no hay `label` visible (una celda de tabla)."
+            },
+            {
+              "nombre": "className",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": ""
+            },
+            {
+              "nombre": "disabled",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "false",
+              "descripcion": ""
+            },
+            {
+              "nombre": "error",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": ""
+            },
+            {
+              "nombre": "extraOptions",
+              "tipo": "string[]",
+              "requerido": false,
+              "porDefecto": "[]",
+              "descripcion": "Valores que no son una hora y también se aceptan (\"Several\", \"Varios\"): van primero en la\nlista y no se normalizan."
+            },
+            {
+              "nombre": "hint",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": ""
+            },
+            {
+              "nombre": "id",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": ""
+            },
+            {
+              "nombre": "label",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": ""
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ placeholder: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz; por defecto, los del idioma activo (`UiLocaleProvider`)."
+            },
+            {
+              "nombre": "max",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": "23:59",
+              "descripcion": "Última hora de la lista (por defecto \"23:59\")."
+            },
+            {
+              "nombre": "min",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": "00:00",
+              "descripcion": "Primera hora de la lista (por defecto \"00:00\")."
+            },
+            {
+              "nombre": "name",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": ""
+            },
+            {
+              "nombre": "onBlur",
+              "tipo": "() => void",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Al salir del campo, después de normalizar."
+            },
+            {
+              "nombre": "readOnly",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "false",
+              "descripcion": ""
+            },
+            {
+              "nombre": "required",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "false",
+              "descripcion": ""
+            },
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\" | \"small\" | \"medium\" | \"large\"",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "`sm` (filas compactas, tablas), `md` (por defecto) o `lg`: mide lo mismo que los demás campos."
+            },
+            {
+              "nombre": "step",
+              "tipo": "number",
+              "requerido": false,
+              "porDefecto": "15",
+              "descripcion": "Minutos entre las horas de la lista (por defecto 15)."
+            },
+            {
+              "nombre": "warning",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": ""
+            }
+          ]
+        }
+      ],
+      "otrosValores": ["normalizeTime"],
+      "tipos": ["TimeInputProps"]
     },
     {
       "paquete": "@rubenpazch/timeline",
@@ -10995,6 +11196,7 @@
         "color",
         "space",
         "radius",
+        "controlHeight",
         "shadow",
         "tokens"
       ],

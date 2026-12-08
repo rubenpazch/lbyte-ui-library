@@ -118,6 +118,9 @@
   --spacing-lb-10: var(--lb-space-10);
   --spacing-lb-12: var(--lb-space-12);
   --spacing-lb-16: var(--lb-space-16);
+  --spacing-lb-control-sm: var(--lb-control-height-sm);
+  --spacing-lb-control-md: var(--lb-control-height-md);
+  --spacing-lb-control-lg: var(--lb-control-height-lg);
   --radius-lb-sm: var(--lb-radius-sm);
   --radius-lb-md: var(--lb-radius-md);
   --radius-lb-lg: var(--lb-radius-lg);

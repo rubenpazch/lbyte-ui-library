@@ -1,0 +1,58 @@
+{
+  "name": "@rubenpazch/time-input",
+  "version": "0.0.0",
+  "description": "Hora con lista desplegable",
+  "private": false,
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rubenpazch/lbyte-ui-library.git",
+    "directory": "packages/time-input"
+  },
+  "author": "Ruben Paz Chuspe <rubenpazchuspe@outlook.com>",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.cjs.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "rollup -c",
+    "test": "jest --passWithNoTests",
+    "test:watch": "jest --watch",
+    "lint": "eslint src",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "@rubenpazch/tokens": "workspace:*",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "dependencies": {
+    "@rubenpazch/autocomplete": "workspace:^",
+    "@rubenpazch/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@rubenpazch/eslint-config": "workspace:*",
+    "@rubenpazch/typescript-config": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "lbyte": {
+    "categoria": "formularios",
+    "resumen": "Hora (HH:MM) con lista desplegable de horas cada pocos minutos, filtrada mientras se escribe.",
+    "usarCuando": "Pedir una hora del día: la de un servicio, una cita, una salida. Acepta también valores fijos que no son hora (\"Several\").",
+    "evitarCuando": "Fecha con hora o rangos: usa DateInput o DateRangePicker; una duración: usa NumericUpPicker."
+  }
+}

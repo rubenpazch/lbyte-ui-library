@@ -502,6 +502,7 @@ const mapa = [
   [/^--lb-letter-spacing-(.+)$/, "--tracking-lb-$1"],
   [/^--lb-space-(.+)$/, "--spacing-lb-$1"],
   [/^--lb-radius-(.+)$/, "--radius-lb-$1"],
+  [/^--lb-control-height-(.+)$/, "--spacing-lb-control-$1"],
   [/^--lb-shadow-(.+)$/, "--shadow-lb-$1"],
 ];
 const lineasTw = [];

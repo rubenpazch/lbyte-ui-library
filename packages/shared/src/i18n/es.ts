@@ -258,6 +258,9 @@ export const es = {
     ruleMet: "cumplido",
     ruleUnmet: "pendiente",
   },
+  timeInput: {
+    placeholder: "HH:MM",
+  },
   timeline: {
     empty: "Sin eventos todavía.",
   },

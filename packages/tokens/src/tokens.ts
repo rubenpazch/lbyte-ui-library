@@ -159,6 +159,13 @@ export const radius = {
   full: "9999px",
 } as const;
 
+/** Altura de los campos de formulario por tamaño (borde incluido): iguales entre componentes */
+export const controlHeight = {
+  sm: "2.125rem",
+  md: "2.75rem",
+  lg: "3.5rem",
+} as const;
+
 export const shadow = {
   sm: "0 1px 2px rgba(15, 23, 42, 0.08)",
   md: "0 8px 20px rgba(15, 23, 42, 0.08)",
@@ -174,6 +181,7 @@ export const tokens = {
   color,
   space,
   radius,
+  controlHeight,
   shadow,
 } as const;
 
