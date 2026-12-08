@@ -54,6 +54,11 @@ TextInput is a versatile input component with built-in validation, character cou
       control: "text",
       description: "Label text displayed above the input",
     },
+    size: {
+      control: "inline-radio",
+      options: ["sm", "md", "lg"],
+      description: "sm (filas compactas), md (por defecto) o lg",
+    },
     placeholder: {
       control: "text",
       description: "Placeholder text",
@@ -718,6 +723,72 @@ export const ConBloquesPegados: Story = {
           onChange={() => {}}
           endAddon="kg"
           error="Fuera de rango"
+        />
+      </div>
+    );
+  },
+};
+
+export const Tamanos: Story = {
+  name: "Tamaños (sm, md, lg)",
+  render: () => (
+    <div style={{ display: "grid", gap: 16, maxWidth: 420 }}>
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <TextInput
+          key={size}
+          size={size}
+          label={`Tamaño ${size}`}
+          value=""
+          onChange={() => {}}
+          placeholder="14:00 hrs."
+        />
+      ))}
+    </div>
+  ),
+};
+
+/** Varios campos en una sola fila: sm deja la fila compacta (misma altura que Select sm). */
+export const FilaCompacta: Story = {
+  name: "Fila compacta (size sm)",
+  render: () => {
+    const [noche, setNoche] = useState("1");
+    const [noches, setNoches] = useState("2");
+    const [entrada, setEntrada] = useState("");
+    return (
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "2fr 1fr 1fr 1.5fr",
+          gap: 8,
+          maxWidth: 720,
+        }}
+      >
+        <TextInput
+          size="sm"
+          label="Hotel"
+          value="Hotel Plaza"
+          onChange={() => {}}
+        />
+        <TextInput
+          size="sm"
+          type="number"
+          label="Desde la noche"
+          value={noche}
+          onChange={setNoche}
+        />
+        <TextInput
+          size="sm"
+          type="number"
+          label="Noches"
+          value={noches}
+          onChange={setNoches}
+        />
+        <TextInput
+          size="sm"
+          label="Check in"
+          value={entrada}
+          onChange={setEntrada}
+          placeholder="14:00 hrs."
         />
       </div>
     );

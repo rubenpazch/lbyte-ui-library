@@ -10608,6 +10608,13 @@
               "descripcion": "Con `type=\"password\"`, botón para ver u ocultar lo escrito. Por defecto true."
             },
             {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\" | \"small\" | \"medium\" | \"large\"",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Tamaño: sm (filas compactas: varios campos en una línea, tablas, paneles), md (por defecto)\no lg; también small, medium, large. Con la misma altura que Select del mismo tamaño."
+            },
+            {
               "nombre": "startAddon",
               "tipo": "ReactNode",
               "requerido": false,
