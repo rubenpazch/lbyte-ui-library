@@ -1,5 +1,12 @@
 # @rubenpazch/app-shell
 
+## 0.8.4
+
+### Patch Changes
+
+- Updated dependencies [952f223]
+  - @rubenpazch/toast@4.2.6
+
 ## 0.8.3
 
 ### Patch Changes

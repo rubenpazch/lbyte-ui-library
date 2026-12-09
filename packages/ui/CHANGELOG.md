@@ -1,5 +1,50 @@
 # @rubenpazch/ui
 
+## 0.33.1
+
+### Patch Changes
+
+- 952f223: Documentación para agentes: JSDoc en todos los componentes y en las props con significado propio (catálogo `docs/catalogo.json`, `COMPONENTES.md` y README de cada paquete). Los componentes obsoletos se marcan con `obsoleto: true` en el catálogo, y las constantes (`DEFAULT_*_LABELS`, `PHONE_COUNTRIES`, `TURNSTILE_SCRIPT`) ya no aparecen como componentes.
+- Updated dependencies [952f223]
+  - @rubenpazch/auth-gate@0.3.6
+  - @rubenpazch/autocomplete@5.5.1
+  - @rubenpazch/avatar@3.1.5
+  - @rubenpazch/button@6.2.13
+  - @rubenpazch/checkbox-input@3.5.7
+  - @rubenpazch/chip@4.1.6
+  - @rubenpazch/date-picker@3.3.9
+  - @rubenpazch/date-range-picker@0.2.9
+  - @rubenpazch/description-list@0.2.6
+  - @rubenpazch/draggable-list@3.1.1
+  - @rubenpazch/drawer@4.5.3
+  - @rubenpazch/file-upload@0.3.2
+  - @rubenpazch/icon-button@4.4.1
+  - @rubenpazch/identification-input@2.2.6
+  - @rubenpazch/image-upload@3.3.6
+  - @rubenpazch/image-viewer@1.2.7
+  - @rubenpazch/info-row@3.1.2
+  - @rubenpazch/loading-spinner@4.1.2
+  - @rubenpazch/numeric-up-picker@6.3.1
+  - @rubenpazch/pagination@3.4.6
+  - @rubenpazch/patient-details@3.1.6
+  - @rubenpazch/patient-search@3.0.15
+  - @rubenpazch/phone-input@1.4.1
+  - @rubenpazch/prescription-card@3.0.8
+  - @rubenpazch/prescription-eye-card@3.0.19
+  - @rubenpazch/radio-button@4.4.6
+  - @rubenpazch/select@1.6.1
+  - @rubenpazch/stepper@4.2.6
+  - @rubenpazch/tabs@3.3.7
+  - @rubenpazch/text-input@6.9.1
+  - @rubenpazch/timeline@0.2.6
+  - @rubenpazch/toast@4.2.6
+  - @rubenpazch/turnstile@0.2.6
+  - @rubenpazch/user-card@0.2.7
+  - @rubenpazch/confirmation-dialog@3.2.7
+  - @rubenpazch/date-input@3.4.1
+  - @rubenpazch/filters@0.2.2
+  - @rubenpazch/app-shell@0.8.4
+
 ## 0.33.0
 
 ### Minor Changes

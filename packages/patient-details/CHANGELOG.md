@@ -1,5 +1,15 @@
 # @rubenpazch/patient-details
 
+## 3.1.6
+
+### Patch Changes
+
+- 952f223: Documentación para agentes: JSDoc en todos los componentes y en las props con significado propio (catálogo `docs/catalogo.json`, `COMPONENTES.md` y README de cada paquete). Los componentes obsoletos se marcan con `obsoleto: true` en el catálogo, y las constantes (`DEFAULT_*_LABELS`, `PHONE_COUNTRIES`, `TURNSTILE_SCRIPT`) ya no aparecen como componentes.
+- Updated dependencies [952f223]
+  - @rubenpazch/button@6.2.13
+  - @rubenpazch/icon-button@4.4.1
+  - @rubenpazch/info-row@3.1.2
+
 ## 3.1.5
 
 ### Patch Changes
