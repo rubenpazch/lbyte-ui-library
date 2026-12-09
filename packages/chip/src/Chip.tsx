@@ -65,6 +65,10 @@ const colorClassMap: Record<ChipColor, string> = {
   info: styles.colorInfo,
 };
 
+/**
+ * Etiqueta compacta: un estado, un filtro o un valor elegido. Puede ser clicable (`clickable`,
+ * `selected` para alternar) y eliminable (`onDelete` muestra el botón ×).
+ */
 const Chip = React.forwardRef<HTMLElement, ChipProps>(
   (
     {

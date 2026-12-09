@@ -81,7 +81,11 @@ Luego, en `packages/<nombre>/`:
 - No edites a mano lo generado: `packages/ui/src/index.ts`, `packages/ui/docs/*`,
   `packages/tokens/src/tailwind.css` ni la sección entre `<!-- catalogo:inicio -->` y
   `<!-- catalogo:fin -->` de los README.
-- `pnpm catalogo:check` corre en el CI: falla si olvidaste `pnpm catalogo` o el bloque `lbyte`.
+- `pnpm catalogo:check` corre en el CI: falla si olvidaste `pnpm catalogo` o el bloque `lbyte`,
+  si un componente no tiene comentario `/** … */` o si una prop no tiene JSDoc. Solo se libran las
+  props que se entienden por el nombre (`className`, `id`, `name`, `disabled`, `label`, `hint`,
+  `error`…: lista `PROPS_OBVIAS` en `scripts/catalogo.mjs`) y las de un componente `@deprecated`,
+  que solo necesita decir que es obsoleto y qué usar en su lugar.
 
 ## Publicación
 

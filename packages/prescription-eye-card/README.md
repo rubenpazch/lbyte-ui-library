@@ -17,6 +17,9 @@ npm install @rubenpazch/prescription-eye-card
 
 ## PrescriptionEyeCard
 
+Obsoleto: datos de un ojo de una receta óptica. En apps nuevas arma la vista con Card y
+DescriptionList.
+
 | Prop              | Tipo                                         | Req. | Por defecto | Descripción |
 | ----------------- | -------------------------------------------- | ---- | ----------- | ----------- |
 | `eye`             | `"OD" \| "OI"`                               | sí   |             |             |

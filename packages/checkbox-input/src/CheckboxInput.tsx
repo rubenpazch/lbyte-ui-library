@@ -29,15 +29,24 @@ export interface CheckboxInputProps extends CheckboxInputNativeProps {
   /** Valor enviado con el formulario cuando está marcado. */
   value?: string;
   label: string;
+  /** Marcado o no (controlado). */
   checked?: boolean;
+  /** Recibe el nuevo estado (true = marcado), no el evento. */
   onChange?: (checked: boolean) => void;
   disabled?: boolean;
+  /** Texto de ayuda bajo la etiqueta; se asocia al input con aria-describedby. */
   description?: string;
   error?: string;
   className?: string;
   required?: boolean;
+  /** Tamaño de la casilla y del texto: sm, md (por defecto) o lg. */
   size?: CheckboxSize;
+  /** Color de la casilla marcada: default, primary, success, warning o danger. */
   variant?: CheckboxVariant;
+  /**
+   * Estado intermedio ("algunos marcados"), p. ej. en un "seleccionar todo" de una tabla.
+   * Se anuncia como aria-checked="mixed".
+   */
   indeterminate?: boolean;
 }
 

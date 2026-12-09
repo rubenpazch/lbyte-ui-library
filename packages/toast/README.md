@@ -17,10 +17,13 @@ npm install @rubenpazch/toast
 
 ## ToastBanner
 
+Pila de avisos pasajeros que la app controla (`toasts` + `onClose`). En la mayoría de las
+apps es más simple `ToastProvider` con `useToast()`, que maneja la lista por ti.
+
 | Prop             | Tipo                          | Req. | Por defecto | Descripción                                                                                                                                 |
 | ---------------- | ----------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `onClose`        | `(id: string) => void`        | sí   |             |                                                                                                                                             |
-| `toasts`         | `ToastItem[]`                 | sí   |             |                                                                                                                                             |
+| `onClose`        | `(id: string) => void`        | sí   |             | Recibe el `id` del aviso cerrado (por el botón × o al vencer `duration`); quítalo de `toasts`.                                              |
+| `toasts`         | `ToastItem[]`                 | sí   |             | Avisos visibles `{ id, type, title?, message, duration?, action? }`; con `duration` (ms) se cierran solos.                                  |
 | `className`      | `string`                      |      |             |                                                                                                                                             |
 | `closeAriaLabel` | `string`                      |      |             | @deprecated Usa `labels.close` (o `UiLocaleProvider`).                                                                                      |
 | `labels`         | `Partial<{ close: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |

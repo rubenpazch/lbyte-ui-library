@@ -32,11 +32,20 @@ export const DEFAULT_IDENTIFICATION_LABELS: IdentificationInputLabels =
   uiMessagesEs.identificationInput;
 
 export interface IdentificationInputProps {
+  /** Tipo de documento elegido: "dni", "ce" (carné de extranjería), "passport" o null. */
   documentType: PeruIdentificationType | null;
+  /** Recibe el nuevo tipo. Al cambiarlo, el número se vacía (llama a `onIdentificationNumberChange("")`). */
   onDocumentTypeChange: (type: PeruIdentificationType | null) => void;
+  /** Número del documento. */
   identificationNumber: string;
+  /**
+   * Recibe el número ya limpio según el tipo: solo dígitos (DNI) o letras y dígitos en
+   * mayúsculas, recortado al largo máximo del documento.
+   */
   onIdentificationNumberChange: (value: string) => void;
+  /** Error del campo de tipo de documento. */
   documentTypeError?: string;
+  /** Error del campo de número (p. ej. "El DNI debe tener 8 dígitos"). */
   identificationNumberError?: string;
   required?: boolean;
   disabled?: boolean;

@@ -27,6 +27,7 @@ export interface UserCardProps {
   children?: React.ReactNode;
   /** Atenúa la tarjeta (p. ej. usuario inactivo). */
   muted?: boolean;
+  /** Elemento raíz: article (por defecto), li (dentro de una lista `<ul>`) o div. */
   as?: "article" | "li" | "div";
   className?: string;
   /**

@@ -14,6 +14,7 @@ export interface DescriptionItem {
 }
 
 export interface DescriptionListProps {
+  /** Pares etiqueta/valor: `{ label, value?, highlight?, fullWidth? }`. */
   items: DescriptionItem[];
   /** Título opcional sobre la lista. */
   title?: React.ReactNode;

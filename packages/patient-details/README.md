@@ -17,6 +17,9 @@ npm install @rubenpazch/patient-details
 
 ## PatientDetails
 
+Obsoleto: ficha de un paciente de óptica. En apps nuevas arma la vista con Card, DescriptionList,
+Badge y Menu.
+
 | Prop                    | Tipo                          | Req. | Por defecto | Descripción |
 | ----------------------- | ----------------------------- | ---- | ----------- | ----------- |
 | `formatDate`            | `(dateIso: string) => string` | sí   |             |             |

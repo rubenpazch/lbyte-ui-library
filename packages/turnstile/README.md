@@ -26,16 +26,12 @@ Requiere que la CSP permita `https://challenges.cloudflare.com` en script-src y 
 | `className` | `string`                              |      |             |                                                                                                                                             |
 | `errorText` | `string`                              |      |             | Mensaje si el widget no carga (red, bloqueadores).                                                                                          |
 | `labels`    | `Partial<{ error: string; }>`         |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
-| `language`  | `string`                              |      | `es`        |                                                                                                                                             |
+| `language`  | `string`                              |      | `es`        | Idioma del widget de Cloudflare ("es", "en"…). Por defecto "es".                                                                            |
 | `resetKey`  | `number`                              |      | `0`         | Cambia este número después de cada envío para pedir un token nuevo.                                                                         |
-| `size`      | `"normal" \| "flexible" \| "compact"` |      | `flexible`  |                                                                                                                                             |
-| `theme`     | `"auto" \| "light" \| "dark"`         |      | `auto`      |                                                                                                                                             |
+| `size`      | `"normal" \| "flexible" \| "compact"` |      | `flexible`  | Tamaño del widget: normal (300 px), flexible (ocupa el ancho) o compact.                                                                    |
+| `theme`     | `"auto" \| "light" \| "dark"`         |      | `auto`      | Colores del widget: auto (según el sistema), light o dark.                                                                                  |
 
-## TURNSTILE_SCRIPT
-
-_Sin props documentadas._
-
-Otras exportaciones: `cargarTurnstile`.
+Otras exportaciones: `TURNSTILE_SCRIPT`, `cargarTurnstile`.
 
 Tipos: `TurnstileProps`.
 

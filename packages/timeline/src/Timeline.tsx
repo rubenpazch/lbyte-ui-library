@@ -23,6 +23,7 @@ export interface TimelineItem {
 }
 
 export interface TimelineProps {
+  /** Eventos en orden `{ id?, title, description?, date?, dateTime?, status? }`. */
   items: TimelineItem[];
   /** Nombre accesible de la lista, p. ej. "Historial del trámite". */
   "aria-label"?: string;

@@ -17,6 +17,9 @@ npm install @rubenpazch/prescription-card
 
 ## PrescriptionCard
 
+Obsoleto: tarjeta de una receta óptica. En apps nuevas arma la vista con Card,
+DescriptionList, Badge y Menu.
+
 | Prop             | Tipo                                     | Req. | Por defecto | Descripción |
 | ---------------- | ---------------------------------------- | ---- | ----------- | ----------- |
 | `formatDateLong` | `(dateIso: string) => string`            | sí   |             |             |

@@ -74,6 +74,9 @@ npm install @rubenpazch/chip
 
 ## Chip
 
+Etiqueta compacta: un estado, un filtro o un valor elegido. Puede ser clicable (`clickable`,
+`selected` para alternar) y eliminable (`onDelete` muestra el botón ×).
+
 | Prop              | Tipo                                                                    | Req. | Por defecto | Descripción                                                                                                                                 |
 | ----------------- | ----------------------------------------------------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `avatar`          | `ReactNode`                                                             |      |             | Avatar or custom element shown at the start                                                                                                 |

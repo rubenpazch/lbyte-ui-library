@@ -105,14 +105,22 @@ const DraggableItem: React.FC<DraggableItemProps> = ({
 };
 
 export interface DraggableListProps<T> {
+  /** Elementos en el orden actual (controlado). */
   items: T[];
+  /** Recibe la lista ya reordenada al soltar un elemento en otra posición. */
   onReorder: (newItems: T[]) => void;
+  /** Id único y estable de cada elemento (no uses el índice). */
   getItemId: (item: T) => string | number;
+  /** Contenido de cada elemento; la lista pone el marco y el arrastre. */
   renderItem: (item: T) => React.ReactNode;
   className?: string;
+  /** Clase extra para el marco de cada elemento. */
   itemClassName?: string;
+  /** Marco de cada elemento: default (con sombra), outline (solo borde) o subtle (fondo gris). */
   variant?: "default" | "outline" | "subtle";
+  /** Relleno y tamaño de letra de cada elemento: sm, md (por defecto) o lg. */
   size?: "sm" | "md" | "lg";
+  /** Espacio entre elementos: sm, md (por defecto) o lg. */
   gap?: "sm" | "md" | "lg";
   /**
    * Asa para arrastrar al inicio de cada elemento: solo ella lo mueve (con el ratón, o con
@@ -125,6 +133,10 @@ export interface DraggableListProps<T> {
   labels?: Partial<UiMessages["draggableList"]>;
 }
 
+/**
+ * Lista vertical que se reordena arrastrando (ratón, toque o teclado). Es controlada: muestra
+ * `items` y entrega el nuevo orden en `onReorder`. Con `handle`, solo el asa mueve cada elemento.
+ */
 function DraggableList<T>({
   items,
   onReorder,

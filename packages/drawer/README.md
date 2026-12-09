@@ -17,6 +17,10 @@ npm install @rubenpazch/drawer
 
 ## Drawer
 
+Panel lateral (o superior/inferior) que se desliza sobre la página: un formulario, un
+detalle o filtros sin salir de la vista. Es un diálogo modal (aria-modal): toma el foco y
+se cierra con Escape o el fondo, según `closeOnEscape` y `closeOnOverlayClick`.
+
 | Prop                  | Tipo                                               | Req. | Por defecto     | Descripción                                                                                                                                                                                                                   |
 | --------------------- | -------------------------------------------------- | ---- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `children`            | `ReactNode`                                        | sí   |                 | Content to render in the drawer                                                                                                                                                                                               |

@@ -107,7 +107,9 @@ export function rangoValido(r: DateRange): boolean {
 }
 
 export interface DateRangePickerProps {
+  /** Rango `{ from, to }` con fechas ISO "YYYY-MM-DD" ("" si falta alguna). */
   value: DateRange;
+  /** Recibe el rango completo cada vez que cambia una de las dos fechas o se usa un atajo. */
   onChange: (range: DateRange) => void;
   /** Título del grupo (se usa como `<legend>`). */
   label?: string;
@@ -116,11 +118,18 @@ export interface DateRangePickerProps {
   error?: string;
   /** Atajos; `false` los oculta. Por defecto: hoy, 7/30 días, este mes, mes anterior, este año. */
   presets?: DateRangePreset[] | false;
+  /** Primera fecha que se puede elegir ("YYYY-MM-DD"). */
   minDate?: string;
+  /** Última fecha que se puede elegir ("YYYY-MM-DD"). */
   maxDate?: string;
   required?: boolean;
   disabled?: boolean;
+  /**
+   * Idioma y formato de las fechas: `es` (día/mes) o `en` (mes/día). Por defecto, el de
+   * `UiLocaleProvider`.
+   */
   locale?: string;
+  /** Textos de la interfaz; por defecto, los del idioma activo (`UiLocaleProvider`). */
   labels?: Partial<DateRangePickerLabels>;
   /** Para pruebas: fecha que se toma como "hoy" en los atajos. */
   today?: Date;

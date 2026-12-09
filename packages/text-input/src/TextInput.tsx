@@ -45,21 +45,31 @@ export interface TextInputProps extends TextInputNativeProps {
   /** name del input (formularios nativos, react-hook-form…). */
   name?: string;
   label?: string;
+  /** Texto del campo (controlado). */
   value: string;
+  /** Recibe el texto nuevo, no el evento. */
   onChange: (value: string) => void;
   placeholder?: string;
   error?: string;
   warning?: string;
   required?: boolean;
   disabled?: boolean;
+  /**
+   * Tipo del input: text (por defecto), email, tel, password, number, url o search. Con
+   * "password" aparece el botón para ver lo escrito (`showPasswordToggle`).
+   */
   type?: "text" | "email" | "tel" | "password" | "number" | "url" | "search";
   className?: string;
   hint?: string;
+  /** Largo máximo: el input no deja escribir más. */
   maxLength?: number;
+  /** Largo mínimo: con `minLengthMessage`, avisa si lo escrito es más corto. */
   minLength?: number;
   /** Inline error shown when the value is non-empty but shorter than `minLength`. */
   minLengthMessage?: string;
+  /** Expresión regular que debe cumplir el valor (atributo `pattern` del HTML); cuenta para `onValidityChange`. */
   pattern?: string;
+  /** Icono dentro del campo, a la izquierda. */
   icon?: React.ReactNode;
   onBlur?: () => void;
   onFocus?: () => void;
@@ -70,18 +80,41 @@ export interface TextInputProps extends TextInputNativeProps {
    * duplicating the rules.
    */
   onValidityChange?: (isValid: boolean) => void;
+  /** Atributo `autoComplete` del HTML ("email", "current-password", "off"…). */
   autoComplete?: string;
+  /** Con `type="number"`: valor mínimo (atributo del HTML). Para números, NumericUpPicker suele ser mejor. */
   min?: number;
+  /** Con `type="number"`: valor máximo (atributo del HTML). */
   max?: number;
+  /** Con `type="number"`: incremento (atributo del HTML). */
   step?: number;
+  /**
+   * Valida el formato de correo mientras se escribe y sugiere correcciones de dominios mal
+   * escritos ("gmial.com" → "gmail.com"). Los mensajes solo se ven si pasas `emailValidMessage`,
+   * `emailInvalidMessage` y `emailSuggestionMessage`.
+   */
   validateEmail?: boolean;
+  /**
+   * Con `type="password"`: medidor de fortaleza bajo el campo. Sus textos vienen de
+   * `strengthLabels`, `strengthLabelPrefix` y `requirementsLabels`. Se ignora si hay `passwordRules`.
+   */
   showPasswordStrength?: boolean;
+  /** Mensaje bajo un campo `required` que está vacío. Sin él no se muestra nada. */
   requiredMessage?: string;
+  /** Con `validateEmail`: mensaje cuando el correo es válido. */
   emailValidMessage?: string;
+  /** Con `validateEmail`: mensaje cuando el correo no tiene formato válido. */
   emailInvalidMessage?: string;
+  /** Con `validateEmail`: mensaje de sugerencia; `{suggestion}` se reemplaza por el correo corregido. */
   emailSuggestionMessage?: string;
+  /** Con `showPasswordStrength`: texto de cada nivel (none, weak, fair, good, strong, very-strong). */
   strengthLabels?: Partial<Record<PasswordStrengthKey, string>>;
+  /** Con `showPasswordStrength`: texto antes del nivel ("Seguridad:"). */
   strengthLabelPrefix?: string;
+  /**
+   * Con `showPasswordStrength`: lista de requisitos (lowercase, uppercase, number, special,
+   * minLength); se muestra solo cada requisito con texto.
+   */
   requirementsLabels?: Partial<PasswordRequirementsLabels>;
   /**
    * Con `type="password"`, las reglas de tu backend para una contraseña nueva. Se muestran
@@ -215,6 +248,11 @@ const checkPasswordStrength = (password: string) => {
   return { score, strength: "very-strong" as PasswordStrengthKey };
 };
 
+/**
+ * Campo de texto de una línea con etiqueta, ayuda, advertencia y error. Incluye validación
+ * de correo con sugerencias, contraseña (ver/ocultar, reglas o medidor de fortaleza), icono y
+ * bloques a los lados (`startAddon`, `endAddon`).
+ */
 const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
   function TextInput(
     {

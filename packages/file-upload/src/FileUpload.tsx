@@ -65,6 +65,7 @@ export interface FileUploadProps {
   required?: boolean;
   id?: string;
   name?: string;
+  /** Textos de la interfaz; por defecto, los del idioma activo (`UiLocaleProvider`). */
   labels?: Partial<FileUploadLabels>;
   className?: string;
 }

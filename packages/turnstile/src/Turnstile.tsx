@@ -68,8 +68,11 @@ export interface TurnstileProps {
   action?: string;
   /** Cambia este número después de cada envío para pedir un token nuevo. */
   resetKey?: number;
+  /** Idioma del widget de Cloudflare ("es", "en"…). Por defecto "es". */
   language?: string;
+  /** Colores del widget: auto (según el sistema), light o dark. */
   theme?: "auto" | "light" | "dark";
+  /** Tamaño del widget: normal (300 px), flexible (ocupa el ancho) o compact. */
   size?: "normal" | "flexible" | "compact";
   /** Mensaje si el widget no carga (red, bloqueadores). */
   errorText?: string;

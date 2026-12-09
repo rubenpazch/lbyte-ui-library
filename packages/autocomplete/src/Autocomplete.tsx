@@ -30,18 +30,26 @@ export interface AutocompleteProps {
   id?: string;
   /** name del input. */
   name?: string;
-  /** Textos accesibles de los botones. */
   /**
    * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`):
    * `placeholder`, `create`, `noResults`, `loading`, `clear`, `open` y `close`.
    */
   labels?: Partial<UiMessages["autocomplete"]>;
   label?: string;
+  /** `value` de la opción elegida, o null si no hay ninguna. Con `freeSolo`, el texto escrito. */
   value: string | number | null;
+  /**
+   * Recibe el `value` de la opción elegida y la opción completa, o null al limpiar. Con
+   * `freeSolo` recibe también el texto en cada cambio (sin opción).
+   */
   onChange: (
     value: string | number | null,
     option?: AutocompleteOption,
   ) => void;
+  /**
+   * Opciones `{ value, label, description?, disabled?, metadata? }`. Sin `onSearch`, se
+   * filtran aquí por `label` y `description`; con `onSearch`, se muestran tal cual llegan.
+   */
   options: AutocompleteOption[];
   placeholder?: string;
   error?: string;
@@ -49,28 +57,50 @@ export interface AutocompleteProps {
   hint?: string;
   required?: boolean;
   disabled?: boolean;
+  /** Muestra un indicador de carga (p. ej. mientras `onSearch` trae resultados). */
   loading?: boolean;
+  /** Se puede escribir para filtrar (por defecto true). Con false funciona como un Select. */
   searchable?: boolean;
+  /** Muestra el botón × para limpiar cuando hay valor (por defecto true). */
   clearable?: boolean;
+  /** Icono dentro del campo, a la izquierda. */
   icon?: React.ReactNode;
   className?: string;
+  /** Alto máximo de la lista, en unidades CSS (por defecto "300px"). */
   maxHeight?: string;
+  /**
+   * Muestra la opción "Crear «…»" con lo escrito (también con Enter si no hay opción
+   * resaltada) y recibe el texto. La app crea el registro y lo elige con `onChange`.
+   */
   onCreate?: (searchTerm: string) => void;
+  /**
+   * Búsqueda en el servidor: recibe lo escrito (tras `debounceMs` y desde
+   * `minSearchLength` letras) y la app actualiza `options`. Desactiva el filtro local.
+   */
   onSearch?: (searchTerm: string) => void;
   readOnly?: boolean;
+  /** Dibuja cada opción a medida; recibe la opción y si está elegida. */
   renderOption?: (
     option: AutocompleteOption,
     isSelected: boolean,
   ) => React.ReactNode;
   onBlur?: () => void;
   onFocus?: () => void;
+  /** Texto de la opción de crear; equivale a `labels.create`. */
   createLabel?: string;
+  /** Texto cuando no hay resultados; equivale a `labels.noResults`. */
   noResultsText?: string;
+  /** Texto mientras carga; equivale a `labels.loading`. */
   loadingText?: string;
+  /** Resalta en negrita la parte de cada opción que coincide con lo escrito (por defecto true). */
   highlightMatch?: boolean;
+  /** Letras mínimas antes de filtrar o llamar a `onSearch` (por defecto 0). */
   minSearchLength?: number;
+  /** Espera en ms tras la última tecla antes de llamar a `onSearch` (por defecto 300). */
   debounceMs?: number;
+  /** La lista sigue abierta tras elegir una opción, y lo escrito no se borra al salir. */
   keepListOpen?: boolean;
+  /** Lado en que se abre la lista: bottom (por defecto) o top (campos al pie de la pantalla). */
   position?: "bottom" | "top";
   /**
    * Contenido junto a la etiqueta, a la derecha: un botón de ayuda ("?"), un enlace…

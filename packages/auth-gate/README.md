@@ -43,7 +43,7 @@ Pantalla completa y neutra de la sesión: espera ("Verificando sesión…") o me
 | ------------- | ---------------------- | ---- | ----------- | ----------------------------------------------------------------------------------- |
 | `label`       | `string`               | sí   |             | Texto principal: "Verificando sesión…", "Cerraste sesión".                          |
 | `action`      | `ReactNode`            |      |             | Acción bajo el texto: "Volver a entrar", "Volver a intentar".                       |
-| `brand`       | `ReactNode`            |      |             |                                                                                     |
+| `brand`       | `ReactNode`            |      |             | Marca de la organización sobre el texto (logo o nombre).                            |
 | `busy`        | `boolean`              |      | `true`      | Muestra el indicador de carga (por defecto true). false para pantallas con mensaje. |
 | `description` | `ReactNode`            |      |             | Detalle bajo el texto (motivo de un error, indicación).                             |
 | `tone`        | `"neutral" \| "error"` |      | `neutral`   | error: el lector de pantalla lo anuncia de inmediato (role="alert").                |

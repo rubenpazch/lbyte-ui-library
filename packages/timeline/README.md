@@ -21,7 +21,7 @@ convierte los estados del trámite en `items`).
 
 | Prop            | Tipo                          | Req. | Por defecto | Descripción                                                                                                                                 |
 | --------------- | ----------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `items`         | `TimelineItem[]`              | sí   |             |                                                                                                                                             |
+| `items`         | `TimelineItem[]`              | sí   |             | Eventos en orden `{ id?, title, description?, date?, dateTime?, status? }`.                                                                 |
 | `aria-label`    | `string`                      |      |             | Nombre accesible de la lista, p. ej. "Historial del trámite".                                                                               |
 | `className`     | `string`                      |      |             |                                                                                                                                             |
 | `dense`         | `boolean`                     |      | `false`     | Más compacto (menos espacio entre eventos).                                                                                                 |

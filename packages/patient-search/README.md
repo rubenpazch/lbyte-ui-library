@@ -17,6 +17,8 @@ npm install @rubenpazch/patient-search
 
 ## PatientSearch
 
+Obsoleto: buscador de pacientes de óptica. En apps nuevas usa Autocomplete con `onSearch`.
+
 | Prop                 | Tipo                                                                                                             | Req. | Por defecto | Descripción |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------- | ---- | ----------- | ----------- |
 | `labels`             | `PatientSearchLabels`                                                                                            | sí   |             |             |

@@ -41,6 +41,8 @@ interface PatientSearchProps {
 }
 
 /**
+ * Obsoleto: buscador de pacientes de óptica. En apps nuevas usa Autocomplete con `onSearch`.
+ *
  * @deprecated Obsoleto desde 2026-11-29: componente de negocio de una sola app (criterio 0010). optica mantiene su propia versión, construida con primitivas de la librería. No lo uses en apps nuevas; se quitará en una versión mayor.
  */
 const PatientSearch: React.FC<PatientSearchProps> = ({

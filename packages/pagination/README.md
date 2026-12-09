@@ -17,6 +17,9 @@ npm install @rubenpazch/pagination
 
 ## Pagination
 
+Navegación entre páginas de una lista o tabla: anterior/siguiente, números con "…" y,
+opcionalmente, primera/última. Controlada (`page` + `onPageChange`) o no (`defaultPage`).
+
 | Prop                 | Tipo                                                           | Req. | Por defecto | Descripción                                                                                                                      |
 | -------------------- | -------------------------------------------------------------- | ---- | ----------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | `aria-label`         | `string`                                                       |      |             | Nombre accesible de la navegación (por defecto "Paginación").                                                                    |
@@ -43,6 +46,9 @@ npm install @rubenpazch/pagination
 | `variant`            | `"text" \| "outlined"`                                         |      | `text`      | The variant to use                                                                                                               |
 
 ## PaginationItem
+
+Un botón de Pagination (número, "…", anterior, siguiente, primera o última). Pagination
+los arma sola; úsalo directo solo para armar una paginación a medida.
 
 | Prop       | Tipo                                                                                                                                                                     | Req. | Por defecto | Descripción                                                                               |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---- | ----------- | ----------------------------------------------------------------------------------------- |

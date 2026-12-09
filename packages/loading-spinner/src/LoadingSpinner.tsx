@@ -2,10 +2,14 @@ import * as React from "react";
 import styles from "./LoadingSpinner.module.css";
 
 interface LoadingSpinnerProps {
+  /** Texto bajo el indicador ("Cargando pacientes…"). */
   message?: string;
+  /** Tamaño: sm, md (por defecto) o lg. */
   size?: "sm" | "md" | "lg";
   className?: string;
+  /** Forma: spinner (círculo, por defecto), dots (tres puntos), pulse (círculo que late) o ring (anillo). */
   variant?: "spinner" | "dots" | "pulse" | "ring";
+  /** Sin centrado ni márgenes, para usarlo en línea (dentro de un botón o un campo). */
   inline?: boolean;
   /**
    * primary (por defecto): color de la marca (--lb-color-primary). gray: neutro. white: sobre fondos de color.
@@ -19,12 +23,8 @@ function classNames(...classes: (string | boolean | undefined)[]): string {
 }
 
 /**
- * LoadingSpinner component
- * Displays a loading indicator with multiple style variants
- *
- * @param variant - 'spinner' (default circular spinner), 'dots' (three bouncing dots), 'pulse' (pulsing circle), 'ring' (rotating ring)
- * @param inline - If true, removes centering and margins for inline use (e.g., in buttons or inputs)
- * @param color - 'primary' (por defecto, color de la marca), 'gray', 'white'; 'blue' = alias de 'primary'
+ * Indicador de carga (spinner, puntos, pulso o anillo) con mensaje opcional. Centrado por
+ * defecto; con `inline` va dentro de un botón o de un texto.
  */
 const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   message,

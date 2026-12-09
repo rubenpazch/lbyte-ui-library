@@ -13,12 +13,19 @@ export interface RadioOption {
 }
 
 export interface RadioGroupProps {
+  /** `name` común de los radios del grupo. */
   name: string;
+  /** Opciones `{ label, value, description?, disabled? }`. */
   options: RadioOption[];
+  /** `value` de la opción elegida (controlado); undefined si ninguna. */
   value?: string;
+  /** Recibe el `value` de la opción elegida. */
   onChange: (value: string) => void;
+  /** Opciones una debajo de otra (vertical, por defecto) o en fila (horizontal). */
   orientation?: RadioGroupOrientation;
+  /** Tamaño de las opciones: sm, md (por defecto) o lg. */
   size?: RadioSize;
+  /** Color de la opción elegida: default, primary, success, warning o danger. */
   variant?: RadioVariant;
   disabled?: boolean;
   required?: boolean;
@@ -29,10 +36,15 @@ export interface RadioGroupProps {
   label?: string;
   id?: string;
   className?: string;
+  /** Muestra bajo el grupo la opción elegida ("Seleccionado: Efectivo"). */
   showSelectedLabel?: boolean;
+  /** Texto antes de la opción elegida; equivale a `labels.selected`. */
   selectedLabelText?: string;
+  /** Etiqueta del grupo, sobre las opciones (igual que `label`; tiene prioridad). */
   groupLabel?: string;
+  /** Encierra las opciones en un recuadro (fieldset), con `borderLabel` como leyenda. */
   bordered?: boolean;
+  /** Leyenda del recuadro (con `bordered`); sin etiqueta de grupo, es su nombre accesible. */
   borderLabel?: string;
   /**
    * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
@@ -41,6 +53,10 @@ export interface RadioGroupProps {
   labels?: Partial<UiMessages["radioGroup"]>;
 }
 
+/**
+ * Grupo de opciones excluyentes (radiogroup accesible) con etiqueta, ayuda y error. Úsalo
+ * para 2 a 5 opciones visibles; con más, usa Select o Autocomplete.
+ */
 const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
   function RadioGroup(
     {

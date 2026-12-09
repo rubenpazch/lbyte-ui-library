@@ -91,6 +91,10 @@ function stringToColor(str: string): string {
   return colors[Math.abs(hash) % colors.length];
 }
 
+/**
+ * Foto o iniciales de una persona. Si no hay `src` o la imagen falla, muestra `children`,
+ * luego las iniciales de `alt` y, al final, un icono genérico.
+ */
 const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
   (
     {

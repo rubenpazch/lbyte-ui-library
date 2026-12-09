@@ -16,16 +16,30 @@ type InfoRowSize = "xs" | "sm" | "md" | "lg" | "responsive";
 type InfoRowLayout = "vertical" | "horizontal" | "inline" | "compact";
 
 interface InfoRowProps {
+  /** Icono del dato (de @rubenpazch/icons). */
   icon: React.ReactNode;
   label: string;
+  /** Valor que se muestra. */
   value: string;
+  /**
+   * Color de fondo: default (sin fondo), blue, yellow, purple, green, red, indigo o gray.
+   * En óptica: blue = visión lejana, yellow = cercana, purple = ambas.
+   */
   variant?: InfoRowVariant;
+  /** Tamaño: xs, sm, md (por defecto), lg o responsive (chico en celular, md desde 768 px). */
   size?: InfoRowSize;
+  /**
+   * Disposición: vertical (icono y texto apilados, por defecto), horizontal (todo en una
+   * línea), inline (una línea con poco espacio) o compact (mínimo espacio, listas densas).
+   */
   layout?: InfoRowLayout;
+  /** Oculta el icono (p. ej. en pantallas chicas). */
   hideIcon?: boolean;
+  /** Oculta la etiqueta y deja solo el valor (p. ej. en celular). */
   hideLabel?: boolean;
   className?: string;
-  action?: React.ReactNode; // Optional action element (link, button, icon button)
+  /** Elemento accionable a la derecha: enlace, Button o IconButton. */
+  action?: React.ReactNode;
   /**
    * Reduce el relleno vertical y conserva el horizontal (filas densas).
    * En `layout="horizontal"` se aplica siempre.
@@ -38,32 +52,8 @@ function classNames(...classes: (string | boolean | undefined)[]): string {
 }
 
 /**
- * InfoRow component
- * Displays a row of information with an icon, label, and value
- * Used in detail views to present structured data
- *
- * @param variant - Color variant for the background. Options:
- *   - 'default': No background color (gray text)
- *   - 'blue': Blue background (for far/distance vision)
- *   - 'yellow': Yellow background (for near vision)
- *   - 'purple': Purple background (for both vision types)
- *   - 'green': Green background
- *   - 'red': Red background
- *   - 'indigo': Indigo background
- *   - 'gray': Gray background
- *
- * @param size - Size variant. Options: 'xs' | 'sm' | 'md' | 'lg' | 'responsive'
- *   ('responsive': small on phones, 'md' from 768px up)
- * @param compactVerticalPadding - Less vertical padding (always on in the horizontal layout)
- * @param layout - Layout variant. Options:
- *   - 'vertical': Icon and text stacked (default)
- *   - 'horizontal': All elements in one line
- *   - 'inline': Compact single line without much spacing
- *   - 'compact': Minimal spacing for dense layouts
- * @param hideIcon - Hide the icon (useful for responsive layouts)
- * @param hideLabel - Hide the label, show only value (useful for mobile)
- * @param className - Additional CSS classes
- * @param action - Optional actionable element (link, button, icon button) positioned on the right
+ * Fila de dato con icono, etiqueta y valor, para vistas de detalle (ficha de un paciente,
+ * de un pedido). Con `action` muestra un enlace o botón a la derecha.
  */
 const InfoRow: React.FC<InfoRowProps> = ({
   icon,

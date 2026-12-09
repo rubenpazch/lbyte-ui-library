@@ -223,6 +223,8 @@ function props(componentes) {
     porNombre.set(d.displayName, {
       descripcion: norm(d.description || "").trim(),
       props: lista,
+      // @deprecated en el comentario del componente: se marca en el catálogo.
+      obsoleto: d.tags?.deprecated !== undefined,
     });
   }
   return porNombre;
@@ -272,8 +274,11 @@ for (const p of paquetes) {
       );
   }
 
+  // PascalCase en un .tsx; las constantes en MAYÚSCULAS (TURNSTILE_SCRIPT) no son componentes.
   const esComponente = (v) =>
-    /^[A-Z]/.test(v.como) && /\.tsx$/.test(v.archivo || "");
+    /^[A-Z]/.test(v.como) &&
+    !/^[A-Z0-9_]+$/.test(v.como) &&
+    /\.tsx$/.test(v.archivo || "");
   const componentes = SIN_COMPONENTES.has(p.clave)
     ? []
     : valoresUi.filter(esComponente);
@@ -285,16 +290,17 @@ for (const p of paquetes) {
     resumen: p.pkg.lbyte?.resumen ?? p.pkg.description ?? "",
     usarCuando: p.pkg.lbyte?.usarCuando ?? "",
     evitarCuando: p.pkg.lbyte?.evitarCuando ?? "",
-    componentes: componentes.map((c) => ({
-      nombre: c.como,
-      importar: `import { ${c.como} } from "@rubenpazch/ui";`,
-      descripcion:
-        (docs.get(c.interno) || docs.get(c.nombreReal) || docs.get(c.como))
-          ?.descripcion || "",
-      props:
-        (docs.get(c.interno) || docs.get(c.nombreReal) || docs.get(c.como))
-          ?.props || [],
-    })),
+    componentes: componentes.map((c) => {
+      const doc =
+        docs.get(c.interno) || docs.get(c.nombreReal) || docs.get(c.como);
+      return {
+        nombre: c.como,
+        importar: `import { ${c.como} } from "@rubenpazch/ui";`,
+        descripcion: doc?.descripcion || "",
+        ...(doc?.obsoleto ? { obsoleto: true } : {}),
+        props: doc?.props || [],
+      };
+    }),
     otrosValores: valoresUi
       .filter((v) => !componentes.includes(v))
       .map((v) => v.como),
@@ -314,6 +320,50 @@ for (const c of catalogo) {
     errores.push(
       `${c.paquete}: quedan textos "COMPLETAR" (bloque lbyte o descripción JSDoc del componente)`,
     );
+  }
+}
+
+// Cada componente y cada prop con significado propio llevan su JSDoc: es lo que leen las apps y
+// los agentes en catalogo.json. Las props de esta lista se entienden por el nombre (son las del
+// HTML o las mismas en todos los campos), así que pueden ir sin descripción.
+const PROPS_OBVIAS = new Set([
+  "aria-describedby",
+  "aria-label",
+  "aria-labelledby",
+  "autoFocus",
+  "children",
+  "className",
+  "data-testid",
+  "disabled",
+  "error",
+  "hint",
+  "id",
+  "label",
+  "name",
+  "onBlur",
+  "onFocus",
+  "placeholder",
+  "readOnly",
+  "required",
+  "style",
+  "warning",
+]);
+for (const c of catalogo) {
+  if (c.categoria === "iconos") continue; // documentados en iconos.ts (ICONOS.md)
+  for (const comp of c.componentes) {
+    if (!comp.descripcion)
+      errores.push(
+        `${c.paquete}: ${comp.nombre} no tiene descripción (comentario /** … */ encima del componente)`,
+      );
+    // Un componente obsoleto solo necesita decir que lo es y qué usar en su lugar.
+    if (comp.obsoleto) continue;
+    const sinDoc = comp.props
+      .filter((pr) => !pr.descripcion && !PROPS_OBVIAS.has(pr.nombre))
+      .map((pr) => pr.nombre);
+    if (sinDoc.length)
+      errores.push(
+        `${c.paquete}: props de ${comp.nombre} sin JSDoc: ${sinDoc.join(", ")}`,
+      );
   }
 }
 

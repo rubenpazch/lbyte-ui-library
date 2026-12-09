@@ -184,6 +184,7 @@ export interface PhoneInputProps {
   country: string;
   /** Recibe el número formateado con la máscara del país. */
   onChange: (value: string) => void;
+  /** Recibe el código del país elegido en el selector (`"PE"`, `"US"`…). */
   onCountryChange: (country: string) => void;
   /** Países del selector; por defecto `PHONE_COUNTRIES`. */
   countries?: PhoneCountry[];

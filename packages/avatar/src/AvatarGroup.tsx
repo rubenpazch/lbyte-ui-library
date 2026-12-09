@@ -19,6 +19,10 @@ export interface AvatarGroupProps extends React.HTMLAttributes<HTMLDivElement> {
 const classNames = (...classes: (string | undefined)[]) =>
   classes.filter(Boolean).join(" ");
 
+/**
+ * Fila de Avatar superpuestos. Con `max` muestra solo los primeros y un "+N" con el resto
+ * (o lo que devuelva `renderSurplus`).
+ */
 const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(
   (
     {
