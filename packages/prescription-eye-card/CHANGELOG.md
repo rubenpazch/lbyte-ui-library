@@ -1,5 +1,13 @@
 # @rubenpazch/prescription-eye-card
 
+## 3.0.19
+
+### Patch Changes
+
+- 952f223: Documentación para agentes: JSDoc en todos los componentes y en las props con significado propio (catálogo `docs/catalogo.json`, `COMPONENTES.md` y README de cada paquete). Los componentes obsoletos se marcan con `obsoleto: true` en el catálogo, y las constantes (`DEFAULT_*_LABELS`, `PHONE_COUNTRIES`, `TURNSTILE_SCRIPT`) ya no aparecen como componentes.
+- Updated dependencies [952f223]
+  - @rubenpazch/checkbox-input@3.5.7
+
 ## 3.0.18
 
 ### Patch Changes

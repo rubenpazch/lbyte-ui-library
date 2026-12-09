@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/timeline",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Línea de tiempo: eventos en orden con estado, fecha y descripción",
   "repository": {
     "type": "git",

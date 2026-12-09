@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/file-upload",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Carga de varios archivos con arrastrar y soltar",
   "repository": {
     "type": "git",

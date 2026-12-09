@@ -1,5 +1,12 @@
 # @rubenpazch/confirmation-dialog
 
+## 3.2.7
+
+### Patch Changes
+
+- Updated dependencies [952f223]
+  - @rubenpazch/button@6.2.13
+
 ## 3.2.6
 
 ### Patch Changes
