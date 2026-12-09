@@ -33,13 +33,17 @@ type ButtonBaseProps = {
 
 type ButtonAsButton = ButtonBaseProps &
   Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, keyof ButtonBaseProps> & {
+    /** Elemento que se dibuja: "button" (por defecto) o "a" para un enlace con aspecto de botón. */
     component?: "button";
+    /** Solo con `component="a"`: destino del enlace. */
     href?: never;
   };
 
 type ButtonAsLink = ButtonBaseProps &
   Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, keyof ButtonBaseProps> & {
+    /** Elemento que se dibuja: "a" para un enlace con aspecto de botón. */
     component?: "a";
+    /** Destino del enlace (con `component="a"`). */
     href?: string;
   };
 
@@ -89,6 +93,11 @@ const LoadingSpinner: React.FC<{ size: ButtonSize }> = ({ size }) => {
   );
 };
 
+/**
+ * Botón de acción con variantes (contained, outlined, text), colores y tamaños.
+ * Muestra un spinner y se desactiva con `loading`; con `component="a"` y `href` es un enlace.
+ * Para un botón solo con icono usa IconButton.
+ */
 const Button = React.forwardRef<
   HTMLButtonElement | HTMLAnchorElement,
   ButtonProps

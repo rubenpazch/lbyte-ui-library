@@ -17,46 +17,52 @@ npm install @rubenpazch/radio-button
 
 ## RadioButton
 
-| Prop          | Tipo                                                           | Req. | Por defecto | Descripción |
-| ------------- | -------------------------------------------------------------- | ---- | ----------- | ----------- |
-| `label`       | `string`                                                       | sí   |             |             |
-| `name`        | `string`                                                       | sí   |             |             |
-| `value`       | `string`                                                       | sí   |             |             |
-| `checked`     | `boolean`                                                      |      | `false`     |             |
-| `className`   | `string`                                                       |      | ``          |             |
-| `description` | `string`                                                       |      |             |             |
-| `disabled`    | `boolean`                                                      |      | `false`     |             |
-| `error`       | `string`                                                       |      |             |             |
-| `id`          | `string`                                                       |      |             |             |
-| `onChange`    | `(value: string) => void`                                      |      |             |             |
-| `required`    | `boolean`                                                      |      | `false`     |             |
-| `size`        | `"sm" \| "md" \| "lg"`                                         |      | `md`        |             |
-| `variant`     | `"default" \| "primary" \| "success" \| "warning" \| "danger"` |      | `default`   |             |
+Una opción de radio con etiqueta y descripción. Para un grupo de opciones usa RadioGroup,
+que arma las opciones, la etiqueta, el error y el rol radiogroup.
+
+| Prop          | Tipo                                                           | Req. | Por defecto | Descripción                                                              |
+| ------------- | -------------------------------------------------------------- | ---- | ----------- | ------------------------------------------------------------------------ |
+| `label`       | `string`                                                       | sí   |             |                                                                          |
+| `name`        | `string`                                                       | sí   |             |                                                                          |
+| `value`       | `string`                                                       | sí   |             | Valor de esta opción; es lo que recibe `onChange` al elegirla.           |
+| `checked`     | `boolean`                                                      |      | `false`     | Elegida o no (controlado).                                               |
+| `className`   | `string`                                                       |      | ``          |                                                                          |
+| `description` | `string`                                                       |      |             | Texto de ayuda bajo la etiqueta; se asocia con aria-describedby.         |
+| `disabled`    | `boolean`                                                      |      | `false`     |                                                                          |
+| `error`       | `string`                                                       |      |             |                                                                          |
+| `id`          | `string`                                                       |      |             |                                                                          |
+| `onChange`    | `(value: string) => void`                                      |      |             | Recibe el `value` de esta opción al elegirla, no el evento.              |
+| `required`    | `boolean`                                                      |      | `false`     |                                                                          |
+| `size`        | `"sm" \| "md" \| "lg"`                                         |      | `md`        | Tamaño del círculo y del texto: sm, md (por defecto) o lg.               |
+| `variant`     | `"default" \| "primary" \| "success" \| "warning" \| "danger"` |      | `default`   | Color de la opción elegida: default, primary, success, warning o danger. |
 
 ## RadioGroup
 
+Grupo de opciones excluyentes (radiogroup accesible) con etiqueta, ayuda y error. Úsalo
+para 2 a 5 opciones visibles; con más, usa Select o Autocomplete.
+
 | Prop                | Tipo                                                           | Req. | Por defecto | Descripción                                                                                                                                 |
 | ------------------- | -------------------------------------------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`              | `string`                                                       | sí   |             |                                                                                                                                             |
-| `onChange`          | `(value: string) => void`                                      | sí   |             |                                                                                                                                             |
-| `options`           | `RadioOption[]`                                                | sí   |             |                                                                                                                                             |
-| `bordered`          | `boolean`                                                      |      | `false`     |                                                                                                                                             |
-| `borderLabel`       | `string`                                                       |      |             |                                                                                                                                             |
+| `name`              | `string`                                                       | sí   |             | `name` común de los radios del grupo.                                                                                                       |
+| `onChange`          | `(value: string) => void`                                      | sí   |             | Recibe el `value` de la opción elegida.                                                                                                     |
+| `options`           | `RadioOption[]`                                                | sí   |             | Opciones `{ label, value, description?, disabled? }`.                                                                                       |
+| `bordered`          | `boolean`                                                      |      | `false`     | Encierra las opciones en un recuadro (fieldset), con `borderLabel` como leyenda.                                                            |
+| `borderLabel`       | `string`                                                       |      |             | Leyenda del recuadro (con `bordered`); sin etiqueta de grupo, es su nombre accesible.                                                       |
 | `className`         | `string`                                                       |      | ``          |                                                                                                                                             |
 | `disabled`          | `boolean`                                                      |      | `false`     |                                                                                                                                             |
 | `error`             | `string`                                                       |      |             |                                                                                                                                             |
-| `groupLabel`        | `string`                                                       |      |             |                                                                                                                                             |
+| `groupLabel`        | `string`                                                       |      |             | Etiqueta del grupo, sobre las opciones (igual que `label`; tiene prioridad).                                                                |
 | `hint`              | `string`                                                       |      |             | Texto de ayuda bajo el grupo.                                                                                                               |
 | `id`                | `string`                                                       |      |             |                                                                                                                                             |
 | `label`             | `string`                                                       |      |             | Etiqueta del grupo (alias de `groupLabel`).                                                                                                 |
 | `labels`            | `Partial<{ selected: string; none: string; }>`                 |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
-| `orientation`       | `"horizontal" \| "vertical"`                                   |      | `vertical`  |                                                                                                                                             |
+| `orientation`       | `"horizontal" \| "vertical"`                                   |      | `vertical`  | Opciones una debajo de otra (vertical, por defecto) o en fila (horizontal).                                                                 |
 | `required`          | `boolean`                                                      |      | `false`     |                                                                                                                                             |
-| `selectedLabelText` | `string`                                                       |      |             |                                                                                                                                             |
-| `showSelectedLabel` | `boolean`                                                      |      | `false`     |                                                                                                                                             |
-| `size`              | `"sm" \| "md" \| "lg"`                                         |      | `md`        |                                                                                                                                             |
-| `value`             | `string`                                                       |      |             |                                                                                                                                             |
-| `variant`           | `"default" \| "primary" \| "success" \| "warning" \| "danger"` |      | `default`   |                                                                                                                                             |
+| `selectedLabelText` | `string`                                                       |      |             | Texto antes de la opción elegida; equivale a `labels.selected`.                                                                             |
+| `showSelectedLabel` | `boolean`                                                      |      | `false`     | Muestra bajo el grupo la opción elegida ("Seleccionado: Efectivo").                                                                         |
+| `size`              | `"sm" \| "md" \| "lg"`                                         |      | `md`        | Tamaño de las opciones: sm, md (por defecto) o lg.                                                                                          |
+| `value`             | `string`                                                       |      |             | `value` de la opción elegida (controlado); undefined si ninguna.                                                                            |
+| `variant`           | `"default" \| "primary" \| "success" \| "warning" \| "danger"` |      | `default`   | Color de la opción elegida: default, primary, success, warning o danger.                                                                    |
 
 Tipos: `RadioButtonProps`, `RadioButtonNativeProps`, `RadioSize`, `RadioVariant`, `RadioGroupProps`, `RadioOption`, `RadioGroupOrientation`.
 

@@ -32,11 +32,7 @@ restablece y Escape cierra (sin llegar a lo que está debajo, como un Drawer).
 | `onIndexChange`  | `(index: number) => void`                         |      |             | Se llama al cambiar de imagen (flechas, teclado o deslizar).     |
 | `onOpenInNewTab` | `(image: ImageViewerItem, index: number) => void` |      |             | Muestra "Abrir en una pestaña nueva" (solo en pantallas anchas). |
 
-## DEFAULT_IMAGE_VIEWER_LABELS
-
-Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.
-
-_Sin props documentadas._
+Otras exportaciones: `DEFAULT_IMAGE_VIEWER_LABELS`.
 
 Tipos: `ImageViewerProps`, `ImageViewerItem`, `ImageViewerLabels`.
 

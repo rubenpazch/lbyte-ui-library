@@ -364,7 +364,7 @@
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Marca de la organización sobre el texto (logo o nombre)."
             },
             {
               "nombre": "busy",
@@ -411,14 +411,14 @@
               "tipo": "(value: string | number | null, option?: AutocompleteOption | undefined) => void",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Recibe el `value` de la opción elegida y la opción completa, o null al limpiar. Con\n`freeSolo` recibe también el texto en cada cambio (sin opción)."
             },
             {
               "nombre": "value",
               "tipo": "null | string | number",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "`value` de la opción elegida, o null si no hay ninguna. Con `freeSolo`, el texto escrito."
             },
             {
               "nombre": "aria-label",
@@ -439,21 +439,21 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "true",
-              "descripcion": ""
+              "descripcion": "Muestra el botón × para limpiar cuando hay valor (por defecto true)."
             },
             {
               "nombre": "createLabel",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Texto de la opción de crear; equivale a `labels.create`."
             },
             {
               "nombre": "debounceMs",
               "tipo": "number",
               "requerido": false,
               "porDefecto": "300",
-              "descripcion": ""
+              "descripcion": "Espera en ms tras la última tecla antes de llamar a `onSearch` (por defecto 300)."
             },
             {
               "nombre": "disabled",
@@ -481,7 +481,7 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "true",
-              "descripcion": ""
+              "descripcion": "Resalta en negrita la parte de cada opción que coincide con lo escrito (por defecto true)."
             },
             {
               "nombre": "hint",
@@ -495,7 +495,7 @@
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Icono dentro del campo, a la izquierda."
             },
             {
               "nombre": "id",
@@ -509,7 +509,7 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "La lista sigue abierta tras elegir una opción, y lo escrito no se borra al salir."
             },
             {
               "nombre": "label",
@@ -537,28 +537,28 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Muestra un indicador de carga (p. ej. mientras `onSearch` trae resultados)."
             },
             {
               "nombre": "loadingText",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Texto mientras carga; equivale a `labels.loading`."
             },
             {
               "nombre": "maxHeight",
               "tipo": "string",
               "requerido": false,
               "porDefecto": "300px",
-              "descripcion": ""
+              "descripcion": "Alto máximo de la lista, en unidades CSS (por defecto \"300px\")."
             },
             {
               "nombre": "minSearchLength",
               "tipo": "number",
               "requerido": false,
               "porDefecto": "0",
-              "descripcion": ""
+              "descripcion": "Letras mínimas antes de filtrar o llamar a `onSearch` (por defecto 0)."
             },
             {
               "nombre": "name",
@@ -572,7 +572,7 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Texto cuando no hay resultados; equivale a `labels.noResults`."
             },
             {
               "nombre": "onBlur",
@@ -586,7 +586,7 @@
               "tipo": "(searchTerm: string) => void",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Muestra la opción \"Crear «…»\" con lo escrito (también con Enter si no hay opción\nresaltada) y recibe el texto. La app crea el registro y lo elige con `onChange`."
             },
             {
               "nombre": "onFocus",
@@ -600,14 +600,14 @@
               "tipo": "(searchTerm: string) => void",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Búsqueda en el servidor: recibe lo escrito (tras `debounceMs` y desde\n`minSearchLength` letras) y la app actualiza `options`. Desactiva el filtro local."
             },
             {
               "nombre": "options",
               "tipo": "AutocompleteOption[]",
               "requerido": false,
               "porDefecto": "[]",
-              "descripcion": ""
+              "descripcion": "Opciones `{ value, label, description?, disabled?, metadata? }`. Sin `onSearch`, se\nfiltran aquí por `label` y `description`; con `onSearch`, se muestran tal cual llegan."
             },
             {
               "nombre": "placeholder",
@@ -621,7 +621,7 @@
               "tipo": "\"bottom\" | \"top\"",
               "requerido": false,
               "porDefecto": "bottom",
-              "descripcion": ""
+              "descripcion": "Lado en que se abre la lista: bottom (por defecto) o top (campos al pie de la pantalla)."
             },
             {
               "nombre": "readOnly",
@@ -635,7 +635,7 @@
               "tipo": "(option: AutocompleteOption, isSelected: boolean) => ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Dibuja cada opción a medida; recibe la opción y si está elegida."
             },
             {
               "nombre": "required",
@@ -649,7 +649,7 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "true",
-              "descripcion": ""
+              "descripcion": "Se puede escribir para filtrar (por defecto true). Con false funciona como un Select."
             },
             {
               "nombre": "size",
@@ -682,7 +682,7 @@
         {
           "nombre": "Avatar",
           "importar": "import { Avatar } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Foto o iniciales de una persona. Si no hay `src` o la imagen falla, muestra `children`,\nluego las iniciales de `alt` y, al final, un icono genérico.",
           "props": [
             {
               "nombre": "alt",
@@ -766,7 +766,7 @@
         {
           "nombre": "AvatarGroup",
           "importar": "import { AvatarGroup } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Fila de Avatar superpuestos. Con `max` muestra solo los primeros y un \"+N\" con el resto\n(o lo que devuelva `renderSurplus`).",
           "props": [
             {
               "nombre": "children",
@@ -1023,7 +1023,7 @@
         {
           "nombre": "Button",
           "importar": "import { Button } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Botón de acción con variantes (contained, outlined, text), colores y tamaños.\nMuestra un spinner y se desactiva con `loading`; con `component=\"a\"` y `href` es un enlace.\nPara un botón solo con icono usa IconButton.",
           "props": [
             {
               "nombre": "color",
@@ -1037,7 +1037,7 @@
               "tipo": "\"button\" | \"a\"",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Elemento que se dibuja: \"button\" (por defecto) o \"a\" para un enlace con aspecto de botón.\nElemento que se dibuja: \"a\" para un enlace con aspecto de botón."
             },
             {
               "nombre": "disabled",
@@ -1072,7 +1072,7 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Solo con `component=\"a\"`: destino del enlace.\nDestino del enlace (con `component=\"a\"`)."
             },
             {
               "nombre": "loading",
@@ -1233,7 +1233,7 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Marcado o no (controlado)."
             },
             {
               "nombre": "className",
@@ -1247,7 +1247,7 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Texto de ayuda bajo la etiqueta; se asocia al input con aria-describedby."
             },
             {
               "nombre": "disabled",
@@ -1275,7 +1275,7 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Estado intermedio (\"algunos marcados\"), p. ej. en un \"seleccionar todo\" de una tabla.\nSe anuncia como aria-checked=\"mixed\"."
             },
             {
               "nombre": "name",
@@ -1289,7 +1289,7 @@
               "tipo": "(checked: boolean) => void",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Recibe el nuevo estado (true = marcado), no el evento."
             },
             {
               "nombre": "required",
@@ -1303,7 +1303,7 @@
               "tipo": "\"sm\" | \"md\" | \"lg\"",
               "requerido": false,
               "porDefecto": "md",
-              "descripcion": ""
+              "descripcion": "Tamaño de la casilla y del texto: sm, md (por defecto) o lg."
             },
             {
               "nombre": "value",
@@ -1317,7 +1317,7 @@
               "tipo": "\"default\" | \"primary\" | \"success\" | \"warning\" | \"danger\"",
               "requerido": false,
               "porDefecto": "default",
-              "descripcion": ""
+              "descripcion": "Color de la casilla marcada: default, primary, success, warning o danger."
             }
           ]
         },
@@ -1481,7 +1481,7 @@
         {
           "nombre": "Chip",
           "importar": "import { Chip } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Etiqueta compacta: un estado, un filtro o un valor elegido. Puede ser clicable (`clickable`,\n`selected` para alternar) y eliminable (`onDelete` muestra el botón ×).",
           "props": [
             {
               "nombre": "avatar",
@@ -2043,14 +2043,14 @@
               "tipo": "(date: string) => void",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Recibe la fecha en ISO \"YYYY-MM-DD\", o \"\" al borrarla."
             },
             {
               "nombre": "value",
               "tipo": "string",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Fecha en ISO \"YYYY-MM-DD\", o \"\" si está vacía."
             },
             {
               "nombre": "className",
@@ -2113,14 +2113,14 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Última fecha que se puede elegir (\"YYYY-MM-DD\"); las posteriores quedan deshabilitadas."
             },
             {
               "nombre": "minDate",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Primera fecha que se puede elegir (\"YYYY-MM-DD\"); las anteriores quedan deshabilitadas."
             },
             {
               "nombre": "mobileFullScreen",
@@ -2188,14 +2188,14 @@
               "tipo": "(range: DateRange) => void",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Recibe el rango completo cada vez que cambia una de las dos fechas o se usa un atajo."
             },
             {
               "nombre": "value",
               "tipo": "DateRange",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Rango `{ from, to }` con fechas ISO \"YYYY-MM-DD\" (\"\" si falta alguna)."
             },
             {
               "nombre": "className",
@@ -2237,28 +2237,28 @@
               "tipo": "Partial<DateRangePickerLabels>",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Textos de la interfaz; por defecto, los del idioma activo (`UiLocaleProvider`)."
             },
             {
               "nombre": "locale",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Idioma y formato de las fechas: `es` (día/mes) o `en` (mes/día). Por defecto, el de\n`UiLocaleProvider`."
             },
             {
               "nombre": "maxDate",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Última fecha que se puede elegir (\"YYYY-MM-DD\")."
             },
             {
               "nombre": "minDate",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Primera fecha que se puede elegir (\"YYYY-MM-DD\")."
             },
             {
               "nombre": "presets",
@@ -2282,21 +2282,13 @@
               "descripcion": "Para pruebas: fecha que se toma como \"hoy\" en los atajos."
             }
           ]
-        },
-        {
-          "nombre": "DEFAULT_DATE_RANGE_LABELS",
-          "importar": "import { DEFAULT_DATE_RANGE_LABELS } from \"@rubenpazch/ui\";",
-          "descripcion": "Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.",
-          "props": []
-        },
-        {
-          "nombre": "DEFAULT_DATE_RANGE_PRESETS",
-          "importar": "import { DEFAULT_DATE_RANGE_PRESETS } from \"@rubenpazch/ui\";",
-          "descripcion": "Atajos habituales (fechas locales, sin corrimiento de zona horaria).",
-          "props": []
         }
       ],
-      "otrosValores": ["rangoValido"],
+      "otrosValores": [
+        "DEFAULT_DATE_RANGE_LABELS",
+        "DEFAULT_DATE_RANGE_PRESETS",
+        "rangoValido"
+      ],
       "tipos": [
         "DateRange",
         "DateRangePickerLabels",
@@ -2377,7 +2369,7 @@
               "tipo": "DescriptionItem[]",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Pares etiqueta/valor: `{ label, value?, highlight?, fullWidth? }`."
             },
             {
               "nombre": "className",
@@ -2445,35 +2437,35 @@
         {
           "nombre": "DraggableList",
           "importar": "import { DraggableList } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Lista vertical que se reordena arrastrando (ratón, toque o teclado). Es controlada: muestra\n`items` y entrega el nuevo orden en `onReorder`. Con `handle`, solo el asa mueve cada elemento.",
           "props": [
             {
               "nombre": "getItemId",
               "tipo": "(item: T) => string | number",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Id único y estable de cada elemento (no uses el índice)."
             },
             {
               "nombre": "items",
               "tipo": "T[]",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Elementos en el orden actual (controlado)."
             },
             {
               "nombre": "onReorder",
               "tipo": "(newItems: T[]) => void",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Recibe la lista ya reordenada al soltar un elemento en otra posición."
             },
             {
               "nombre": "renderItem",
               "tipo": "(item: T) => ReactNode",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Contenido de cada elemento; la lista pone el marco y el arrastre."
             },
             {
               "nombre": "className",
@@ -2487,7 +2479,7 @@
               "tipo": "\"sm\" | \"md\" | \"lg\"",
               "requerido": false,
               "porDefecto": "md",
-              "descripcion": ""
+              "descripcion": "Espacio entre elementos: sm, md (por defecto) o lg."
             },
             {
               "nombre": "getItemLabel",
@@ -2508,7 +2500,7 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": "",
-              "descripcion": ""
+              "descripcion": "Clase extra para el marco de cada elemento."
             },
             {
               "nombre": "labels",
@@ -2522,14 +2514,14 @@
               "tipo": "\"sm\" | \"md\" | \"lg\"",
               "requerido": false,
               "porDefecto": "md",
-              "descripcion": ""
+              "descripcion": "Relleno y tamaño de letra de cada elemento: sm, md (por defecto) o lg."
             },
             {
               "nombre": "variant",
               "tipo": "\"default\" | \"outline\" | \"subtle\"",
               "requerido": false,
               "porDefecto": "default",
-              "descripcion": ""
+              "descripcion": "Marco de cada elemento: default (con sombra), outline (solo borde) o subtle (fondo gris)."
             }
           ]
         }
@@ -2548,7 +2540,7 @@
         {
           "nombre": "Drawer",
           "importar": "import { Drawer } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Panel lateral (o superior/inferior) que se desliza sobre la página: un formulario, un\ndetalle o filtros sin salir de la vista. Es un diálogo modal (aria-modal): toma el foco y\nse cierra con Escape o el fondo, según `closeOnEscape` y `closeOnOverlayClick`.",
           "props": [
             {
               "nombre": "children",
@@ -2831,7 +2823,7 @@
               "tipo": "Partial<FileUploadLabels>",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Textos de la interfaz; por defecto, los del idioma activo (`UiLocaleProvider`)."
             },
             {
               "nombre": "maxFiles",
@@ -2883,15 +2875,9 @@
               "descripcion": "Muestra la lista de archivos elegidos con su botón para quitarlos (por defecto sí). Apágala\ncuando la pantalla ya muestra cada archivo a su manera (con su propio botón para quitarlo)."
             }
           ]
-        },
-        {
-          "nombre": "DEFAULT_FILE_UPLOAD_LABELS",
-          "importar": "import { DEFAULT_FILE_UPLOAD_LABELS } from \"@rubenpazch/ui\";",
-          "descripcion": "Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.",
-          "props": []
         }
       ],
-      "otrosValores": ["aceptaArchivo"],
+      "otrosValores": ["DEFAULT_FILE_UPLOAD_LABELS", "aceptaArchivo"],
       "tipos": ["FileRejection", "FileUploadLabels", "FileUploadProps"]
     },
     {
@@ -3130,112 +3116,119 @@
         {
           "nombre": "IconButton",
           "importar": "import { IconButton } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Botón con icono, solo o con texto. Solo con icono necesita `aria-label` (y conviene un\n`tooltip`). Para un botón de texto con icono opcional, Button suele ser mejor opción.",
           "props": [
             {
               "nombre": "icon",
               "tipo": "ReactNode",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "El icono (p. ej. `<TrashIcon />` de\n@rubenpazch /icons)."
+            },
+            {
+              "nombre": "children",
+              "tipo": "ReactNode",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto visible junto al icono; tiene prioridad sobre `label`."
             },
             {
               "nombre": "filled",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Fondo lleno del color de `variant`; por defecto es contorno."
             },
             {
               "nombre": "focusStyleType",
               "tipo": "\"filled\" | \"outline\" | \"underline\"",
               "requerido": false,
               "porDefecto": "filled",
-              "descripcion": ""
+              "descripcion": "Cómo se marca el foco del teclado: filled (anillo, por defecto), outline o underline."
             },
             {
               "nombre": "focusTriggerType",
               "tipo": "\"self\" | \"sibling\" | \"parent\" | \"grandparent\"",
               "requerido": false,
               "porDefecto": "self",
-              "descripcion": ""
+              "descripcion": "Solo pone `data-focus-trigger` en el botón, para estilos de la app (p. ej. resaltar el\ncontenedor). La librería no le da estilo."
             },
             {
               "nombre": "iconPosition",
               "tipo": "\"start\" | \"end\"",
               "requerido": false,
               "porDefecto": "start",
-              "descripcion": ""
+              "descripcion": "Con texto: el icono va antes (start, por defecto) o después (end) del texto."
             },
             {
               "nombre": "inverted",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Invierte `filled`: el contorno pasa a lleno y viceversa."
             },
             {
               "nombre": "label",
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Texto visible junto al icono (igual que `children`). Sin texto, el botón es solo icono y\nnecesita `aria-label`."
             },
             {
               "nombre": "labelPosition",
               "tipo": "\"start\" | \"end\" | \"top\" | \"bottom\"",
               "requerido": false,
               "porDefecto": "end",
-              "descripcion": ""
+              "descripcion": "Sin efecto por ahora: el lado del texto lo decide `iconPosition`."
             },
             {
               "nombre": "linkStyle",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Aspecto de enlace: subraya al pasar el ratón."
             },
             {
               "nombre": "quiet",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Sin fondo ni borde, solo el icono en color (acciones secundarias en tablas y tarjetas)."
             },
             {
               "nombre": "shape",
               "tipo": "\"rounded\" | \"square\"",
               "requerido": false,
               "porDefecto": "rounded",
-              "descripcion": ""
+              "descripcion": "Forma del botón solo con icono: rounded (círculo, por defecto) o square. Con texto no aplica."
             },
             {
               "nombre": "size",
               "tipo": "\"small\" | \"medium\" | \"large\" | \"sm\" | \"md\" | \"lg\"",
               "requerido": false,
               "porDefecto": "medium",
-              "descripcion": ""
+              "descripcion": "Tamaño: sm/small, md/medium (por defecto) o lg/large."
             },
             {
               "nombre": "tooltip",
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Texto que aparece al pasar el ratón o enfocar el botón. No reemplaza a `aria-label`."
             },
             {
               "nombre": "tooltipPosition",
               "tipo": "\"top\" | \"bottom\" | \"left\" | \"right\"",
               "requerido": false,
               "porDefecto": "top",
-              "descripcion": ""
+              "descripcion": "Lado del tooltip: top (por defecto), bottom, left o right."
             },
             {
               "nombre": "variant",
               "tipo": "\"default\" | \"secondary\" | \"black\" | \"gradient-green\" | \"solid-green\" | \"blue\" | \"pink\" | \"warning\" | \"danger\"",
               "requerido": false,
               "porDefecto": "default",
-              "descripcion": ""
+              "descripcion": "Color: default (primario), secondary, black, gradient-green, solid-green, blue, pink, warning o danger."
             }
           ]
         }
@@ -6230,28 +6223,28 @@
               "tipo": "null | \"dni\" | \"ce\" | \"passport\"",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Tipo de documento elegido: \"dni\", \"ce\" (carné de extranjería), \"passport\" o null."
             },
             {
               "nombre": "identificationNumber",
               "tipo": "string",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Número del documento."
             },
             {
               "nombre": "onDocumentTypeChange",
               "tipo": "(type: PeruIdentificationType | null) => void",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Recibe el nuevo tipo. Al cambiarlo, el número se vacía (llama a `onIdentificationNumberChange(\"\")`)."
             },
             {
               "nombre": "onIdentificationNumberChange",
               "tipo": "(value: string) => void",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Recibe el número ya limpio según el tipo: solo dígitos (DNI) o letras y dígitos en\nmayúsculas, recortado al largo máximo del documento."
             },
             {
               "nombre": "className",
@@ -6272,7 +6265,7 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Error del campo de tipo de documento."
             },
             {
               "nombre": "id",
@@ -6286,7 +6279,7 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Error del campo de número (p. ej. \"El DNI debe tener 8 dígitos\")."
             },
             {
               "nombre": "labels",
@@ -6310,15 +6303,9 @@
               "descripcion": ""
             }
           ]
-        },
-        {
-          "nombre": "DEFAULT_IDENTIFICATION_LABELS",
-          "importar": "import { DEFAULT_IDENTIFICATION_LABELS } from \"@rubenpazch/ui\";",
-          "descripcion": "Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.",
-          "props": []
         }
       ],
-      "otrosValores": [],
+      "otrosValores": ["DEFAULT_IDENTIFICATION_LABELS"],
       "tipos": []
     },
     {
@@ -6346,7 +6333,7 @@
               "tipo": "string[]",
               "requerido": false,
               "porDefecto": "[\"image/jpeg\", \"image/png\", \"image/svg+xml\"]",
-              "descripcion": ""
+              "descripcion": "Tipos MIME aceptados (por defecto JPEG, PNG y SVG). Agrega \"application/pdf\" para\naceptar PDF. Otro tipo se rechaza con un mensaje."
             },
             {
               "nombre": "allowCameraCapture",
@@ -6381,7 +6368,7 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "URL del archivo ya guardado: se muestra como vista previa (o enlace si es PDF)."
             },
             {
               "nombre": "disabled",
@@ -6430,7 +6417,7 @@
               "tipo": "number",
               "requerido": false,
               "porDefecto": "5",
-              "descripcion": ""
+              "descripcion": "Tamaño máximo en MB (por defecto 5); un archivo mayor se rechaza con un mensaje."
             },
             {
               "nombre": "name",
@@ -6444,21 +6431,21 @@
               "tipo": "() => Promise<void>",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Borra el archivo actual. Si no se pasa, no se muestra el botón de quitar."
             },
             {
               "nombre": "previewHeight",
               "tipo": "number",
               "requerido": false,
               "porDefecto": "200",
-              "descripcion": ""
+              "descripcion": "Alto máximo de la vista previa en px (por defecto 200)."
             },
             {
               "nombre": "previewWidth",
               "tipo": "number",
               "requerido": false,
               "porDefecto": "200",
-              "descripcion": ""
+              "descripcion": "Ancho máximo de la vista previa en px (por defecto 200)."
             },
             {
               "nombre": "required",
@@ -6468,15 +6455,9 @@
               "descripcion": ""
             }
           ]
-        },
-        {
-          "nombre": "DEFAULT_IMAGE_UPLOAD_LABELS",
-          "importar": "import { DEFAULT_IMAGE_UPLOAD_LABELS } from \"@rubenpazch/ui\";",
-          "descripcion": "Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.",
-          "props": []
         }
       ],
-      "otrosValores": [],
+      "otrosValores": ["DEFAULT_IMAGE_UPLOAD_LABELS"],
       "tipos": ["ImageUploadProps", "ImageUploadLabels"]
     },
     {
@@ -6549,15 +6530,9 @@
               "descripcion": "Muestra \"Abrir en una pestaña nueva\" (solo en pantallas anchas)."
             }
           ]
-        },
-        {
-          "nombre": "DEFAULT_IMAGE_VIEWER_LABELS",
-          "importar": "import { DEFAULT_IMAGE_VIEWER_LABELS } from \"@rubenpazch/ui\";",
-          "descripcion": "Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.",
-          "props": []
         }
       ],
-      "otrosValores": [],
+      "otrosValores": ["DEFAULT_IMAGE_VIEWER_LABELS"],
       "tipos": ["ImageViewerProps", "ImageViewerItem", "ImageViewerLabels"]
     },
     {
@@ -6571,14 +6546,14 @@
         {
           "nombre": "InfoRow",
           "importar": "import { InfoRow } from \"@rubenpazch/ui\";",
-          "descripcion": "InfoRow component\nDisplays a row of information with an icon, label, and value\nUsed in detail views to present structured data",
+          "descripcion": "Fila de dato con icono, etiqueta y valor, para vistas de detalle (ficha de un paciente,\nde un pedido). Con `action` muestra un enlace o botón a la derecha.",
           "props": [
             {
               "nombre": "icon",
               "tipo": "ReactNode",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Icono del dato (de\n@rubenpazch /icons)."
             },
             {
               "nombre": "label",
@@ -6592,14 +6567,14 @@
               "tipo": "string",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Valor que se muestra."
             },
             {
               "nombre": "action",
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Elemento accionable a la derecha: enlace, Button o IconButton."
             },
             {
               "nombre": "className",
@@ -6620,35 +6595,35 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Oculta el icono (p. ej. en pantallas chicas)."
             },
             {
               "nombre": "hideLabel",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Oculta la etiqueta y deja solo el valor (p. ej. en celular)."
             },
             {
               "nombre": "layout",
               "tipo": "\"vertical\" | \"horizontal\" | \"inline\" | \"compact\"",
               "requerido": false,
               "porDefecto": "vertical",
-              "descripcion": ""
+              "descripcion": "Disposición: vertical (icono y texto apilados, por defecto), horizontal (todo en una\nlínea), inline (una línea con poco espacio) o compact (mínimo espacio, listas densas)."
             },
             {
               "nombre": "size",
               "tipo": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"responsive\"",
               "requerido": false,
               "porDefecto": "md",
-              "descripcion": ""
+              "descripcion": "Tamaño: xs, sm, md (por defecto), lg o responsive (chico en celular, md desde 768 px)."
             },
             {
               "nombre": "variant",
               "tipo": "\"default\" | \"blue\" | \"yellow\" | \"purple\" | \"green\" | \"red\" | \"indigo\" | \"gray\"",
               "requerido": false,
               "porDefecto": "default",
-              "descripcion": ""
+              "descripcion": "Color de fondo: default (sin fondo), blue, yellow, purple, green, red, indigo o gray.\nEn óptica: blue = visión lejana, yellow = cercana, purple = ambas."
             }
           ]
         }
@@ -7396,7 +7371,7 @@
         {
           "nombre": "LoadingSpinner",
           "importar": "import { LoadingSpinner } from \"@rubenpazch/ui\";",
-          "descripcion": "LoadingSpinner component\nDisplays a loading indicator with multiple style variants",
+          "descripcion": "Indicador de carga (spinner, puntos, pulso o anillo) con mensaje opcional. Centrado por\ndefecto; con `inline` va dentro de un botón o de un texto.",
           "props": [
             {
               "nombre": "className",
@@ -7417,28 +7392,28 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Sin centrado ni márgenes, para usarlo en línea (dentro de un botón o un campo)."
             },
             {
               "nombre": "message",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Texto bajo el indicador (\"Cargando pacientes…\")."
             },
             {
               "nombre": "size",
               "tipo": "\"sm\" | \"md\" | \"lg\"",
               "requerido": false,
               "porDefecto": "md",
-              "descripcion": ""
+              "descripcion": "Tamaño: sm, md (por defecto) o lg."
             },
             {
               "nombre": "variant",
               "tipo": "\"spinner\" | \"dots\" | \"pulse\" | \"ring\"",
               "requerido": false,
               "porDefecto": "spinner",
-              "descripcion": ""
+              "descripcion": "Forma: spinner (círculo, por defecto), dots (tres puntos), pulse (círculo que late) o ring (anillo)."
             }
           ]
         }
@@ -8000,21 +7975,21 @@
               "tipo": "(value: string) => void",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Recibe el valor como texto. Los botones y las flechas entregan el número con 2 decimales\n(\"12.50\") o entero con `integerOnly`; al salir del campo se ajusta a `min`/`max`."
             },
             {
               "nombre": "value",
               "tipo": "string | number",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Valor actual; \"\" si está vacío. Mientras se escribe puede ser parcial (\"-\", \"1.\")."
             },
             {
               "nombre": "alwaysNegative",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "El valor siempre es negativo: el \"-\" se pone solo y `min`/`max` se comparan por valor\nabsoluto (p. ej. el cilindro de una receta)."
             },
             {
               "nombre": "className",
@@ -8028,14 +8003,14 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Muestra un botón × para vaciar el campo cuando tiene valor."
             },
             {
               "nombre": "defaultToZero",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Con el campo vacío, + y − empiezan desde 0. Por defecto, + empieza en `min` y − en `max`."
             },
             {
               "nombre": "disabled",
@@ -8070,7 +8045,7 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Solo enteros, sin decimales (cantidades, unidades)."
             },
             {
               "nombre": "label",
@@ -8091,14 +8066,14 @@
               "tipo": "number",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Valor máximo: los botones no suben de aquí y al salir del campo se ajusta."
             },
             {
               "nombre": "min",
               "tipo": "number",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Valor mínimo: los botones no bajan de aquí y al salir del campo se ajusta."
             },
             {
               "nombre": "name",
@@ -8119,7 +8094,7 @@
               "tipo": "() => void",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Se llama después de vaciar el campo con el botón × (además de `onChange(\"\")`)."
             },
             {
               "nombre": "onFocus",
@@ -8147,7 +8122,7 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Muestra siempre el signo: \"+1.25\" además de \"-1.25\" (p. ej. graduaciones)."
             },
             {
               "nombre": "size",
@@ -8161,14 +8136,14 @@
               "tipo": "number",
               "requerido": false,
               "porDefecto": "0.01",
-              "descripcion": ""
+              "descripcion": "Cuánto suman o restan los botones y las flechas ↑ ↓ (por defecto 0.01)."
             },
             {
               "nombre": "useMinAsDefault",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Campo obligatorio que queda vacío al salir: con true se rellena con `min` solo si el\nusuario llegó a enfocarlo; con false (por defecto) se rellena con `min` siempre."
             },
             {
               "nombre": "warning",
@@ -8398,7 +8373,7 @@
         {
           "nombre": "Pagination",
           "importar": "import { Pagination } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Navegación entre páginas de una lista o tabla: anterior/siguiente, números con \"…\" y,\nopcionalmente, primera/última. Controlada (`page` + `onPageChange`) o no (`defaultPage`).",
           "props": [
             {
               "nombre": "aria-label",
@@ -8559,7 +8534,7 @@
         {
           "nombre": "PaginationItem",
           "importar": "import { PaginationItem } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Un botón de Pagination (número, \"…\", anterior, siguiente, primera o última). Pagination\nlos arma sola; úsalo directo solo para armar una paginación a medida.",
           "props": [
             {
               "nombre": "page",
@@ -8635,7 +8610,8 @@
         {
           "nombre": "PatientDetails",
           "importar": "import { PatientDetails } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Obsoleto: ficha de un paciente de óptica. En apps nuevas arma la vista con Card, DescriptionList,\nBadge y Menu.",
+          "obsoleto": true,
           "props": [
             {
               "nombre": "formatDate",
@@ -8738,7 +8714,8 @@
         {
           "nombre": "PatientSearch",
           "importar": "import { PatientSearch } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Obsoleto: buscador de pacientes de óptica. En apps nuevas usa Autocomplete con `onSearch`.",
+          "obsoleto": true,
           "props": [
             {
               "nombre": "labels",
@@ -8820,7 +8797,7 @@
               "tipo": "(country: string) => void",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Recibe el código del país elegido en el selector (`\"PE\"`, `\"US\"`…)."
             },
             {
               "nombre": "value",
@@ -8935,21 +8912,11 @@
               "descripcion": "Advertencia que no bloquea el envío."
             }
           ]
-        },
-        {
-          "nombre": "DEFAULT_PHONE_INPUT_LABELS",
-          "importar": "import { DEFAULT_PHONE_INPUT_LABELS } from \"@rubenpazch/ui\";",
-          "descripcion": "Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.",
-          "props": []
-        },
-        {
-          "nombre": "PHONE_COUNTRIES",
-          "importar": "import { PHONE_COUNTRIES } from \"@rubenpazch/ui\";",
-          "descripcion": "Países disponibles por defecto. Perú primero.",
-          "props": []
         }
       ],
       "otrosValores": [
+        "DEFAULT_PHONE_INPUT_LABELS",
+        "PHONE_COUNTRIES",
         "formatPhone",
         "isValidPhone",
         "phoneDigits",
@@ -9120,7 +9087,8 @@
         {
           "nombre": "PrescriptionCard",
           "importar": "import { PrescriptionCard } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Obsoleto: tarjeta de una receta óptica. En apps nuevas arma la vista con Card,\nDescriptionList, Badge y Menu.",
+          "obsoleto": true,
           "props": [
             {
               "nombre": "formatDateLong",
@@ -9237,7 +9205,8 @@
         {
           "nombre": "PrescriptionEyeCard",
           "importar": "import { PrescriptionEyeCard } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Obsoleto: datos de un ojo de una receta óptica. En apps nuevas arma la vista con Card y\nDescriptionList.",
+          "obsoleto": true,
           "props": [
             {
               "nombre": "eye",
@@ -9363,7 +9332,7 @@
         {
           "nombre": "RadioButton",
           "importar": "import { RadioButton } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Una opción de radio con etiqueta y descripción. Para un grupo de opciones usa RadioGroup,\nque arma las opciones, la etiqueta, el error y el rol radiogroup.",
           "props": [
             {
               "nombre": "label",
@@ -9384,14 +9353,14 @@
               "tipo": "string",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Valor de esta opción; es lo que recibe `onChange` al elegirla."
             },
             {
               "nombre": "checked",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Elegida o no (controlado)."
             },
             {
               "nombre": "className",
@@ -9405,7 +9374,7 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Texto de ayuda bajo la etiqueta; se asocia con aria-describedby."
             },
             {
               "nombre": "disabled",
@@ -9433,7 +9402,7 @@
               "tipo": "(value: string) => void",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Recibe el `value` de esta opción al elegirla, no el evento."
             },
             {
               "nombre": "required",
@@ -9447,56 +9416,56 @@
               "tipo": "\"sm\" | \"md\" | \"lg\"",
               "requerido": false,
               "porDefecto": "md",
-              "descripcion": ""
+              "descripcion": "Tamaño del círculo y del texto: sm, md (por defecto) o lg."
             },
             {
               "nombre": "variant",
               "tipo": "\"default\" | \"primary\" | \"success\" | \"warning\" | \"danger\"",
               "requerido": false,
               "porDefecto": "default",
-              "descripcion": ""
+              "descripcion": "Color de la opción elegida: default, primary, success, warning o danger."
             }
           ]
         },
         {
           "nombre": "RadioGroup",
           "importar": "import { RadioGroup } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Grupo de opciones excluyentes (radiogroup accesible) con etiqueta, ayuda y error. Úsalo\npara 2 a 5 opciones visibles; con más, usa Select o Autocomplete.",
           "props": [
             {
               "nombre": "name",
               "tipo": "string",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "`name` común de los radios del grupo."
             },
             {
               "nombre": "onChange",
               "tipo": "(value: string) => void",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Recibe el `value` de la opción elegida."
             },
             {
               "nombre": "options",
               "tipo": "RadioOption[]",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Opciones `{ label, value, description?, disabled? }`."
             },
             {
               "nombre": "bordered",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Encierra las opciones en un recuadro (fieldset), con `borderLabel` como leyenda."
             },
             {
               "nombre": "borderLabel",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Leyenda del recuadro (con `bordered`); sin etiqueta de grupo, es su nombre accesible."
             },
             {
               "nombre": "className",
@@ -9524,7 +9493,7 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Etiqueta del grupo, sobre las opciones (igual que `label`; tiene prioridad)."
             },
             {
               "nombre": "hint",
@@ -9559,7 +9528,7 @@
               "tipo": "\"horizontal\" | \"vertical\"",
               "requerido": false,
               "porDefecto": "vertical",
-              "descripcion": ""
+              "descripcion": "Opciones una debajo de otra (vertical, por defecto) o en fila (horizontal)."
             },
             {
               "nombre": "required",
@@ -9573,35 +9542,35 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Texto antes de la opción elegida; equivale a `labels.selected`."
             },
             {
               "nombre": "showSelectedLabel",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Muestra bajo el grupo la opción elegida (\"Seleccionado: Efectivo\")."
             },
             {
               "nombre": "size",
               "tipo": "\"sm\" | \"md\" | \"lg\"",
               "requerido": false,
               "porDefecto": "md",
-              "descripcion": ""
+              "descripcion": "Tamaño de las opciones: sm, md (por defecto) o lg."
             },
             {
               "nombre": "value",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "`value` de la opción elegida (controlado); undefined si ninguna."
             },
             {
               "nombre": "variant",
               "tipo": "\"default\" | \"primary\" | \"success\" | \"warning\" | \"danger\"",
               "requerido": false,
               "porDefecto": "default",
-              "descripcion": ""
+              "descripcion": "Color de la opción elegida: default, primary, success, warning o danger."
             }
           ]
         }
@@ -9696,28 +9665,28 @@
         {
           "nombre": "Select",
           "importar": "import { Select } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Lista desplegable nativa (`<select>`) con etiqueta, ayuda, advertencia y error. Para\nlistas largas, con búsqueda o con datos del servidor, usa Autocomplete.",
           "props": [
             {
               "nombre": "onChange",
               "tipo": "(value: string) => void",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Recibe el `value` de la opción elegida, no el evento."
             },
             {
               "nombre": "options",
               "tipo": "SelectOption[]",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Opciones `{ value, label }`, en el orden en que se muestran."
             },
             {
               "nombre": "value",
               "tipo": "string",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "`value` de la opción elegida; \"\" muestra el `placeholder`."
             },
             {
               "nombre": "className",
@@ -10149,21 +10118,21 @@
         {
           "nombre": "Stepper",
           "importar": "import { Stepper } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Progreso de un proceso en pasos numerados (asistente, formulario largo): marca los pasos\nhechos, el actual y los que faltan. Con `stepClickable` se puede saltar entre pasos.",
           "props": [
             {
               "nombre": "currentStep",
               "tipo": "number",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "`number` del paso actual: los anteriores se marcan como completos."
             },
             {
               "nombre": "steps",
               "tipo": "Step[]",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Pasos `{ number, title, link?, onClick? }`, en orden."
             },
             {
               "nombre": "ariaLabel",
@@ -10191,21 +10160,21 @@
               "tipo": "(step: number) => void",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Con `stepClickable`: recibe el `number` del paso elegido."
             },
             {
               "nombre": "size",
               "tipo": "\"small\" | \"medium\" | \"large\" | \"sm\" | \"md\" | \"lg\"",
               "requerido": false,
               "porDefecto": "medium",
-              "descripcion": ""
+              "descripcion": "Tamaño: sm/small, md/medium (por defecto) o lg/large."
             },
             {
               "nombre": "stepClickable",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Permite ir a otro paso con un clic (los que tengan `link` u `onClick`, o todos si hay\n`onStepChange`). Por defecto solo se muestran."
             }
           ]
         }
@@ -10306,14 +10275,14 @@
         {
           "nombre": "Tabs",
           "importar": "import { Tabs } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Pestañas accesibles (tablist, flechas del teclado) para dividir una vista en secciones.\nHorizontales o verticales, con icono y contador por pestaña. Pueden cargar el contenido\nal visitarlas (`onLoad`, `lazy`).",
           "props": [
             {
               "nombre": "tabs",
               "tipo": "Tab[]",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Pestañas `{ id, label, icon?, content?, disabled?, badge? }`, en orden."
             },
             {
               "nombre": "ariaLabel",
@@ -10334,7 +10303,7 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "`id` de la pestaña activa al inicio (modo no controlado). Por defecto, la primera."
             },
             {
               "nombre": "labels",
@@ -10369,7 +10338,7 @@
               "tipo": "(tabId: string) => void",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Recibe el `id` de la pestaña elegida."
             },
             {
               "nombre": "onLoad",
@@ -10416,28 +10385,28 @@
         {
           "nombre": "TextInput",
           "importar": "import { TextInput } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Campo de texto de una línea con etiqueta, ayuda, advertencia y error. Incluye validación\nde correo con sugerencias, contraseña (ver/ocultar, reglas o medidor de fortaleza), icono y\nbloques a los lados (`startAddon`, `endAddon`).",
           "props": [
             {
               "nombre": "onChange",
               "tipo": "(value: string) => void",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Recibe el texto nuevo, no el evento."
             },
             {
               "nombre": "value",
               "tipo": "string",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Texto del campo (controlado)."
             },
             {
               "nombre": "autoComplete",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Atributo `autoComplete` del HTML (\"email\", \"current-password\", \"off\"…)."
             },
             {
               "nombre": "className",
@@ -10458,21 +10427,21 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Con `validateEmail`: mensaje cuando el correo no tiene formato válido."
             },
             {
               "nombre": "emailSuggestionMessage",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Con `validateEmail`: mensaje de sugerencia; `{suggestion}` se reemplaza por el correo corregido."
             },
             {
               "nombre": "emailValidMessage",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Con `validateEmail`: mensaje cuando el correo es válido."
             },
             {
               "nombre": "endAddon",
@@ -10500,7 +10469,7 @@
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Icono dentro del campo, a la izquierda."
             },
             {
               "nombre": "id",
@@ -10535,28 +10504,28 @@
               "tipo": "number",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Con `type=\"number\"`: valor máximo (atributo del HTML)."
             },
             {
               "nombre": "maxLength",
               "tipo": "number",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Largo máximo: el input no deja escribir más."
             },
             {
               "nombre": "min",
               "tipo": "number",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Con `type=\"number\"`: valor mínimo (atributo del HTML). Para números, NumericUpPicker suele ser mejor."
             },
             {
               "nombre": "minLength",
               "tipo": "number",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Largo mínimo: con `minLengthMessage`, avisa si lo escrito es más corto."
             },
             {
               "nombre": "minLengthMessage",
@@ -10619,7 +10588,7 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Expresión regular que debe cumplir el valor (atributo `pattern` del HTML); cuenta para `onValidityChange`."
             },
             {
               "nombre": "placeholder",
@@ -10640,21 +10609,21 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Mensaje bajo un campo `required` que está vacío. Sin él no se muestra nada."
             },
             {
               "nombre": "requirementsLabels",
               "tipo": "Partial<PasswordRequirementsLabels>",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Con `showPasswordStrength`: lista de requisitos (lowercase, uppercase, number, special,\nminLength); se muestra solo cada requisito con texto."
             },
             {
               "nombre": "showPasswordStrength",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Con `type=\"password\"`: medidor de fortaleza bajo el campo. Sus textos vienen de\n`strengthLabels`, `strengthLabelPrefix` y `requirementsLabels`. Se ignora si hay `passwordRules`."
             },
             {
               "nombre": "showPasswordToggle",
@@ -10682,35 +10651,35 @@
               "tipo": "number",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Con `type=\"number\"`: incremento (atributo del HTML)."
             },
             {
               "nombre": "strengthLabelPrefix",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Con `showPasswordStrength`: texto antes del nivel (\"Seguridad:\")."
             },
             {
               "nombre": "strengthLabels",
               "tipo": "Partial<Record<PasswordStrengthKey, string>>",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Con `showPasswordStrength`: texto de cada nivel (none, weak, fair, good, strong, very-strong)."
             },
             {
               "nombre": "type",
               "tipo": "\"number\" | \"text\" | \"email\" | \"tel\" | \"password\" | \"url\" | \"search\"",
               "requerido": false,
               "porDefecto": "text",
-              "descripcion": ""
+              "descripcion": "Tipo del input: text (por defecto), email, tel, password, number, url o search. Con\n\"password\" aparece el botón para ver lo escrito (`showPasswordToggle`)."
             },
             {
               "nombre": "validateEmail",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": ""
+              "descripcion": "Valida el formato de correo mientras se escribe y sugiere correcciones de dominios mal\nescritos (\"gmial.com\" → \"gmail.com\"). Los mensajes solo se ven si pasas `emailValidMessage`,\n`emailInvalidMessage` y `emailSuggestionMessage`."
             },
             {
               "nombre": "warning",
@@ -11038,7 +11007,7 @@
               "tipo": "TimelineItem[]",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Eventos en orden `{ id?, title, description?, date?, dateTime?, status? }`."
             },
             {
               "nombre": "aria-label",
@@ -11099,21 +11068,21 @@
         {
           "nombre": "ToastBanner",
           "importar": "import { ToastBanner } from \"@rubenpazch/ui\";",
-          "descripcion": "",
+          "descripcion": "Pila de avisos pasajeros que la app controla (`toasts` + `onClose`). En la mayoría de las\napps es más simple `ToastProvider` con `useToast()`, que maneja la lista por ti.",
           "props": [
             {
               "nombre": "onClose",
               "tipo": "(id: string) => void",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Recibe el `id` del aviso cerrado (por el botón × o al vencer `duration`); quítalo de `toasts`."
             },
             {
               "nombre": "toasts",
               "tipo": "ToastItem[]",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Avisos visibles `{ id, type, title?, message, duration?, action? }`; con `duration` (ms) se cierran solos."
             },
             {
               "nombre": "className",
@@ -11330,7 +11299,7 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": "es",
-              "descripcion": ""
+              "descripcion": "Idioma del widget de Cloudflare (\"es\", \"en\"…). Por defecto \"es\"."
             },
             {
               "nombre": "resetKey",
@@ -11344,25 +11313,19 @@
               "tipo": "\"normal\" | \"flexible\" | \"compact\"",
               "requerido": false,
               "porDefecto": "flexible",
-              "descripcion": ""
+              "descripcion": "Tamaño del widget: normal (300 px), flexible (ocupa el ancho) o compact."
             },
             {
               "nombre": "theme",
               "tipo": "\"auto\" | \"light\" | \"dark\"",
               "requerido": false,
               "porDefecto": "auto",
-              "descripcion": ""
+              "descripcion": "Colores del widget: auto (según el sistema), light o dark."
             }
           ]
-        },
-        {
-          "nombre": "TURNSTILE_SCRIPT",
-          "importar": "import { TURNSTILE_SCRIPT } from \"@rubenpazch/ui\";",
-          "descripcion": "",
-          "props": []
         }
       ],
-      "otrosValores": ["cargarTurnstile"],
+      "otrosValores": ["TURNSTILE_SCRIPT", "cargarTurnstile"],
       "tipos": ["TurnstileProps"]
     },
     {
@@ -11397,7 +11360,7 @@
               "tipo": "\"article\" | \"li\" | \"div\"",
               "requerido": false,
               "porDefecto": "article",
-              "descripcion": ""
+              "descripcion": "Elemento raíz: article (por defecto), li (dentro de una lista `<ul>`) o div."
             },
             {
               "nombre": "avatarSrc",

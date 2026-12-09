@@ -38,17 +38,24 @@ export interface NumericUpPickerProps {
   id?: string;
   /** name del input. */
   name?: string;
-  /** Textos accesibles de los botones. */
   /** Textos (por defecto, los del idioma activo): `decrease`, `increase`, `clear`. */
   labels?: Partial<UiMessages["numericUpPicker"]>;
   label?: string;
+  /** Valor actual; "" si está vacío. Mientras se escribe puede ser parcial ("-", "1."). */
   value: string | number;
+  /**
+   * Recibe el valor como texto. Los botones y las flechas entregan el número con 2 decimales
+   * ("12.50") o entero con `integerOnly`; al salir del campo se ajusta a `min`/`max`.
+   */
   onChange: (value: string) => void;
   onBlur?: () => void;
   onFocus?: () => void;
   placeholder?: string;
+  /** Valor mínimo: los botones no bajan de aquí y al salir del campo se ajusta. */
   min?: number;
+  /** Valor máximo: los botones no suben de aquí y al salir del campo se ajusta. */
   max?: number;
+  /** Cuánto suman o restan los botones y las flechas ↑ ↓ (por defecto 0.01). */
   step?: number;
   error?: string;
   hint?: string;
@@ -56,13 +63,28 @@ export interface NumericUpPickerProps {
   disabled?: boolean;
   className?: string;
   required?: boolean;
+  /**
+   * Campo obligatorio que queda vacío al salir: con true se rellena con `min` solo si el
+   * usuario llegó a enfocarlo; con false (por defecto) se rellena con `min` siempre.
+   */
   useMinAsDefault?: boolean;
-  alwaysNegative?: boolean; // Flag to always display values as negative
-  integerOnly?: boolean; // Flag to only allow integer values (no decimals)
-  showSign?: boolean; // Flag to always show +/- sign
-  defaultToZero?: boolean; // Flag to start at 0 instead of min/max when empty
-  clearable?: boolean; // Flag to show clear button when value exists
-  onClear?: () => void; // Callback when clear button is clicked
+  /**
+   * El valor siempre es negativo: el "-" se pone solo y `min`/`max` se comparan por valor
+   * absoluto (p. ej. el cilindro de una receta).
+   */
+  alwaysNegative?: boolean;
+  /** Solo enteros, sin decimales (cantidades, unidades). */
+  integerOnly?: boolean;
+  /** Muestra siempre el signo: "+1.25" además de "-1.25" (p. ej. graduaciones). */
+  showSign?: boolean;
+  /**
+   * Con el campo vacío, + y − empiezan desde 0. Por defecto, + empieza en `min` y − en `max`.
+   */
+  defaultToZero?: boolean;
+  /** Muestra un botón × para vaciar el campo cuando tiene valor. */
+  clearable?: boolean;
+  /** Se llama después de vaciar el campo con el botón × (además de `onChange("")`). */
+  onClear?: () => void;
   /** Tamaño: sm, md (por defecto) o lg. */
   size?: NumericUpPickerSize;
 }

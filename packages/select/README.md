@@ -15,11 +15,14 @@ npm install @rubenpazch/select
 
 ## Select
 
+Lista desplegable nativa (`<select>`) con etiqueta, ayuda, advertencia y error. Para
+listas largas, con búsqueda o con datos del servidor, usa Autocomplete.
+
 | Prop          | Tipo                                                      | Req. | Por defecto | Descripción                                                                                                      |
 | ------------- | --------------------------------------------------------- | ---- | ----------- | ---------------------------------------------------------------------------------------------------------------- |
-| `onChange`    | `(value: string) => void`                                 | sí   |             |                                                                                                                  |
-| `options`     | `SelectOption[]`                                          | sí   |             |                                                                                                                  |
-| `value`       | `string`                                                  | sí   |             |                                                                                                                  |
+| `onChange`    | `(value: string) => void`                                 | sí   |             | Recibe el `value` de la opción elegida, no el evento.                                                            |
+| `options`     | `SelectOption[]`                                          | sí   |             | Opciones `{ value, label }`, en el orden en que se muestran.                                                     |
+| `value`       | `string`                                                  | sí   |             | `value` de la opción elegida; "" muestra el `placeholder`.                                                       |
 | `className`   | `string`                                                  |      |             |                                                                                                                  |
 | `disabled`    | `boolean`                                                 |      | `false`     |                                                                                                                  |
 | `error`       | `string`                                                  |      |             |                                                                                                                  |

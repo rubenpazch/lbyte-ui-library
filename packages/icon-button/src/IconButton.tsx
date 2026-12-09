@@ -23,24 +23,50 @@ export type LabelPosition = "start" | "end" | "top" | "bottom";
 export type TooltipPosition = "top" | "bottom" | "left" | "right";
 
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /** El icono (p. ej. `<TrashIcon />` de @rubenpazch/icons). */
   icon: React.ReactNode;
+  /** Color: default (primario), secondary, black, gradient-green, solid-green, blue, pink, warning o danger. */
   variant?: IconButtonVariant;
+  /** Tamaño: sm/small, md/medium (por defecto) o lg/large. */
   size?: IconButtonSize;
+  /** Forma del botón solo con icono: rounded (círculo, por defecto) o square. Con texto no aplica. */
   shape?: IconButtonShape;
+  /** Fondo lleno del color de `variant`; por defecto es contorno. */
   filled?: boolean;
+  /** Sin fondo ni borde, solo el icono en color (acciones secundarias en tablas y tarjetas). */
   quiet?: boolean;
+  /** Invierte `filled`: el contorno pasa a lleno y viceversa. */
   inverted?: boolean;
-  linkStyle?: boolean; // New prop for link-style button with underline on hover
+  /** Aspecto de enlace: subraya al pasar el ratón. */
+  linkStyle?: boolean;
+  /** Cómo se marca el foco del teclado: filled (anillo, por defecto), outline o underline. */
   focusStyleType?: IconButtonFocusStyle;
+  /**
+   * Solo pone `data-focus-trigger` en el botón, para estilos de la app (p. ej. resaltar el
+   * contenedor). La librería no le da estilo.
+   */
   focusTriggerType?: IconButtonFocusTrigger;
+  /** Con texto: el icono va antes (start, por defecto) o después (end) del texto. */
   iconPosition?: IconPosition;
+  /**
+   * Texto visible junto al icono (igual que `children`). Sin texto, el botón es solo icono y
+   * necesita `aria-label`.
+   */
   label?: React.ReactNode;
+  /** Sin efecto por ahora: el lado del texto lo decide `iconPosition`. */
   labelPosition?: LabelPosition;
+  /** Texto que aparece al pasar el ratón o enfocar el botón. No reemplaza a `aria-label`. */
   tooltip?: React.ReactNode;
+  /** Lado del tooltip: top (por defecto), bottom, left o right. */
   tooltipPosition?: TooltipPosition;
+  /** Texto visible junto al icono; tiene prioridad sobre `label`. */
   children?: React.ReactNode;
 }
 
+/**
+ * Botón con icono, solo o con texto. Solo con icono necesita `aria-label` (y conviene un
+ * `tooltip`). Para un botón de texto con icono opcional, Button suele ser mejor opción.
+ */
 const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
   (
     {

@@ -30,7 +30,7 @@ No sube nada: entrega los `File` a la app, que decide cuándo y cómo enviarlos.
 | `hint`         | `string`                                |      |             |                                                                                                                                                                                         |
 | `id`           | `string`                                |      |             |                                                                                                                                                                                         |
 | `label`        | `string`                                |      |             |                                                                                                                                                                                         |
-| `labels`       | `Partial<FileUploadLabels>`             |      |             |                                                                                                                                                                                         |
+| `labels`       | `Partial<FileUploadLabels>`             |      |             | Textos de la interfaz; por defecto, los del idioma activo (`UiLocaleProvider`).                                                                                                         |
 | `maxFiles`     | `number`                                |      |             | Máximo de archivos (por defecto sin límite).                                                                                                                                            |
 | `maxSizeMB`    | `number`                                |      |             | Tamaño máximo por archivo en MB.                                                                                                                                                        |
 | `multiple`     | `boolean`                               |      | `true`      | Permitir varios archivos (por defecto sí).                                                                                                                                              |
@@ -39,13 +39,7 @@ No sube nada: entrega los `File` a la app, que decide cuándo y cómo enviarlos.
 | `required`     | `boolean`                               |      | `false`     |                                                                                                                                                                                         |
 | `showFileList` | `boolean`                               |      | `true`      | Muestra la lista de archivos elegidos con su botón para quitarlos (por defecto sí). Apágala cuando la pantalla ya muestra cada archivo a su manera (con su propio botón para quitarlo). |
 
-## DEFAULT_FILE_UPLOAD_LABELS
-
-Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.
-
-_Sin props documentadas._
-
-Otras exportaciones: `aceptaArchivo`.
+Otras exportaciones: `DEFAULT_FILE_UPLOAD_LABELS`, `aceptaArchivo`.
 
 Tipos: `FileRejection`, `FileUploadLabels`, `FileUploadProps`.
 

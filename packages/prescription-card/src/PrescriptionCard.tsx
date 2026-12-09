@@ -120,6 +120,9 @@ interface PrescriptionCardProps {
 }
 
 /**
+ * Obsoleto: tarjeta de una receta óptica. En apps nuevas arma la vista con Card,
+ * DescriptionList, Badge y Menu.
+ *
  * @deprecated Obsoleto desde 2026-11-29: componente de negocio de una sola app (criterio 0010). optica mantiene su propia versión, construida con primitivas de la librería. No lo uses en apps nuevas; se quitará en una versión mayor.
  */
 const PrescriptionCard: React.FC<PrescriptionCardProps> = ({

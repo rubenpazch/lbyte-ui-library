@@ -57,6 +57,7 @@ export const DEFAULT_IMAGE_UPLOAD_LABELS: ImageUploadLabels =
 
 export interface ImageUploadProps {
   label?: string;
+  /** URL del archivo ya guardado: se muestra como vista previa (o enlace si es PDF). */
   currentImageUrl?: string;
   /**
    * El archivo actual es un PDF aunque su URL no termine en `.pdf`
@@ -74,10 +75,18 @@ export interface ImageUploadProps {
     file: File,
     onProgress?: (fraction: number) => void,
   ) => Promise<void>;
+  /** Borra el archivo actual. Si no se pasa, no se muestra el botón de quitar. */
   onRemove?: () => Promise<void>;
+  /** Tamaño máximo en MB (por defecto 5); un archivo mayor se rechaza con un mensaje. */
   maxSizeMB?: number;
+  /**
+   * Tipos MIME aceptados (por defecto JPEG, PNG y SVG). Agrega "application/pdf" para
+   * aceptar PDF. Otro tipo se rechaza con un mensaje.
+   */
   acceptedFormats?: string[];
+  /** Ancho máximo de la vista previa en px (por defecto 200). */
   previewWidth?: number;
+  /** Alto máximo de la vista previa en px (por defecto 200). */
   previewHeight?: number;
   className?: string;
   disabled?: boolean;

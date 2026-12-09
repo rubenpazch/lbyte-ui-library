@@ -17,13 +17,16 @@ export interface Tab {
 export type TabOrientation = "horizontal" | "vertical";
 
 export interface TabsProps {
+  /** Pestañas `{ id, label, icon?, content?, disabled?, badge? }`, en orden. */
   tabs: Tab[];
+  /** `id` de la pestaña activa al inicio (modo no controlado). Por defecto, la primera. */
   defaultTab?: string;
   /**
    * Pestaña activa (modo controlado). Úsalo cuando la pestaña vive en la URL o en el estado de la
    * app: el componente no la cambia solo, avisa con `onChange`. Sin `value` funciona como antes.
    */
   value?: string;
+  /** Recibe el `id` de la pestaña elegida. */
   onChange?: (tabId: string) => void;
   /** Called when a tab is activated. Use for lazy loading data */
   onLoad?: (tabId: string) => void | Promise<void>;
@@ -47,6 +50,11 @@ export interface TabsProps {
   labels?: Partial<UiMessages["tabs"]>;
 }
 
+/**
+ * Pestañas accesibles (tablist, flechas del teclado) para dividir una vista en secciones.
+ * Horizontales o verticales, con icono y contador por pestaña. Pueden cargar el contenido
+ * al visitarlas (`onLoad`, `lazy`).
+ */
 const Tabs: React.FC<TabsProps> = ({
   tabs,
   defaultTab,

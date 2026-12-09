@@ -15,8 +15,11 @@ export interface SelectProps {
    * No va dentro del `<label>`.
    */
   labelAction?: React.ReactNode;
+  /** `value` de la opción elegida; "" muestra el `placeholder`. */
   value: string;
+  /** Recibe el `value` de la opción elegida, no el evento. */
   onChange: (value: string) => void;
+  /** Opciones `{ value, label }`, en el orden en que se muestran. */
   options: SelectOption[];
   placeholder?: string;
   /** Texto de ayuda bajo el campo. */
@@ -40,6 +43,10 @@ export type SelectSize = SizeProp;
 const classNames = (...classes: Array<string | undefined | false>) =>
   classes.filter(Boolean).join(" ");
 
+/**
+ * Lista desplegable nativa (`<select>`) con etiqueta, ayuda, advertencia y error. Para
+ * listas largas, con búsqueda o con datos del servidor, usa Autocomplete.
+ */
 const Select = React.forwardRef<HTMLSelectElement, SelectProps>(function Select(
   {
     label,

@@ -21,8 +21,8 @@ Selector de fecha con calendario (días, meses y años). Devuelve ISO `AAAA-MM-D
 
 | Prop                | Tipo                     | Req. | Por defecto | Descripción                                                                                                                        |
 | ------------------- | ------------------------ | ---- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `onChange`          | `(date: string) => void` | sí   |             |                                                                                                                                    |
-| `value`             | `string`                 | sí   |             |                                                                                                                                    |
+| `onChange`          | `(date: string) => void` | sí   |             | Recibe la fecha en ISO "YYYY-MM-DD", o "" al borrarla.                                                                             |
+| `value`             | `string`                 | sí   |             | Fecha en ISO "YYYY-MM-DD", o "" si está vacía.                                                                                     |
 | `className`         | `string`                 |      | ``          |                                                                                                                                    |
 | `disabled`          | `boolean`                |      | `false`     |                                                                                                                                    |
 | `error`             | `string`                 |      |             |                                                                                                                                    |
@@ -31,8 +31,8 @@ Selector de fecha con calendario (días, meses y años). Devuelve ISO `AAAA-MM-D
 | `label`             | `string`                 |      |             |                                                                                                                                    |
 | `labels`            | `enum`                   |      |             | Textos de la interfaz; por defecto en el idioma de `locale` o del proveedor.                                                       |
 | `locale`            | `string`                 |      |             | Idioma y formato: `es` (día/mes) o `en` (mes/día). Por defecto, el de `UiLocaleProvider` (sin proveedor, `es-PE`).                 |
-| `maxDate`           | `string`                 |      |             |                                                                                                                                    |
-| `minDate`           | `string`                 |      |             |                                                                                                                                    |
+| `maxDate`           | `string`                 |      |             | Última fecha que se puede elegir ("YYYY-MM-DD"); las posteriores quedan deshabilitadas.                                            |
+| `minDate`           | `string`                 |      |             | Primera fecha que se puede elegir ("YYYY-MM-DD"); las anteriores quedan deshabilitadas.                                            |
 | `mobileFullScreen`  | `boolean`                |      | `true`      | En pantallas pequeñas (< 640 px) el calendario se abre a pantalla completa y vuelve al campo al elegir la fecha. Por defecto true. |
 | `name`              | `string`                 |      |             | name del input.                                                                                                                    |
 | `openCalendarLabel` | `string`                 |      |             | Texto del botón que abre el calendario (accesibilidad). @deprecated Usa `labels.openCalendar`.                                     |

@@ -41,6 +41,7 @@ export interface AuthGateProps<T> {
 
 /** Pantalla neutra a pantalla completa: sin datos ni estructura de la app. */
 export interface AuthScreenProps {
+  /** Marca de la organización sobre el texto (logo o nombre). */
   brand?: React.ReactNode;
   /** Texto principal: "Verificando sesión…", "Cerraste sesión". */
   label: string;

@@ -30,13 +30,17 @@ export interface DatePickerProps {
   /** Texto del botón que abre el calendario (accesibilidad). @deprecated Usa `labels.openCalendar`. */
   openCalendarLabel?: string;
   label?: string;
+  /** Fecha en ISO "YYYY-MM-DD", o "" si está vacía. */
   value: string;
+  /** Recibe la fecha en ISO "YYYY-MM-DD", o "" al borrarla. */
   onChange: (date: string) => void;
   placeholder?: string;
   error?: string;
   required?: boolean;
   disabled?: boolean;
+  /** Primera fecha que se puede elegir ("YYYY-MM-DD"); las anteriores quedan deshabilitadas. */
   minDate?: string;
+  /** Última fecha que se puede elegir ("YYYY-MM-DD"); las posteriores quedan deshabilitadas. */
   maxDate?: string;
   className?: string;
   hint?: string;

@@ -59,6 +59,11 @@ export interface DrawerProps {
   labels?: Partial<UiMessages["drawer"]>;
 }
 
+/**
+ * Panel lateral (o superior/inferior) que se desliza sobre la página: un formulario, un
+ * detalle o filtros sin salir de la vista. Es un diálogo modal (aria-modal): toma el foco y
+ * se cierra con Escape o el fondo, según `closeOnEscape` y `closeOnOverlayClick`.
+ */
 const Drawer: React.FC<DrawerProps> = ({
   isOpen,
   onClose,

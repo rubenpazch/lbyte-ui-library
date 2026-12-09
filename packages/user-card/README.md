@@ -23,7 +23,7 @@ tarjeta no se llene de botones.
 | ----------- | ---------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `name`      | `string`                     | sí   |             | Nombre visible.                                                                                                                             |
 | `actions`   | `ReactNode`                  |      |             | Acciones principales visibles en el pie (una o dos `Button`).                                                                               |
-| `as`        | `"article" \| "li" \| "div"` |      | `article`   |                                                                                                                                             |
+| `as`        | `"article" \| "li" \| "div"` |      | `article`   | Elemento raíz: article (por defecto), li (dentro de una lista `<ul>`) o div.                                                                |
 | `avatarSrc` | `string`                     |      |             | Foto. Sin ella se muestran las iniciales del nombre.                                                                                        |
 | `badges`    | `ReactNode`                  |      |             | Etiquetas (normalmente `Badge`): rol, estado, módulos…                                                                                      |
 | `children`  | `ReactNode`                  |      |             | Contenido extra entre las etiquetas y el pie.                                                                                               |

@@ -17,6 +17,9 @@ npm install @rubenpazch/avatar
 
 ## Avatar
 
+Foto o iniciales de una persona. Si no hay `src` o la imagen falla, muestra `children`,
+luego las iniciales de `alt` y, al final, un icono genérico.
+
 | Prop        | Tipo                                        | Req. | Por defecto | Descripción                                       |
 | ----------- | ------------------------------------------- | ---- | ----------- | ------------------------------------------------- |
 | `alt`       | `string`                                    |      | ``          | Alt text for image                                |
@@ -32,6 +35,9 @@ npm install @rubenpazch/avatar
 | `variant`   | `"circular" \| "rounded" \| "square"`       |      | `circular`  | Shape variant of the avatar                       |
 
 ## AvatarGroup
+
+Fila de Avatar superpuestos. Con `max` muestra solo los primeros y un "+N" con el resto
+(o lo que devuelva `renderSurplus`).
 
 | Prop            | Tipo                             | Req. | Por defecto | Descripción                                         |
 | --------------- | -------------------------------- | ---- | ----------- | --------------------------------------------------- |

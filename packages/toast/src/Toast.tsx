@@ -29,7 +29,9 @@ export type ToastItem = {
 };
 
 export type ToastBannerProps = {
+  /** Avisos visibles `{ id, type, title?, message, duration?, action? }`; con `duration` (ms) se cierran solos. */
   toasts: ToastItem[];
+  /** Recibe el `id` del aviso cerrado (por el botón × o al vencer `duration`); quítalo de `toasts`. */
   onClose: (id: string) => void;
   /** @deprecated Usa `labels.close` (o `UiLocaleProvider`). */
   closeAriaLabel?: string;
@@ -134,6 +136,10 @@ const ToastBannerItem: React.FC<ToastBannerItemProps> = ({
   );
 };
 
+/**
+ * Pila de avisos pasajeros que la app controla (`toasts` + `onClose`). En la mayoría de las
+ * apps es más simple `ToastProvider` con `useToast()`, que maneja la lista por ti.
+ */
 export const ToastBanner: React.FC<ToastBannerProps> = ({
   toasts,
   onClose,

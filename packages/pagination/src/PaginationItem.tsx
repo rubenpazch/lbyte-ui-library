@@ -49,6 +49,10 @@ const iconSizeMap: Record<"small" | "medium" | "large", "sm" | "md" | "lg"> = {
   large: "lg",
 };
 
+/**
+ * Un botón de Pagination (número, "…", anterior, siguiente, primera o última). Pagination
+ * los arma sola; úsalo directo solo para armar una paginación a medida.
+ */
 const PaginationItem = React.forwardRef<HTMLButtonElement, PaginationItemProps>(
   (
     {

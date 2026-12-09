@@ -19,22 +19,22 @@ npm install @rubenpazch/checkbox-input
 
 Casilla de verificación con etiqueta, descripción y error.
 
-| Prop            | Tipo                                                           | Req. | Por defecto | Descripción                                             |
-| --------------- | -------------------------------------------------------------- | ---- | ----------- | ------------------------------------------------------- |
-| `label`         | `string`                                                       | sí   |             |                                                         |
-| `checked`       | `boolean`                                                      |      | `false`     |                                                         |
-| `className`     | `string`                                                       |      | ``          |                                                         |
-| `description`   | `string`                                                       |      |             |                                                         |
-| `disabled`      | `boolean`                                                      |      | `false`     |                                                         |
-| `error`         | `string`                                                       |      |             |                                                         |
-| `id`            | `string`                                                       |      |             | id del input; si no se pasa se genera uno estable.      |
-| `indeterminate` | `boolean`                                                      |      | `false`     |                                                         |
-| `name`          | `string`                                                       |      |             | name del input (formularios nativos, react-hook-form…). |
-| `onChange`      | `(checked: boolean) => void`                                   |      |             |                                                         |
-| `required`      | `boolean`                                                      |      | `false`     |                                                         |
-| `size`          | `"sm" \| "md" \| "lg"`                                         |      | `md`        |                                                         |
-| `value`         | `string`                                                       |      |             | Valor enviado con el formulario cuando está marcado.    |
-| `variant`       | `"default" \| "primary" \| "success" \| "warning" \| "danger"` |      | `default`   |                                                         |
+| Prop            | Tipo                                                           | Req. | Por defecto | Descripción                                                                                                                 |
+| --------------- | -------------------------------------------------------------- | ---- | ----------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `label`         | `string`                                                       | sí   |             |                                                                                                                             |
+| `checked`       | `boolean`                                                      |      | `false`     | Marcado o no (controlado).                                                                                                  |
+| `className`     | `string`                                                       |      | ``          |                                                                                                                             |
+| `description`   | `string`                                                       |      |             | Texto de ayuda bajo la etiqueta; se asocia al input con aria-describedby.                                                   |
+| `disabled`      | `boolean`                                                      |      | `false`     |                                                                                                                             |
+| `error`         | `string`                                                       |      |             |                                                                                                                             |
+| `id`            | `string`                                                       |      |             | id del input; si no se pasa se genera uno estable.                                                                          |
+| `indeterminate` | `boolean`                                                      |      | `false`     | Estado intermedio ("algunos marcados"), p. ej. en un "seleccionar todo" de una tabla. Se anuncia como aria-checked="mixed". |
+| `name`          | `string`                                                       |      |             | name del input (formularios nativos, react-hook-form…).                                                                     |
+| `onChange`      | `(checked: boolean) => void`                                   |      |             | Recibe el nuevo estado (true = marcado), no el evento.                                                                      |
+| `required`      | `boolean`                                                      |      | `false`     |                                                                                                                             |
+| `size`          | `"sm" \| "md" \| "lg"`                                         |      | `md`        | Tamaño de la casilla y del texto: sm, md (por defecto) o lg.                                                                |
+| `value`         | `string`                                                       |      |             | Valor enviado con el formulario cuando está marcado.                                                                        |
+| `variant`       | `"default" \| "primary" \| "success" \| "warning" \| "danger"` |      | `default`   | Color de la casilla marcada: default, primary, success, warning o danger.                                                   |
 
 ## CheckboxGroup
 

@@ -19,7 +19,7 @@ Pares etiqueta/valor de solo lectura (`<dl>`): resumen de un registro.
 
 | Prop         | Tipo                          | Req. | Por defecto | Descripción                                                                                                                                 |
 | ------------ | ----------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `items`      | `DescriptionItem[]`           | sí   |             |                                                                                                                                             |
+| `items`      | `DescriptionItem[]`           | sí   |             | Pares etiqueta/valor: `{ label, value?, highlight?, fullWidth? }`.                                                                          |
 | `className`  | `string`                      |      |             |                                                                                                                                             |
 | `columns`    | `1 \| 2 \| 3`                 |      | `2`         | Columnas en pantallas anchas (en móvil siempre 1). Por defecto 2.                                                                           |
 | `emptyText`  | `ReactNode`                   |      |             | Texto si no hay ningún dato.                                                                                                                |

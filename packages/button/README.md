@@ -15,19 +15,23 @@ npm install @rubenpazch/button
 
 ## Button
 
-| Prop               | Tipo                                                                      | Req. | Por defecto | Descripción                                                      |
-| ------------------ | ------------------------------------------------------------------------- | ---- | ----------- | ---------------------------------------------------------------- |
-| `color`            | `"primary" \| "secondary" \| "success" \| "error" \| "warning" \| "info"` |      |             | Button color theme                                               |
-| `component`        | `"button" \| "a"`                                                         |      |             |                                                                  |
-| `disabled`         | `boolean`                                                                 |      |             | Disabled state                                                   |
-| `disableElevation` | `boolean`                                                                 |      |             | Disable elevation/shadow effects                                 |
-| `endIcon`          | `ReactNode`                                                               |      |             | Icon to display after text                                       |
-| `fullWidth`        | `boolean`                                                                 |      |             | Whether the button should take full width                        |
-| `href`             | `string`                                                                  |      |             |                                                                  |
-| `loading`          | `boolean`                                                                 |      |             | Loading state with spinner                                       |
-| `size`             | `"small" \| "medium" \| "large" \| "sm" \| "md" \| "lg"`                  |      |             | Tamaño: sm, md (por defecto) o lg; también small, medium, large. |
-| `startIcon`        | `ReactNode`                                                               |      |             | Icon to display before text                                      |
-| `variant`          | `"text" \| "contained" \| "outlined"`                                     |      |             | Button variant style                                             |
+Botón de acción con variantes (contained, outlined, text), colores y tamaños.
+Muestra un spinner y se desactiva con `loading`; con `component="a"` y `href` es un enlace.
+Para un botón solo con icono usa IconButton.
+
+| Prop               | Tipo                                                                      | Req. | Por defecto | Descripción                                                                                                                                                |
+| ------------------ | ------------------------------------------------------------------------- | ---- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `color`            | `"primary" \| "secondary" \| "success" \| "error" \| "warning" \| "info"` |      |             | Button color theme                                                                                                                                         |
+| `component`        | `"button" \| "a"`                                                         |      |             | Elemento que se dibuja: "button" (por defecto) o "a" para un enlace con aspecto de botón. Elemento que se dibuja: "a" para un enlace con aspecto de botón. |
+| `disabled`         | `boolean`                                                                 |      |             | Disabled state                                                                                                                                             |
+| `disableElevation` | `boolean`                                                                 |      |             | Disable elevation/shadow effects                                                                                                                           |
+| `endIcon`          | `ReactNode`                                                               |      |             | Icon to display after text                                                                                                                                 |
+| `fullWidth`        | `boolean`                                                                 |      |             | Whether the button should take full width                                                                                                                  |
+| `href`             | `string`                                                                  |      |             | Solo con `component="a"`: destino del enlace. Destino del enlace (con `component="a"`).                                                                    |
+| `loading`          | `boolean`                                                                 |      |             | Loading state with spinner                                                                                                                                 |
+| `size`             | `"small" \| "medium" \| "large" \| "sm" \| "md" \| "lg"`                  |      |             | Tamaño: sm, md (por defecto) o lg; también small, medium, large.                                                                                           |
+| `startIcon`        | `ReactNode`                                                               |      |             | Icon to display before text                                                                                                                                |
+| `variant`          | `"text" \| "contained" \| "outlined"`                                     |      |             | Button variant style                                                                                                                                       |
 
 Tipos: `ButtonVariant`, `ButtonColor`, `ButtonSize`, `ButtonSizeProp`, `ButtonProps`.
 

@@ -15,13 +15,21 @@ export interface Step {
 
 export type StepperSize = "small" | "medium" | "large" | "sm" | "md" | "lg";
 interface Stepper {
+  /** Pasos `{ number, title, link?, onClick? }`, en orden. */
   steps: Step[];
+  /** `number` del paso actual: los anteriores se marcan como completos. */
   currentStep: number;
   className?: string;
+  /**
+   * Permite ir a otro paso con un clic (los que tengan `link` u `onClick`, o todos si hay
+   * `onStepChange`). Por defecto solo se muestran.
+   */
   stepClickable?: boolean;
   /** Nombre accesible de la navegación de pasos (por defecto "Progreso"). */
   ariaLabel?: string;
+  /** Con `stepClickable`: recibe el `number` del paso elegido. */
   onStepChange?: (step: number) => void;
+  /** Tamaño: sm/small, md/medium (por defecto) o lg/large. */
   size?: StepperSize;
   /**
    * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
@@ -51,6 +59,10 @@ const sizeMap = {
   },
 };
 
+/**
+ * Progreso de un proceso en pasos numerados (asistente, formulario largo): marca los pasos
+ * hechos, el actual y los que faltan. Con `stepClickable` se puede saltar entre pasos.
+ */
 const ProgressSteps: React.FC<Stepper> = ({
   steps,
   currentStep,

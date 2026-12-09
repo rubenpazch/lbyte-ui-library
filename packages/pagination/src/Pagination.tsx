@@ -236,6 +236,10 @@ const usePagination = (props: {
   return items;
 };
 
+/**
+ * Navegación entre páginas de una lista o tabla: anterior/siguiente, números con "…" y,
+ * opcionalmente, primera/última. Controlada (`page` + `onPageChange`) o no (`defaultPage`).
+ */
 const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
   (
     {

@@ -25,15 +25,21 @@ export interface RadioButtonProps extends RadioButtonNativeProps {
   id?: string;
   name: string;
   label: string;
+  /** Valor de esta opción; es lo que recibe `onChange` al elegirla. */
   value: string;
+  /** Elegida o no (controlado). */
   checked?: boolean;
+  /** Recibe el `value` de esta opción al elegirla, no el evento. */
   onChange?: (value: string) => void;
   disabled?: boolean;
+  /** Texto de ayuda bajo la etiqueta; se asocia con aria-describedby. */
   description?: string;
   error?: string;
   className?: string;
   required?: boolean;
+  /** Tamaño del círculo y del texto: sm, md (por defecto) o lg. */
   size?: RadioSize;
+  /** Color de la opción elegida: default, primary, success, warning o danger. */
   variant?: RadioVariant;
 }
 
@@ -88,6 +94,10 @@ const variantClasses: Record<RadioVariant, { checked: string; focus: string }> =
     },
   };
 
+/**
+ * Una opción de radio con etiqueta y descripción. Para un grupo de opciones usa RadioGroup,
+ * que arma las opciones, la etiqueta, el error y el rol radiogroup.
+ */
 const RadioButton = React.forwardRef<HTMLInputElement, RadioButtonProps>(
   function RadioButton(
     {
