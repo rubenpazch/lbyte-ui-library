@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/date-picker",
-  "version": "3.3.7",
+  "version": "3.3.8",
   "description": "DatePicker component",
   "private": false,
   "main": "dist/index.cjs.js",

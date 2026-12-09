@@ -1,5 +1,14 @@
 # @rubenpazch/card
 
+## 0.2.1
+
+### Patch Changes
+
+- Updated dependencies [f18f271]
+- Updated dependencies [c608944]
+  - @rubenpazch/shared@5.9.0
+  - @rubenpazch/tokens@0.6.0
+
 ## 0.2.0
 
 ### Minor Changes

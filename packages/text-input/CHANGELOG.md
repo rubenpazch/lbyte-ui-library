@@ -1,5 +1,19 @@
 # @rubenpazch/text-input
 
+## 6.9.0
+
+### Minor Changes
+
+- e051c7c: TextInput: prop `size` (`sm`, `md` por defecto, `lg`; también `small`, `medium`, `large`), con la misma altura que todo campo del mismo tamaño (ver form-control-sizes). `sm` es para filas compactas: varios campos en una línea, tablas y paneles.
+
+### Patch Changes
+
+- Updated dependencies [f18f271]
+- Updated dependencies [c608944]
+  - @rubenpazch/shared@5.9.0
+  - @rubenpazch/tokens@0.6.0
+  - @rubenpazch/icons@6.6.6
+
 ## 6.8.4
 
 ### Patch Changes

@@ -1,5 +1,16 @@
 # @rubenpazch/patient-details
 
+## 3.1.5
+
+### Patch Changes
+
+- Updated dependencies [c608944]
+  - @rubenpazch/tokens@0.6.0
+  - @rubenpazch/icon-button@4.4.0
+  - @rubenpazch/button@6.2.12
+  - @rubenpazch/icons@6.6.6
+  - @rubenpazch/info-row@3.1.1
+
 ## 3.1.4
 
 ### Patch Changes

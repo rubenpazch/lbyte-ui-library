@@ -1,5 +1,15 @@
 # @rubenpazch/image-viewer
 
+## 1.2.6
+
+### Patch Changes
+
+- Updated dependencies [f18f271]
+- Updated dependencies [c608944]
+  - @rubenpazch/shared@5.9.0
+  - @rubenpazch/tokens@0.6.0
+  - @rubenpazch/icons@6.6.6
+
 ## 1.2.5
 
 ### Patch Changes

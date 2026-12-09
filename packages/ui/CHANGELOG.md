@@ -1,5 +1,99 @@
 # @rubenpazch/ui
 
+## 0.33.0
+
+### Minor Changes
+
+- f18f271: DraggableList: `handle` agrega un asa al inicio de cada elemento y solo ella lo mueve (ratón, o Espacio y flechas), así los campos y botones del elemento funcionan normal. `getItemLabel` nombra cada asa ("Mover «Visita a Pisac»"); textos en `draggableList` de los diccionarios.
+- c608944: Campos de formulario alineados en tres tamaños. Todo campo del mismo tamaño mide lo mismo (tokens `--lb-control-height-sm|md|lg`: 34, 44 y 56 px, borde incluido) y su etiqueta es la misma (14 px, separada `--lb-control-label-gap`), así que en una fila las etiquetas y las cajas quedan alineadas, sea cual sea el componente. Historia "Formularios/Tamaños alineados".
+
+  - `size` (`sm`, `md` por defecto, `lg`) nuevo en Autocomplete, DateInput, MoneyInput, PhoneInput y Textarea.
+  - Autocomplete: `aria-label` para usarlo sin etiqueta visible (una celda de tabla); con texto libre (`freeSolo`) no abre una lista vacía.
+  - IconButton: tamaño `lg` (48 px).
+  - NumericUpPicker: md pasa de 48 a 44 px y lg de 64 a 56 px; la etiqueta ya no cambia con el tamaño; en sm el botón "+" ya no se sale de la caja.
+  - DateInput y MoneyInput pasan de 39 a 44 px en md, como TextInput y Select.
+  - Tokens: `controlHeight` en `tokens.ts` y `h-lb-control-sm|md|lg` en el puente de Tailwind.
+
+- e051c7c: TextInput: prop `size` (`sm`, `md` por defecto, `lg`; también `small`, `medium`, `large`), con la misma altura que todo campo del mismo tamaño (ver form-control-sizes). `sm` es para filas compactas: varios campos en una línea, tablas y paneles.
+- c608944: TimeInput nuevo: hora "HH:MM" con lista desplegable de horas cada `step` minutos (15 por defecto, entre `min` y `max`) que se filtra mientras se escribe ("8" → 08:00, 08:15…; "83" → 08:30…). Se escribe libre y al salir queda normalizada ("830" → "08:30"); acepta valores que no son hora (`extraOptions`, como "Several"). Tamaños sm, md y lg, y `aria-label` para usarlo en una celda. También exporta `normalizeTime`.
+
+### Patch Changes
+
+- Updated dependencies [f18f271]
+- Updated dependencies [c608944]
+- Updated dependencies [e051c7c]
+- Updated dependencies [c608944]
+  - @rubenpazch/draggable-list@3.1.0
+  - @rubenpazch/shared@5.9.0
+  - @rubenpazch/tokens@0.6.0
+  - @rubenpazch/autocomplete@5.5.0
+  - @rubenpazch/date-input@3.4.0
+  - @rubenpazch/money-input@0.3.0
+  - @rubenpazch/phone-input@1.4.0
+  - @rubenpazch/textarea@0.2.0
+  - @rubenpazch/icon-button@4.4.0
+  - @rubenpazch/numeric-up-picker@6.3.0
+  - @rubenpazch/select@1.6.0
+  - @rubenpazch/text-input@6.9.0
+  - @rubenpazch/time-input@0.1.0
+  - @rubenpazch/numeric-picker@5.2.5
+  - @rubenpazch/alert@0.3.5
+  - @rubenpazch/app-shell@0.8.3
+  - @rubenpazch/auth-gate@0.3.5
+  - @rubenpazch/badge@0.1.8
+  - @rubenpazch/bottom-navigation@0.2.5
+  - @rubenpazch/breadcrumbs@0.1.4
+  - @rubenpazch/button@6.2.12
+  - @rubenpazch/card@0.2.1
+  - @rubenpazch/checkbox-input@3.5.6
+  - @rubenpazch/chip@4.1.5
+  - @rubenpazch/collapsible@0.1.6
+  - @rubenpazch/confirmation-dialog@3.2.6
+  - @rubenpazch/data-table@0.3.2
+  - @rubenpazch/date-picker@3.3.8
+  - @rubenpazch/date-range-picker@0.2.8
+  - @rubenpazch/density-toggle@1.1.1
+  - @rubenpazch/description-list@0.2.5
+  - @rubenpazch/drawer@4.5.2
+  - @rubenpazch/empty-state@0.1.8
+  - @rubenpazch/file-upload@0.3.1
+  - @rubenpazch/filters@0.2.1
+  - @rubenpazch/form-field@0.1.8
+  - @rubenpazch/icons@6.6.6
+  - @rubenpazch/identification-input@2.2.5
+  - @rubenpazch/image-upload@3.3.5
+  - @rubenpazch/image-viewer@1.2.6
+  - @rubenpazch/layout@0.1.6
+  - @rubenpazch/list@0.2.2
+  - @rubenpazch/menu@0.3.5
+  - @rubenpazch/modal@0.2.5
+  - @rubenpazch/month-navigator@0.2.5
+  - @rubenpazch/overlay-loader@1.2.5
+  - @rubenpazch/page-header@0.2.5
+  - @rubenpazch/pagination@3.4.5
+  - @rubenpazch/pin-input@0.2.5
+  - @rubenpazch/progress-bar@0.1.8
+  - @rubenpazch/radio-button@4.4.5
+  - @rubenpazch/segmented-control@0.1.8
+  - @rubenpazch/sidebar@0.4.3
+  - @rubenpazch/sidebar-user@0.1.3
+  - @rubenpazch/skeleton@0.1.8
+  - @rubenpazch/stepper@4.2.5
+  - @rubenpazch/switch@0.1.8
+  - @rubenpazch/tabs@3.3.6
+  - @rubenpazch/timeline@0.2.5
+  - @rubenpazch/toast@4.2.5
+  - @rubenpazch/tooltip@0.1.8
+  - @rubenpazch/turnstile@0.2.5
+  - @rubenpazch/user-card@0.2.6
+  - @rubenpazch/avatar@3.1.4
+  - @rubenpazch/info-row@3.1.1
+  - @rubenpazch/loading-spinner@4.1.1
+  - @rubenpazch/patient-details@3.1.5
+  - @rubenpazch/patient-search@3.0.14
+  - @rubenpazch/prescription-card@3.0.7
+  - @rubenpazch/prescription-eye-card@3.0.18
+
 ## 0.32.0
 
 ### Minor Changes

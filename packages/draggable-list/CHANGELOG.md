@@ -1,5 +1,19 @@
 # @rubenpazch/draggable-list
 
+## 3.1.0
+
+### Minor Changes
+
+- f18f271: DraggableList: `handle` agrega un asa al inicio de cada elemento y solo ella lo mueve (ratón, o Espacio y flechas), así los campos y botones del elemento funcionan normal. `getItemLabel` nombra cada asa ("Mover «Visita a Pisac»"); textos en `draggableList` de los diccionarios.
+
+### Patch Changes
+
+- Updated dependencies [f18f271]
+- Updated dependencies [c608944]
+  - @rubenpazch/shared@5.9.0
+  - @rubenpazch/tokens@0.6.0
+  - @rubenpazch/icons@6.6.6
+
 ## 3.0.4
 
 ### Patch Changes
