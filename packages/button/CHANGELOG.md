@@ -1,5 +1,12 @@
 # @rubenpazch/button
 
+## 6.2.14
+
+### Patch Changes
+
+- Updated dependencies [3b2b974]
+  - @rubenpazch/shared@5.10.0
+
 ## 6.2.13
 
 ### Patch Changes

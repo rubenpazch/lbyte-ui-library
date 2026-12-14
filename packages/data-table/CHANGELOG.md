@@ -1,5 +1,14 @@
 # @rubenpazch/data-table
 
+## 0.3.3
+
+### Patch Changes
+
+- Updated dependencies [3b2b974]
+  - @rubenpazch/shared@5.10.0
+  - @rubenpazch/empty-state@0.1.9
+  - @rubenpazch/skeleton@0.1.9
+
 ## 0.3.2
 
 ### Patch Changes

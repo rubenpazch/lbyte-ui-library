@@ -1,5 +1,12 @@
 # @rubenpazch/auth-gate
 
+## 0.3.7
+
+### Patch Changes
+
+- Updated dependencies [3b2b974]
+  - @rubenpazch/shared@5.10.0
+
 ## 0.3.6
 
 ### Patch Changes

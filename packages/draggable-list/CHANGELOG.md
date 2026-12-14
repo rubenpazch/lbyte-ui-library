@@ -1,5 +1,13 @@
 # @rubenpazch/draggable-list
 
+## 3.1.2
+
+### Patch Changes
+
+- Updated dependencies [3b2b974]
+  - @rubenpazch/icons@6.7.0
+  - @rubenpazch/shared@5.10.0
+
 ## 3.1.1
 
 ### Patch Changes

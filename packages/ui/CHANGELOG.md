@@ -1,5 +1,88 @@
 # @rubenpazch/ui
 
+## 0.34.0
+
+### Minor Changes
+
+- 3b2b974: Mejoras pedidas desde Gate 1:
+
+  - **Nuevos** `TreeView` (árbol con líneas guía y acciones por nodo), `CodeParts` (un código con cada parte en su color) e `InfoTip` (icono ⓘ o ⚠ con su explicación en un tooltip), traídos de gate1-ui.
+  - **Iconos:** `ArrowLeftIcon` y `ArrowRightIcon` estaban cambiados; ahora cada uno apunta a donde dice su nombre. Si una app los usaba al revés para compensar, debe intercambiarlos. Nuevo `UtensilsIcon` (restaurantes y comidas).
+  - **Autocomplete:** la lista se desplaza solo cuando la opción se marca con el teclado (con el mouse, desplazarla bajo el puntero hacía que el clic cayera en otra opción), y presionar una opción ya no le quita el foco al campo: un clic lento la elige igual. Arregla también `TimeInput`.
+  - **Select:** acepta `aria-label`, para usarlo sin etiqueta visible en una fila o una celda.
+  - **Tooltip:** `tone="warning"` y el texto largo se ajusta aunque el tooltip esté dentro de algo que no corta líneas.
+
+### Patch Changes
+
+- Updated dependencies [3b2b974]
+  - @rubenpazch/tree-view@1.1.0
+  - @rubenpazch/code-parts@1.1.0
+  - @rubenpazch/info-tip@1.1.0
+  - @rubenpazch/icons@6.7.0
+  - @rubenpazch/tooltip@0.2.0
+  - @rubenpazch/select@1.7.0
+  - @rubenpazch/shared@5.10.0
+  - @rubenpazch/autocomplete@5.5.2
+  - @rubenpazch/numeric-up-picker@6.3.2
+  - @rubenpazch/bottom-navigation@0.2.6
+  - @rubenpazch/breadcrumbs@0.1.5
+  - @rubenpazch/chip@4.1.7
+  - @rubenpazch/date-input@3.4.2
+  - @rubenpazch/date-picker@3.3.10
+  - @rubenpazch/drawer@4.5.4
+  - @rubenpazch/file-upload@0.3.3
+  - @rubenpazch/filters@0.2.3
+  - @rubenpazch/pagination@3.4.7
+  - @rubenpazch/patient-search@3.0.16
+  - @rubenpazch/text-input@6.9.2
+  - @rubenpazch/toast@4.2.7
+  - @rubenpazch/numeric-picker@5.2.6
+  - @rubenpazch/alert@0.3.6
+  - @rubenpazch/app-shell@0.8.5
+  - @rubenpazch/auth-gate@0.3.7
+  - @rubenpazch/badge@0.1.9
+  - @rubenpazch/button@6.2.14
+  - @rubenpazch/card@0.2.2
+  - @rubenpazch/checkbox-input@3.5.8
+  - @rubenpazch/collapsible@0.1.7
+  - @rubenpazch/confirmation-dialog@3.2.8
+  - @rubenpazch/data-table@0.3.3
+  - @rubenpazch/date-range-picker@0.2.10
+  - @rubenpazch/density-toggle@1.1.2
+  - @rubenpazch/description-list@0.2.7
+  - @rubenpazch/draggable-list@3.1.2
+  - @rubenpazch/empty-state@0.1.9
+  - @rubenpazch/form-field@0.1.9
+  - @rubenpazch/icon-button@4.4.2
+  - @rubenpazch/identification-input@2.2.7
+  - @rubenpazch/image-upload@3.3.7
+  - @rubenpazch/image-viewer@1.2.8
+  - @rubenpazch/layout@0.1.7
+  - @rubenpazch/list@0.2.3
+  - @rubenpazch/menu@0.3.6
+  - @rubenpazch/modal@0.2.6
+  - @rubenpazch/money-input@0.3.1
+  - @rubenpazch/month-navigator@0.2.6
+  - @rubenpazch/overlay-loader@1.2.6
+  - @rubenpazch/page-header@0.2.6
+  - @rubenpazch/phone-input@1.4.2
+  - @rubenpazch/pin-input@0.2.6
+  - @rubenpazch/progress-bar@0.1.9
+  - @rubenpazch/radio-button@4.4.7
+  - @rubenpazch/segmented-control@0.1.9
+  - @rubenpazch/sidebar@0.4.4
+  - @rubenpazch/sidebar-user@0.1.4
+  - @rubenpazch/skeleton@0.1.9
+  - @rubenpazch/stepper@4.2.7
+  - @rubenpazch/switch@0.1.9
+  - @rubenpazch/tabs@3.3.8
+  - @rubenpazch/textarea@0.2.1
+  - @rubenpazch/time-input@0.1.1
+  - @rubenpazch/timeline@0.2.7
+  - @rubenpazch/turnstile@0.2.7
+  - @rubenpazch/user-card@0.2.8
+  - @rubenpazch/prescription-eye-card@3.0.20
+
 ## 0.33.1
 
 ### Patch Changes

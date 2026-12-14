@@ -1,5 +1,12 @@
 # @rubenpazch/badge
 
+## 0.1.9
+
+### Patch Changes
+
+- Updated dependencies [3b2b974]
+  - @rubenpazch/shared@5.10.0
+
 ## 0.1.8
 
 ### Patch Changes
