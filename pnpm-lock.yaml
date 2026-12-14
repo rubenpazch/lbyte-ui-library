@@ -4273,6 +4273,9 @@ importers:
       '@rubenpazch/chip':
         specifier: workspace:^
         version: link:../chip
+      '@rubenpazch/code-parts':
+        specifier: workspace:^
+        version: link:../code-parts
       '@rubenpazch/collapsible':
         specifier: workspace:^
         version: link:../collapsible
@@ -4333,6 +4336,9 @@ importers:
       '@rubenpazch/info-row':
         specifier: workspace:^
         version: link:../info-row
+      '@rubenpazch/info-tip':
+        specifier: workspace:^
+        version: link:../info-tip
       '@rubenpazch/layout':
         specifier: workspace:^
         version: link:../layout
@@ -4441,6 +4447,9 @@ importers:
       '@rubenpazch/tooltip':
         specifier: workspace:^
         version: link:../tooltip
+      '@rubenpazch/tree-view':
+        specifier: workspace:^
+        version: link:../tree-view
       '@rubenpazch/turnstile':
         specifier: workspace:^
         version: link:../turnstile
