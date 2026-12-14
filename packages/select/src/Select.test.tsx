@@ -160,3 +160,39 @@ describe("Select", () => {
     );
   });
 });
+
+describe("aria-label", () => {
+  const opciones = [
+    { value: "lunch", label: "Almuerzo" },
+    { value: "dinner", label: "Cena" },
+  ];
+
+  it("da nombre al select sin etiqueta visible (en una fila)", () => {
+    render(
+      <Select
+        aria-label="Comida del día 2"
+        value=""
+        onChange={() => {}}
+        options={opciones}
+      />,
+    );
+    expect(
+      screen.getByRole("combobox", { name: "Comida del día 2" }),
+    ).toBeInTheDocument();
+  });
+
+  it("con etiqueta visible, manda la etiqueta", () => {
+    render(
+      <Select
+        label="Comida"
+        aria-label="otro nombre"
+        value=""
+        onChange={() => {}}
+        options={opciones}
+      />,
+    );
+    expect(
+      screen.getByRole("combobox", { name: "Comida" }),
+    ).toBeInTheDocument();
+  });
+});

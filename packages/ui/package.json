@@ -54,6 +54,7 @@
     "@rubenpazch/card": "workspace:^",
     "@rubenpazch/checkbox-input": "workspace:^",
     "@rubenpazch/chip": "workspace:^",
+    "@rubenpazch/code-parts": "workspace:^",
     "@rubenpazch/collapsible": "workspace:^",
     "@rubenpazch/confirmation-dialog": "workspace:^",
     "@rubenpazch/data-table": "workspace:^",
@@ -74,6 +75,7 @@
     "@rubenpazch/image-upload": "workspace:^",
     "@rubenpazch/image-viewer": "workspace:^",
     "@rubenpazch/info-row": "workspace:^",
+    "@rubenpazch/info-tip": "workspace:^",
     "@rubenpazch/layout": "workspace:^",
     "@rubenpazch/list": "workspace:^",
     "@rubenpazch/loading-spinner": "workspace:^",
@@ -110,6 +112,7 @@
     "@rubenpazch/toast": "workspace:^",
     "@rubenpazch/tokens": "workspace:^",
     "@rubenpazch/tooltip": "workspace:^",
+    "@rubenpazch/tree-view": "workspace:^",
     "@rubenpazch/turnstile": "workspace:^",
     "@rubenpazch/user-card": "workspace:^"
   },

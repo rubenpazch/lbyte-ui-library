@@ -36,6 +36,11 @@ export interface SelectProps {
   className?: string;
   /** Tamaño: sm (en filas compactas, p. ej. dentro de un panel), md (por defecto) o lg; también small, medium, large. */
   size?: SelectSize;
+  /**
+   * Nombre accesible cuando no hay `label` visible (p. ej. en una fila o una celda donde la
+   * columna ya dice qué es). Con `label`, manda la etiqueta.
+   */
+  "aria-label"?: string;
 }
 
 export type SelectSize = SizeProp;
@@ -58,6 +63,7 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(function Select(
     hint,
     error,
     warning,
+    "aria-label": ariaLabel,
     onBlur,
     onFocus,
     required = false,
@@ -125,6 +131,7 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(function Select(
         data-size={normalizedSize}
         required={required}
         disabled={disabled}
+        aria-label={label ? undefined : ariaLabel}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         onChange={(event) => onChange(event.target.value)}

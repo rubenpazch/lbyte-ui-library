@@ -784,4 +784,10 @@ export const ICONOS: IconoInfo[] = [
     "cámara, foto, capturar, fotografía",
     "Tomar una foto con la cámara del equipo.",
   ),
+  i(
+    "UtensilsIcon",
+    "lugares",
+    "restaurante, comida, cubiertos, almuerzo, cena",
+    "Restaurantes y comidas (almuerzo, cena).",
+  ),
 ];

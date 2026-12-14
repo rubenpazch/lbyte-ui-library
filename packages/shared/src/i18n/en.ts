@@ -266,6 +266,10 @@ export const en: UiMessages = {
   toast: {
     close: "Close notification",
   },
+  treeView: {
+    expand: "Expand {label}",
+    collapse: "Collapse {label}",
+  },
   turnstile: {
     error:
       "The anti-bot check could not load. Check your connection or turn off blockers and reload the page.",

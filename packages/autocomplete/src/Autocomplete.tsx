@@ -226,6 +226,9 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
     const inputRef = useRef<HTMLInputElement>(null);
     const dropdownRef = useRef<HTMLDivElement>(null);
     const optionRefs = useRef<(HTMLDivElement | null)[]>([]);
+    // Solo el teclado desplaza la lista hasta la opción marcada: con el mouse ya está a la vista,
+    // y desplazarla bajo el puntero hacía que un clic cayera en otra opción o en ninguna.
+    const scrollToHighlighted = useRef(false);
 
     // Get selected option
     const selectedOption = options.find((opt) => opt.value === value);
@@ -295,14 +298,13 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
         document.removeEventListener("mousedown", handleClickOutside);
     }, [keepListOpen, freeSolo]);
 
-    // Scroll highlighted option into view
+    // La opción marcada con el teclado se desplaza a la vista
     useEffect(() => {
-      if (highlightedIndex >= 0 && optionRefs.current[highlightedIndex]) {
-        optionRefs.current[highlightedIndex]?.scrollIntoView({
-          block: "nearest",
-          behavior: "smooth",
-        });
-      }
+      if (!scrollToHighlighted.current) return;
+      scrollToHighlighted.current = false;
+      optionRefs.current[highlightedIndex]?.scrollIntoView({
+        block: "nearest",
+      });
     }, [highlightedIndex]);
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -383,6 +385,7 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
           if (!isOpen) {
             setIsOpen(true);
           } else {
+            scrollToHighlighted.current = true;
             setHighlightedIndex((prev) =>
               prev < filteredOptions.length - 1 ? prev + 1 : prev,
             );
@@ -392,6 +395,7 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
         case "ArrowUp":
           e.preventDefault();
           if (isOpen) {
+            scrollToHighlighted.current = true;
             setHighlightedIndex((prev) => (prev > 0 ? prev - 1 : -1));
           }
           break;
@@ -596,6 +600,9 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
                             optionRefs.current[index] = el;
                           }}
                           onClick={() => handleSelect(option)}
+                          // El campo conserva el foco al presionar: un clic lento (más de lo que
+                          // espera el blur) ya no cierra la lista antes de elegir.
+                          onMouseDown={(e) => e.preventDefault()}
                           onMouseEnter={() => setHighlightedIndex(index)}
                           className={classNames(
                             styles.option,

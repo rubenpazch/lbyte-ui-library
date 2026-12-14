@@ -1,0 +1,59 @@
+{
+  "name": "@rubenpazch/info-tip",
+  "version": "1.0.0",
+  "description": "Icono con tooltip que explica un campo (ⓘ) o advierte lo que le falta (⚠)",
+  "private": false,
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rubenpazch/lbyte-ui-library.git",
+    "directory": "packages/info-tip"
+  },
+  "author": "Ruben Paz Chuspe <rubenpazchuspe@outlook.com>",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.cjs.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "rollup -c",
+    "test": "jest --passWithNoTests",
+    "test:watch": "jest --watch",
+    "lint": "eslint src",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "@rubenpazch/tokens": "workspace:*",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "dependencies": {
+    "@rubenpazch/shared": "workspace:*",
+    "@rubenpazch/tooltip": "workspace:*",
+    "@rubenpazch/icons": "workspace:*"
+  },
+  "devDependencies": {
+    "@rubenpazch/eslint-config": "workspace:*",
+    "@rubenpazch/typescript-config": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "lbyte": {
+    "categoria": "retroalimentacion",
+    "resumen": "Icono ⓘ o ⚠ junto a un campo o título que muestra su explicación en un tooltip al pasar el mouse o enfocarlo; el texto es su nombre accesible.",
+    "usarCuando": "Explicar qué significa un campo o qué le falta sin agregar líneas bajo cada control, sobre todo en filas compactas.",
+    "evitarCuando": "Si la ayuda debe leerse siempre usa el hint del campo; para un error que impide guardar, el error del campo o un Alert."
+  }
+}

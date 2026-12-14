@@ -43,4 +43,15 @@ describe("Tooltip", () => {
     fireEvent.focus(screen.getByRole("button"));
     expect(onFocus).toHaveBeenCalled();
   });
+
+  it("con tone warning se muestra en el color de advertencia", () => {
+    render(
+      <Tooltip content="Falta el hotel" tone="warning">
+        <button>a</button>
+      </Tooltip>,
+    );
+    fireEvent.focus(screen.getByRole("button"));
+    act(() => jest.advanceTimersByTime(0));
+    expect(screen.getByRole("tooltip")).toHaveClass("warning");
+  });
 });

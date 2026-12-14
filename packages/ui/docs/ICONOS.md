@@ -2,7 +2,7 @@
 
 # Iconos de @rubenpazch/ui
 
-126 iconos SVG. Se importan por nombre y solo los que uses entran en el bundle:
+127 iconos SVG. Se importan por nombre y solo los que uses entran en el bundle:
 
 ```tsx
 import { TrashIcon, PlusIcon } from "@rubenpazch/ui";
@@ -166,13 +166,14 @@ Reglas: usa el color del texto (`currentColor`); un botón solo con icono necesi
 
 ## lugares
 
-| Icono          | Usar para                  | Palabras clave                           |
-| -------------- | -------------------------- | ---------------------------------------- |
-| `LocationIcon` | Una dirección o ubicación. | ubicación, dirección, pin, lugar         |
-| `MapIcon`      | Ver en mapa o zonas.       | mapa, ruta, zona                         |
-| `CityIcon`     | Ciudad, sede o distrito.   | ciudad, edificios, sede, distrito        |
-| `BuildingIcon` | Empresas u organizaciones. | empresa, organización, edificio, oficina |
-| `GlobeIcon`    | Sitio web o idioma.        | web, idioma, internet, mundo             |
+| Icono          | Usar para                                | Palabras clave                                 |
+| -------------- | ---------------------------------------- | ---------------------------------------------- |
+| `LocationIcon` | Una dirección o ubicación.               | ubicación, dirección, pin, lugar               |
+| `MapIcon`      | Ver en mapa o zonas.                     | mapa, ruta, zona                               |
+| `CityIcon`     | Ciudad, sede o distrito.                 | ciudad, edificios, sede, distrito              |
+| `BuildingIcon` | Empresas u organizaciones.               | empresa, organización, edificio, oficina       |
+| `GlobeIcon`    | Sitio web o idioma.                      | web, idioma, internet, mundo                   |
+| `UtensilsIcon` | Restaurantes y comidas (almuerzo, cena). | restaurante, comida, cubiertos, almuerzo, cena |
 
 ## otros
 

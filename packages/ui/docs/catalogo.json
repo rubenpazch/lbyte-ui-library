@@ -1588,6 +1588,32 @@
       "tipos": ["ChipVariant", "ChipColor", "ChipSize", "ChipProps"]
     },
     {
+      "paquete": "@rubenpazch/code-parts",
+      "carpeta": "packages/code-parts",
+      "categoria": "presentacion",
+      "resumen": "Código (de producto, de reserva, de serie) como etiqueta monoespaciada con cada parte en su color: se lee y se copia entero.",
+      "usarCuando": "Códigos compuestos cuyas partes significan algo (duración, día, año) y conviene distinguirlas de un vistazo; con un Tooltip que explique las partes.",
+      "evitarCuando": "Para un estado o una categoría usa Badge o Chip; para un código sin partes, texto monoespaciado.",
+      "componentes": [
+        {
+          "nombre": "CodeParts",
+          "importar": "import { CodeParts } from \"@rubenpazch/ui\";",
+          "descripcion": "Un código mostrado como etiqueta, con cada parte en su color (PE-10DAFFPEW-27): se lee y se\ncopia como el código mismo, y un lector de pantalla lo lee entero. Acepta ref y eventos, así que\npuede ir dentro de un Tooltip que explique sus partes.",
+          "props": [
+            {
+              "nombre": "parts",
+              "tipo": "CodePart[]",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": "Partes del código, en orden: juntas forman el código completo."
+            }
+          ]
+        }
+      ],
+      "otrosValores": [],
+      "tipos": ["CodePartsProps", "CodePart", "CodePartTone"]
+    },
+    {
       "paquete": "@rubenpazch/collapsible",
       "carpeta": "packages/collapsible",
       "categoria": "presentacion",
@@ -6200,6 +6226,27 @@
               "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
+        },
+        {
+          "nombre": "UtensilsIcon",
+          "importar": "import { UtensilsIcon } from \"@rubenpazch/ui\";",
+          "descripcion": "Restaurantes y comidas (almuerzo, cena).",
+          "props": [
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\"",
+              "requerido": false,
+              "porDefecto": "md",
+              "descripcion": "sm 16px · md 20px · lg 24px."
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
+            }
+          ]
         }
       ],
       "otrosValores": ["ICONOS"],
@@ -6630,6 +6677,53 @@
       ],
       "otrosValores": [],
       "tipos": []
+    },
+    {
+      "paquete": "@rubenpazch/info-tip",
+      "carpeta": "packages/info-tip",
+      "categoria": "retroalimentacion",
+      "resumen": "Icono ⓘ o ⚠ junto a un campo o título que muestra su explicación en un tooltip al pasar el mouse o enfocarlo; el texto es su nombre accesible.",
+      "usarCuando": "Explicar qué significa un campo o qué le falta sin agregar líneas bajo cada control, sobre todo en filas compactas.",
+      "evitarCuando": "Si la ayuda debe leerse siempre usa el hint del campo; para un error que impide guardar, el error del campo o un Alert.",
+      "componentes": [
+        {
+          "nombre": "InfoTip",
+          "importar": "import { InfoTip } from \"@rubenpazch/ui\";",
+          "descripcion": "Icono junto a un campo o un título que dice, al pasar el mouse o al enfocarlo, qué significa\n(ⓘ) o qué le falta (⚠): la explicación no ocupa líneas bajo cada control. Se alcanza con Tab y\nsu texto es su nombre accesible.",
+          "props": [
+            {
+              "nombre": "text",
+              "tipo": "string",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": "Lo que se explica. Es también el nombre accesible del icono."
+            },
+            {
+              "nombre": "className",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Clase extra para márgenes o posición."
+            },
+            {
+              "nombre": "placement",
+              "tipo": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+              "requerido": false,
+              "porDefecto": "top",
+              "descripcion": "Posición del tooltip: top (por defecto), bottom, left o right."
+            },
+            {
+              "nombre": "tone",
+              "tipo": "\"info\" | \"warning\"",
+              "requerido": false,
+              "porDefecto": "info",
+              "descripcion": "info (ⓘ, qué significa el campo) o warning (⚠, qué le falta o no cuadra, en color de advertencia)."
+            }
+          ]
+        }
+      ],
+      "otrosValores": [],
+      "tipos": ["InfoTipProps"]
     },
     {
       "paquete": "@rubenpazch/layout",
@@ -9689,6 +9783,13 @@
               "descripcion": "`value` de la opción elegida; \"\" muestra el `placeholder`."
             },
             {
+              "nombre": "aria-label",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Nombre accesible cuando no hay `label` visible (p. ej. en una fila o una celda donde la\ncolumna ya dice qué es). Con `label`, manda la etiqueta."
+            },
+            {
               "nombre": "className",
               "tipo": "string",
               "requerido": false,
@@ -11232,12 +11333,73 @@
               "requerido": false,
               "porDefecto": "top",
               "descripcion": "Posición: top (por defecto), bottom, left o right."
+            },
+            {
+              "nombre": "tone",
+              "tipo": "\"default\" | \"warning\"",
+              "requerido": false,
+              "porDefecto": "default",
+              "descripcion": "default (oscuro) o warning (color de advertencia, para lo que aún falta o no cuadra)."
             }
           ]
         }
       ],
       "otrosValores": [],
       "tipos": ["TooltipProps"]
+    },
+    {
+      "paquete": "@rubenpazch/tree-view",
+      "carpeta": "packages/tree-view",
+      "categoria": "datos",
+      "resumen": "Árbol como un explorador de archivos: cada nodo abre y cierra a sus hijos, con líneas guía, un icono, una nota (un conteo) y sus propias acciones.",
+      "usarCuando": "Datos jerárquicos que se recorren y editan por niveles: ciudad → provincias → distritos, carpetas, categorías y subcategorías.",
+      "evitarCuando": "Para una lista plana usa List o DataTable; para secciones que se abren de a una, Collapsible.",
+      "componentes": [
+        {
+          "nombre": "TreeView",
+          "importar": "import { TreeView } from \"@rubenpazch/ui\";",
+          "descripcion": "Árbol como un explorador de archivos: cada nodo abre y cierra a sus hijos, con líneas guía en la\nsangría. Listas anidadas con botones de abrir y cerrar (`aria-expanded`): Tab recorre esos\nbotones y las acciones de cada nodo.",
+          "props": [
+            {
+              "nombre": "label",
+              "tipo": "string",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": "Nombre accesible del árbol."
+            },
+            {
+              "nombre": "nodes",
+              "tipo": "TreeNode[]",
+              "requerido": true,
+              "porDefecto": null,
+              "descripcion": "Nodos de primer nivel."
+            },
+            {
+              "nombre": "className",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Clase extra para márgenes o posición."
+            },
+            {
+              "nombre": "defaultClosed",
+              "tipo": "string[]",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Ids de los nodos que empiezan cerrados; todos los demás, también los que se agreguen después, empiezan abiertos."
+            },
+            {
+              "nombre": "labels",
+              "tipo": "Partial<{ expand: string; collapse: string; }>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Textos de la interfaz (`expand`, `collapse`, con `{label}`). Por defecto, los del idioma\nactivo (`UiLocaleProvider`)."
+            }
+          ]
+        }
+      ],
+      "otrosValores": [],
+      "tipos": ["TreeViewProps", "TreeNode"]
     },
     {
       "paquete": "@rubenpazch/turnstile",
@@ -12200,6 +12362,12 @@
       "categoria": "archivos",
       "palabras": ["cámara", "foto", "capturar", "fotografía"],
       "usarPara": "Tomar una foto con la cámara del equipo."
+    },
+    {
+      "nombre": "UtensilsIcon",
+      "categoria": "lugares",
+      "palabras": ["restaurante", "comida", "cubiertos", "almuerzo", "cena"],
+      "usarPara": "Restaurantes y comidas (almuerzo, cena)."
     }
   ]
 }
