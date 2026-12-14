@@ -1,5 +1,13 @@
 # @rubenpazch/date-range-picker
 
+## 0.2.10
+
+### Patch Changes
+
+- Updated dependencies [3b2b974]
+  - @rubenpazch/shared@5.10.0
+  - @rubenpazch/date-input@3.4.2
+
 ## 0.2.9
 
 ### Patch Changes
