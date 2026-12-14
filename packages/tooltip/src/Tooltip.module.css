@@ -16,18 +16,46 @@
   font-size: var(--lb-font-size-xs);
   line-height: var(--lb-line-height-snug);
   pointer-events: none;
+  /* Dentro de algo que no corta líneas (un addon, una celda), el texto largo se ajusta igual */
+  white-space: normal;
+  overflow-wrap: break-word;
   animation: fade 100ms ease-out;
 }
 
-.top { bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); }
-.bottom { top: calc(100% + 6px); left: 50%; transform: translateX(-50%); }
-.left { right: calc(100% + 6px); top: 50%; transform: translateY(-50%); }
-.right { left: calc(100% + 6px); top: 50%; transform: translateY(-50%); }
+.warning {
+  background: var(--lb-color-warning);
+  color: var(--lb-color-warning-foreground);
+}
+
+.top {
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.bottom {
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.left {
+  right: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.right {
+  left: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+}
 
 @keyframes fade {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tooltip { animation: none; }
+  .tooltip {
+    animation: none;
+  }
 }

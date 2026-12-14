@@ -271,6 +271,10 @@ export const es = {
   toast: {
     close: "Cerrar notificación",
   },
+  treeView: {
+    expand: "Abrir {label}",
+    collapse: "Cerrar {label}",
+  },
   turnstile: {
     error:
       "No se pudo cargar la verificación anti-robots. Revisa tu conexión o desactiva bloqueadores y recarga la página.",

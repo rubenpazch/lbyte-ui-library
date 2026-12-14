@@ -11,6 +11,8 @@ export interface TooltipProps {
   placement?: "top" | "bottom" | "left" | "right";
   /** Espera en ms antes de mostrarse al pasar el mouse (por defecto 300). */
   delay?: number;
+  /** default (oscuro) o warning (color de advertencia, para lo que aún falta o no cuadra). */
+  tone?: "default" | "warning";
 }
 
 /**
@@ -22,6 +24,7 @@ export default function Tooltip({
   children,
   placement = "top",
   delay = 300,
+  tone = "default",
 }: TooltipProps) {
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -71,7 +74,13 @@ export default function Tooltip({
         <span
           role="tooltip"
           id={id}
-          className={`${styles.tooltip} ${styles[placement]}`}
+          className={[
+            styles.tooltip,
+            styles[placement],
+            tone === "warning" && styles.warning,
+          ]
+            .filter(Boolean)
+            .join(" ")}
         >
           {content}
         </span>

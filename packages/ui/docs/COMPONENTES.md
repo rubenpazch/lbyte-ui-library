@@ -27,6 +27,7 @@ librería (ver AGENTS.md del repo lbyte-ui-library), no lo copies en la app.
 | [`@rubenpazch/card`](#rubenpazchcard)                                   | Presentación de datos      | Card, CardHeader, CardBody, CardFooter                                                             | Tarjeta (outlined o elevated) con CardHeader (título, subtítulo, acciones), CardBody y CardFooter; puede ser clicable.                                                                                                                                                                                                                                                                                     |
 | [`@rubenpazch/checkbox-input`](#rubenpazchcheckbox-input)               | Formularios                | CheckboxInput, CheckboxGroup                                                                       | Casilla de verificación con etiqueta, ayuda y error (CheckboxInput) y grupo de casillas con título, "Seleccionar todos" y máximo (CheckboxGroup).                                                                                                                                                                                                                                                          |
 | [`@rubenpazch/chip`](#rubenpazchchip)                                   | Presentación de datos      | Chip                                                                                               | Chip/etiqueta con variantes, icono y acción de borrar.                                                                                                                                                                                                                                                                                                                                                     |
+| [`@rubenpazch/code-parts`](#rubenpazchcode-parts)                       | Presentación de datos      | CodeParts                                                                                          | Código (de producto, de reserva, de serie) como etiqueta monoespaciada con cada parte en su color: se lee y se copia entero.                                                                                                                                                                                                                                                                               |
 | [`@rubenpazch/collapsible`](#rubenpazchcollapsible)                     | Presentación de datos      | Collapsible                                                                                        | Sección plegable con título: deja lo opcional oculto para acortar formularios y páginas.                                                                                                                                                                                                                                                                                                                   |
 | [`@rubenpazch/confirmation-dialog`](#rubenpazchconfirmation-dialog)     | Retroalimentación          | ConfirmationDialog                                                                                 | Diálogo modal de confirmación (aceptar/cancelar).                                                                                                                                                                                                                                                                                                                                                          |
 | [`@rubenpazch/data-table`](#rubenpazchdata-table)                       | Datos                      | DataTable                                                                                          | Tabla de datos accesible: columnas con render, orden (aria-sort) en el navegador o en el servidor, carga con Skeleton, estado vacío, filas clicables, encabezado fijo y scroll horizontal en móvil.                                                                                                                                                                                                        |
@@ -47,6 +48,7 @@ librería (ver AGENTS.md del repo lbyte-ui-library), no lo copies en la app.
 | [`@rubenpazch/image-upload`](#rubenpazchimage-upload)                   | Formularios                | ImageUpload, DEFAULT_IMAGE_UPLOAD_LABELS                                                           | Subida de imagen o PDF con vista previa, arrastrar y soltar, validación de tipo y tamaño.                                                                                                                                                                                                                                                                                                                  |
 | [`@rubenpazch/image-viewer`](#rubenpazchimage-viewer)                   | Presentación de datos      | ImageViewer, DEFAULT_IMAGE_VIEWER_LABELS                                                           | Visor de imágenes a pantalla completa con zoom (botones, rueda, pellizco, doble toque), arrastre y paso entre imágenes por flechas, teclado o deslizando.                                                                                                                                                                                                                                                  |
 | [`@rubenpazch/info-row`](#rubenpazchinfo-row)                           | Presentación de datos      | InfoRow                                                                                            | Fila de dato con icono, etiqueta y valor (variantes de color, tamaños, acción opcional).                                                                                                                                                                                                                                                                                                                   |
+| [`@rubenpazch/info-tip`](#rubenpazchinfo-tip)                           | Retroalimentación          | InfoTip                                                                                            | Icono ⓘ o ⚠ junto a un campo o título que muestra su explicación en un tooltip al pasar el mouse o enfocarlo; el texto es su nombre accesible.                                                                                                                                                                                                                                                             |
 | [`@rubenpazch/layout`](#rubenpazchlayout)                               | Maquetación (layout)       | Flex, Stack, Inline, Spacer, Grid, GridItem, …                                                     | Maquetación solo con props (sin escribir CSS): Flex (fila o columna con gap, align y justify), Stack (vertical), Inline (horizontal que se ajusta), Center (centrar en uno o ambos ejes), Grid/GridItem (columnas fijas o automáticas), Container (ancho máximo de página) y Spacer. Todas las props aceptan valores por punto de quiebre: { base, sm, md, lg, xl }.                                       |
 | [`@rubenpazch/list`](#rubenpazchlist)                                   | Presentación de datos      | List, ListItem                                                                                     | Lista vertical de filas (icono, título, detalle y estado a la derecha), clicables o enlaces.                                                                                                                                                                                                                                                                                                               |
 | [`@rubenpazch/loading-spinner`](#rubenpazchloading-spinner)             | Retroalimentación          | LoadingSpinner                                                                                     | Indicador de carga circular con tamaños y colores.                                                                                                                                                                                                                                                                                                                                                         |
@@ -83,6 +85,7 @@ librería (ver AGENTS.md del repo lbyte-ui-library), no lo copies en la app.
 | [`@rubenpazch/toast`](#rubenpazchtoast)                                 | Retroalimentación          | ToastBanner, ToastProvider, ToastRegion, useToast                                                  | Notificaciones temporales (Toast) y avisos fijos (ToastBanner) con tipos y acciones.                                                                                                                                                                                                                                                                                                                       |
 | [`@rubenpazch/tokens`](#rubenpazchtokens)                               | Base (tokens y utilidades) | cssVar, fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, …                             | Tokens de diseño (colores, tipografía, espacios, radios, sombras) como variables CSS --lb-*, estilos base y puente para Tailwind 4.                                                                                                                                                                                                                                                                        |
 | [`@rubenpazch/tooltip`](#rubenpazchtooltip)                             | Presentación de datos      | Tooltip                                                                                            | Texto de ayuda breve al pasar el mouse o enfocar con teclado (role="tooltip", aria-describedby), se cierra con Escape.                                                                                                                                                                                                                                                                                     |
+| [`@rubenpazch/tree-view`](#rubenpazchtree-view)                         | Datos                      | TreeView                                                                                           | Árbol como un explorador de archivos: cada nodo abre y cierra a sus hijos, con líneas guía, un icono, una nota (un conteo) y sus propias acciones.                                                                                                                                                                                                                                                         |
 | [`@rubenpazch/turnstile`](#rubenpazchturnstile)                         | Formularios                | Turnstile, TURNSTILE_SCRIPT, cargarTurnstile                                                       | Widget de Cloudflare Turnstile (anti-robots) para formularios públicos: carga el script una sola vez, entrega el token y se reinicia tras cada envío.                                                                                                                                                                                                                                                      |
 | [`@rubenpazch/user-card`](#rubenpazchuser-card)                         | Presentación de datos      | UserCard, initials                                                                                 | Tarjeta de una persona (usuario, socio, cliente): avatar, nombre, correo u otro dato, etiquetas y acciones; las secundarias van en un menú ⋮.                                                                                                                                                                                                                                                              |
 
@@ -1084,25 +1087,26 @@ listas largas, con búsqueda o con datos del servidor, usa Autocomplete.
 import { Select } from "@rubenpazch/ui";
 ```
 
-| Prop          | Tipo                                                      | Req. | Por defecto | Descripción                                                                                                      |
-| ------------- | --------------------------------------------------------- | ---- | ----------- | ---------------------------------------------------------------------------------------------------------------- |
-| `onChange`    | `(value: string) => void`                                 | sí   |             | Recibe el `value` de la opción elegida, no el evento.                                                            |
-| `options`     | `SelectOption[]`                                          | sí   |             | Opciones `{ value, label }`, en el orden en que se muestran.                                                     |
-| `value`       | `string`                                                  | sí   |             | `value` de la opción elegida; "" muestra el `placeholder`.                                                       |
-| `className`   | `string`                                                  |      |             |                                                                                                                  |
-| `disabled`    | `boolean`                                                 |      | `false`     |                                                                                                                  |
-| `error`       | `string`                                                  |      |             |                                                                                                                  |
-| `hint`        | `string`                                                  |      |             | Texto de ayuda bajo el campo.                                                                                    |
-| `id`          | `string`                                                  |      |             |                                                                                                                  |
-| `label`       | `string`                                                  |      |             |                                                                                                                  |
-| `labelAction` | `ReactNode`                                               |      |             | Contenido junto a la etiqueta, a la derecha: un botón de ayuda ("?"), un enlace… No va dentro del `<label>`.     |
-| `name`        | `string`                                                  |      |             |                                                                                                                  |
-| `onBlur`      | `(event: FocusEvent<HTMLSelectElement, Element>) => void` |      |             |                                                                                                                  |
-| `onFocus`     | `(event: FocusEvent<HTMLSelectElement, Element>) => void` |      |             |                                                                                                                  |
-| `placeholder` | `string`                                                  |      |             |                                                                                                                  |
-| `required`    | `boolean`                                                 |      | `false`     |                                                                                                                  |
-| `size`        | `"sm" \| "md" \| "lg" \| "small" \| "medium" \| "large"`  |      |             | Tamaño: sm (en filas compactas, p. ej. dentro de un panel), md (por defecto) o lg; también small, medium, large. |
-| `warning`     | `string`                                                  |      |             | Advertencia que no bloquea el envío; no se muestra si hay `error`.                                               |
+| Prop          | Tipo                                                      | Req. | Por defecto | Descripción                                                                                                                                      |
+| ------------- | --------------------------------------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `onChange`    | `(value: string) => void`                                 | sí   |             | Recibe el `value` de la opción elegida, no el evento.                                                                                            |
+| `options`     | `SelectOption[]`                                          | sí   |             | Opciones `{ value, label }`, en el orden en que se muestran.                                                                                     |
+| `value`       | `string`                                                  | sí   |             | `value` de la opción elegida; "" muestra el `placeholder`.                                                                                       |
+| `aria-label`  | `string`                                                  |      |             | Nombre accesible cuando no hay `label` visible (p. ej. en una fila o una celda donde la columna ya dice qué es). Con `label`, manda la etiqueta. |
+| `className`   | `string`                                                  |      |             |                                                                                                                                                  |
+| `disabled`    | `boolean`                                                 |      | `false`     |                                                                                                                                                  |
+| `error`       | `string`                                                  |      |             |                                                                                                                                                  |
+| `hint`        | `string`                                                  |      |             | Texto de ayuda bajo el campo.                                                                                                                    |
+| `id`          | `string`                                                  |      |             |                                                                                                                                                  |
+| `label`       | `string`                                                  |      |             |                                                                                                                                                  |
+| `labelAction` | `ReactNode`                                               |      |             | Contenido junto a la etiqueta, a la derecha: un botón de ayuda ("?"), un enlace… No va dentro del `<label>`.                                     |
+| `name`        | `string`                                                  |      |             |                                                                                                                                                  |
+| `onBlur`      | `(event: FocusEvent<HTMLSelectElement, Element>) => void` |      |             |                                                                                                                                                  |
+| `onFocus`     | `(event: FocusEvent<HTMLSelectElement, Element>) => void` |      |             |                                                                                                                                                  |
+| `placeholder` | `string`                                                  |      |             |                                                                                                                                                  |
+| `required`    | `boolean`                                                 |      | `false`     |                                                                                                                                                  |
+| `size`        | `"sm" \| "md" \| "lg" \| "small" \| "medium" \| "large"`  |      |             | Tamaño: sm (en filas compactas, p. ej. dentro de un panel), md (por defecto) o lg; también small, medium, large.                                 |
+| `warning`     | `string`                                                  |      |             | Advertencia que no bloquea el envío; no se muestra si hay `error`.                                                                               |
 
 Tipos: `SelectOption`, `SelectProps`, `SelectSize`.
 
@@ -1847,6 +1851,32 @@ import { EmptyState } from "@rubenpazch/ui";
 
 Tipos: `EmptyStateProps`.
 
+### @rubenpazch/info-tip
+
+Icono ⓘ o ⚠ junto a un campo o título que muestra su explicación en un tooltip al pasar el mouse o enfocarlo; el texto es su nombre accesible.
+
+- **Usar cuando:** Explicar qué significa un campo o qué le falta sin agregar líneas bajo cada control, sobre todo en filas compactas.
+- **Evitar cuando:** Si la ayuda debe leerse siempre usa el hint del campo; para un error que impide guardar, el error del campo o un Alert.
+
+#### InfoTip
+
+Icono junto a un campo o un título que dice, al pasar el mouse o al enfocarlo, qué significa
+(ⓘ) o qué le falta (⚠): la explicación no ocupa líneas bajo cada control. Se alcanza con Tab y
+su texto es su nombre accesible.
+
+```tsx
+import { InfoTip } from "@rubenpazch/ui";
+```
+
+| Prop        | Tipo                                     | Req. | Por defecto | Descripción                                                                                        |
+| ----------- | ---------------------------------------- | ---- | ----------- | -------------------------------------------------------------------------------------------------- |
+| `text`      | `string`                                 | sí   |             | Lo que se explica. Es también el nombre accesible del icono.                                       |
+| `className` | `string`                                 |      |             | Clase extra para márgenes o posición.                                                              |
+| `placement` | `"top" \| "bottom" \| "left" \| "right"` |      | `top`       | Posición del tooltip: top (por defecto), bottom, left o right.                                     |
+| `tone`      | `"info" \| "warning"`                    |      | `info`      | info (ⓘ, qué significa el campo) o warning (⚠, qué le falta o no cuadra, en color de advertencia). |
+
+Tipos: `InfoTipProps`.
+
 ### @rubenpazch/loading-spinner
 
 Indicador de carga circular con tamaños y colores.
@@ -2242,6 +2272,29 @@ import { Chip } from "@rubenpazch/ui";
 
 Tipos: `ChipVariant`, `ChipColor`, `ChipSize`, `ChipProps`.
 
+### @rubenpazch/code-parts
+
+Código (de producto, de reserva, de serie) como etiqueta monoespaciada con cada parte en su color: se lee y se copia entero.
+
+- **Usar cuando:** Códigos compuestos cuyas partes significan algo (duración, día, año) y conviene distinguirlas de un vistazo; con un Tooltip que explique las partes.
+- **Evitar cuando:** Para un estado o una categoría usa Badge o Chip; para un código sin partes, texto monoespaciado.
+
+#### CodeParts
+
+Un código mostrado como etiqueta, con cada parte en su color (PE-10DAFFPEW-27): se lee y se
+copia como el código mismo, y un lector de pantalla lo lee entero. Acepta ref y eventos, así que
+puede ir dentro de un Tooltip que explique sus partes.
+
+```tsx
+import { CodeParts } from "@rubenpazch/ui";
+```
+
+| Prop    | Tipo         | Req. | Por defecto | Descripción                                                    |
+| ------- | ------------ | ---- | ----------- | -------------------------------------------------------------- |
+| `parts` | `CodePart[]` | sí   |             | Partes del código, en orden: juntas forman el código completo. |
+
+Tipos: `CodePartsProps`, `CodePart`, `CodePartTone`.
+
 ### @rubenpazch/collapsible
 
 Sección plegable con título: deja lo opcional oculto para acortar formularios y páginas.
@@ -2453,12 +2506,13 @@ elemento con aria-describedby. No pongas acciones dentro: usa Menu o Modal.
 import { Tooltip } from "@rubenpazch/ui";
 ```
 
-| Prop        | Tipo                                                          | Req. | Por defecto | Descripción                                                                        |
-| ----------- | ------------------------------------------------------------- | ---- | ----------- | ---------------------------------------------------------------------------------- |
-| `children`  | `ReactElement<unknown, string \| JSXElementConstructor<any>>` | sí   |             | Elemento que lo dispara (un botón, un icono con foco). Debe aceptar ref y eventos. |
-| `content`   | `ReactNode`                                                   | sí   |             | Texto del tooltip (breve, sin elementos interactivos).                             |
-| `delay`     | `number`                                                      |      | `300`       | Espera en ms antes de mostrarse al pasar el mouse (por defecto 300).               |
-| `placement` | `"top" \| "bottom" \| "left" \| "right"`                      |      | `top`       | Posición: top (por defecto), bottom, left o right.                                 |
+| Prop        | Tipo                                                          | Req. | Por defecto | Descripción                                                                           |
+| ----------- | ------------------------------------------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------- |
+| `children`  | `ReactElement<unknown, string \| JSXElementConstructor<any>>` | sí   |             | Elemento que lo dispara (un botón, un icono con foco). Debe aceptar ref y eventos.    |
+| `content`   | `ReactNode`                                                   | sí   |             | Texto del tooltip (breve, sin elementos interactivos).                                |
+| `delay`     | `number`                                                      |      | `300`       | Espera en ms antes de mostrarse al pasar el mouse (por defecto 300).                  |
+| `placement` | `"top" \| "bottom" \| "left" \| "right"`                      |      | `top`       | Posición: top (por defecto), bottom, left o right.                                    |
+| `tone`      | `"default" \| "warning"`                                      |      | `default`   | default (oscuro) o warning (color de advertencia, para lo que aún falta o no cuadra). |
 
 Tipos: `TooltipProps`.
 
@@ -2630,6 +2684,33 @@ import { Filters } from "@rubenpazch/ui";
 
 Tipos: `FiltersProps`, `AppliedFilter`.
 
+### @rubenpazch/tree-view
+
+Árbol como un explorador de archivos: cada nodo abre y cierra a sus hijos, con líneas guía, un icono, una nota (un conteo) y sus propias acciones.
+
+- **Usar cuando:** Datos jerárquicos que se recorren y editan por niveles: ciudad → provincias → distritos, carpetas, categorías y subcategorías.
+- **Evitar cuando:** Para una lista plana usa List o DataTable; para secciones que se abren de a una, Collapsible.
+
+#### TreeView
+
+Árbol como un explorador de archivos: cada nodo abre y cierra a sus hijos, con líneas guía en la
+sangría. Listas anidadas con botones de abrir y cerrar (`aria-expanded`): Tab recorre esos
+botones y las acciones de cada nodo.
+
+```tsx
+import { TreeView } from "@rubenpazch/ui";
+```
+
+| Prop            | Tipo                                             | Req. | Por defecto | Descripción                                                                                                           |
+| --------------- | ------------------------------------------------ | ---- | ----------- | --------------------------------------------------------------------------------------------------------------------- |
+| `label`         | `string`                                         | sí   |             | Nombre accesible del árbol.                                                                                           |
+| `nodes`         | `TreeNode[]`                                     | sí   |             | Nodos de primer nivel.                                                                                                |
+| `className`     | `string`                                         |      |             | Clase extra para márgenes o posición.                                                                                 |
+| `defaultClosed` | `string[]`                                       |      |             | Ids de los nodos que empiezan cerrados; todos los demás, también los que se agreguen después, empiezan abiertos.      |
+| `labels`        | `Partial<{ expand: string; collapse: string; }>` |      |             | Textos de la interfaz (`expand`, `collapse`, con `{label}`). Por defecto, los del idioma activo (`UiLocaleProvider`). |
+
+Tipos: `TreeViewProps`, `TreeNode`.
+
 ## Iconos
 
 ### @rubenpazch/icons
@@ -2639,7 +2720,7 @@ Más de 60 iconos SVG como componentes React (y MaterialIcon para Material Icons
 - **Usar cuando:** Cualquier icono de la interfaz; combínalos con Button, IconButton, Chip o InfoRow.
 - **Evitar cuando:** Ilustraciones grandes o logos de marca.
 
-Iconos disponibles (126): `ArrowDetailsIcon`, `ArchiveIcon`, `BrandingIcon`, `BusinessPlanIcon`, `CalendarIcon`, `CheckIcon`, `CheckOutIcon`, `CheckmarkIcon`, `ChecksIcon`, `ChevronBarIcon`, `ChevronIcon`, `ClinicalNotesIcon`, `CityIcon`, `ClockIcon`, `CloseIcon`, `CopyIcon`, `CoinsHandIcon`, `CoinsAcceptedIcon`, `MenuGridIcon`, `DocumentIcon`, `DownloadIcon`, `DragHandleIcon`, `EditIcon`, `EmailIcon`, `ErrorIcon`, `ExclamationTriangleIcon`, `EyeIcon`, `EyeCheckIcon`, `FilterIcon`, `FoldersIcon`, `GalleryPhotoIcon`, `GlassesIcon`, `HomeIcon`, `InfoIcon`, `LinkIcon`, `LocationIcon`, `ManualIdentifierIcon`, `MapIcon`, `MenuIcon`, `MinusIcon`, `MoreIcon`, `NotificationIcon`, `PatientIcon`, `PatientListIcon`, `PatientsIcon`, `PhoneIcon`, `WhatsAppIcon`, `PlusIcon`, `PrescriptionIcon`, `PresentationChartIcon`, `PrintIcon`, `RefreshIcon`, `SearchIcon`, `SettingsIcon`, `SortIcon`, `SpinnerIcon`, `SystemIdentifierIcon`, `TrashIcon`, `ArrowLeftIcon`, `ArrowRightIcon`, `RobotOffIcon`, `UploadIcon`, `UserManagementIcon`, `UserPlusIcon`, `UserSelectIcon`, `UsersIcon`, `WalletOpenIcon`, `ZoomInIcon`, `ZoomOutIcon`, `RobotIcon`, `TargetIcon`, `MaterialIcon`, `ReceiptIcon`, `LockIcon`, `LockOpenIcon`, `KeyIcon`, `LogInIcon`, `LogOutIcon`, `ShieldCheckIcon`, `FingerprintIcon`, `EyeOffIcon`, `UserCogIcon`, `BankIcon`, `CreditCardIcon`, `BanknoteIcon`, `CalculatorIcon`, `PiggyBankIcon`, `TrendingUpIcon`, `TrendingDownIcon`, `ChartBarIcon`, `ChartPieIcon`, `CircleXIcon`, `HelpIcon`, `ExternalLinkIcon`, `BuildingIcon`, `BriefcaseIcon`, `TagIcon`, `ListIcon`, `DashboardIcon`, `SendIcon`, `SaveIcon`, `StarIcon`, `SunIcon`, `MoonIcon`, `GlobeIcon`, `QrCodeIcon`, `SmartphoneIcon`, `ClipboardListIcon`, `FileTextIcon`, `FileSpreadsheetIcon`, `HistoryIcon`, `PowerIcon`, `PaletteIcon`, `TrophyIcon`, `NewspaperIcon`, `VideoIcon`, `RadioIcon`, `UndoIcon`, `ArrowLeftRightIcon`, `IdCardIcon`, `ArrowUpIcon`, `ArrowDownIcon`, `FootballIcon`, `UserIcon`, `RectangleVerticalIcon`, `CameraIcon`.
+Iconos disponibles (127): `ArrowDetailsIcon`, `ArchiveIcon`, `BrandingIcon`, `BusinessPlanIcon`, `CalendarIcon`, `CheckIcon`, `CheckOutIcon`, `CheckmarkIcon`, `ChecksIcon`, `ChevronBarIcon`, `ChevronIcon`, `ClinicalNotesIcon`, `CityIcon`, `ClockIcon`, `CloseIcon`, `CopyIcon`, `CoinsHandIcon`, `CoinsAcceptedIcon`, `MenuGridIcon`, `DocumentIcon`, `DownloadIcon`, `DragHandleIcon`, `EditIcon`, `EmailIcon`, `ErrorIcon`, `ExclamationTriangleIcon`, `EyeIcon`, `EyeCheckIcon`, `FilterIcon`, `FoldersIcon`, `GalleryPhotoIcon`, `GlassesIcon`, `HomeIcon`, `InfoIcon`, `LinkIcon`, `LocationIcon`, `ManualIdentifierIcon`, `MapIcon`, `MenuIcon`, `MinusIcon`, `MoreIcon`, `NotificationIcon`, `PatientIcon`, `PatientListIcon`, `PatientsIcon`, `PhoneIcon`, `WhatsAppIcon`, `PlusIcon`, `PrescriptionIcon`, `PresentationChartIcon`, `PrintIcon`, `RefreshIcon`, `SearchIcon`, `SettingsIcon`, `SortIcon`, `SpinnerIcon`, `SystemIdentifierIcon`, `TrashIcon`, `ArrowLeftIcon`, `ArrowRightIcon`, `RobotOffIcon`, `UploadIcon`, `UserManagementIcon`, `UserPlusIcon`, `UserSelectIcon`, `UsersIcon`, `WalletOpenIcon`, `ZoomInIcon`, `ZoomOutIcon`, `RobotIcon`, `TargetIcon`, `MaterialIcon`, `ReceiptIcon`, `LockIcon`, `LockOpenIcon`, `KeyIcon`, `LogInIcon`, `LogOutIcon`, `ShieldCheckIcon`, `FingerprintIcon`, `EyeOffIcon`, `UserCogIcon`, `BankIcon`, `CreditCardIcon`, `BanknoteIcon`, `CalculatorIcon`, `PiggyBankIcon`, `TrendingUpIcon`, `TrendingDownIcon`, `ChartBarIcon`, `ChartPieIcon`, `CircleXIcon`, `HelpIcon`, `ExternalLinkIcon`, `BuildingIcon`, `BriefcaseIcon`, `TagIcon`, `ListIcon`, `DashboardIcon`, `SendIcon`, `SaveIcon`, `StarIcon`, `SunIcon`, `MoonIcon`, `GlobeIcon`, `QrCodeIcon`, `SmartphoneIcon`, `ClipboardListIcon`, `FileTextIcon`, `FileSpreadsheetIcon`, `HistoryIcon`, `PowerIcon`, `PaletteIcon`, `TrophyIcon`, `NewspaperIcon`, `VideoIcon`, `RadioIcon`, `UndoIcon`, `ArrowLeftRightIcon`, `IdCardIcon`, `ArrowUpIcon`, `ArrowDownIcon`, `FootballIcon`, `UserIcon`, `RectangleVerticalIcon`, `CameraIcon`, `UtensilsIcon`.
 
 Props habituales: `size`, `className` (y en algunos `color`, `width`, `height`). Ver el tipo de cada icono en su archivo.
 

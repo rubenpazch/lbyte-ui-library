@@ -1,0 +1,59 @@
+{
+  "name": "@rubenpazch/tree-view",
+  "version": "1.0.0",
+  "description": "Árbol que abre y cierra sus ramas, con líneas guía y acciones por nodo",
+  "private": false,
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rubenpazch/lbyte-ui-library.git",
+    "directory": "packages/tree-view"
+  },
+  "author": "Ruben Paz Chuspe <rubenpazchuspe@outlook.com>",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.cjs.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "rollup -c",
+    "test": "jest --passWithNoTests",
+    "test:watch": "jest --watch",
+    "lint": "eslint src",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "@rubenpazch/tokens": "workspace:*",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "dependencies": {
+    "@rubenpazch/shared": "workspace:*",
+    "@rubenpazch/icon-button": "workspace:*"
+  },
+  "devDependencies": {
+    "@rubenpazch/eslint-config": "workspace:*",
+    "@rubenpazch/typescript-config": "workspace:*",
+    "@rubenpazch/icons": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "lbyte": {
+    "categoria": "datos",
+    "resumen": "Árbol como un explorador de archivos: cada nodo abre y cierra a sus hijos, con líneas guía, un icono, una nota (un conteo) y sus propias acciones.",
+    "usarCuando": "Datos jerárquicos que se recorren y editan por niveles: ciudad → provincias → distritos, carpetas, categorías y subcategorías.",
+    "evitarCuando": "Para una lista plana usa List o DataTable; para secciones que se abren de a una, Collapsible."
+  }
+}

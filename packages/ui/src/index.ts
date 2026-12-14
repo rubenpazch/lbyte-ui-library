@@ -66,6 +66,12 @@ export type {
   ChipSize,
   ChipProps,
 } from "@rubenpazch/chip";
+export { default as CodeParts } from "@rubenpazch/code-parts";
+export type {
+  CodePartsProps,
+  CodePart,
+  CodePartTone,
+} from "@rubenpazch/code-parts";
 export { default as Collapsible } from "@rubenpazch/collapsible";
 export type { CollapsibleProps } from "@rubenpazch/collapsible";
 export { default as ConfirmationDialog } from "@rubenpazch/confirmation-dialog";
@@ -274,6 +280,7 @@ export {
   UserIcon,
   RectangleVerticalIcon,
   CameraIcon,
+  UtensilsIcon,
   ICONOS,
 } from "@rubenpazch/icons";
 export type { IconoInfo, CategoriaIcono } from "@rubenpazch/icons";
@@ -299,6 +306,8 @@ export type {
   ImageViewerLabels,
 } from "@rubenpazch/image-viewer";
 export { default as InfoRow } from "@rubenpazch/info-row";
+export { default as InfoTip } from "@rubenpazch/info-tip";
+export type { InfoTipProps } from "@rubenpazch/info-tip";
 export {
   default as Flex,
   Stack,
@@ -527,6 +536,8 @@ export {
 export type { Tokens } from "@rubenpazch/tokens";
 export { default as Tooltip } from "@rubenpazch/tooltip";
 export type { TooltipProps } from "@rubenpazch/tooltip";
+export { default as TreeView } from "@rubenpazch/tree-view";
+export type { TreeViewProps, TreeNode } from "@rubenpazch/tree-view";
 export {
   default as Turnstile,
   TURNSTILE_SCRIPT,

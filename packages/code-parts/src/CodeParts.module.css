@@ -1,0 +1,46 @@
+.code {
+  display: inline-block;
+  padding: calc(var(--lb-space-1) / 2) var(--lb-space-2);
+  border: 1px solid var(--lb-color-border);
+  border-radius: var(--lb-radius-md);
+  background: var(--lb-color-background);
+  font-family: var(--lb-font-mono);
+  font-size: var(--lb-font-size-sm);
+  white-space: nowrap;
+}
+
+.red {
+  color: var(--lb-color-red-strong);
+  font-weight: var(--lb-font-weight-semibold);
+}
+.violet {
+  color: var(--lb-color-violet-strong);
+  font-weight: var(--lb-font-weight-semibold);
+}
+.emerald {
+  color: var(--lb-color-emerald-strong);
+  font-weight: var(--lb-font-weight-bold);
+}
+.amber {
+  color: var(--lb-color-amber-strong);
+  font-weight: var(--lb-font-weight-bold);
+}
+.indigo {
+  color: var(--lb-color-indigo-strong);
+  font-weight: var(--lb-font-weight-semibold);
+}
+.plain {
+  color: var(--lb-color-foreground);
+}
+.muted {
+  color: var(--lb-color-muted-foreground);
+}
+
+/* La parte principal del código, resaltada con un fondo suave */
+.blue {
+  padding: 0 calc(var(--lb-space-1) / 2);
+  border-radius: var(--lb-radius-sm);
+  background: var(--lb-color-blue-subtle);
+  color: var(--lb-color-blue-strong);
+  font-weight: var(--lb-font-weight-bold);
+}
