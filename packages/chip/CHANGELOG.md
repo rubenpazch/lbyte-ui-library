@@ -1,5 +1,13 @@
 # @rubenpazch/chip
 
+## 4.1.8
+
+### Patch Changes
+
+- Updated dependencies [7027f87]
+  - @rubenpazch/shared@5.11.0
+  - @rubenpazch/icons@6.7.1
+
 ## 4.1.7
 
 ### Patch Changes

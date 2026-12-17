@@ -1,5 +1,19 @@
 # @rubenpazch/date-input
 
+## 3.5.0
+
+### Minor Changes
+
+- 7027f87: DateInput, DatePicker (y con ellos DateRangePicker), Tooltip, InfoTip y la ayuda de IconButton se ven completos dentro de un Modal, un Drawer o cualquier contenedor que recorta, y junto a los bordes de la pantalla: pasan al lado donde caben. Escape cierra una capa a la vez: primero el calendario, después la ventana que lo contiene. `@rubenpazch/shared` trae `useFloatingPanel`, para colocar un panel junto a su elemento y por encima de todo. Los paquetes que llevaban adentro una copia de IconButton, Button o Tooltip ahora usan la publicada.
+
+### Patch Changes
+
+- Updated dependencies [7027f87]
+  - @rubenpazch/shared@5.11.0
+  - @rubenpazch/icon-button@4.5.0
+  - @rubenpazch/button@6.2.15
+  - @rubenpazch/icons@6.7.1
+
 ## 3.4.2
 
 ### Patch Changes

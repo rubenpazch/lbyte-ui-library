@@ -1,5 +1,12 @@
 # @rubenpazch/textarea
 
+## 0.2.2
+
+### Patch Changes
+
+- Updated dependencies [7027f87]
+  - @rubenpazch/shared@5.11.0
+
 ## 0.2.1
 
 ### Patch Changes

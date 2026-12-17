@@ -1,5 +1,84 @@
 # @rubenpazch/ui
 
+## 0.36.0
+
+### Minor Changes
+
+- 7027f87: DateInput, DatePicker (y con ellos DateRangePicker), Tooltip, InfoTip y la ayuda de IconButton se ven completos dentro de un Modal, un Drawer o cualquier contenedor que recorta, y junto a los bordes de la pantalla: pasan al lado donde caben. Escape cierra una capa a la vez: primero el calendario, después la ventana que lo contiene. `@rubenpazch/shared` trae `useFloatingPanel`, para colocar un panel junto a su elemento y por encima de todo. Los paquetes que llevaban adentro una copia de IconButton, Button o Tooltip ahora usan la publicada.
+
+### Patch Changes
+
+- Updated dependencies [7027f87]
+  - @rubenpazch/shared@5.11.0
+  - @rubenpazch/date-input@3.5.0
+  - @rubenpazch/date-picker@3.4.0
+  - @rubenpazch/tooltip@0.3.0
+  - @rubenpazch/icon-button@4.5.0
+  - @rubenpazch/autocomplete@5.6.1
+  - @rubenpazch/drawer@4.5.5
+  - @rubenpazch/info-tip@1.1.1
+  - @rubenpazch/patient-details@3.1.7
+  - @rubenpazch/prescription-card@3.0.9
+  - @rubenpazch/tree-view@1.1.1
+  - @rubenpazch/numeric-picker@5.2.7
+  - @rubenpazch/numeric-up-picker@6.3.3
+  - @rubenpazch/alert@0.3.7
+  - @rubenpazch/app-shell@0.8.6
+  - @rubenpazch/auth-gate@0.3.8
+  - @rubenpazch/badge@0.1.10
+  - @rubenpazch/bottom-navigation@0.2.7
+  - @rubenpazch/breadcrumbs@0.1.6
+  - @rubenpazch/button@6.2.15
+  - @rubenpazch/card@0.2.3
+  - @rubenpazch/checkbox-input@3.5.9
+  - @rubenpazch/chip@4.1.8
+  - @rubenpazch/code-parts@1.1.1
+  - @rubenpazch/collapsible@0.1.8
+  - @rubenpazch/confirmation-dialog@3.2.9
+  - @rubenpazch/data-table@0.3.4
+  - @rubenpazch/date-range-picker@0.2.11
+  - @rubenpazch/density-toggle@1.1.3
+  - @rubenpazch/description-list@0.2.8
+  - @rubenpazch/draggable-list@3.1.3
+  - @rubenpazch/empty-state@0.1.10
+  - @rubenpazch/file-upload@0.3.4
+  - @rubenpazch/filters@0.2.4
+  - @rubenpazch/form-field@0.1.10
+  - @rubenpazch/icons@6.7.1
+  - @rubenpazch/identification-input@2.2.9
+  - @rubenpazch/image-upload@3.3.8
+  - @rubenpazch/image-viewer@1.2.9
+  - @rubenpazch/layout@0.1.8
+  - @rubenpazch/list@0.2.4
+  - @rubenpazch/menu@0.3.7
+  - @rubenpazch/modal@0.2.7
+  - @rubenpazch/money-input@0.3.2
+  - @rubenpazch/month-navigator@0.2.7
+  - @rubenpazch/overlay-loader@1.2.7
+  - @rubenpazch/page-header@0.2.7
+  - @rubenpazch/pagination@3.4.8
+  - @rubenpazch/phone-input@1.4.3
+  - @rubenpazch/pin-input@0.2.7
+  - @rubenpazch/progress-bar@0.1.10
+  - @rubenpazch/radio-button@4.4.8
+  - @rubenpazch/segmented-control@0.1.10
+  - @rubenpazch/select@1.7.1
+  - @rubenpazch/sidebar@0.4.5
+  - @rubenpazch/sidebar-user@0.1.5
+  - @rubenpazch/skeleton@0.1.10
+  - @rubenpazch/stepper@4.2.8
+  - @rubenpazch/switch@0.1.10
+  - @rubenpazch/tabs@3.3.9
+  - @rubenpazch/text-input@6.9.3
+  - @rubenpazch/textarea@0.2.2
+  - @rubenpazch/time-input@0.1.3
+  - @rubenpazch/timeline@0.2.8
+  - @rubenpazch/toast@4.2.8
+  - @rubenpazch/turnstile@0.2.8
+  - @rubenpazch/user-card@0.2.9
+  - @rubenpazch/prescription-eye-card@3.0.21
+  - @rubenpazch/patient-search@3.0.17
+
 ## 0.35.0
 
 ### Minor Changes

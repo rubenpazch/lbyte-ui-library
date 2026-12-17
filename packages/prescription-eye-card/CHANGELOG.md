@@ -1,5 +1,11 @@
 # @rubenpazch/prescription-eye-card
 
+## 3.0.21
+
+### Patch Changes
+
+- @rubenpazch/checkbox-input@3.5.9
+
 ## 3.0.20
 
 ### Patch Changes
