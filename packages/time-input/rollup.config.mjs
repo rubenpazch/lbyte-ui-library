@@ -10,10 +10,18 @@ const packageJson = JSON.parse(
   fs.readFileSync(path.resolve("./package.json"), "utf8"),
 );
 
+const deps = Object.keys(packageJson.dependencies ?? {});
+
+// React y las dependencias declaradas no se empaquetan. Con una copia propia de Autocomplete, sus
+// estilos de una versión anterior pisaban a los del paquete: las clases se llaman igual.
+const external = (id) =>
+  /^react(-dom)?(\/|$)/.test(id) ||
+  deps.some((d) => id === d || id.startsWith(d + "/"));
+
 export default [
   {
     input: "src/index.ts",
-    external: ["react", "react-dom", "@rubenpazch/shared"],
+    external,
     output: [
       { file: packageJson.main || "dist/index.cjs.js", format: "cjs" },
       { file: packageJson.module || "dist/index.esm.js", format: "esm" },
@@ -36,6 +44,6 @@ export default [
     output: [{ file: "dist/index.d.ts", format: "es" }],
     // rollup plugins array, not ESLint
     plugins: [dts()],
-    external: [/\.css$/],
+    external: [/\.css$/, external],
   },
 ];

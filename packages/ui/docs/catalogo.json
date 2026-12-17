@@ -621,7 +621,7 @@
               "tipo": "\"bottom\" | \"top\"",
               "requerido": false,
               "porDefecto": "bottom",
-              "descripcion": "Lado en que se abre la lista: bottom (por defecto) o top (campos al pie de la pantalla)."
+              "descripcion": "Lado preferido de la lista: bottom (por defecto) o top. Si ahí no cabe y en el otro hay más\nlugar, se abre en el otro. Ningún contenedor la recorta: ni Modal, ni Drawer, ni una tabla."
             },
             {
               "nombre": "readOnly",

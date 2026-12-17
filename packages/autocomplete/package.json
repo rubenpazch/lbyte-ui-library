@@ -41,6 +41,12 @@
     "@rubenpazch/shared": "workspace:*"
   },
   "devDependencies": {
+    "@rubenpazch/button": "workspace:*",
+    "@rubenpazch/data-table": "workspace:*",
+    "@rubenpazch/drawer": "workspace:*",
+    "@rubenpazch/modal": "workspace:*",
+    "@rubenpazch/select": "workspace:*",
+    "@rubenpazch/text-input": "workspace:*",
     "@rubenpazch/typescript-config": "workspace:*"
   },
   "publishConfig": {
