@@ -1242,6 +1242,12 @@ importers:
         specifier: 19.2.8
         version: 19.2.8(react@19.2.8)
     devDependencies:
+      '@rubenpazch/drawer':
+        specifier: workspace:*
+        version: link:../drawer
+      '@rubenpazch/modal':
+        specifier: workspace:*
+        version: link:../modal
       '@rubenpazch/typescript-config':
         specifier: workspace:*
         version: link:../../tooling/typescript-config
@@ -1270,6 +1276,9 @@ importers:
         specifier: 19.2.8
         version: 19.2.8(react@19.2.8)
     devDependencies:
+      '@rubenpazch/modal':
+        specifier: workspace:*
+        version: link:../modal
       '@rubenpazch/typescript-config':
         specifier: workspace:*
         version: link:../../tooling/typescript-config
@@ -1307,6 +1316,9 @@ importers:
       '@rubenpazch/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint-config
+      '@rubenpazch/modal':
+        specifier: workspace:*
+        version: link:../modal
       '@rubenpazch/typescript-config':
         specifier: workspace:*
         version: link:../../tooling/typescript-config
@@ -4073,6 +4085,9 @@ importers:
       '@rubenpazch/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint-config
+      '@rubenpazch/modal':
+        specifier: workspace:*
+        version: link:../modal
       '@rubenpazch/typescript-config':
         specifier: workspace:*
         version: link:../../tooling/typescript-config

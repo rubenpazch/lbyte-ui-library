@@ -42,6 +42,7 @@
     "@rubenpazch/shared": "workspace:*"
   },
   "devDependencies": {
+    "@rubenpazch/modal": "workspace:*",
     "@rubenpazch/typescript-config": "workspace:*"
   },
   "publishConfig": {

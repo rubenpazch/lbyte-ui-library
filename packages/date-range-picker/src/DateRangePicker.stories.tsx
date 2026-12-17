@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React, { useState } from "react";
+import Button from "@rubenpazch/button";
+import Modal from "@rubenpazch/modal";
 import DateRangePicker, {
   type DateRange,
   type DateRangePickerProps,
@@ -62,4 +64,25 @@ export const AtajosPropios: StoryObj = {
       ]}
     />
   ),
+};
+
+const VentanaConPeriodo = () => {
+  const [open, setOpen] = useState(true);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Abrir ventana</Button>
+      <Modal open={open} onClose={() => setOpen(false)} title="Exportar">
+        <Demo />
+      </Modal>
+    </>
+  );
+};
+
+/** Dentro de un Modal: los dos calendarios se ven completos, sin que la ventana los recorte. */
+export const DentroDeUnModal: StoryObj<typeof DateRangePicker> = {
+  parameters: {
+    layout: "fullscreen",
+    docs: { story: { inline: false, height: "40rem" } },
+  },
+  render: () => <VentanaConPeriodo />,
 };

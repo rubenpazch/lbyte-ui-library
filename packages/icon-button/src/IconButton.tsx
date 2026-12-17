@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { toLegacySize } from "@rubenpazch/shared";
+import React, { useRef, useState } from "react";
+import { toLegacySize, useFloatingPanel } from "@rubenpazch/shared";
 import styles from "./IconButton.module.css";
 
 export type IconButtonVariant =
@@ -95,6 +95,22 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
   ) => {
     const size = toLegacySize(sizeProp);
     const [showTooltip, setShowTooltip] = useState(false);
+    const rootRef = useRef<HTMLDivElement>(null);
+    const tipRef = useRef<HTMLDivElement>(null);
+    useFloatingPanel({
+      open: !!tooltip && showTooltip,
+      anchorRef: rootRef,
+      panelRef: tipRef,
+      side: tooltipPosition,
+      align: "center",
+      gap: 8,
+      onAnchorHidden: () => setShowTooltip(false),
+    });
+    const tip = tooltip && showTooltip && (
+      <div ref={tipRef} className={styles.floatingTip}>
+        {tooltip}
+      </div>
+    );
 
     // Inverted styles (outline becomes filled and vice versa)
     const isFilledStyle = inverted ? !filled : filled;
@@ -143,10 +159,6 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
       styles[
         `focus${focusStyleType.charAt(0).toUpperCase() + focusStyleType.slice(1)}`
       ];
-    const tooltipPosClass =
-      styles[
-        `tooltip${tooltipPosition.charAt(0).toUpperCase() + tooltipPosition.slice(1)}`
-      ];
 
     // If icon-only button (no children, no label)
     if (!children && !label) {
@@ -164,7 +176,7 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
         .join(" ");
 
       return (
-        <div className={styles.root}>
+        <div className={styles.root} ref={rootRef}>
           <button
             ref={ref}
             disabled={disabled}
@@ -179,11 +191,7 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
           >
             <span className={iconSizeClass}>{icon}</span>
           </button>
-          {tooltip && showTooltip && (
-            <div className={`${styles.tooltip} ${tooltipPosClass}`}>
-              {tooltip}
-            </div>
-          )}
+          {tip}
         </div>
       );
     }
@@ -221,7 +229,7 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
       );
 
     return (
-      <div className={styles.root}>
+      <div className={styles.root} ref={rootRef}>
         <button
           ref={ref}
           disabled={disabled}
@@ -236,11 +244,7 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
         >
           {content}
         </button>
-        {tooltip && showTooltip && (
-          <div className={`${styles.tooltip} ${tooltipPosClass}`}>
-            {tooltip}
-          </div>
-        )}
+        {tip}
       </div>
     );
   },

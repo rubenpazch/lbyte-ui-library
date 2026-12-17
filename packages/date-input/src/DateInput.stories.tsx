@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React, { useState } from "react";
+import Button from "@rubenpazch/button";
+import Drawer from "@rubenpazch/drawer";
+import Modal from "@rubenpazch/modal";
 import DateInput, { type DateInputProps } from "./DateInput";
 
 const meta: Meta<DateInputProps> = {
@@ -73,4 +76,92 @@ export const SpanishLocale: Story = {
     locale: "es",
     placeholder: "DD/MM/YYYY",
   },
+};
+
+const columna = { display: "grid", gap: "var(--lb-space-4)" } as const;
+
+const Fechas = ({ filas }: { filas: number }) => (
+  <div style={columna}>
+    {Array.from({ length: filas }, (_, i) => (
+      <DateInputWithState
+        key={i}
+        label={`Fecha ${i + 1}`}
+        value=""
+        onChange={() => {}}
+        locale="es"
+      />
+    ))}
+  </div>
+);
+
+const VentanaConFechas = ({ filas }: { filas: number }) => {
+  const [open, setOpen] = useState(true);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Abrir ventana</Button>
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Editar la salida"
+        footer={<Button onClick={() => setOpen(false)}>Guardar</Button>}
+      >
+        <Fechas filas={filas} />
+      </Modal>
+    </>
+  );
+};
+
+/**
+ * Dentro de un Modal con un solo campo: el calendario se ve completo por encima del borde y del
+ * pie de la ventana. Escape cierra primero el calendario y después la ventana.
+ */
+export const DentroDeUnModal: Story = {
+  parameters: {
+    layout: "fullscreen",
+    docs: { story: { inline: false, height: "40rem" } },
+  },
+  render: () => <VentanaConFechas filas={1} />,
+};
+
+/** Con muchos campos: el calendario se acomoda en la pantalla y sigue a su campo al desplazar. */
+export const DentroDeUnModalConDesplazamiento: Story = {
+  parameters: {
+    layout: "fullscreen",
+    docs: { story: { inline: false, height: "40rem" } },
+  },
+  render: () => <VentanaConFechas filas={12} />,
+};
+
+const PanelConFechas = () => {
+  const [open, setOpen] = useState(true);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Abrir panel</Button>
+      <Drawer isOpen={open} onClose={() => setOpen(false)} title="Filtros">
+        <Fechas filas={10} />
+      </Drawer>
+    </>
+  );
+};
+
+/** Dentro de un Drawer más angosto que el calendario: no se corta por los lados. */
+export const DentroDeUnDrawer: Story = {
+  parameters: {
+    layout: "fullscreen",
+    docs: { story: { inline: false, height: "40rem" } },
+  },
+  render: () => <PanelConFechas />,
+};
+
+/** En un formulario: pasa por encima de los campos que siguen, sin moverlos. */
+export const EnUnFormulario: Story = {
+  parameters: {
+    layout: "padded",
+    docs: { story: { inline: false, height: "40rem" } },
+  },
+  render: () => (
+    <div style={{ maxWidth: "32rem" }}>
+      <Fechas filas={7} />
+    </div>
+  ),
 };

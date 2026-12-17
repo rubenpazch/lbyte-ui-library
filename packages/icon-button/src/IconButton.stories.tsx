@@ -851,3 +851,36 @@ export const RoundedVsSquare: Story = {
     </div>
   ),
 } as Story;
+
+/**
+ * La ayuda (`tooltip`) en una barra que recorta y pegada a los bordes de la pantalla: se ve
+ * completa, y pasa al otro lado si en el suyo no cabe.
+ */
+export const AyudaEnLosBordes: Story = {
+  args: { icon: editIcon },
+  parameters: {
+    layout: "fullscreen",
+    docs: { story: { inline: false, height: "40rem" } },
+  },
+  render: () => (
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        overflow: "hidden",
+      }}
+    >
+      <IconButton
+        icon={editIcon}
+        aria-label="Editar"
+        tooltip="Editar el servicio del día"
+      />
+      <IconButton
+        icon={editIcon}
+        aria-label="Cambiar"
+        tooltip="Cambiar el hotel de esta noche"
+        tooltipPosition="right"
+      />
+    </div>
+  ),
+};

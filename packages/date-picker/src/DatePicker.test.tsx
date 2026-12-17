@@ -657,7 +657,7 @@ describe("DatePicker Component", () => {
       await user.click(input);
 
       await waitFor(() => {
-        const calendar = container.querySelector(`.${styles.calendar}`);
+        const calendar = container.querySelector(`.${styles.floatingCalendar}`);
         expect(calendar).toBeInTheDocument();
       });
     });
