@@ -11,6 +11,7 @@ import {
   type UiMessages,
 } from "@rubenpazch/shared";
 import styles from "./Autocomplete.module.css";
+import { useListaFlotante } from "./useListaFlotante";
 
 export type AutocompleteSize = SizeProp;
 
@@ -100,7 +101,10 @@ export interface AutocompleteProps {
   debounceMs?: number;
   /** La lista sigue abierta tras elegir una opción, y lo escrito no se borra al salir. */
   keepListOpen?: boolean;
-  /** Lado en que se abre la lista: bottom (por defecto) o top (campos al pie de la pantalla). */
+  /**
+   * Lado preferido de la lista: bottom (por defecto) o top. Si ahí no cabe y en el otro hay más
+   * lugar, se abre en el otro. Ningún contenedor la recorta: ni Modal, ni Drawer, ni una tabla.
+   */
   position?: "bottom" | "top";
   /**
    * Contenido junto a la etiqueta, a la derecha: un botón de ayuda ("?"), un enlace…
@@ -419,6 +423,8 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
 
         case "Escape":
           e.preventDefault();
+          // Con la lista abierta cierra solo la lista: no llega al Modal o Drawer que la contiene
+          if (listShown) e.stopPropagation();
           setIsOpen(false);
           if (!freeSolo) setSearchTerm("");
           inputRef.current?.blur();
@@ -437,6 +443,15 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
       !disabled &&
       !readOnly &&
       !(freeSolo && !loading && filteredOptions.length === 0);
+
+    useListaFlotante({
+      open: listShown,
+      anchorRef: containerRef,
+      listRef: dropdownRef,
+      position,
+      maxHeight,
+      onAnchorHidden: () => setIsOpen(false),
+    });
 
     const getInputClassName = () => {
       return classNames(
@@ -557,11 +572,11 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
           {listShown && (
             <div
               ref={dropdownRef}
-              className={classNames(
-                styles.dropdown,
-                position === "top" && styles.dropdownTop,
-              )}
+              className={classNames(styles.floatingList, sizeClass)}
               style={{ maxHeight }}
+              // El campo conserva el foco al presionar en la lista: un clic lento (más de lo que
+              // espera el blur) o arrastrar su barra de desplazamiento no la cierran.
+              onMouseDown={(e) => e.preventDefault()}
               data-testid="autocomplete-dropdown"
             >
               {/* Loading State */}
@@ -580,8 +595,11 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
               <div
                 id={listboxId}
                 role="listbox"
+                // Se recorre con las flechas desde el campo; con desplazamiento, Chrome la
+                // agregaría al orden de Tab
+                tabIndex={-1}
                 aria-label={label ?? ariaLabel}
-                className={styles.dropdownContent}
+                className={styles.floatingOptions}
               >
                 {!loading && filteredOptions.length > 0 && (
                   <>
@@ -600,9 +618,6 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
                             optionRefs.current[index] = el;
                           }}
                           onClick={() => handleSelect(option)}
-                          // El campo conserva el foco al presionar: un clic lento (más de lo que
-                          // espera el blur) ya no cierra la lista antes de elegir.
-                          onMouseDown={(e) => e.preventDefault()}
                           onMouseEnter={() => setHighlightedIndex(index)}
                           className={classNames(
                             styles.option,

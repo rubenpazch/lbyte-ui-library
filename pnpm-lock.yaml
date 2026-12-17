@@ -500,6 +500,24 @@ importers:
         specifier: 19.2.8
         version: 19.2.8(react@19.2.8)
     devDependencies:
+      '@rubenpazch/button':
+        specifier: workspace:*
+        version: link:../button
+      '@rubenpazch/data-table':
+        specifier: workspace:*
+        version: link:../data-table
+      '@rubenpazch/drawer':
+        specifier: workspace:*
+        version: link:../drawer
+      '@rubenpazch/modal':
+        specifier: workspace:*
+        version: link:../modal
+      '@rubenpazch/select':
+        specifier: workspace:*
+        version: link:../select
+      '@rubenpazch/text-input':
+        specifier: workspace:*
+        version: link:../text-input
       '@rubenpazch/typescript-config':
         specifier: workspace:*
         version: link:../../tooling/typescript-config
