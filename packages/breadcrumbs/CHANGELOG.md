@@ -1,5 +1,13 @@
 # @rubenpazch/breadcrumbs
 
+## 0.1.6
+
+### Patch Changes
+
+- Updated dependencies [7027f87]
+  - @rubenpazch/shared@5.11.0
+  - @rubenpazch/icons@6.7.1
+
 ## 0.1.5
 
 ### Patch Changes

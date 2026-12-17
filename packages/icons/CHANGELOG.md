@@ -1,5 +1,12 @@
 # @rubenpazch/icons
 
+## 6.7.1
+
+### Patch Changes
+
+- Updated dependencies [7027f87]
+  - @rubenpazch/shared@5.11.0
+
 ## 6.7.0
 
 ### Minor Changes

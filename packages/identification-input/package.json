@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/identification-input",
-  "version": "2.2.8",
+  "version": "2.2.9",
   "description": "IdentificationInput component",
   "private": false,
   "main": "dist/index.cjs.js",

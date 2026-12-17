@@ -1,5 +1,12 @@
 # @rubenpazch/collapsible
 
+## 0.1.8
+
+### Patch Changes
+
+- Updated dependencies [7027f87]
+  - @rubenpazch/shared@5.11.0
+
 ## 0.1.7
 
 ### Patch Changes

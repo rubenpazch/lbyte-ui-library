@@ -1,5 +1,12 @@
 # @rubenpazch/code-parts
 
+## 1.1.1
+
+### Patch Changes
+
+- Updated dependencies [7027f87]
+  - @rubenpazch/shared@5.11.0
+
 ## 1.1.0
 
 ### Minor Changes
