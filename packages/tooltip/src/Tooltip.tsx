@@ -1,5 +1,5 @@
 import React, { useId, useRef, useState } from "react";
-import { useEscapeKey } from "@rubenpazch/shared";
+import { useEscapeKey, useFloatingPanel } from "@rubenpazch/shared";
 import styles from "./Tooltip.module.css";
 
 export interface TooltipProps {
@@ -7,7 +7,7 @@ export interface TooltipProps {
   content: React.ReactNode;
   /** Elemento que lo dispara (un botón, un icono con foco). Debe aceptar ref y eventos. */
   children: React.ReactElement;
-  /** Posición: top (por defecto), bottom, left o right. */
+  /** Posición: top (por defecto), bottom, left o right. Si ahí no cabe, pasa al lado opuesto. */
   placement?: "top" | "bottom" | "left" | "right";
   /** Espera en ms antes de mostrarse al pasar el mouse (por defecto 300). */
   delay?: number;
@@ -29,7 +29,19 @@ export default function Tooltip({
   const id = useId();
   const [open, setOpen] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEscapeKey(() => setOpen(false), open);
+  // Sin gastar la tecla: el mismo Escape cierra la ventana que contiene al elemento
+  useEscapeKey(() => setOpen(false), open, { passive: true });
+  const anchorRef = useRef<HTMLSpanElement>(null);
+  const tipRef = useRef<HTMLSpanElement>(null);
+  useFloatingPanel({
+    open,
+    anchorRef,
+    panelRef: tipRef,
+    side: placement,
+    align: "center",
+    gap: 6,
+    onAnchorHidden: () => setOpen(false),
+  });
 
   const show = (wait: number) => {
     if (timer.current) clearTimeout(timer.current);
@@ -68,17 +80,14 @@ export default function Tooltip({
   });
 
   return (
-    <span className={styles.wrapper}>
+    <span className={styles.wrapper} ref={anchorRef}>
       {trigger}
       {open && (
         <span
+          ref={tipRef}
           role="tooltip"
           id={id}
-          className={[
-            styles.tooltip,
-            styles[placement],
-            tone === "warning" && styles.warning,
-          ]
+          className={[styles.floatingTip, tone === "warning" && styles.warning]
             .filter(Boolean)
             .join(" ")}
         >

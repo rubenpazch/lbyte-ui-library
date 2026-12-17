@@ -6,7 +6,9 @@ import {
   MOBILE_QUERY,
   mergeRefs,
   parseLocalDate,
+  useEscapeKey,
   useFieldIds,
+  useFloatingPanel,
   useFocusTrap,
   useLockBodyScroll,
   useMediaQuery,
@@ -118,6 +120,19 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
     // Pantalla completa: sin scroll detrás, foco dentro y, al cerrar, de vuelta al campo.
     useLockBodyScroll(abiertoCompleto);
     useFocusTrap(calendarRef, abiertoCompleto);
+    const fieldRef = useRef<HTMLDivElement>(null);
+    useFloatingPanel({
+      open: isOpen && !disabled && !readOnly,
+      anchorRef: fieldRef,
+      panelRef: calendarRef,
+      fallbackSides: ["top", "right", "left"],
+      gap: 8,
+      fullScreen,
+      onAnchorHidden: () => {
+        setIsOpen(false);
+        setViewMode("days");
+      },
+    });
     const closeLabel = t.close;
     const titleLabel = label || t.title;
 
@@ -309,21 +324,11 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
       }
     }, [minDate, value]);
 
-    // Keyboard navigation for accessibility
-    useEffect(() => {
-      const handleEscape = (event: KeyboardEvent) => {
-        if (event.key === "Escape" && isOpen) {
-          setIsOpen(false);
-          setViewMode("days");
-          inputRef.current?.focus();
-        }
-      };
-
-      if (isOpen) {
-        document.addEventListener("keydown", handleEscape);
-        return () => document.removeEventListener("keydown", handleEscape);
-      }
-    }, [isOpen]);
+    useEscapeKey(() => {
+      setIsOpen(false);
+      setViewMode("days");
+      inputRef.current?.focus();
+    }, isOpen);
 
     // Get days in month
     const getDaysInMonth = (date: Date): number => {
@@ -467,7 +472,7 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
         )}
 
         {/* Input Field */}
-        <div className={styles.inputWrapper}>
+        <div className={styles.inputWrapper} ref={fieldRef}>
           <div
             className={classNames(
               styles.inputContainer,
@@ -528,7 +533,7 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
             <div
               ref={calendarRef}
               className={classNames(
-                styles.calendar,
+                styles.floatingCalendar,
                 fullScreen && styles.fullScreen,
               )}
               role="dialog"

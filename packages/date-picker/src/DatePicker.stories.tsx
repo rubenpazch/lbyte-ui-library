@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
+import Button from "@rubenpazch/button";
+import Modal from "@rubenpazch/modal";
 import DatePicker from "./DatePicker";
 
 const meta: Meta<typeof DatePicker> = {
@@ -443,4 +445,55 @@ export const WideLayout: Story = {
       </div>
     );
   },
+};
+
+const VentanaConFechas = ({ filas }: { filas: number }) => {
+  const [open, setOpen] = useState(true);
+  const [fechas, setFechas] = useState<Record<number, string>>({});
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Abrir ventana</Button>
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Editar la salida"
+        footer={<Button onClick={() => setOpen(false)}>Guardar</Button>}
+      >
+        <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
+          {Array.from({ length: filas }, (_, i) => (
+            <DatePicker
+              key={i}
+              label={`Fecha ${i + 1}`}
+              locale="es"
+              value={fechas[i] ?? ""}
+              onChange={(fecha) =>
+                setFechas((previas) => ({ ...previas, [i]: fecha }))
+              }
+            />
+          ))}
+        </div>
+      </Modal>
+    </>
+  );
+};
+
+/**
+ * Dentro de un Modal con un solo campo: el calendario se ve completo por encima del borde y del
+ * pie de la ventana. Escape cierra primero el calendario y después la ventana.
+ */
+export const DentroDeUnModal: Story = {
+  parameters: {
+    layout: "fullscreen",
+    docs: { story: { inline: false, height: "40rem" } },
+  },
+  render: () => <VentanaConFechas filas={1} />,
+};
+
+/** Con muchos campos: el calendario se acomoda en la pantalla y sigue a su campo al desplazar. */
+export const DentroDeUnModalConDesplazamiento: Story = {
+  parameters: {
+    layout: "fullscreen",
+    docs: { story: { inline: false, height: "40rem" } },
+  },
+  render: () => <VentanaConFechas filas={12} />,
 };

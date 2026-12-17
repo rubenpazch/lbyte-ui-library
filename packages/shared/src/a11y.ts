@@ -129,21 +129,47 @@ export function useFieldIds(
 
 /* ------------------------------------------------------------------ capas (modal, drawer, menú) */
 
-/** Llama a `onEscape` al pulsar Escape mientras `active` sea true. */
+interface EscapeLayer {
+  close: () => void;
+  passive: boolean;
+}
+/** Lo que está abierto y se cierra con Escape, en el orden en que se abrió. */
+const escapeLayers: EscapeLayer[] = [];
+
+const closeTopLayer = (event: KeyboardEvent) => {
+  if (event.key !== "Escape") return;
+  for (const layer of [...escapeLayers].reverse()) {
+    layer.close();
+    if (!layer.passive) return;
+  }
+};
+
+/**
+ * Llama a `onEscape` al pulsar Escape mientras `active` sea true. Con varias capas abiertas (un
+ * calendario dentro de un Modal) responde solo la última que se abrió: cada Escape cierra una.
+ *
+ * Con `passive` se entera sin gastar la tecla, que sigue hacia la capa de abajo: es para lo que
+ * acompaña y no se abrió a propósito, como un Tooltip.
+ */
 export function useEscapeKey(
   onEscape: (() => void) | undefined,
   active = true,
+  { passive = false }: { passive?: boolean } = {},
 ) {
   const ref = useRef(onEscape);
   ref.current = onEscape;
   useEffect(() => {
     if (!active) return;
-    const handler = (event: KeyboardEvent) => {
-      if (event.key === "Escape") ref.current?.();
+    const layer: EscapeLayer = { close: () => ref.current?.(), passive };
+    escapeLayers.push(layer);
+    if (escapeLayers.length === 1)
+      document.addEventListener("keydown", closeTopLayer);
+    return () => {
+      escapeLayers.splice(escapeLayers.indexOf(layer), 1);
+      if (!escapeLayers.length)
+        document.removeEventListener("keydown", closeTopLayer);
     };
-    document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
-  }, [active]);
+  }, [active, passive]);
 }
 
 const FOCUSABLE =

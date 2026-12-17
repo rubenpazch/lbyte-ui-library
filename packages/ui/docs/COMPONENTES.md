@@ -98,9 +98,9 @@ Utilidades (classList) y tipos comunes; la usan internamente los componentes.
 - **Usar cuando:** Solo si construyes un componente nuevo dentro de la librería.
 - **Evitar cuando:** En las apps: no hace falta importarla.
 
-Otras exportaciones: `classList`, `normalizeSize`, `toLegacySize`, `useFieldIds`, `useEscapeKey`, `useFocusTrap`, `useLockBodyScroll`, `useClickOutside`, `mergeRefs`, `useMediaQuery`, `MOBILE_QUERY`, `parseISODate`, `toISODate`, `isDayFirst`, `datePlaceholder`, `parseLocalDate`, `formatLocalDate`, `formatMonthYear`, `shortWeekdays`, `shortMonths`, `isSameDay`, `uiMessagesEs`, `uiMessagesEn`, `UiLocaleProvider`, `useUiLocale`, `useUiMessages`, `getUiMessages`, `formatMessage`, `DEFAULT_INTL_LOCALE`, `uiLocaleOf`.
+Otras exportaciones: `classList`, `normalizeSize`, `toLegacySize`, `useFieldIds`, `useEscapeKey`, `useFocusTrap`, `useLockBodyScroll`, `useClickOutside`, `mergeRefs`, `useMediaQuery`, `MOBILE_QUERY`, `useFloatingPanel`, `parseISODate`, `toISODate`, `isDayFirst`, `datePlaceholder`, `parseLocalDate`, `formatLocalDate`, `formatMonthYear`, `shortWeekdays`, `shortMonths`, `isSameDay`, `uiMessagesEs`, `uiMessagesEn`, `UiLocaleProvider`, `useUiLocale`, `useUiMessages`, `getUiMessages`, `formatMessage`, `DEFAULT_INTL_LOCALE`, `uiLocaleOf`.
 
-Tipos: `Size`, `Color`, `Variant`, `ComponentSize`, `LegacySize`, `SizeProp`, `FieldProps`, `FieldIds`, `UiMessages`, `UiMessageSection`, `UiLocale`, `UiLocaleProviderProps`, `UiMessagesOverrides`.
+Tipos: `Size`, `Color`, `Variant`, `ComponentSize`, `LegacySize`, `SizeProp`, `FieldProps`, `FieldIds`, `FloatingSide`, `FloatingPanelOptions`, `UiMessages`, `UiMessageSection`, `UiLocale`, `UiLocaleProviderProps`, `UiMessagesOverrides`.
 
 ### @rubenpazch/tokens
 
@@ -2506,13 +2506,13 @@ elemento con aria-describedby. No pongas acciones dentro: usa Menu o Modal.
 import { Tooltip } from "@rubenpazch/ui";
 ```
 
-| Prop        | Tipo                                                          | Req. | Por defecto | Descripción                                                                           |
-| ----------- | ------------------------------------------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------- |
-| `children`  | `ReactElement<unknown, string \| JSXElementConstructor<any>>` | sí   |             | Elemento que lo dispara (un botón, un icono con foco). Debe aceptar ref y eventos.    |
-| `content`   | `ReactNode`                                                   | sí   |             | Texto del tooltip (breve, sin elementos interactivos).                                |
-| `delay`     | `number`                                                      |      | `300`       | Espera en ms antes de mostrarse al pasar el mouse (por defecto 300).                  |
-| `placement` | `"top" \| "bottom" \| "left" \| "right"`                      |      | `top`       | Posición: top (por defecto), bottom, left o right.                                    |
-| `tone`      | `"default" \| "warning"`                                      |      | `default`   | default (oscuro) o warning (color de advertencia, para lo que aún falta o no cuadra). |
+| Prop        | Tipo                                                          | Req. | Por defecto | Descripción                                                                              |
+| ----------- | ------------------------------------------------------------- | ---- | ----------- | ---------------------------------------------------------------------------------------- |
+| `children`  | `ReactElement<unknown, string \| JSXElementConstructor<any>>` | sí   |             | Elemento que lo dispara (un botón, un icono con foco). Debe aceptar ref y eventos.       |
+| `content`   | `ReactNode`                                                   | sí   |             | Texto del tooltip (breve, sin elementos interactivos).                                   |
+| `delay`     | `number`                                                      |      | `300`       | Espera en ms antes de mostrarse al pasar el mouse (por defecto 300).                     |
+| `placement` | `"top" \| "bottom" \| "left" \| "right"`                      |      | `top`       | Posición: top (por defecto), bottom, left o right. Si ahí no cabe, pasa al lado opuesto. |
+| `tone`      | `"default" \| "warning"`                                      |      | `default`   | default (oscuro) o warning (color de advertencia, para lo que aún falta o no cuadra).    |
 
 Tipos: `TooltipProps`.
 

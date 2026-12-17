@@ -15,6 +15,7 @@ import {
   useClickOutside,
   useEscapeKey,
   useFieldIds,
+  useFloatingPanel,
   useFocusTrap,
   useLockBodyScroll,
   useMediaQuery,
@@ -167,6 +168,16 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
     }, [abiertoCompleto]);
     useLockBodyScroll(abiertoCompleto);
     useFocusTrap(calendarRef, abiertoCompleto);
+    const fieldRef = useRef<HTMLDivElement>(null);
+    useFloatingPanel({
+      open: isOpen && !disabled,
+      anchorRef: fieldRef,
+      panelRef: calendarRef,
+      fallbackSides: ["top", "right", "left"],
+      gap: 8,
+      fullScreen,
+      onAnchorHidden: () => setIsOpen(false),
+    });
 
     // Sincroniza el texto con el valor (ISO) que llega por props.
     useEffect(() => {
@@ -275,7 +286,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
           </label>
         )}
 
-        <div className={styles.inputWrapper}>
+        <div className={styles.inputWrapper} ref={fieldRef}>
           <div
             className={classNames(
               styles.inputContainer,
@@ -327,7 +338,7 @@ const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
               ref={calendarRef}
               id={calendarId}
               className={classNames(
-                styles.calendar,
+                styles.floatingCalendar,
                 fullScreen && styles.fullScreen,
               )}
               role="dialog"

@@ -8,10 +8,10 @@ import {
   useFieldIds,
   useUiMessages,
   type SizeProp,
+  useFloatingPanel,
   type UiMessages,
 } from "@rubenpazch/shared";
 import styles from "./Autocomplete.module.css";
-import { useListaFlotante } from "./useListaFlotante";
 
 export type AutocompleteSize = SizeProp;
 
@@ -444,12 +444,14 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
       !readOnly &&
       !(freeSolo && !loading && filteredOptions.length === 0);
 
-    useListaFlotante({
+    useFloatingPanel({
       open: listShown,
       anchorRef: containerRef,
-      listRef: dropdownRef,
-      position,
+      panelRef: dropdownRef,
+      side: position,
+      matchWidth: true,
       maxHeight,
+      scrollSelector: '[role="listbox"]',
       onAnchorHidden: () => setIsOpen(false),
     });
 

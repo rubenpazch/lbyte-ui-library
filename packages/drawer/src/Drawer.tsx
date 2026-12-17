@@ -1,5 +1,9 @@
 import React, { useEffect, useId, useRef, useState } from "react";
-import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
+import {
+  useEscapeKey,
+  useUiMessages,
+  type UiMessages,
+} from "@rubenpazch/shared";
 import { CloseIcon } from "@rubenpazch/icons";
 import styles from "./Drawer.module.css";
 
@@ -165,18 +169,7 @@ const Drawer: React.FC<DrawerProps> = ({
       className,
     );
 
-  useEffect(() => {
-    if (!isOpen || !closeOnEscape) return;
-
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose();
-      }
-    };
-
-    document.addEventListener("keydown", handleEscape);
-    return () => document.removeEventListener("keydown", handleEscape);
-  }, [isOpen, closeOnEscape, onClose]);
+  useEscapeKey(onClose, isOpen && closeOnEscape);
 
   useEffect(() => {
     if (isOpen) {

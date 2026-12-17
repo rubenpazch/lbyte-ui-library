@@ -9913,6 +9913,7 @@
         "mergeRefs",
         "useMediaQuery",
         "MOBILE_QUERY",
+        "useFloatingPanel",
         "parseISODate",
         "toISODate",
         "isDayFirst",
@@ -9942,6 +9943,8 @@
         "SizeProp",
         "FieldProps",
         "FieldIds",
+        "FloatingSide",
+        "FloatingPanelOptions",
         "UiMessages",
         "UiMessageSection",
         "UiLocale",
@@ -11332,7 +11335,7 @@
               "tipo": "\"top\" | \"bottom\" | \"left\" | \"right\"",
               "requerido": false,
               "porDefecto": "top",
-              "descripcion": "Posición: top (por defecto), bottom, left o right."
+              "descripcion": "Posición: top (por defecto), bottom, left o right. Si ahí no cabe, pasa al lado opuesto."
             },
             {
               "nombre": "tone",
