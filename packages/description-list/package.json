@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/description-list",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "description": "Lista de pares etiqueta/valor (resumen de datos)",
   "repository": {
     "type": "git",

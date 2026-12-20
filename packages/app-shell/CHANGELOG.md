@@ -1,5 +1,22 @@
 # @rubenpazch/app-shell
 
+## 0.9.0
+
+### Minor Changes
+
+- 8d23a94: - Textarea crece con el texto por defecto: se lee completo, sin barra de desplazamiento. `maxRows` pone un tope opcional y `autoResize={false}` vuelve al área nativa de alto fijo. También se vuelve a medir al cambiar el ancho.
+  - Iconos nuevos: `PurchaseOrderIcon` (nota de pedido), `WorkOrderIcon` (orden de trabajo) y `PrintedTicketIcon` (ticket de la ticketera).
+  - SidebarUser: `onOpenProfile` convierte el avatar y el nombre en un botón al perfil ("Ver mi perfil").
+  - AppShell: sin `title` ni `headerActions`, la cabecera se oculta en tablet y escritorio; en celular queda solo el ☰ (y nada si hay barra inferior).
+
+### Patch Changes
+
+- Updated dependencies [8d23a94]
+  - @rubenpazch/shared@5.12.0
+  - @rubenpazch/bottom-navigation@0.2.8
+  - @rubenpazch/toast@4.2.9
+  - @rubenpazch/sidebar@0.4.6
+
 ## 0.8.6
 
 ### Patch Changes

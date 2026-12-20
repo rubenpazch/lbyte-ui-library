@@ -1,5 +1,12 @@
 # @rubenpazch/tooltip
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [8d23a94]
+  - @rubenpazch/shared@5.12.0
+
 ## 0.3.0
 
 ### Minor Changes

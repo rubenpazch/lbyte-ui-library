@@ -1,5 +1,88 @@
 # @rubenpazch/ui
 
+## 0.37.0
+
+### Minor Changes
+
+- 8d23a94: - Textarea crece con el texto por defecto: se lee completo, sin barra de desplazamiento. `maxRows` pone un tope opcional y `autoResize={false}` vuelve al área nativa de alto fijo. También se vuelve a medir al cambiar el ancho.
+  - Iconos nuevos: `PurchaseOrderIcon` (nota de pedido), `WorkOrderIcon` (orden de trabajo) y `PrintedTicketIcon` (ticket de la ticketera).
+  - SidebarUser: `onOpenProfile` convierte el avatar y el nombre en un botón al perfil ("Ver mi perfil").
+  - AppShell: sin `title` ni `headerActions`, la cabecera se oculta en tablet y escritorio; en celular queda solo el ☰ (y nada si hay barra inferior).
+
+### Patch Changes
+
+- 4cc92b4: `ChevronIcon` gira dentro del propio SVG y ya no depende de clases de Tailwind. En las apps que no generaban `rotate-90`, `-rotate-90` y `rotate-180`, todas las flechas con `direction` quedaban hacia abajo: anterior/siguiente de Pagination, las de ImageViewer y «Más información» de PatientDetails. En Pagination, además, las flechas son de línea: su CSS ya no las rellena.
+- Updated dependencies [8d23a94]
+- Updated dependencies [4cc92b4]
+  - @rubenpazch/textarea@0.3.0
+  - @rubenpazch/icons@6.8.0
+  - @rubenpazch/sidebar-user@0.2.0
+  - @rubenpazch/app-shell@0.9.0
+  - @rubenpazch/shared@5.12.0
+  - @rubenpazch/pagination@3.4.9
+  - @rubenpazch/image-viewer@1.2.10
+  - @rubenpazch/patient-details@3.1.8
+  - @rubenpazch/numeric-up-picker@6.3.4
+  - @rubenpazch/autocomplete@5.6.2
+  - @rubenpazch/bottom-navigation@0.2.8
+  - @rubenpazch/breadcrumbs@0.1.7
+  - @rubenpazch/chip@4.1.9
+  - @rubenpazch/date-input@3.5.1
+  - @rubenpazch/date-picker@3.4.1
+  - @rubenpazch/drawer@4.5.6
+  - @rubenpazch/file-upload@0.3.5
+  - @rubenpazch/filters@0.2.5
+  - @rubenpazch/info-tip@1.1.2
+  - @rubenpazch/patient-search@3.0.18
+  - @rubenpazch/text-input@6.9.4
+  - @rubenpazch/toast@4.2.9
+  - @rubenpazch/tree-view@1.1.2
+  - @rubenpazch/numeric-picker@5.2.8
+  - @rubenpazch/alert@0.3.8
+  - @rubenpazch/auth-gate@0.3.9
+  - @rubenpazch/badge@0.1.11
+  - @rubenpazch/button@6.2.16
+  - @rubenpazch/card@0.2.4
+  - @rubenpazch/checkbox-input@3.5.10
+  - @rubenpazch/code-parts@1.1.2
+  - @rubenpazch/collapsible@0.1.9
+  - @rubenpazch/confirmation-dialog@3.2.10
+  - @rubenpazch/data-table@0.3.5
+  - @rubenpazch/date-range-picker@0.2.12
+  - @rubenpazch/density-toggle@1.1.4
+  - @rubenpazch/description-list@0.2.9
+  - @rubenpazch/draggable-list@3.1.4
+  - @rubenpazch/empty-state@0.1.11
+  - @rubenpazch/form-field@0.1.11
+  - @rubenpazch/icon-button@4.5.1
+  - @rubenpazch/identification-input@2.2.10
+  - @rubenpazch/image-upload@3.3.9
+  - @rubenpazch/layout@0.1.9
+  - @rubenpazch/list@0.2.5
+  - @rubenpazch/menu@0.3.8
+  - @rubenpazch/modal@0.2.8
+  - @rubenpazch/money-input@0.3.3
+  - @rubenpazch/month-navigator@0.2.8
+  - @rubenpazch/overlay-loader@1.2.8
+  - @rubenpazch/page-header@0.2.8
+  - @rubenpazch/phone-input@1.4.4
+  - @rubenpazch/pin-input@0.2.8
+  - @rubenpazch/progress-bar@0.1.11
+  - @rubenpazch/radio-button@4.4.9
+  - @rubenpazch/segmented-control@0.1.11
+  - @rubenpazch/select@1.7.2
+  - @rubenpazch/sidebar@0.4.6
+  - @rubenpazch/skeleton@0.1.11
+  - @rubenpazch/stepper@4.2.9
+  - @rubenpazch/switch@0.1.11
+  - @rubenpazch/tabs@3.3.10
+  - @rubenpazch/time-input@0.1.4
+  - @rubenpazch/timeline@0.2.9
+  - @rubenpazch/tooltip@0.3.1
+  - @rubenpazch/turnstile@0.2.9
+  - @rubenpazch/user-card@0.2.10
+  - @rubenpazch/prescription-eye-card@3.0.22
+
 ## 0.36.0
 
 ### Minor Changes
