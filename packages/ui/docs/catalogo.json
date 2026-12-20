@@ -184,7 +184,7 @@
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Acciones a la derecha de la cabecera: notificaciones, usuario."
+              "descripcion": "Acciones a la derecha de la cabecera: notificaciones, usuario. Para \"Cerrar sesión\" basta\n`sidebarFooter` con `SidebarUser`, sin cabecera."
             },
             {
               "nombre": "labels",
@@ -261,7 +261,7 @@
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Título en la cabecera (en móvil se ve junto al botón ☰)."
+              "descripcion": "Título en la cabecera (en móvil se ve junto al botón ☰). Sin `title` ni `headerActions` la\ncabecera se oculta en tablet y escritorio, y en celular queda solo el ☰."
             },
             {
               "nombre": "toasts",
@@ -6247,6 +6247,69 @@
               "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
+        },
+        {
+          "nombre": "PurchaseOrderIcon",
+          "importar": "import { PurchaseOrderIcon } from \"@rubenpazch/ui\";",
+          "descripcion": "La nota de pedido que se entrega al cliente (NP).",
+          "props": [
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\"",
+              "requerido": false,
+              "porDefecto": "md",
+              "descripcion": "sm 16px · md 20px · lg 24px."
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
+            }
+          ]
+        },
+        {
+          "nombre": "WorkOrderIcon",
+          "importar": "import { WorkOrderIcon } from \"@rubenpazch/ui\";",
+          "descripcion": "La orden de trabajo que va al taller o laboratorio (OT).",
+          "props": [
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\"",
+              "requerido": false,
+              "porDefecto": "md",
+              "descripcion": "sm 16px · md 20px · lg 24px."
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
+            }
+          ]
+        },
+        {
+          "nombre": "PrintedTicketIcon",
+          "importar": "import { PrintedTicketIcon } from \"@rubenpazch/ui\";",
+          "descripcion": "El ticket que sale de la ticketera.",
+          "props": [
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\"",
+              "requerido": false,
+              "porDefecto": "md",
+              "descripcion": "sm 16px · md 20px · lg 24px."
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
+            }
+          ]
         }
       ],
       "otrosValores": ["ICONOS"],
@@ -10139,10 +10202,17 @@
             },
             {
               "nombre": "labels",
-              "tipo": "Partial<{ collapse: string; expand: string; close: string; navigation: string; signOut: string; }>",
+              "tipo": "Partial<{ collapse: string; expand: string; close: string; navigation: string; signOut: string; profile: string; }>",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Textos de la interfaz (sección `sidebar`). Por defecto, los del idioma activo\n(`UiLocaleProvider`): `signOut`."
+              "descripcion": "Textos de la interfaz (sección `sidebar`). Por defecto, los del idioma activo\n(`UiLocaleProvider`): `signOut`, `profile`."
+            },
+            {
+              "nombre": "onOpenProfile",
+              "tipo": "() => void",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Abrir el perfil de la persona. Con esta función, el avatar y el nombre son un botón\n(título \"Ver mi perfil\"). Sin ella, son solo texto."
             },
             {
               "nombre": "onSignOut",
@@ -10834,8 +10904,8 @@
               "nombre": "autoResize",
               "tipo": "boolean",
               "requerido": false,
-              "porDefecto": "false",
-              "descripcion": "Crece con el contenido hasta maxRows."
+              "porDefecto": "true",
+              "descripcion": "Crece con el contenido para que el texto se lea siempre completo, sin barra de\ndesplazamiento (por defecto). `false` vuelve al área nativa de alto fijo."
             },
             {
               "nombre": "className",
@@ -10883,8 +10953,8 @@
               "nombre": "maxRows",
               "tipo": "number",
               "requerido": false,
-              "porDefecto": "12",
-              "descripcion": "Máximo de filas al crecer (por defecto 12)."
+              "porDefecto": null,
+              "descripcion": "Tope de filas al crecer: pasado el tope aparece la barra de desplazamiento. Sin\nvalor (por defecto) no hay tope."
             },
             {
               "nombre": "name",
@@ -12371,6 +12441,24 @@
       "categoria": "lugares",
       "palabras": ["restaurante", "comida", "cubiertos", "almuerzo", "cena"],
       "usarPara": "Restaurantes y comidas (almuerzo, cena)."
+    },
+    {
+      "nombre": "PurchaseOrderIcon",
+      "categoria": "archivos",
+      "palabras": ["nota de pedido", "pedido", "np", "orden de compra"],
+      "usarPara": "La nota de pedido que se entrega al cliente (NP)."
+    },
+    {
+      "nombre": "WorkOrderIcon",
+      "categoria": "archivos",
+      "palabras": ["orden de trabajo", "ot", "taller", "laboratorio"],
+      "usarPara": "La orden de trabajo que va al taller o laboratorio (OT)."
+    },
+    {
+      "nombre": "PrintedTicketIcon",
+      "categoria": "archivos",
+      "palabras": ["ticket", "ticketera", "boleta impresa", "comprobante"],
+      "usarPara": "El ticket que sale de la ticketera."
     }
   ]
 }

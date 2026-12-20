@@ -243,6 +243,7 @@ export const en: UiMessages = {
     close: "Close menu",
     navigation: "Main navigation",
     signOut: "Sign out",
+    profile: "View my profile",
   },
   stepper: {
     label: "Progress",

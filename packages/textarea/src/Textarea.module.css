@@ -61,6 +61,12 @@
   overflow-y: auto;
 }
 
+/* Sin tope: el área mide lo que mide el texto, no hay nada que desplazar. */
+.autoResizeFull {
+  resize: none;
+  overflow-y: hidden;
+}
+
 .invalid {
   border-color: var(--lb-color-danger);
 }

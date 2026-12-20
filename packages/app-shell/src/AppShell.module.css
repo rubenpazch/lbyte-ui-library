@@ -46,6 +46,22 @@
   backdrop-filter: saturate(1.4) blur(8px);
 }
 
+/* Cabecera sin título ni acciones: solo hace falta en celular, por el ☰. */
+@media (min-width: 768px) {
+  .headerEmpty {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .headerEmpty {
+    min-height: 3rem;
+  }
+  .withBottomNav .headerEmpty {
+    display: none;
+  }
+}
+
 .menuButton {
   display: none;
   align-items: center;

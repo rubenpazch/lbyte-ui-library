@@ -27,9 +27,15 @@ export interface TextareaProps
   onChange: (value: string) => void;
   /** Filas visibles al inicio (por defecto 4). */
   rows?: number;
-  /** Crece con el contenido hasta maxRows. */
+  /**
+   * Crece con el contenido para que el texto se lea siempre completo, sin barra de
+   * desplazamiento (por defecto). `false` vuelve al área nativa de alto fijo.
+   */
   autoResize?: boolean;
-  /** Máximo de filas al crecer (por defecto 12). */
+  /**
+   * Tope de filas al crecer: pasado el tope aparece la barra de desplazamiento. Sin
+   * valor (por defecto) no hay tope.
+   */
   maxRows?: number;
   /** Muestra el contador "120/500" cuando hay maxLength. */
   showCount?: boolean;
@@ -59,8 +65,8 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       value,
       onChange,
       rows = 4,
-      autoResize = false,
-      maxRows = 12,
+      autoResize = true,
+      maxRows,
       showCount = true,
       maxLength,
       size,
@@ -81,9 +87,32 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     useLayoutEffect(() => {
       const el = inner.current;
       if (!autoResize || !el) return;
-      el.style.height = "auto";
-      const line = parseFloat(getComputedStyle(el).lineHeight) || 20;
-      el.style.height = `${Math.min(el.scrollHeight, line * maxRows + 16)}px`;
+      const ajustar = () => {
+        el.style.height = "auto";
+        // scrollHeight no cuenta el borde; con box-sizing: border-box hay que sumarlo.
+        const borde = el.offsetHeight - el.clientHeight;
+        let alto = el.scrollHeight + borde;
+        if (maxRows) {
+          const estilo = getComputedStyle(el);
+          const linea = parseFloat(estilo.lineHeight) || 20;
+          const relleno =
+            (parseFloat(estilo.paddingTop) || 0) +
+            (parseFloat(estilo.paddingBottom) || 0);
+          alto = Math.min(alto, linea * maxRows + relleno + borde);
+        }
+        el.style.height = `${alto}px`;
+      };
+      ajustar();
+      // Al cambiar el ancho (girar el celular, abrir el menú) cambian las líneas.
+      if (typeof ResizeObserver === "undefined") return;
+      let ancho = el.clientWidth;
+      const observador = new ResizeObserver(() => {
+        if (el.clientWidth === ancho) return;
+        ancho = el.clientWidth;
+        ajustar();
+      });
+      observador.observe(el);
+      return () => observador.disconnect();
     }, [value, autoResize, maxRows]);
 
     const near = maxLength ? value.length / maxLength > 0.9 : false;
@@ -124,7 +153,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           className={cx(
             styles.textarea,
             error && styles.invalid,
-            autoResize && styles.autoResize,
+            autoResize && (maxRows ? styles.autoResize : styles.autoResizeFull),
           )}
         />
         <div className={styles.footer}>
