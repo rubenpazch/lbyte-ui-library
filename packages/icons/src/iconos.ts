@@ -790,4 +790,22 @@ export const ICONOS: IconoInfo[] = [
     "restaurante, comida, cubiertos, almuerzo, cena",
     "Restaurantes y comidas (almuerzo, cena).",
   ),
+  i(
+    "PurchaseOrderIcon",
+    "archivos",
+    "nota de pedido, pedido, np, orden de compra",
+    "La nota de pedido que se entrega al cliente (NP).",
+  ),
+  i(
+    "WorkOrderIcon",
+    "archivos",
+    "orden de trabajo, ot, taller, laboratorio",
+    "La orden de trabajo que va al taller o laboratorio (OT).",
+  ),
+  i(
+    "PrintedTicketIcon",
+    "archivos",
+    "ticket, ticketera, boleta impresa, comprobante",
+    "El ticket que sale de la ticketera.",
+  ),
 ];

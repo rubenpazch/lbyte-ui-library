@@ -127,6 +127,9 @@ export { default as UserIcon } from "./UserIcon";
 export { default as RectangleVerticalIcon } from "./RectangleVerticalIcon";
 export { default as CameraIcon } from "./CameraIcon";
 export { default as UtensilsIcon } from "./UtensilsIcon";
+export { default as PurchaseOrderIcon } from "./PurchaseOrderIcon";
+export { default as WorkOrderIcon } from "./WorkOrderIcon";
+export { default as PrintedTicketIcon } from "./PrintedTicketIcon";
 
 // Metadatos para la galería, el catálogo y la IA
 export { ICONOS } from "./iconos";

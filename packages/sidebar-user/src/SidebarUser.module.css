@@ -18,6 +18,34 @@
   min-width: 0;
 }
 
+/* Con onOpenProfile: el avatar y el nombre llevan al perfil. */
+.identityButton {
+  width: 100%;
+  margin: calc(-1 * var(--lb-space-1));
+  padding: var(--lb-space-1);
+  border: 0;
+  border-radius: var(--lb-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.identityButton:hover {
+  background: var(--lb-color-muted);
+}
+
+.identityButton:focus-visible {
+  outline: 2px solid var(--lb-color-ring);
+  outline-offset: 1px;
+}
+
+.collapsed .identityButton {
+  width: auto;
+  margin: 0;
+}
+
 .avatar {
   display: inline-flex;
   flex: none;

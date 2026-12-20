@@ -248,6 +248,7 @@ export const es = {
     close: "Cerrar menú",
     navigation: "Navegación principal",
     signOut: "Cerrar sesión",
+    profile: "Ver mi perfil",
   },
   stepper: {
     label: "Progreso",

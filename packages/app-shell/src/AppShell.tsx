@@ -26,9 +26,15 @@ export interface AppShellProps extends Pick<
    * `sidebarFooter={({ collapsed }) => <SidebarUser name="Ana" collapsed={collapsed} onSignOut={salir} />}`.
    */
   sidebarFooter?: SidebarProps["footer"];
-  /** Título en la cabecera (en móvil se ve junto al botón ☰). */
+  /**
+   * Título en la cabecera (en móvil se ve junto al botón ☰). Sin `title` ni `headerActions` la
+   * cabecera se oculta en tablet y escritorio, y en celular queda solo el ☰.
+   */
   title?: React.ReactNode;
-  /** Acciones a la derecha de la cabecera: notificaciones, usuario. */
+  /**
+   * Acciones a la derecha de la cabecera: notificaciones, usuario. Para "Cerrar sesión" basta
+   * `sidebarFooter` con `SidebarUser`, sin cabecera.
+   */
   headerActions?: React.ReactNode;
   /**
    * Barra bajo la cabecera que sigue fija al bajar (migas de pan, datos del registro abierto).
@@ -130,7 +136,14 @@ export default function AppShell({
         {/* Bloque fijo: cabecera + mensajes. Ocupa solo la columna del contenido: no tapa el menú
             y empuja el contenido en vez de superponerse. */}
         <div className={styles.top}>
-          <header className={styles.header}>
+          {/* Sin título ni acciones la cabecera solo serviría para el ☰: se oculta en tablet y
+              escritorio (el menú lateral está a la vista) y, con barra inferior, también en celular. */}
+          <header
+            className={cx(
+              styles.header,
+              !title && !headerActions && styles.headerEmpty,
+            )}
+          >
             <button
               type="button"
               className={styles.menuButton}

@@ -17,8 +17,13 @@ export interface SidebarUserProps {
   /** Cerrar sesión. Sin esta función no se muestra el botón. */
   onSignOut?: () => void;
   /**
+   * Abrir el perfil de la persona. Con esta función, el avatar y el nombre son un botón
+   * (título "Ver mi perfil"). Sin ella, son solo texto.
+   */
+  onOpenProfile?: () => void;
+  /**
    * Textos de la interfaz (sección `sidebar`). Por defecto, los del idioma activo
-   * (`UiLocaleProvider`): `signOut`.
+   * (`UiLocaleProvider`): `signOut`, `profile`.
    */
   labels?: Partial<UiMessages["sidebar"]>;
   /** Clase extra. */
@@ -67,6 +72,7 @@ export default function SidebarUser({
   avatar,
   collapsed = false,
   onSignOut,
+  onOpenProfile,
   labels,
   className,
 }: SidebarUserProps) {
@@ -77,13 +83,33 @@ export default function SidebarUser({
     </span>
   );
 
+  /** El avatar y el nombre: un botón al perfil si hay onOpenProfile, si no, texto. */
+  const identity = (content: React.ReactNode, title?: string) =>
+    onOpenProfile ? (
+      <button
+        type="button"
+        className={cx(styles.identity, styles.identityButton)}
+        onClick={onOpenProfile}
+        title={text.profile}
+      >
+        {content}
+      </button>
+    ) : (
+      <div className={styles.identity} title={title}>
+        {content}
+      </div>
+    );
+
   if (collapsed) {
     return (
       <div className={cx(styles.user, styles.collapsed, className)}>
-        <span className={styles.identity} title={name}>
-          {picture}
-          <span className={styles.visuallyHidden}>{name}</span>
-        </span>
+        {identity(
+          <>
+            {picture}
+            <span className={styles.visuallyHidden}>{name}</span>
+          </>,
+          name,
+        )}
         {onSignOut && (
           <button
             type="button"
@@ -101,13 +127,15 @@ export default function SidebarUser({
 
   return (
     <div className={cx(styles.user, className)}>
-      <div className={styles.identity}>
-        {picture}
-        <span className={styles.text}>
-          <span className={styles.name}>{name}</span>
-          {detail && <span className={styles.detail}>{detail}</span>}
-        </span>
-      </div>
+      {identity(
+        <>
+          {picture}
+          <span className={styles.text}>
+            <span className={styles.name}>{name}</span>
+            {detail && <span className={styles.detail}>{detail}</span>}
+          </span>
+        </>,
+      )}
       {onSignOut && (
         <button type="button" className={styles.signOut} onClick={onSignOut}>
           <SignOutIcon />

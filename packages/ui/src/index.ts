@@ -281,6 +281,9 @@ export {
   RectangleVerticalIcon,
   CameraIcon,
   UtensilsIcon,
+  PurchaseOrderIcon,
+  WorkOrderIcon,
+  PrintedTicketIcon,
   ICONOS,
 } from "@rubenpazch/icons";
 export type { IconoInfo, CategoriaIcono } from "@rubenpazch/icons";
