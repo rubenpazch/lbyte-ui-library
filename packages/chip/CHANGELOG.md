@@ -1,5 +1,12 @@
 # @rubenpazch/chip
 
+## 4.1.10
+
+### Patch Changes
+
+- Updated dependencies [5f90d9d]
+  - @rubenpazch/icons@6.9.0
+
 ## 4.1.9
 
 ### Patch Changes

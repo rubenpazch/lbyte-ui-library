@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/info-tip",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Icono con tooltip que explica un campo (ⓘ) o advierte lo que le falta (⚠)",
   "private": false,
   "main": "dist/index.cjs.js",
