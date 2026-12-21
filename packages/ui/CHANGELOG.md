@@ -1,5 +1,34 @@
 # @rubenpazch/ui
 
+## 0.38.0
+
+### Minor Changes
+
+- 5f90d9d: Texto sin clases: `Text` (párrafos, rótulos y montos) y `Heading` (h1…h6) con tamaño (también por punto de quiebre), peso, color según su papel (`muted`, `danger`, `link`, `onColor`…), mayúsculas de rótulo, truncado, `lineClamp`, cortes de línea, cifras alineadas y monoespaciada; sin márgenes. El interlineado de cada tamaño es el de Tailwind, para que una app que migra no cambie de altura. `VisuallyHidden` para texto que solo leen los lectores de pantalla. En la maquetación, `Divider`: línea separadora horizontal o vertical, con espacio a los lados y discontinua. Ícono nuevo: `SadFaceIcon` (página no encontrada).
+
+### Patch Changes
+
+- Updated dependencies [5f90d9d]
+  - @rubenpazch/text@1.1.0
+  - @rubenpazch/layout@0.2.0
+  - @rubenpazch/icons@6.9.0
+  - @rubenpazch/numeric-up-picker@6.3.5
+  - @rubenpazch/autocomplete@5.6.3
+  - @rubenpazch/breadcrumbs@0.1.8
+  - @rubenpazch/chip@4.1.10
+  - @rubenpazch/date-input@3.5.2
+  - @rubenpazch/date-picker@3.4.2
+  - @rubenpazch/drawer@4.5.7
+  - @rubenpazch/file-upload@0.3.6
+  - @rubenpazch/filters@0.2.6
+  - @rubenpazch/info-tip@1.1.3
+  - @rubenpazch/pagination@3.4.10
+  - @rubenpazch/patient-search@3.0.19
+  - @rubenpazch/text-input@6.9.5
+  - @rubenpazch/toast@4.2.10
+  - @rubenpazch/date-range-picker@0.2.13
+  - @rubenpazch/app-shell@0.9.1
+
 ## 0.37.0
 
 ### Minor Changes

@@ -1,5 +1,11 @@
 # @rubenpazch/date-range-picker
 
+## 0.2.13
+
+### Patch Changes
+
+- @rubenpazch/date-input@3.5.2
+
 ## 0.2.12
 
 ### Patch Changes

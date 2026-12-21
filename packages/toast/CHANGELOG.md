@@ -1,5 +1,12 @@
 # @rubenpazch/toast
 
+## 4.2.10
+
+### Patch Changes
+
+- Updated dependencies [5f90d9d]
+  - @rubenpazch/icons@6.9.0
+
 ## 4.2.9
 
 ### Patch Changes
