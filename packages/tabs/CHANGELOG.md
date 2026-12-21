@@ -1,5 +1,12 @@
 # @rubenpazch/tabs
 
+## 3.3.11
+
+### Patch Changes
+
+- Updated dependencies [929bdd8]
+  - @rubenpazch/tokens@0.7.0
+
 ## 3.3.10
 
 ### Patch Changes

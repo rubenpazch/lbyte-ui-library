@@ -1,5 +1,12 @@
 # @rubenpazch/money-input
 
+## 0.3.4
+
+### Patch Changes
+
+- Updated dependencies [929bdd8]
+  - @rubenpazch/tokens@0.7.0
+
 ## 0.3.3
 
 ### Patch Changes

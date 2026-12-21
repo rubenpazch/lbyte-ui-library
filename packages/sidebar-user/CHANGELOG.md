@@ -1,5 +1,13 @@
 # @rubenpazch/sidebar-user
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [929bdd8]
+  - @rubenpazch/tokens@0.7.0
+  - @rubenpazch/menu@0.3.9
+
 ## 0.3.0
 
 ### Minor Changes

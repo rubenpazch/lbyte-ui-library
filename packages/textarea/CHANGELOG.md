@@ -1,5 +1,12 @@
 # @rubenpazch/textarea
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [929bdd8]
+  - @rubenpazch/tokens@0.7.0
+
 ## 0.3.0
 
 ### Minor Changes
