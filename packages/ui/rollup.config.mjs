@@ -12,7 +12,7 @@ const copiarCss = () => ({
   name: "copiar-css-tokens",
   writeBundle() {
     mkdirSync("./dist", { recursive: true });
-    for (const f of ["tokens.css", "base.css"]) copyFileSync(`../tokens/dist/${f}`, `./dist/${f}`);
+    for (const f of ["tokens.css", "base.css", "reset.css"]) copyFileSync(`../tokens/dist/${f}`, `./dist/${f}`);
     copyFileSync("../tokens/src/tailwind.css", "./dist/tailwind.css");
   },
 });

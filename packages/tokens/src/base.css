@@ -1,9 +1,11 @@
 /**
  * Lbyte base element styles — apply the design tokens to raw HTML elements so
  * typography and colors are consistent across every project without extra
- * classes. Import AFTER tokens.css:
+ * classes. Import AFTER tokens.css (and after reset.css, if the app has no
+ * Tailwind and wants the element reset):
  *
  *   import "@rubenpazch/tokens/tokens.css";
+ *   import "@rubenpazch/tokens/reset.css"; // optional
  *   import "@rubenpazch/tokens/base.css";
  *
  * Selectors use :where() so their specificity is 0 — any app or component
