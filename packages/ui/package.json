@@ -19,6 +19,7 @@
     },
     "./tokens.css": "./dist/tokens.css",
     "./base.css": "./dist/base.css",
+    "./reset.css": "./dist/reset.css",
     "./tailwind.css": "./dist/tailwind.css",
     "./catalogo.json": "./docs/catalogo.json",
     "./package.json": "./package.json"
