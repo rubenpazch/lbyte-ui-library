@@ -134,3 +134,4 @@ export { default as PrintedTicketIcon } from "./PrintedTicketIcon";
 // Metadatos para la galería, el catálogo y la IA
 export { ICONOS } from "./iconos";
 export type { IconoInfo, CategoriaIcono } from "./iconos";
+export { default as SadFaceIcon } from "./SadFaceIcon";

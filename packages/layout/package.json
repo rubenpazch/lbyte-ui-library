@@ -72,7 +72,7 @@
   },
   "lbyte": {
     "categoria": "maquetacion",
-    "resumen": "Maquetación solo con props (sin escribir CSS): Flex (fila o columna con gap, align y justify), Stack (vertical), Inline (horizontal que se ajusta), Center (centrar en uno o ambos ejes), Grid/GridItem (columnas fijas o automáticas), Container (ancho máximo de página) y Spacer. Todas las props aceptan valores por punto de quiebre: { base, sm, md, lg, xl }.",
+    "resumen": "Maquetación solo con props (sin escribir CSS): Flex (fila o columna con gap, align y justify), Stack (vertical), Inline (horizontal que se ajusta), Center (centrar en uno o ambos ejes), Grid/GridItem (columnas fijas o automáticas), Container (ancho máximo de página), Spacer y Divider (línea separadora). Todas las props aceptan valores por punto de quiebre: { base, sm, md, lg, xl }.",
     "usarCuando": "Ubicar y alinear bloques de una pantalla: apilar secciones (Stack), barras de botones o filtros (Inline + Spacer), centrar un login (Center minHeight=\"screen\"), tableros y listas de tarjetas (Grid), el ancho de la página (Container).",
     "evitarCuando": "Para filas de campos de formulario usa FormRow y para el pie de botones FormActions; para la estructura con menú lateral y encabezado usa AppShell."
   }

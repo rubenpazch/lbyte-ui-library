@@ -1,0 +1,138 @@
+/*
+ * Text y Heading: solo tokens. Sin márgenes (el espacio lo dan Stack, Inline o Grid).
+ * El interlineado de cada tamaño es el de la escala tipográfica habitual (Tailwind),
+ * para que una app que migra no cambie de altura.
+ */
+.text {
+  margin: 0;
+}
+
+.heading {
+  font-family: var(--lb-font-sans);
+  letter-spacing: var(--lb-letter-spacing-normal);
+}
+
+.size-xs { font-size: var(--lb-font-size-xs); line-height: 1.3333; }
+.size-sm { font-size: var(--lb-font-size-sm); line-height: 1.4286; }
+.size-md { font-size: var(--lb-font-size-md); line-height: 1.5; }
+.size-lg { font-size: var(--lb-font-size-lg); line-height: 1.5556; }
+.size-xl { font-size: var(--lb-font-size-xl); line-height: 1.4; }
+.size-2xl { font-size: var(--lb-font-size-2xl); line-height: 1.3333; }
+.size-3xl { font-size: var(--lb-font-size-3xl); line-height: 1.2; }
+.size-4xl { font-size: var(--lb-font-size-4xl); line-height: 1.1111; }
+.size-5xl { font-size: var(--lb-font-size-5xl); line-height: 1; }
+
+@media (min-width: 640px) {
+  .sm-size-xs { font-size: var(--lb-font-size-xs); line-height: 1.3333; }
+  .sm-size-sm { font-size: var(--lb-font-size-sm); line-height: 1.4286; }
+  .sm-size-md { font-size: var(--lb-font-size-md); line-height: 1.5; }
+  .sm-size-lg { font-size: var(--lb-font-size-lg); line-height: 1.5556; }
+  .sm-size-xl { font-size: var(--lb-font-size-xl); line-height: 1.4; }
+  .sm-size-2xl { font-size: var(--lb-font-size-2xl); line-height: 1.3333; }
+  .sm-size-3xl { font-size: var(--lb-font-size-3xl); line-height: 1.2; }
+  .sm-size-4xl { font-size: var(--lb-font-size-4xl); line-height: 1.1111; }
+  .sm-size-5xl { font-size: var(--lb-font-size-5xl); line-height: 1; }
+}
+
+@media (min-width: 768px) {
+  .md-size-xs { font-size: var(--lb-font-size-xs); line-height: 1.3333; }
+  .md-size-sm { font-size: var(--lb-font-size-sm); line-height: 1.4286; }
+  .md-size-md { font-size: var(--lb-font-size-md); line-height: 1.5; }
+  .md-size-lg { font-size: var(--lb-font-size-lg); line-height: 1.5556; }
+  .md-size-xl { font-size: var(--lb-font-size-xl); line-height: 1.4; }
+  .md-size-2xl { font-size: var(--lb-font-size-2xl); line-height: 1.3333; }
+  .md-size-3xl { font-size: var(--lb-font-size-3xl); line-height: 1.2; }
+  .md-size-4xl { font-size: var(--lb-font-size-4xl); line-height: 1.1111; }
+  .md-size-5xl { font-size: var(--lb-font-size-5xl); line-height: 1; }
+}
+
+@media (min-width: 1024px) {
+  .lg-size-xs { font-size: var(--lb-font-size-xs); line-height: 1.3333; }
+  .lg-size-sm { font-size: var(--lb-font-size-sm); line-height: 1.4286; }
+  .lg-size-md { font-size: var(--lb-font-size-md); line-height: 1.5; }
+  .lg-size-lg { font-size: var(--lb-font-size-lg); line-height: 1.5556; }
+  .lg-size-xl { font-size: var(--lb-font-size-xl); line-height: 1.4; }
+  .lg-size-2xl { font-size: var(--lb-font-size-2xl); line-height: 1.3333; }
+  .lg-size-3xl { font-size: var(--lb-font-size-3xl); line-height: 1.2; }
+  .lg-size-4xl { font-size: var(--lb-font-size-4xl); line-height: 1.1111; }
+  .lg-size-5xl { font-size: var(--lb-font-size-5xl); line-height: 1; }
+}
+
+@media (min-width: 1280px) {
+  .xl-size-xs { font-size: var(--lb-font-size-xs); line-height: 1.3333; }
+  .xl-size-sm { font-size: var(--lb-font-size-sm); line-height: 1.4286; }
+  .xl-size-md { font-size: var(--lb-font-size-md); line-height: 1.5; }
+  .xl-size-lg { font-size: var(--lb-font-size-lg); line-height: 1.5556; }
+  .xl-size-xl { font-size: var(--lb-font-size-xl); line-height: 1.4; }
+  .xl-size-2xl { font-size: var(--lb-font-size-2xl); line-height: 1.3333; }
+  .xl-size-3xl { font-size: var(--lb-font-size-3xl); line-height: 1.2; }
+  .xl-size-4xl { font-size: var(--lb-font-size-4xl); line-height: 1.1111; }
+  .xl-size-5xl { font-size: var(--lb-font-size-5xl); line-height: 1; }
+}
+
+.weight-regular { font-weight: var(--lb-font-weight-regular); }
+.weight-medium { font-weight: var(--lb-font-weight-medium); }
+.weight-semibold { font-weight: var(--lb-font-weight-semibold); }
+.weight-bold { font-weight: var(--lb-font-weight-bold); }
+
+.tone-default { color: var(--lb-color-foreground); }
+.tone-muted { color: var(--lb-color-muted-foreground); }
+.tone-primary { color: var(--lb-color-primary); }
+.tone-link { color: var(--lb-color-link); }
+.tone-danger { color: var(--lb-color-red-strong); }
+.tone-warning { color: var(--lb-color-amber-strong); }
+.tone-success { color: var(--lb-color-emerald-strong); }
+.tone-info { color: var(--lb-color-blue-strong); }
+.tone-violet { color: var(--lb-color-violet-strong); }
+.tone-indigo { color: var(--lb-color-indigo-strong); }
+.tone-onColor { color: var(--lb-color-primary-foreground); }
+
+.align-start { text-align: start; }
+.align-center { text-align: center; }
+.align-end { text-align: end; }
+
+.caps {
+  text-transform: uppercase;
+  letter-spacing: var(--lb-letter-spacing-wide);
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lb-text-clamp);
+  line-clamp: var(--lb-text-clamp);
+  overflow: hidden;
+}
+
+.wrap-normal { white-space: normal; }
+.wrap-nowrap { white-space: nowrap; }
+.wrap-break { overflow-wrap: anywhere; word-break: break-word; }
+.wrap-preLine { white-space: pre-line; }
+
+.leading-none { line-height: 1; }
+.leading-tight { line-height: var(--lb-line-height-tight); }
+.leading-snug { line-height: var(--lb-line-height-snug); }
+.leading-normal { line-height: var(--lb-line-height-normal); }
+.leading-relaxed { line-height: var(--lb-line-height-relaxed); }
+
+.mono { font-family: var(--lb-font-mono); }
+.numeric { font-variant-numeric: tabular-nums; }
+.italic { font-style: italic; }
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

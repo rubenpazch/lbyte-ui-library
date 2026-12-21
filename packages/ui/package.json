@@ -105,6 +105,7 @@
     "@rubenpazch/stepper": "workspace:^",
     "@rubenpazch/switch": "workspace:^",
     "@rubenpazch/tabs": "workspace:^",
+    "@rubenpazch/text": "workspace:^",
     "@rubenpazch/text-input": "workspace:^",
     "@rubenpazch/textarea": "workspace:^",
     "@rubenpazch/time-input": "workspace:^",

@@ -6310,6 +6310,34 @@
               "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
+        },
+        {
+          "nombre": "SadFaceIcon",
+          "importar": "import { SadFaceIcon } from \"@rubenpazch/ui\";",
+          "descripcion": "",
+          "props": [
+            {
+              "nombre": "className",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": "",
+              "descripcion": ""
+            },
+            {
+              "nombre": "color",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": "currentColor",
+              "descripcion": ""
+            },
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\"",
+              "requerido": false,
+              "porDefecto": "md",
+              "descripcion": ""
+            }
+          ]
         }
       ],
       "otrosValores": ["ICONOS"],
@@ -6792,7 +6820,7 @@
       "paquete": "@rubenpazch/layout",
       "carpeta": "packages/layout",
       "categoria": "maquetacion",
-      "resumen": "Maquetación solo con props (sin escribir CSS): Flex (fila o columna con gap, align y justify), Stack (vertical), Inline (horizontal que se ajusta), Center (centrar en uno o ambos ejes), Grid/GridItem (columnas fijas o automáticas), Container (ancho máximo de página) y Spacer. Todas las props aceptan valores por punto de quiebre: { base, sm, md, lg, xl }.",
+      "resumen": "Maquetación solo con props (sin escribir CSS): Flex (fila o columna con gap, align y justify), Stack (vertical), Inline (horizontal que se ajusta), Center (centrar en uno o ambos ejes), Grid/GridItem (columnas fijas o automáticas), Container (ancho máximo de página), Spacer y Divider (línea separadora). Todas las props aceptan valores por punto de quiebre: { base, sm, md, lg, xl }.",
       "usarCuando": "Ubicar y alinear bloques de una pantalla: apilar secciones (Stack), barras de botones o filtros (Inline + Spacer), centrar un login (Center minHeight=\"screen\"), tableros y listas de tarjetas (Grid), el ancho de la página (Container).",
       "evitarCuando": "Para filas de campos de formulario usa FormRow y para el pie de botones FormActions; para la estructura con menú lateral y encabezado usa AppShell.",
       "componentes": [
@@ -7355,6 +7383,48 @@
               "descripcion": "Ancho máximo: sm 640px, md 768px, lg 1024px (por defecto), xl 1280px, 2xl 1536px o full."
             }
           ]
+        },
+        {
+          "nombre": "Divider",
+          "importar": "import { Divider } from \"@rubenpazch/ui\";",
+          "descripcion": "Línea separadora con el color de borde de la librería: entre secciones de\nuna tarjeta, filas de un resumen o grupos de botones.",
+          "props": [
+            {
+              "nombre": "className",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Clase extra."
+            },
+            {
+              "nombre": "dashed",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "false",
+              "descripcion": "Línea discontinua."
+            },
+            {
+              "nombre": "data-testid",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Para pruebas."
+            },
+            {
+              "nombre": "orientation",
+              "tipo": "\"horizontal\" | \"vertical\"",
+              "requerido": false,
+              "porDefecto": "horizontal",
+              "descripcion": "`horizontal` (por defecto, entre bloques apilados) o `vertical` (entre elementos de una fila)."
+            },
+            {
+              "nombre": "spacing",
+              "tipo": "0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16",
+              "requerido": false,
+              "porDefecto": "0",
+              "descripcion": "Espacio a cada lado de la línea (escala `--lb-space-*`). Por defecto 0: el espacio suele darlo el gap del Stack."
+            }
+          ]
         }
       ],
       "otrosValores": [],
@@ -7367,6 +7437,7 @@
         "GridItemProps",
         "GridColumns",
         "CenterProps",
+        "DividerProps",
         "ContainerProps",
         "ContainerSize",
         "Responsive",
@@ -10549,6 +10620,320 @@
       "tipos": ["Tab", "TabOrientation", "TabsProps"]
     },
     {
+      "paquete": "@rubenpazch/text",
+      "carpeta": "packages/text",
+      "categoria": "presentacion",
+      "resumen": "Text (párrafos, rótulos, montos) y Heading (h1…h6) con tamaño, peso, color según su papel (muted, danger, link…), mayúsculas de rótulo, truncado y cortes de línea, solo con props y sin márgenes; VisuallyHidden para texto que solo leen los lectores de pantalla.",
+      "usarCuando": "Todo texto de una pantalla que necesite un tamaño, peso o color distinto del heredado: títulos de página y sección, descripciones secundarias, rótulos en mayúsculas, montos con cifras alineadas, textos que se cortan con «…».",
+      "evitarCuando": "Para estados o categorías usa Badge; para un par rótulo–valor usa InfoRow o DescriptionList; para avisos usa Alert; para enlaces de navegación usa el Link del router con tono link.",
+      "componentes": [
+        {
+          "nombre": "Text",
+          "importar": "import { Text } from \"@rubenpazch/ui\";",
+          "descripcion": "Texto con la tipografía de la librería: tamaño, peso, color según su papel y\ncortes de línea, sin escribir clases. No agrega márgenes: el espacio entre\nbloques lo dan Stack, Inline o Grid.",
+          "props": [
+            {
+              "nombre": "align",
+              "tipo": "\"start\" | \"center\" | \"end\"",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Alineación horizontal."
+            },
+            {
+              "nombre": "as",
+              "tipo": "\"p\" | \"span\" | \"div\" | \"label\" | \"strong\" | \"em\" | \"small\" | \"dt\" | \"dd\" | \"li\" | \"legend\" | \"figcaption\" | \"time\" | \"code\" | \"abbr\"",
+              "requerido": false,
+              "porDefecto": "p",
+              "descripcion": "Etiqueta HTML: `p` (por defecto), `span`, `div`, `label`, `dt`, `dd`…"
+            },
+            {
+              "nombre": "caps",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Mayúsculas con un poco más de espacio entre letras (rótulos como «ESFERA»)."
+            },
+            {
+              "nombre": "children",
+              "tipo": "ReactNode",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto."
+            },
+            {
+              "nombre": "className",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Clase extra (para márgenes o posición, no para el estilo del texto)."
+            },
+            {
+              "nombre": "dateTime",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Para `as=\"time\"`: fecha en formato de máquina."
+            },
+            {
+              "nombre": "htmlFor",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Para `as=\"label\"`: id del campo que describe."
+            },
+            {
+              "nombre": "italic",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Cursiva."
+            },
+            {
+              "nombre": "leading",
+              "tipo": "\"normal\" | \"none\" | \"tight\" | \"snug\" | \"relaxed\"",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Interlineado. Sin valor, el que corresponde al tamaño."
+            },
+            {
+              "nombre": "lineClamp",
+              "tipo": "1 | 2 | 3 | 4",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Muestra a lo más este número de líneas y corta el resto con «…»."
+            },
+            {
+              "nombre": "mono",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Letra monoespaciada (códigos, montos alineados)."
+            },
+            {
+              "nombre": "numeric",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Cifras del mismo ancho, para columnas de números."
+            },
+            {
+              "nombre": "ref",
+              "tipo": "null | (instance: HTMLElement | null) => void | (() => VoidOrUndefinedOnly) | RefObject<HTMLElement | null>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Referencia al elemento del DOM."
+            },
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | Partial<Record<TextBreakpoint, TextSize>>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Tamaño de letra; acepta valores por punto de quiebre (`{ base: \"sm\", md: \"md\" }`). Sin valor hereda el del contenedor."
+            },
+            {
+              "nombre": "tone",
+              "tipo": "\"inherit\" | \"default\" | \"muted\" | \"primary\" | \"link\" | \"danger\" | \"warning\" | \"success\" | \"info\" | \"violet\" | \"indigo\" | \"onColor\"",
+              "requerido": false,
+              "porDefecto": "inherit",
+              "descripcion": "Color según su papel: `muted` (secundario), `danger`, `link`…"
+            },
+            {
+              "nombre": "truncate",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Corta con «…» lo que no entra en una línea."
+            },
+            {
+              "nombre": "weight",
+              "tipo": "\"regular\" | \"medium\" | \"semibold\" | \"bold\"",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Peso de la letra. Sin valor hereda el del contenedor."
+            },
+            {
+              "nombre": "wrap",
+              "tipo": "\"normal\" | \"nowrap\" | \"break\" | \"preLine\"",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Cómo se cortan las líneas."
+            }
+          ]
+        },
+        {
+          "nombre": "Heading",
+          "importar": "import { Heading } from \"@rubenpazch/ui\";",
+          "descripcion": "Título de una página, sección o tarjeta (`h1`…`h6`) con la tipografía de la\nlibrería: el tamaño sale del nivel y se puede cambiar con `size`. Sin márgenes.",
+          "props": [
+            {
+              "nombre": "align",
+              "tipo": "\"start\" | \"center\" | \"end\"",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Alineación horizontal."
+            },
+            {
+              "nombre": "as",
+              "tipo": "\"p\" | \"span\" | \"div\" | \"legend\" | \"caption\"",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Otra etiqueta con el aspecto de título (`div`, `legend`, `p`…), cuando no corresponde un `h*` en el documento."
+            },
+            {
+              "nombre": "caps",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Mayúsculas con un poco más de espacio entre letras (rótulos como «ESFERA»)."
+            },
+            {
+              "nombre": "children",
+              "tipo": "ReactNode",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto del título."
+            },
+            {
+              "nombre": "className",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Clase extra (para márgenes o posición, no para el estilo del texto)."
+            },
+            {
+              "nombre": "italic",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Cursiva."
+            },
+            {
+              "nombre": "leading",
+              "tipo": "\"normal\" | \"none\" | \"tight\" | \"snug\" | \"relaxed\"",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Interlineado. Sin valor, el que corresponde al tamaño."
+            },
+            {
+              "nombre": "level",
+              "tipo": "1 | 2 | 3 | 4 | 5 | 6",
+              "requerido": false,
+              "porDefecto": "2",
+              "descripcion": "Nivel del título en el documento (`h1`…`h6`): ordénalos sin saltos. Define también el tamaño por defecto."
+            },
+            {
+              "nombre": "lineClamp",
+              "tipo": "1 | 2 | 3 | 4",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Muestra a lo más este número de líneas y corta el resto con «…»."
+            },
+            {
+              "nombre": "mono",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Letra monoespaciada (códigos, montos alineados)."
+            },
+            {
+              "nombre": "numeric",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Cifras del mismo ancho, para columnas de números."
+            },
+            {
+              "nombre": "ref",
+              "tipo": "null | (instance: HTMLElement | null) => void | (() => VoidOrUndefinedOnly) | RefObject<HTMLElement | null>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Referencia al elemento del DOM."
+            },
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | Partial<Record<TextBreakpoint, TextSize>>",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Tamaño de letra; acepta valores por punto de quiebre (`{ base: \"sm\", md: \"md\" }`). Sin valor hereda el del contenedor."
+            },
+            {
+              "nombre": "tone",
+              "tipo": "\"inherit\" | \"default\" | \"muted\" | \"primary\" | \"link\" | \"danger\" | \"warning\" | \"success\" | \"info\" | \"violet\" | \"indigo\" | \"onColor\"",
+              "requerido": false,
+              "porDefecto": "\"default\" as TextTone",
+              "descripcion": "Color según su papel: `muted` (secundario), `danger`, `link`…"
+            },
+            {
+              "nombre": "truncate",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Corta con «…» lo que no entra en una línea."
+            },
+            {
+              "nombre": "weight",
+              "tipo": "\"regular\" | \"medium\" | \"semibold\" | \"bold\"",
+              "requerido": false,
+              "porDefecto": "\"semibold\" as TextWeight",
+              "descripcion": "Peso de la letra. Sin valor hereda el del contenedor."
+            },
+            {
+              "nombre": "wrap",
+              "tipo": "\"normal\" | \"nowrap\" | \"break\" | \"preLine\"",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Cómo se cortan las líneas."
+            }
+          ]
+        },
+        {
+          "nombre": "VisuallyHidden",
+          "importar": "import { VisuallyHidden } from \"@rubenpazch/ui\";",
+          "descripcion": "Texto que no se ve pero sí leen los lectores de pantalla: el nombre de un\nbotón que solo tiene icono, un título de sección implícito o un dato que la\npantalla muestra con color.",
+          "props": [
+            {
+              "nombre": "as",
+              "tipo": "\"p\" | \"span\" | \"div\" | \"label\" | \"legend\" | \"h1\" | \"h2\" | \"h3\"",
+              "requerido": false,
+              "porDefecto": "span",
+              "descripcion": "Etiqueta HTML: `span` (por defecto), `div`, `h2`, `label`…"
+            },
+            {
+              "nombre": "children",
+              "tipo": "ReactNode",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto que solo leen los lectores de pantalla."
+            },
+            {
+              "nombre": "htmlFor",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Para `as=\"label\"`: id del campo que describe."
+            }
+          ]
+        }
+      ],
+      "otrosValores": [],
+      "tipos": [
+        "TextProps",
+        "TextStyleProps",
+        "TextSize",
+        "TextWeight",
+        "TextTone",
+        "TextAlign",
+        "TextWrap",
+        "TextLeading",
+        "TextElement",
+        "TextBreakpoint",
+        "TextResponsive",
+        "HeadingProps",
+        "HeadingLevel",
+        "VisuallyHiddenProps"
+      ]
+    },
+    {
       "paquete": "@rubenpazch/text-input",
       "carpeta": "packages/text-input",
       "categoria": "formularios",
@@ -12459,6 +12844,12 @@
       "categoria": "archivos",
       "palabras": ["ticket", "ticketera", "boleta impresa", "comprobante"],
       "usarPara": "El ticket que sale de la ticketera."
+    },
+    {
+      "nombre": "SadFaceIcon",
+      "categoria": "estado",
+      "palabras": ["cara triste", "no encontrado", "error", "vacío", "404"],
+      "usarPara": "Página no encontrada o un error amable, en grande sobre un círculo."
     }
   ]
 }

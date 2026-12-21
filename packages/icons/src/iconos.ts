@@ -808,4 +808,10 @@ export const ICONOS: IconoInfo[] = [
     "ticket, ticketera, boleta impresa, comprobante",
     "El ticket que sale de la ticketera.",
   ),
+  i(
+    "SadFaceIcon",
+    "estado",
+    "cara triste, no encontrado, error, vacío, 404",
+    "Página no encontrada o un error amable, en grande sobre un círculo.",
+  ),
 ];
