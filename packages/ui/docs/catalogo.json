@@ -138,6 +138,13 @@
               "descripcion": "Barra inferior en el celular con las secciones principales (3 o 4). AppShell agrega al final\n\"Más\", que abre el menú lateral con todas las opciones; con ella la cabecera no muestra ☰."
             },
             {
+              "nombre": "bottomSections",
+              "tipo": "SidebarSection[]",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Secciones al fondo de la barra, separadas por una línea y siempre a la vista: las opciones de\nla persona (Configuración, Ayuda). Se ven y se marcan igual que `sections`."
+            },
+            {
               "nombre": "brand",
               "tipo": "ReactNode",
               "requerido": false,
@@ -10090,7 +10097,7 @@
       "paquete": "@rubenpazch/sidebar",
       "carpeta": "packages/sidebar",
       "categoria": "navegacion",
-      "resumen": "Barra de navegación vertical: secciones, subniveles plegables, insignias y página activa (también subrutas); en escritorio se colapsa a iconos y lo recuerda (storageKey); en móvil es un cajón con foco retenido y Escape. Acepta el Link de Next.js. El pie puede ser una función que recibe { collapsed } para acomodarse a la barra colapsada; el pie listo es SidebarUser (@rubenpazch/sidebar-user).",
+      "resumen": "Barra de navegación vertical: secciones (y `bottomSections`, fijas abajo para las opciones de la persona), subniveles plegables, insignias y página activa (también subrutas); en escritorio se colapsa a iconos y lo recuerda (storageKey); en móvil es un cajón con foco retenido y Escape. Acepta el Link de Next.js. El pie puede ser una función que recibe { collapsed } para acomodarse a la barra colapsada; el pie listo es SidebarUser (@rubenpazch/sidebar-user).",
       "usarCuando": "Menú principal de un panel de administración. Normalmente a través de AppShell; úsala sola si ya tienes tu propia cabecera. SidebarUser en el pie (sidebarFooter de AppShell) para el usuario y «Cerrar sesión».",
       "evitarCuando": "Pestañas dentro de una página: usa Tabs. Acciones de un registro: usa Menu.",
       "componentes": [
@@ -10105,6 +10112,13 @@
               "requerido": true,
               "porDefecto": null,
               "descripcion": "Secciones del menú."
+            },
+            {
+              "nombre": "bottomSections",
+              "tipo": "SidebarSection[]",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Secciones al fondo de la barra, separadas por una línea y siempre a la vista: las opciones de\nla persona (Configuración, Ayuda). Se ven y se marcan igual que `sections`."
             },
             {
               "nombre": "brand",
@@ -10227,7 +10241,7 @@
       "paquete": "@rubenpazch/sidebar-user",
       "carpeta": "packages/sidebar-user",
       "categoria": "navegacion",
-      "resumen": "SidebarUser: quién tiene la sesión (avatar o iniciales, nombre y rol) y el botón «Cerrar sesión», para el pie de Sidebar o AppShell. Con la barra colapsada se reduce al avatar y un botón con icono, sin desbordar.",
+      "resumen": "SidebarUser: quién tiene la sesión (avatar o iniciales, nombre y rol) y el botón «Cerrar sesión» (o, con `menuItems`, un menú que se abre desde la fila con las opciones de la persona y «Cerrar sesión» al final), para el pie de Sidebar o AppShell. Con la barra colapsada se reduce al avatar y un botón con icono, sin desbordar.",
       "usarCuando": "Pie del menú lateral de un panel: sidebarFooter={({ collapsed }) => <SidebarUser collapsed={collapsed} … />} en AppShell (o footer en Sidebar).",
       "evitarCuando": "Personas en una lista o cuadrícula: usa UserCard. Solo la foto o las iniciales: usa Avatar.",
       "componentes": [
@@ -10277,6 +10291,13 @@
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Textos de la interfaz (sección `sidebar`). Por defecto, los del idioma activo\n(`UiLocaleProvider`): `signOut`, `profile`."
+            },
+            {
+              "nombre": "menuItems",
+              "tipo": "MenuItem[]",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Opciones de la persona (Mi perfil, Configuración, Ayuda…). Con ellas, toda la fila (avatar,\nnombre y dato) es un botón que abre un menú, hacia arriba si está al pie; \"Cerrar sesión\"\n(`onSignOut`) va al final, en rojo, y ya no hay botón aparte. Contraído, abre el menú el avatar."
             },
             {
               "nombre": "onOpenProfile",

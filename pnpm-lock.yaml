@@ -3426,6 +3426,9 @@ importers:
 
   packages/sidebar-user:
     dependencies:
+      '@rubenpazch/menu':
+        specifier: workspace:*
+        version: link:../menu
       '@rubenpazch/shared':
         specifier: workspace:*
         version: link:../shared

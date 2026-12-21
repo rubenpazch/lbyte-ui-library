@@ -156,3 +156,18 @@
     transition: none;
   }
 }
+
+/* With menuItems: the whole row opens the menu */
+.menuTrigger {
+  align-items: center;
+}
+
+.menuTrigger[aria-expanded="true"] {
+  background: var(--lb-color-muted);
+}
+
+.chevron {
+  flex: none;
+  margin-left: auto;
+  color: var(--lb-color-muted-foreground);
+}
