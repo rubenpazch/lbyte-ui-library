@@ -4481,6 +4481,9 @@ importers:
       '@rubenpazch/tabs':
         specifier: workspace:^
         version: link:../tabs
+      '@rubenpazch/text':
+        specifier: workspace:^
+        version: link:../text
       '@rubenpazch/text-input':
         specifier: workspace:^
         version: link:../text-input
