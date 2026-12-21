@@ -320,6 +320,7 @@ export {
   GridItem,
   Center,
   Container,
+  Divider,
 } from "@rubenpazch/layout";
 export type {
   FlexProps,
@@ -330,6 +331,7 @@ export type {
   GridItemProps,
   GridColumns,
   CenterProps,
+  DividerProps,
   ContainerProps,
   ContainerSize,
   Responsive,
@@ -493,6 +495,23 @@ export { default as Switch } from "@rubenpazch/switch";
 export type { SwitchProps } from "@rubenpazch/switch";
 export { default as Tabs } from "@rubenpazch/tabs";
 export type { Tab, TabOrientation, TabsProps } from "@rubenpazch/tabs";
+export { default as Text, Heading, VisuallyHidden } from "@rubenpazch/text";
+export type {
+  TextProps,
+  TextStyleProps,
+  TextSize,
+  TextWeight,
+  TextTone,
+  TextAlign,
+  TextWrap,
+  TextLeading,
+  TextElement,
+  TextBreakpoint,
+  TextResponsive,
+  HeadingProps,
+  HeadingLevel,
+  VisuallyHiddenProps,
+} from "@rubenpazch/text";
 export { default as TextInput } from "@rubenpazch/text-input";
 export type {
   TextInputProps,

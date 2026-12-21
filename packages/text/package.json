@@ -1,0 +1,57 @@
+{
+  "name": "@rubenpazch/text",
+  "version": "1.0.0",
+  "description": "Texto y títulos con la tipografía de la librería",
+  "private": false,
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rubenpazch/lbyte-ui-library.git",
+    "directory": "packages/text"
+  },
+  "author": "Ruben Paz Chuspe <rubenpazchuspe@outlook.com>",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.cjs.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "rollup -c",
+    "test": "jest --passWithNoTests",
+    "test:watch": "jest --watch",
+    "lint": "eslint src",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "@rubenpazch/tokens": "workspace:*",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "dependencies": {
+    "@rubenpazch/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@rubenpazch/eslint-config": "workspace:*",
+    "@rubenpazch/typescript-config": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "lbyte": {
+    "categoria": "presentacion",
+    "resumen": "Text (párrafos, rótulos, montos) y Heading (h1…h6) con tamaño, peso, color según su papel (muted, danger, link…), mayúsculas de rótulo, truncado y cortes de línea, solo con props y sin márgenes; VisuallyHidden para texto que solo leen los lectores de pantalla.",
+    "usarCuando": "Todo texto de una pantalla que necesite un tamaño, peso o color distinto del heredado: títulos de página y sección, descripciones secundarias, rótulos en mayúsculas, montos con cifras alineadas, textos que se cortan con «…».",
+    "evitarCuando": "Para estados o categorías usa Badge; para un par rótulo–valor usa InfoRow o DescriptionList; para avisos usa Alert; para enlaces de navegación usa el Link del router con tono link."
+  }
+}

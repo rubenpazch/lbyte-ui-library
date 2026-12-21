@@ -4,6 +4,7 @@ import Flex, { Inline, Spacer, Stack, type FlexProps } from "./Flex";
 import { Grid, GridItem } from "./Grid";
 import { Center } from "./Center";
 import { Container } from "./Container";
+import { Divider } from "./Divider";
 
 // Solo para la demo: cajas visibles. En una app irían Card, Button, etc.
 const Caja = ({
@@ -199,5 +200,22 @@ export const Pagina: StoryObj = {
         <Caja alto="8rem">Contenido</Caja>
       </Stack>
     </Container>
+  ),
+};
+
+export const Separadores: StoryObj = {
+  name: "Divider",
+  render: () => (
+    <Stack gap={3}>
+      <Caja>Datos del paciente</Caja>
+      <Divider />
+      <Caja>Recetas</Caja>
+      <Divider dashed spacing={2} />
+      <Inline gap={3} align="center">
+        <Caja>Editar</Caja>
+        <Divider orientation="vertical" />
+        <Caja>Eliminar</Caja>
+      </Inline>
+    </Stack>
   ),
 };

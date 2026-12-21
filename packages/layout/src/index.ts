@@ -5,6 +5,8 @@ export type { GridProps, GridItemProps, GridColumns } from "./Grid";
 export { Center } from "./Center";
 export type { CenterProps } from "./Center";
 export { Container } from "./Container";
+export { Divider } from "./Divider";
+export type { DividerProps } from "./Divider";
 export type { ContainerProps, ContainerSize } from "./Container";
 export type {
   Responsive,

@@ -2,7 +2,7 @@
 
 <!-- catalogo:inicio (generado por pnpm catalogo, no editar) -->
 
-Maquetación solo con props (sin escribir CSS): Flex (fila o columna con gap, align y justify), Stack (vertical), Inline (horizontal que se ajusta), Center (centrar en uno o ambos ejes), Grid/GridItem (columnas fijas o automáticas), Container (ancho máximo de página) y Spacer. Todas las props aceptan valores por punto de quiebre: { base, sm, md, lg, xl }.
+Maquetación solo con props (sin escribir CSS): Flex (fila o columna con gap, align y justify), Stack (vertical), Inline (horizontal que se ajusta), Center (centrar en uno o ambos ejes), Grid/GridItem (columnas fijas o automáticas), Container (ancho máximo de página), Spacer y Divider (línea separadora). Todas las props aceptan valores por punto de quiebre: { base, sm, md, lg, xl }.
 
 - **Usar cuando:** Ubicar y alinear bloques de una pantalla: apilar secciones (Stack), barras de botones o filtros (Inline + Spacer), centrar un login (Center minHeight="screen"), tableros y listas de tarjetas (Grid), el ancho de la página (Container).
 - **Evitar cuando:** Para filas de campos de formulario usa FormRow y para el pie de botones FormActions; para la estructura con menú lateral y encabezado usa AppShell.
@@ -148,6 +148,19 @@ de la pantalla.
 | `ref`      | `null \| (instance: HTMLElement \| null) => void \| (() => VoidOrUndefinedOnly) \| RefObject<HTMLElement \| null>`                                    |      |                      | Referencia al elemento del DOM.                                                          |
 | `size`     | `"sm" \| "md" \| "lg" \| "xl" \| "full" \| "2xl"`                                                                                                     |      | `lg`                 | Ancho máximo: sm 640px, md 768px, lg 1024px (por defecto), xl 1280px, 2xl 1536px o full. |
 
-Tipos: `FlexProps`, `StackProps`, `InlineProps`, `SpacerProps`, `GridProps`, `GridItemProps`, `GridColumns`, `CenterProps`, `ContainerProps`, `ContainerSize`, `Responsive`, `LayoutBreakpoint`, `Space`, `Align`, `Justify`, `Direction`, `LayoutElement`, `PaddingProps`.
+## Divider
+
+Línea separadora con el color de borde de la librería: entre secciones de
+una tarjeta, filas de un resumen o grupos de botones.
+
+| Prop          | Tipo                                                     | Req. | Por defecto  | Descripción                                                                                                      |
+| ------------- | -------------------------------------------------------- | ---- | ------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `className`   | `string`                                                 |      |              | Clase extra.                                                                                                     |
+| `dashed`      | `boolean`                                                |      | `false`      | Línea discontinua.                                                                                               |
+| `data-testid` | `string`                                                 |      |              | Para pruebas.                                                                                                    |
+| `orientation` | `"horizontal" \| "vertical"`                             |      | `horizontal` | `horizontal` (por defecto, entre bloques apilados) o `vertical` (entre elementos de una fila).                   |
+| `spacing`     | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 8 \| 10 \| 12 \| 16` |      | `0`          | Espacio a cada lado de la línea (escala `--lb-space-*`). Por defecto 0: el espacio suele darlo el gap del Stack. |
+
+Tipos: `FlexProps`, `StackProps`, `InlineProps`, `SpacerProps`, `GridProps`, `GridItemProps`, `GridColumns`, `CenterProps`, `DividerProps`, `ContainerProps`, `ContainerSize`, `Responsive`, `LayoutBreakpoint`, `Space`, `Align`, `Justify`, `Direction`, `LayoutElement`, `PaddingProps`.
 
 <!-- catalogo:fin -->

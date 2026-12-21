@@ -4,6 +4,7 @@ import Flex, { Inline, Spacer, Stack } from "./Flex";
 import { Grid, GridItem } from "./Grid";
 import { Center } from "./Center";
 import { Container } from "./Container";
+import { Divider } from "./Divider";
 
 // En las pruebas los CSS Modules devuelven el nombre de la clase tal cual (identity-obj-proxy).
 const clases = (el: HTMLElement) => el.className.split(" ");
@@ -132,5 +133,21 @@ describe("Center y Container", () => {
     const k = screen.getByTestId("k");
     expect(clases(k)).not.toContain("size-lg");
     expect(k.style.getPropertyValue("--lb-container-max")).toBe("72rem");
+  });
+});
+
+describe("Divider", () => {
+  it("horizontal es un hr con el espacio pedido", () => {
+    render(<Divider spacing={4} data-testid="linea" />);
+    const hr = screen.getByTestId("linea");
+    expect(hr.tagName).toBe("HR");
+    expect(hr).toHaveClass("divider", "horizontal", "spacing-4");
+  });
+
+  it("vertical es un separador con orientación", () => {
+    render(<Divider orientation="vertical" dashed />);
+    const sep = screen.getByRole("separator");
+    expect(sep).toHaveAttribute("aria-orientation", "vertical");
+    expect(sep).toHaveClass("vertical", "dashed");
   });
 });

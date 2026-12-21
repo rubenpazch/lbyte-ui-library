@@ -1,0 +1,46 @@
+/* Divider: solo tokens. */
+.divider {
+  flex-shrink: 0;
+  border: 0;
+  border-color: var(--lb-color-border);
+  border-style: solid;
+}
+
+.horizontal {
+  width: 100%;
+  height: 0;
+  border-top-width: 1px;
+}
+
+.vertical {
+  align-self: stretch;
+  width: 0;
+  border-left-width: 1px;
+}
+
+.dashed {
+  border-style: dashed;
+}
+
+.horizontal.spacing-0 { margin: var(--lb-space-0) 0; }
+.vertical.spacing-0 { margin: 0 var(--lb-space-0); }
+.horizontal.spacing-1 { margin: var(--lb-space-1) 0; }
+.vertical.spacing-1 { margin: 0 var(--lb-space-1); }
+.horizontal.spacing-2 { margin: var(--lb-space-2) 0; }
+.vertical.spacing-2 { margin: 0 var(--lb-space-2); }
+.horizontal.spacing-3 { margin: var(--lb-space-3) 0; }
+.vertical.spacing-3 { margin: 0 var(--lb-space-3); }
+.horizontal.spacing-4 { margin: var(--lb-space-4) 0; }
+.vertical.spacing-4 { margin: 0 var(--lb-space-4); }
+.horizontal.spacing-5 { margin: var(--lb-space-5) 0; }
+.vertical.spacing-5 { margin: 0 var(--lb-space-5); }
+.horizontal.spacing-6 { margin: var(--lb-space-6) 0; }
+.vertical.spacing-6 { margin: 0 var(--lb-space-6); }
+.horizontal.spacing-8 { margin: var(--lb-space-8) 0; }
+.vertical.spacing-8 { margin: 0 var(--lb-space-8); }
+.horizontal.spacing-10 { margin: var(--lb-space-10) 0; }
+.vertical.spacing-10 { margin: 0 var(--lb-space-10); }
+.horizontal.spacing-12 { margin: var(--lb-space-12) 0; }
+.vertical.spacing-12 { margin: 0 var(--lb-space-12); }
+.horizontal.spacing-16 { margin: var(--lb-space-16) 0; }
+.vertical.spacing-16 { margin: 0 var(--lb-space-16); }
