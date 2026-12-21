@@ -1,5 +1,16 @@
 # @rubenpazch/patient-details
 
+## 3.1.8
+
+### Patch Changes
+
+- 4cc92b4: `ChevronIcon` gira dentro del propio SVG y ya no depende de clases de Tailwind. En las apps que no generaban `rotate-90`, `-rotate-90` y `rotate-180`, todas las flechas con `direction` quedaban hacia abajo: anterior/siguiente de Pagination, las de ImageViewer y «Más información» de PatientDetails. En Pagination, además, las flechas son de línea: su CSS ya no las rellena.
+- Updated dependencies [8d23a94]
+- Updated dependencies [4cc92b4]
+  - @rubenpazch/icons@6.8.0
+  - @rubenpazch/button@6.2.16
+  - @rubenpazch/icon-button@4.5.1
+
 ## 3.1.7
 
 ### Patch Changes

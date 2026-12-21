@@ -1,5 +1,12 @@
 # @rubenpazch/form-field
 
+## 0.1.11
+
+### Patch Changes
+
+- Updated dependencies [8d23a94]
+  - @rubenpazch/shared@5.12.0
+
 ## 0.1.10
 
 ### Patch Changes

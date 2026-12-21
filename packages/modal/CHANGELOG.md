@@ -1,5 +1,12 @@
 # @rubenpazch/modal
 
+## 0.2.8
+
+### Patch Changes
+
+- Updated dependencies [8d23a94]
+  - @rubenpazch/shared@5.12.0
+
 ## 0.2.7
 
 ### Patch Changes

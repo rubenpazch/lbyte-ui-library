@@ -1,5 +1,12 @@
 # @rubenpazch/alert
 
+## 0.3.8
+
+### Patch Changes
+
+- Updated dependencies [8d23a94]
+  - @rubenpazch/shared@5.12.0
+
 ## 0.3.7
 
 ### Patch Changes

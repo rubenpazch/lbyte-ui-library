@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/code-parts",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Un código con cada parte en su color, que se lee como el código mismo",
   "private": false,
   "main": "dist/index.cjs.js",
