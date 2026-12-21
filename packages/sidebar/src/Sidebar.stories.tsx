@@ -127,3 +127,60 @@ export const OpcionesAbajo: StoryObj<typeof Sidebar> = {
     </div>
   ),
 };
+
+/** `tone` con el color de la marca: tinte suave, color entero y un color claro (texto oscuro). */
+export const Fondos: StoryObj<typeof Sidebar> = {
+  render: () => (
+    <div style={{ display: "flex", gap: 24, height: 480 }}>
+      {(
+        [
+          ["default", "#EC6820"],
+          ["subtle", "#EC6820"],
+          ["solid", "#EC6820"],
+          ["solid", "#EAB308"],
+        ] as const
+      ).map(([tone, toneColor]) => (
+        <Sidebar
+          key={`${tone}${toneColor}`}
+          tone={tone}
+          toneColor={toneColor}
+          brand={<strong>Óptica</strong>}
+          brandCollapsed={<strong>Ó</strong>}
+          currentPath="#/pacientes"
+          sections={[
+            {
+              title: "General",
+              items: [
+                { label: "Inicio", href: "#/", icon: <HomeIcon /> },
+                {
+                  label: "Pacientes",
+                  href: "#/pacientes",
+                  icon: <UsersIcon />,
+                  badge: 3,
+                },
+                {
+                  label: "Recetas",
+                  href: "#/recetas",
+                  icon: <DocumentIcon />,
+                  badge: 8,
+                },
+              ],
+            },
+          ]}
+          bottomSections={[
+            {
+              items: [
+                {
+                  label: "Configuración",
+                  icon: <SettingsIcon />,
+                  children: [{ label: "General", href: "#/config" }],
+                },
+              ],
+            },
+          ]}
+          footer={<small>Ana Quispe</small>}
+        />
+      ))}
+    </div>
+  ),
+};

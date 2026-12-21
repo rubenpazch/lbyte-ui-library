@@ -51,6 +51,13 @@ export interface AppShellProps extends Pick<
    * `openMenu`, `skipToContent`, `bottomNav`, `loading` y `more`.
    */
   labels?: Partial<UiMessages["appShell"]>;
+  /**
+   * Fondo de la barra lateral: `default`, el de la página; `subtle`, con un tinte de
+   * `sidebarColor`; `solid`, de ese color entero, con el texto que contraste.
+   */
+  sidebarTone?: SidebarProps["tone"];
+  /** Color para `sidebarTone`, en hex de 6 dígitos (el de la marca). Por defecto, el primario oscuro. */
+  sidebarColor?: SidebarProps["toneColor"];
   /** Textos del menú lateral (contraer, expandir, cerrar, navegación). */
   sidebarLabels?: SidebarProps["labels"];
   /**
@@ -106,6 +113,8 @@ export default function AppShell({
   toasts = true,
   loading = false,
   loadingLabel,
+  sidebarTone,
+  sidebarColor,
   sidebarLabels,
   bottomNav,
 }: AppShellProps) {
@@ -133,6 +142,8 @@ export default function AppShell({
         footer={sidebarFooter}
         mobileOpen={mobileOpen}
         onMobileOpenChange={setMobileOpen}
+        tone={sidebarTone}
+        toneColor={sidebarColor}
         labels={sidebarLabels}
       />
       <div className={styles.column}>

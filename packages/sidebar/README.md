@@ -37,7 +37,9 @@ se colapsa a iconos (y lo recuerda); en móvil es un cajón con foco retenido y 
 | `onCollapsedChange`  | `(collapsed: boolean) => void`              |      |             | Al colapsar o expandir.                                                                                                                                                                                                                                |
 | `onMobileOpenChange` | `(open: boolean) => void`                   |      |             | Al cerrar en móvil (Escape, fondo, elegir una opción).                                                                                                                                                                                                 |
 | `storageKey`         | `string`                                    |      |             | Clave de localStorage para recordar si estaba colapsado.                                                                                                                                                                                               |
+| `tone`               | `"default" \| "subtle" \| "solid"`          |      | `default`   | Fondo de la barra: `default`, el de la página; `subtle`, con un tinte de `toneColor`, para tenerla a la vista todo el día; `solid`, de ese color entero. Textos, iconos, opción activa y pie se ajustan solos.                                         |
+| `toneColor`          | `string`                                    |      |             | Color para `tone`, en hex de 6 dígitos (el de la marca). Por defecto, el primario oscuro. En `solid` el texto es blanco si contrasta al menos 3:1 con él, y oscuro si no.                                                                              |
 
-Tipos: `SidebarProps`, `SidebarItem`, `SidebarSection`, `SidebarLabels`, `SidebarFooterState`.
+Tipos: `SidebarProps`, `SidebarItem`, `SidebarSection`, `SidebarLabels`, `SidebarFooterState`, `SidebarTone`.
 
 <!-- catalogo:fin -->

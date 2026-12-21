@@ -232,4 +232,15 @@ describe("AppShell: subheader", () => {
     render(<AppShell sections={sections}>x</AppShell>);
     expect(screen.getByRole("banner").nextElementSibling).toBeNull();
   });
+
+  it("sidebarTone y sidebarColor tiñen la barra lateral", () => {
+    render(
+      <AppShell sections={sections} sidebarTone="solid" sidebarColor="#EC6820">
+        x
+      </AppShell>,
+    );
+    const bar = screen.getByRole("complementary");
+    expect(bar).toHaveAttribute("data-tone", "solid");
+    expect(bar.style.getPropertyValue("--sb-tone")).toBe("#EC6820");
+  });
 });
