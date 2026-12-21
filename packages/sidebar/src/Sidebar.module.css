@@ -20,6 +20,76 @@
   width: var(--sb-collapsed);
 }
 
+/* ---------- background ----------
+   The tokens are changed only inside the bar, so its footer (SidebarUser) follows. What opens
+   outside it, like the menu of the person, keeps the colours of the page. The default tone is
+   primary-hover because primary changes here, and a token cannot refer to itself. */
+.subtle {
+  --sb-tone: var(--lb-color-primary-hover);
+  --lb-color-border: color-mix(in srgb, var(--sb-tone) 28%, transparent);
+  --lb-color-muted: color-mix(in srgb, var(--sb-tone) 12%, transparent);
+  --lb-color-muted-foreground: color-mix(
+    in srgb,
+    var(--lb-color-foreground) 72%,
+    transparent
+  );
+  --lb-color-primary: color-mix(
+    in srgb,
+    var(--sb-tone) 45%,
+    var(--lb-color-foreground)
+  );
+  --lb-color-primary-subtle: color-mix(
+    in srgb,
+    var(--sb-tone) 22%,
+    transparent
+  );
+  --lb-color-primary-foreground: var(--lb-color-background);
+  --lb-color-ring: var(--lb-color-primary);
+  background: color-mix(
+    in srgb,
+    var(--sb-tone) 10%,
+    var(--lb-color-background)
+  );
+}
+
+/* --sb-on: text over the colour; --sb-against: text over --sb-on (active option, avatar) */
+.solid {
+  --sb-tone: var(--lb-color-primary-hover);
+  --sb-on: white;
+  --sb-against: var(--lb-color-neutral-900);
+  --lb-color-foreground: var(--sb-on);
+  --lb-color-muted-foreground: var(--sb-on);
+  --lb-color-border: color-mix(in srgb, var(--sb-on) 35%, transparent);
+  --lb-color-muted: color-mix(
+    in srgb,
+    var(--lb-color-neutral-900) 14%,
+    transparent
+  );
+  --lb-color-ring: var(--sb-on);
+  --lb-color-primary: var(--sb-against);
+  --lb-color-primary-subtle: var(--sb-on);
+  --lb-color-primary-foreground: var(--sb-on);
+  background: var(--sb-tone);
+}
+
+.darkText {
+  --sb-on: var(--lb-color-neutral-900);
+  --sb-against: white;
+}
+
+.solid .link:not(.active) {
+  color: var(--sb-on);
+  font-weight: var(--lb-font-weight-semibold);
+}
+
+.solid .active::before {
+  background: var(--sb-on);
+}
+
+.solid .active:focus-visible {
+  outline-color: var(--sb-against);
+}
+
 /* ---------- cabecera ---------- */
 .top {
   display: flex;
@@ -72,6 +142,18 @@
   flex: none;
   padding: var(--lb-space-2) var(--lb-space-3);
   border-top: 1px solid var(--lb-color-border);
+}
+
+/* Too low for both (a phone lying down): everything scrolls together */
+@media (max-height: 30rem) {
+  .nav {
+    overflow-y: auto;
+  }
+
+  .navMain {
+    flex: 1 0 auto;
+    overflow: visible;
+  }
 }
 
 .collapsed .navMain,

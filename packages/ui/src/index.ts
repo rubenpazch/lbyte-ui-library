@@ -486,6 +486,7 @@ export type {
   SidebarSection,
   SidebarLabels,
   SidebarFooterState,
+  SidebarTone,
 } from "@rubenpazch/sidebar";
 export { default as SidebarUser } from "@rubenpazch/sidebar-user";
 export type { SidebarUserProps } from "@rubenpazch/sidebar-user";

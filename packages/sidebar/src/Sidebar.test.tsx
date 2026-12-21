@@ -220,4 +220,34 @@ describe("Sidebar", () => {
     fireEvent.click(screen.getByRole("button", { name: "Contraer menú" }));
     expect(screen.getByText("Ana Quispe")).toBeInTheDocument();
   });
+
+  it("sin tone queda como siempre, aunque reciba un color", () => {
+    render(<Sidebar sections={sections} toneColor="#EC6820" />);
+    const bar = screen.getByRole("complementary");
+    expect(bar).toHaveAttribute("data-tone", "default");
+    expect(bar).not.toHaveAttribute("style");
+  });
+
+  it("tone usa el color recibido, y solid elige el texto que contraste", () => {
+    const { rerender } = render(
+      <Sidebar sections={sections} tone="subtle" toneColor="#EAB308" />,
+    );
+    const bar = screen.getByRole("complementary");
+    expect(bar).toHaveClass("subtle");
+    expect(bar).not.toHaveClass("darkText");
+    expect(bar.style.getPropertyValue("--sb-tone")).toBe("#EAB308");
+
+    rerender(<Sidebar sections={sections} tone="solid" toneColor="#EAB308" />);
+    expect(bar).toHaveClass("solid", "darkText");
+    // White over the orange reaches 3:1
+    rerender(<Sidebar sections={sections} tone="solid" toneColor="#EC6820" />);
+    expect(bar).toHaveClass("solid");
+    expect(bar).not.toHaveClass("darkText");
+    // Without a colour, or one that cannot be read, the text is white
+    rerender(<Sidebar sections={sections} tone="solid" toneColor="tomato" />);
+    expect(bar).not.toHaveClass("darkText");
+    rerender(<Sidebar sections={sections} tone="solid" />);
+    expect(bar).toHaveClass("solid");
+    expect(bar.style.getPropertyValue("--sb-tone")).toBe("");
+  });
 });

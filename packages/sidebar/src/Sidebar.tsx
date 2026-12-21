@@ -48,6 +48,9 @@ export interface SidebarFooterState {
   collapsed: boolean;
 }
 
+/** Fondo de la barra: el de la página, con un tinte del color o del color entero. */
+export type SidebarTone = "default" | "subtle" | "solid";
+
 export interface SidebarProps {
   /** Secciones del menú. */
   sections: SidebarSection[];
@@ -90,6 +93,17 @@ export interface SidebarProps {
   onMobileOpenChange?: (open: boolean) => void;
   /** Componente de enlace (Link de Next.js). Por defecto <a>. */
   linkComponent?: React.ElementType;
+  /**
+   * Fondo de la barra: `default`, el de la página; `subtle`, con un tinte de `toneColor`, para
+   * tenerla a la vista todo el día; `solid`, de ese color entero. Textos, iconos, opción activa y
+   * pie se ajustan solos.
+   */
+  tone?: SidebarTone;
+  /**
+   * Color para `tone`, en hex de 6 dígitos (el de la marca). Por defecto, el primario oscuro. En `solid`
+   * el texto es blanco si contrasta al menos 3:1 con él, y oscuro si no.
+   */
+  toneColor?: string;
   /** Textos accesibles. */
   labels?: Partial<SidebarLabels>;
   /** Clase extra. */
@@ -98,6 +112,18 @@ export interface SidebarProps {
 
 const cx = (...c: Array<string | false | undefined>) =>
   c.filter(Boolean).join(" ");
+
+/** Whether dark text is needed over a colour: white does not reach 3:1 (WCAG) on it. */
+const needsDarkText = (color?: string) => {
+  if (!color || !/^#[0-9a-f]{6}$/i.test(color)) return false;
+  const [r, g, b] = [1, 3, 5].map((at) => {
+    const channel = parseInt(color.slice(at, at + 2), 16) / 255;
+    return channel <= 0.04045
+      ? channel / 12.92
+      : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05) < 3;
+};
 
 const isActive = (item: SidebarItem, path?: string): boolean =>
   item.active ??
@@ -150,6 +176,8 @@ export default function Sidebar({
   mobileOpen = false,
   onMobileOpenChange,
   linkComponent: Link = "a",
+  tone = "default",
+  toneColor,
   labels,
   className,
 }: SidebarProps) {
@@ -343,8 +371,16 @@ export default function Sidebar({
           styles.sidebar,
           collapsed && styles.collapsed,
           mobileOpen && styles.mobileOpen,
+          tone !== "default" && styles[tone],
+          tone === "solid" && needsDarkText(toneColor) && styles.darkText,
           className,
         )}
+        style={
+          tone !== "default" && toneColor
+            ? ({ "--sb-tone": toneColor } as React.CSSProperties)
+            : undefined
+        }
+        data-tone={tone}
         data-collapsed={collapsed}
       >
         <div

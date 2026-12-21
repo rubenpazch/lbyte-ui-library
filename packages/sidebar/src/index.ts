@@ -5,4 +5,5 @@ export type {
   SidebarSection,
   SidebarLabels,
   SidebarFooterState,
+  SidebarTone,
 } from "./Sidebar";

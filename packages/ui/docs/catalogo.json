@@ -236,6 +236,13 @@
               "descripcion": "Al colapsar o expandir."
             },
             {
+              "nombre": "sidebarColor",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Color para `sidebarTone`, en hex de 6 dígitos (el de la marca). Por defecto, el primario oscuro."
+            },
+            {
               "nombre": "sidebarFooter",
               "tipo": "ReactNode",
               "requerido": false,
@@ -248,6 +255,13 @@
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Textos del menú lateral (contraer, expandir, cerrar, navegación)."
+            },
+            {
+              "nombre": "sidebarTone",
+              "tipo": "\"default\" | \"subtle\" | \"solid\"",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Fondo de la barra lateral: `default`, el de la página; `subtle`, con un tinte de\n`sidebarColor`; `solid`, de ese color entero, con el texto que contraste."
             },
             {
               "nombre": "storageKey",
@@ -10224,6 +10238,20 @@
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Clave de localStorage para recordar si estaba colapsado."
+            },
+            {
+              "nombre": "tone",
+              "tipo": "\"default\" | \"subtle\" | \"solid\"",
+              "requerido": false,
+              "porDefecto": "default",
+              "descripcion": "Fondo de la barra: `default`, el de la página; `subtle`, con un tinte de `toneColor`, para\ntenerla a la vista todo el día; `solid`, de ese color entero. Textos, iconos, opción activa y\npie se ajustan solos."
+            },
+            {
+              "nombre": "toneColor",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Color para `tone`, en hex de 6 dígitos (el de la marca). Por defecto, el primario oscuro. En `solid`\nel texto es blanco si contrasta al menos 3:1 con él, y oscuro si no."
             }
           ]
         }
@@ -10234,7 +10262,8 @@
         "SidebarItem",
         "SidebarSection",
         "SidebarLabels",
-        "SidebarFooterState"
+        "SidebarFooterState",
+        "SidebarTone"
       ]
     },
     {
