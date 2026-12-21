@@ -1,5 +1,87 @@
 # @rubenpazch/ui
 
+## 0.41.0
+
+### Minor Changes
+
+- 929bdd8: reset.css: el reset de elementos que da el preflight de Tailwind, para las apps sin Tailwind (en la capa `lb-reset`, así todo estilo sin capa le gana). SpinnerIcon gira y se atenúa dentro del propio SVG, sin `animate-spin` ni `opacity-*` de Tailwind.
+
+### Patch Changes
+
+- Updated dependencies [929bdd8]
+  - @rubenpazch/tokens@0.7.0
+  - @rubenpazch/icons@6.9.1
+  - @rubenpazch/numeric-picker@5.2.9
+  - @rubenpazch/numeric-up-picker@6.3.6
+  - @rubenpazch/alert@0.3.9
+  - @rubenpazch/app-shell@0.11.1
+  - @rubenpazch/auth-gate@0.3.10
+  - @rubenpazch/autocomplete@5.6.4
+  - @rubenpazch/avatar@3.1.6
+  - @rubenpazch/badge@0.1.12
+  - @rubenpazch/bottom-navigation@0.2.9
+  - @rubenpazch/breadcrumbs@0.1.9
+  - @rubenpazch/button@6.2.17
+  - @rubenpazch/card@0.2.5
+  - @rubenpazch/checkbox-input@3.5.11
+  - @rubenpazch/chip@4.1.11
+  - @rubenpazch/code-parts@1.1.3
+  - @rubenpazch/collapsible@0.1.10
+  - @rubenpazch/confirmation-dialog@3.2.11
+  - @rubenpazch/data-table@0.3.6
+  - @rubenpazch/date-input@3.5.3
+  - @rubenpazch/date-picker@3.4.3
+  - @rubenpazch/date-range-picker@0.2.14
+  - @rubenpazch/density-toggle@1.1.5
+  - @rubenpazch/description-list@0.2.10
+  - @rubenpazch/draggable-list@3.1.5
+  - @rubenpazch/drawer@4.5.8
+  - @rubenpazch/empty-state@0.1.12
+  - @rubenpazch/file-upload@0.3.7
+  - @rubenpazch/filters@0.2.7
+  - @rubenpazch/form-field@0.1.12
+  - @rubenpazch/icon-button@4.5.2
+  - @rubenpazch/image-upload@3.3.10
+  - @rubenpazch/image-viewer@1.2.11
+  - @rubenpazch/info-row@3.1.3
+  - @rubenpazch/info-tip@1.1.4
+  - @rubenpazch/layout@0.2.1
+  - @rubenpazch/list@0.2.6
+  - @rubenpazch/loading-spinner@4.1.3
+  - @rubenpazch/menu@0.3.9
+  - @rubenpazch/modal@0.2.9
+  - @rubenpazch/money-input@0.3.4
+  - @rubenpazch/month-navigator@0.2.9
+  - @rubenpazch/overlay-loader@1.2.9
+  - @rubenpazch/page-header@0.2.9
+  - @rubenpazch/pagination@3.4.11
+  - @rubenpazch/patient-details@3.1.9
+  - @rubenpazch/patient-search@3.0.20
+  - @rubenpazch/phone-input@1.4.5
+  - @rubenpazch/pin-input@0.2.9
+  - @rubenpazch/prescription-card@3.0.10
+  - @rubenpazch/prescription-eye-card@3.0.23
+  - @rubenpazch/progress-bar@0.1.12
+  - @rubenpazch/radio-button@4.4.10
+  - @rubenpazch/segmented-control@0.1.12
+  - @rubenpazch/select@1.7.3
+  - @rubenpazch/sidebar@0.6.1
+  - @rubenpazch/sidebar-user@0.3.1
+  - @rubenpazch/skeleton@0.1.12
+  - @rubenpazch/stepper@4.2.10
+  - @rubenpazch/switch@0.1.12
+  - @rubenpazch/tabs@3.3.11
+  - @rubenpazch/text@1.1.1
+  - @rubenpazch/text-input@6.9.6
+  - @rubenpazch/textarea@0.3.1
+  - @rubenpazch/time-input@0.1.5
+  - @rubenpazch/timeline@0.2.10
+  - @rubenpazch/toast@4.2.11
+  - @rubenpazch/tooltip@0.3.2
+  - @rubenpazch/tree-view@1.1.3
+  - @rubenpazch/turnstile@0.2.10
+  - @rubenpazch/user-card@0.2.11
+
 ## 0.40.0
 
 ### Minor Changes

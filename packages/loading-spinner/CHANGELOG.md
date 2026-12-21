@@ -1,5 +1,12 @@
 # @rubenpazch/loading-spinner
 
+## 4.1.3
+
+### Patch Changes
+
+- Updated dependencies [929bdd8]
+  - @rubenpazch/tokens@0.7.0
+
 ## 4.1.2
 
 ### Patch Changes

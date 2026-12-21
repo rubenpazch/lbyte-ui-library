@@ -1,5 +1,12 @@
 # @rubenpazch/pin-input
 
+## 0.2.9
+
+### Patch Changes
+
+- Updated dependencies [929bdd8]
+  - @rubenpazch/tokens@0.7.0
+
 ## 0.2.8
 
 ### Patch Changes

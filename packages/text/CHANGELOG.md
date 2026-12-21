@@ -1,5 +1,12 @@
 # @rubenpazch/text
 
+## 1.1.1
+
+### Patch Changes
+
+- Updated dependencies [929bdd8]
+  - @rubenpazch/tokens@0.7.0
+
 ## 1.1.0
 
 ### Minor Changes

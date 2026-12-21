@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/pagination",
-  "version": "3.4.10",
+  "version": "3.4.11",
   "description": "Pagination component",
   "private": false,
   "main": "dist/index.cjs.js",
