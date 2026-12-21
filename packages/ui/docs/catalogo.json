@@ -6310,6 +6310,34 @@
               "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
+        },
+        {
+          "nombre": "SadFaceIcon",
+          "importar": "import { SadFaceIcon } from \"@rubenpazch/ui\";",
+          "descripcion": "",
+          "props": [
+            {
+              "nombre": "className",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": "",
+              "descripcion": ""
+            },
+            {
+              "nombre": "color",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": "currentColor",
+              "descripcion": ""
+            },
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\"",
+              "requerido": false,
+              "porDefecto": "md",
+              "descripcion": ""
+            }
+          ]
         }
       ],
       "otrosValores": ["ICONOS"],
@@ -12816,6 +12844,12 @@
       "categoria": "archivos",
       "palabras": ["ticket", "ticketera", "boleta impresa", "comprobante"],
       "usarPara": "El ticket que sale de la ticketera."
+    },
+    {
+      "nombre": "SadFaceIcon",
+      "categoria": "estado",
+      "palabras": ["cara triste", "no encontrado", "error", "vacío", "404"],
+      "usarPara": "Página no encontrada o un error amable, en grande sobre un círculo."
     }
   ]
 }

@@ -285,6 +285,7 @@ export {
   WorkOrderIcon,
   PrintedTicketIcon,
   ICONOS,
+  SadFaceIcon,
 } from "@rubenpazch/icons";
 export type { IconoInfo, CategoriaIcono } from "@rubenpazch/icons";
 export {

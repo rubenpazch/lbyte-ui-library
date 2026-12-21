@@ -2,7 +2,7 @@
 
 # Iconos de @rubenpazch/ui
 
-130 iconos SVG. Se importan por nombre y solo los que uses entran en el bundle:
+131 iconos SVG. Se importan por nombre y solo los que uses entran en el bundle:
 
 ```tsx
 import { TrashIcon, PlusIcon } from "@rubenpazch/ui";
@@ -68,26 +68,27 @@ Reglas: usa el color del texto (`currentColor`); un botón solo con icono necesi
 
 ## estado
 
-| Icono                     | Usar para                                          | Palabras clave                                |
-| ------------------------- | -------------------------------------------------- | --------------------------------------------- |
-| `CheckIcon`               | Estado de éxito o completado.                      | correcto, éxito, listo, círculo check         |
-| `CheckmarkIcon`           | Marca simple de seleccionado o hecho.              | marca, check, aceptado, seleccionado          |
-| `ChecksIcon`              | Varios elementos confirmados o leído.              | doble check, leído, varios, confirmados       |
-| `ErrorIcon`               | Mensaje o estado de error.                         | error, fallo, incorrecto                      |
-| `ExclamationTriangleIcon` | Advertencia que requiere atención.                 | advertencia, alerta, peligro, atención        |
-| `InfoIcon`                | Mensaje informativo o ayuda.                       | información, ayuda, detalle, i                |
-| `NotificationIcon`        | Acceso a notificaciones.                           | notificación, campana, aviso, alerta          |
-| `SpinnerIcon`             | Indicador de carga en línea (en botones).          | cargando, espera, progreso, spinner           |
-| `ClockIcon`               | Hora, duración o estado pendiente.                 | hora, tiempo, pendiente, reloj                |
-| `CalendarIcon`            | Campos de fecha o citas.                           | fecha, calendario, día, agenda                |
-| `TargetIcon`              | Metas u objetivos.                                 | objetivo, meta, diana, enfoque                |
-| `ShieldCheckIcon`         | Seguridad o verificación en dos pasos.             | seguridad, protegido, verificado, 2fa, mfa    |
-| `TrendingUpIcon`          | Indicador que sube.                                | sube, aumento, crecimiento, ganancia          |
-| `TrendingDownIcon`        | Indicador que baja.                                | baja, disminución, pérdida                    |
-| `CircleXIcon`             | Estado rechazado o anulado.                        | rechazado, anulado, cancelado, x              |
-| `HelpIcon`                | Ayuda o preguntas frecuentes.                      | ayuda, pregunta, duda, soporte                |
-| `HistoryIcon`             | Historial o auditoría de cambios.                  | historial, auditoría, antes, cambios          |
-| `RadioIcon`               | Algo que ocurre en vivo o se transmite en directo. | en vivo, transmisión, señal, directo, emisión |
+| Icono                     | Usar para                                                           | Palabras clave                                |
+| ------------------------- | ------------------------------------------------------------------- | --------------------------------------------- |
+| `CheckIcon`               | Estado de éxito o completado.                                       | correcto, éxito, listo, círculo check         |
+| `CheckmarkIcon`           | Marca simple de seleccionado o hecho.                               | marca, check, aceptado, seleccionado          |
+| `ChecksIcon`              | Varios elementos confirmados o leído.                               | doble check, leído, varios, confirmados       |
+| `ErrorIcon`               | Mensaje o estado de error.                                          | error, fallo, incorrecto                      |
+| `ExclamationTriangleIcon` | Advertencia que requiere atención.                                  | advertencia, alerta, peligro, atención        |
+| `InfoIcon`                | Mensaje informativo o ayuda.                                        | información, ayuda, detalle, i                |
+| `NotificationIcon`        | Acceso a notificaciones.                                            | notificación, campana, aviso, alerta          |
+| `SpinnerIcon`             | Indicador de carga en línea (en botones).                           | cargando, espera, progreso, spinner           |
+| `ClockIcon`               | Hora, duración o estado pendiente.                                  | hora, tiempo, pendiente, reloj                |
+| `CalendarIcon`            | Campos de fecha o citas.                                            | fecha, calendario, día, agenda                |
+| `TargetIcon`              | Metas u objetivos.                                                  | objetivo, meta, diana, enfoque                |
+| `ShieldCheckIcon`         | Seguridad o verificación en dos pasos.                              | seguridad, protegido, verificado, 2fa, mfa    |
+| `TrendingUpIcon`          | Indicador que sube.                                                 | sube, aumento, crecimiento, ganancia          |
+| `TrendingDownIcon`        | Indicador que baja.                                                 | baja, disminución, pérdida                    |
+| `CircleXIcon`             | Estado rechazado o anulado.                                         | rechazado, anulado, cancelado, x              |
+| `HelpIcon`                | Ayuda o preguntas frecuentes.                                       | ayuda, pregunta, duda, soporte                |
+| `HistoryIcon`             | Historial o auditoría de cambios.                                   | historial, auditoría, antes, cambios          |
+| `RadioIcon`               | Algo que ocurre en vivo o se transmite en directo.                  | en vivo, transmisión, señal, directo, emisión |
+| `SadFaceIcon`             | Página no encontrada o un error amable, en grande sobre un círculo. | cara triste, no encontrado, error, vacío, 404 |
 
 ## archivos
 
