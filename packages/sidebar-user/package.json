@@ -37,7 +37,8 @@
     "react-dom": "^19.2.3"
   },
   "dependencies": {
-    "@rubenpazch/shared": "workspace:*"
+    "@rubenpazch/shared": "workspace:*",
+    "@rubenpazch/menu": "workspace:*"
   },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^29.0.3",
@@ -71,7 +72,7 @@
   },
   "lbyte": {
     "categoria": "navegacion",
-    "resumen": "SidebarUser: quién tiene la sesión (avatar o iniciales, nombre y rol) y el botón «Cerrar sesión», para el pie de Sidebar o AppShell. Con la barra colapsada se reduce al avatar y un botón con icono, sin desbordar.",
+    "resumen": "SidebarUser: quién tiene la sesión (avatar o iniciales, nombre y rol) y el botón «Cerrar sesión» (o, con `menuItems`, un menú que se abre desde la fila con las opciones de la persona y «Cerrar sesión» al final), para el pie de Sidebar o AppShell. Con la barra colapsada se reduce al avatar y un botón con icono, sin desbordar.",
     "usarCuando": "Pie del menú lateral de un panel: sidebarFooter={({ collapsed }) => <SidebarUser collapsed={collapsed} … />} en AppShell (o footer en Sidebar).",
     "evitarCuando": "Personas en una lista o cuadrícula: usa UserCard. Solo la foto o las iniciales: usa Avatar."
   }

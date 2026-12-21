@@ -59,3 +59,33 @@ export const EnLaBarra: Story = {
     </div>
   ),
 };
+
+/** Con `menuItems`: la fila abre hacia arriba un menú con las opciones de la persona. */
+export const ConMenu: Story = {
+  render: (args) => (
+    <div style={{ display: "flex", height: 480 }}>
+      <Sidebar
+        brand={<strong>Óptica</strong>}
+        brandCollapsed={<strong>Ó</strong>}
+        sections={[
+          {
+            items: [
+              { label: "Inicio", href: "#/", icon: <HomeIcon /> },
+              { label: "Pacientes", href: "#/pacientes", icon: <UsersIcon /> },
+            ],
+          },
+        ]}
+        footer={({ collapsed }) => (
+          <SidebarUser
+            {...args}
+            collapsed={collapsed}
+            menuItems={[
+              { label: "Mi perfil", onSelect: () => {} },
+              { label: "Configuración", onSelect: () => {} },
+            ]}
+          />
+        )}
+      />
+    </div>
+  ),
+};

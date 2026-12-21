@@ -51,6 +51,11 @@ export interface SidebarFooterState {
 export interface SidebarProps {
   /** Secciones del menú. */
   sections: SidebarSection[];
+  /**
+   * Secciones al fondo de la barra, separadas por una línea y siempre a la vista: las opciones de
+   * la persona (Configuración, Ayuda). Se ven y se marcan igual que `sections`.
+   */
+  bottomSections?: SidebarSection[];
   /** Ruta actual (p. ej. usePathname() de Next) para marcar la opción activa. */
   currentPath?: string;
   /** Logo o nombre de la app arriba. */
@@ -131,6 +136,7 @@ const Chevron = ({ open }: { open: boolean }) => (
  */
 export default function Sidebar({
   sections,
+  bottomSections,
   currentPath,
   brand,
   brandCollapsed,
@@ -181,7 +187,7 @@ export default function Sidebar({
   };
 
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
-  const groupKey = (s: number, i: number) => `${s}-${i}`;
+  const groupKey = (s: string, i: number) => `${s}-${i}`;
   const isGroupOpen = (key: string, item: SidebarItem) =>
     openGroups[key] ?? hasActiveChild(item, currentPath);
 
@@ -233,6 +239,68 @@ export default function Sidebar({
       </button>
     );
   };
+
+  // One section of the menu; `id` keeps the keys of the top and bottom apart
+  const renderSection = (section: SidebarSection, id: string) => (
+    <div key={id} className={styles.section}>
+      {section.title && (
+        <p className={styles.sectionTitle} id={`${baseId}-sec-${id}`}>
+          {section.title}
+        </p>
+      )}
+      <ul
+        className={styles.list}
+        aria-labelledby={section.title ? `${baseId}-sec-${id}` : undefined}
+      >
+        {section.items.map((item, i) => {
+          if (!item.children?.length)
+            return <li key={i}>{renderLink(item, false)}</li>;
+          const key = groupKey(id, i);
+          const open = isGroupOpen(key, item) && !collapsed;
+          const listId = `${baseId}-grupo-${key}`;
+          const childActive = hasActiveChild(item, currentPath);
+          return (
+            <li key={i}>
+              <button
+                type="button"
+                className={cx(styles.link, childActive && styles.activeParent)}
+                aria-expanded={open}
+                aria-controls={listId}
+                title={collapsed ? item.label : undefined}
+                onClick={() => {
+                  if (collapsed) {
+                    setCollapsed(false);
+                    setOpenGroups((g) => ({ ...g, [key]: true }));
+                  } else {
+                    setOpenGroups((g) => ({ ...g, [key]: !open }));
+                  }
+                }}
+              >
+                {item.icon ? (
+                  <span className={styles.icon} aria-hidden="true">
+                    {item.icon}
+                  </span>
+                ) : (
+                  <span className={styles.iconPlaceholder} aria-hidden="true">
+                    {item.label.charAt(0)}
+                  </span>
+                )}
+                <span className={styles.label}>{item.label}</span>
+                <Chevron open={open} />
+              </button>
+              {open && (
+                <ul id={listId} className={styles.sublist}>
+                  {item.children.map((child, c) => (
+                    <li key={c}>{renderLink(child, true)}</li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
 
   const collapseButton = collapsible && (
     <button
@@ -309,74 +377,16 @@ export default function Sidebar({
         </div>
 
         <nav className={styles.nav} aria-label={text.navigation}>
-          {sections.map((section, s) => (
-            <div key={s} className={styles.section}>
-              {section.title && (
-                <p className={styles.sectionTitle} id={`${baseId}-sec-${s}`}>
-                  {section.title}
-                </p>
+          <div className={styles.navMain}>
+            {sections.map((section, s) => renderSection(section, `${s}`))}
+          </div>
+          {bottomSections && bottomSections.length > 0 && (
+            <div className={styles.navBottom} data-testid="sidebar-bottom">
+              {bottomSections.map((section, s) =>
+                renderSection(section, `abajo-${s}`),
               )}
-              <ul
-                className={styles.list}
-                aria-labelledby={
-                  section.title ? `${baseId}-sec-${s}` : undefined
-                }
-              >
-                {section.items.map((item, i) => {
-                  if (!item.children?.length)
-                    return <li key={i}>{renderLink(item, false)}</li>;
-                  const key = groupKey(s, i);
-                  const open = isGroupOpen(key, item) && !collapsed;
-                  const listId = `${baseId}-grupo-${key}`;
-                  const childActive = hasActiveChild(item, currentPath);
-                  return (
-                    <li key={i}>
-                      <button
-                        type="button"
-                        className={cx(
-                          styles.link,
-                          childActive && styles.activeParent,
-                        )}
-                        aria-expanded={open}
-                        aria-controls={listId}
-                        title={collapsed ? item.label : undefined}
-                        onClick={() => {
-                          if (collapsed) {
-                            setCollapsed(false);
-                            setOpenGroups((g) => ({ ...g, [key]: true }));
-                          } else {
-                            setOpenGroups((g) => ({ ...g, [key]: !open }));
-                          }
-                        }}
-                      >
-                        {item.icon ? (
-                          <span className={styles.icon} aria-hidden="true">
-                            {item.icon}
-                          </span>
-                        ) : (
-                          <span
-                            className={styles.iconPlaceholder}
-                            aria-hidden="true"
-                          >
-                            {item.label.charAt(0)}
-                          </span>
-                        )}
-                        <span className={styles.label}>{item.label}</span>
-                        <Chevron open={open} />
-                      </button>
-                      {open && (
-                        <ul id={listId} className={styles.sublist}>
-                          {item.children.map((child, c) => (
-                            <li key={c}>{renderLink(child, true)}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
             </div>
-          ))}
+          )}
         </nav>
 
         {(footer || (collapsible && !collapseOnTop)) && (

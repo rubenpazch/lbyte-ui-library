@@ -1,5 +1,6 @@
 import React from "react";
 import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
+import Menu, { type MenuItem } from "@rubenpazch/menu";
 import styles from "./SidebarUser.module.css";
 
 export interface SidebarUserProps {
@@ -21,6 +22,12 @@ export interface SidebarUserProps {
    * (título "Ver mi perfil"). Sin ella, son solo texto.
    */
   onOpenProfile?: () => void;
+  /**
+   * Opciones de la persona (Mi perfil, Configuración, Ayuda…). Con ellas, toda la fila (avatar,
+   * nombre y dato) es un botón que abre un menú, hacia arriba si está al pie; "Cerrar sesión"
+   * (`onSignOut`) va al final, en rojo, y ya no hay botón aparte. Contraído, abre el menú el avatar.
+   */
+  menuItems?: MenuItem[];
   /**
    * Textos de la interfaz (sección `sidebar`). Por defecto, los del idioma activo
    * (`UiLocaleProvider`): `signOut`, `profile`.
@@ -62,6 +69,23 @@ const SignOutIcon = () => (
   </svg>
 );
 
+const ChevronUpDown = () => (
+  <svg
+    className={styles.chevron}
+    viewBox="0 0 20 20"
+    fill="currentColor"
+    width="16"
+    height="16"
+    aria-hidden="true"
+  >
+    <path
+      fillRule="evenodd"
+      d="M10.53 3.47a.75.75 0 0 0-1.06 0L6.22 6.72a.75.75 0 0 0 1.06 1.06L10 5.06l2.72 2.72a.75.75 0 1 0 1.06-1.06l-3.25-3.25Zm-4.31 9.81 3.25 3.25a.75.75 0 0 0 1.06 0l3.25-3.25a.75.75 0 1 0-1.06-1.06L10 14.94l-2.72-2.72a.75.75 0 0 0-1.06 1.06Z"
+      clipRule="evenodd"
+    />
+  </svg>
+);
+
 /**
  * Quién tiene la sesión y "Cerrar sesión", para el pie de Sidebar o AppShell. Con la barra
  * colapsada se reduce al avatar y un botón con icono, sin desbordar la barra.
@@ -73,6 +97,7 @@ export default function SidebarUser({
   collapsed = false,
   onSignOut,
   onOpenProfile,
+  menuItems,
   labels,
   className,
 }: SidebarUserProps) {
@@ -99,6 +124,56 @@ export default function SidebarUser({
         {content}
       </div>
     );
+
+  // With options, the whole row opens a menu; «Cerrar sesión» goes last
+  if (menuItems) {
+    const items: MenuItem[] = [
+      ...menuItems,
+      ...(onSignOut
+        ? [
+            {
+              label: text.signOut,
+              icon: <SignOutIcon />,
+              danger: true,
+              onSelect: onSignOut,
+            },
+          ]
+        : []),
+    ];
+    return (
+      <div
+        className={cx(styles.user, collapsed && styles.collapsed, className)}
+      >
+        <Menu
+          align="start"
+          items={items}
+          trigger={
+            <button
+              type="button"
+              className={cx(
+                styles.identity,
+                styles.identityButton,
+                styles.menuTrigger,
+              )}
+              aria-label={collapsed ? name : undefined}
+              title={collapsed ? name : undefined}
+            >
+              {picture}
+              {!collapsed && (
+                <>
+                  <span className={styles.text}>
+                    <span className={styles.name}>{name}</span>
+                    {detail && <span className={styles.detail}>{detail}</span>}
+                  </span>
+                  <ChevronUpDown />
+                </>
+              )}
+            </button>
+          }
+        />
+      </div>
+    );
+  }
 
   if (collapsed) {
     return (

@@ -142,6 +142,39 @@ describe("Sidebar", () => {
     expect(onMobileOpenChange).toHaveBeenCalledWith(false);
   });
 
+  it("bottomSections: van abajo, separadas, con el mismo estado activo y colapsadas solo con icono", () => {
+    render(
+      <Sidebar
+        sections={sections}
+        bottomSections={[
+          {
+            items: [
+              { label: "Configuración", href: "/configuracion", icon: "⚙" },
+              { label: "Ayuda", href: "/ayuda", icon: "?" },
+            ],
+          },
+        ]}
+        currentPath="/ayuda"
+      />,
+    );
+    const abajo = screen.getByTestId("sidebar-bottom");
+    const nav = screen.getByRole("navigation");
+    expect(nav).toContainElement(abajo);
+    const ayuda = screen.getByRole("link", { name: "Ayuda" });
+    expect(abajo).toContainElement(ayuda);
+    expect(ayuda).toHaveAttribute("aria-current", "page");
+    fireEvent.click(screen.getByRole("button", { name: "Contraer menú" }));
+    expect(screen.getByRole("link", { name: "Configuración" })).toHaveAttribute(
+      "title",
+      "Configuración",
+    );
+  });
+
+  it("sin bottomSections no hay parte de abajo", () => {
+    render(<Sidebar sections={sections} />);
+    expect(screen.queryByTestId("sidebar-bottom")).not.toBeInTheDocument();
+  });
+
   it("acepta el componente Link del framework", () => {
     const Link = ({
       href,

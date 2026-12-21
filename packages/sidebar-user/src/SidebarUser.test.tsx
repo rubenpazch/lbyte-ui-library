@@ -74,3 +74,49 @@ describe("SidebarUser", () => {
     expect(screen.getByText("?")).toBeInTheDocument();
   });
 });
+
+describe("SidebarUser con menuItems", () => {
+  it("la fila abre un menú con las opciones y «Cerrar sesión» al final, sin botón aparte", () => {
+    const onSignOut = jest.fn();
+    const onProfile = jest.fn();
+    render(
+      <SidebarUser
+        name="Ana Quispe"
+        detail="Administradora"
+        onSignOut={onSignOut}
+        menuItems={[{ label: "Mi perfil", onSelect: onProfile }]}
+      />,
+    );
+    expect(
+      screen.queryByRole("button", { name: "Cerrar sesión" }),
+    ).not.toBeInTheDocument();
+    const fila = screen.getByRole("button", { name: /Ana Quispe/ });
+    expect(fila).toHaveAttribute("aria-haspopup", "menu");
+    fireEvent.click(fila);
+    const opciones = screen.getAllByRole("menuitem");
+    expect(opciones.map((o) => o.textContent)).toEqual([
+      "Mi perfil",
+      "Cerrar sesión",
+    ]);
+    fireEvent.click(screen.getByRole("menuitem", { name: "Mi perfil" }));
+    expect(onProfile).toHaveBeenCalledTimes(1);
+    fireEvent.click(fila);
+    fireEvent.click(screen.getByRole("menuitem", { name: "Cerrar sesión" }));
+    expect(onSignOut).toHaveBeenCalledTimes(1);
+  });
+
+  it("contraído: el avatar con el nombre accesible abre el mismo menú", () => {
+    render(
+      <SidebarUser
+        name="Ana Quispe"
+        detail="Administradora"
+        collapsed
+        onSignOut={() => {}}
+        menuItems={[{ label: "Mi perfil" }]}
+      />,
+    );
+    expect(screen.queryByText("Administradora")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Ana Quispe" }));
+    expect(screen.getAllByRole("menuitem")).toHaveLength(2);
+  });
+});

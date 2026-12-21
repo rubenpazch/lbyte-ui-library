@@ -53,13 +53,29 @@
 
 /* ---------- navegación ---------- */
 .nav {
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* The app's sections scroll; the bottom ones stay in view */
+.navMain {
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
   padding: var(--lb-space-2) var(--lb-space-3);
 }
 
-.collapsed .nav {
+.navBottom {
+  flex: none;
+  padding: var(--lb-space-2) var(--lb-space-3);
+  border-top: 1px solid var(--lb-color-border);
+}
+
+.collapsed .navMain,
+.collapsed .navBottom {
   padding-inline: var(--lb-space-2);
 }
 

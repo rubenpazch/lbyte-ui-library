@@ -89,3 +89,41 @@ export const Ejemplo: StoryObj<typeof Sidebar> = { render: () => <Demo /> };
 export const ColapsarArriba: StoryObj<typeof Sidebar> = {
   render: () => <Demo collapsePosition="top" />,
 };
+
+/** `bottomSections`: las opciones de la persona abajo, siempre a la vista. */
+export const OpcionesAbajo: StoryObj<typeof Sidebar> = {
+  render: () => (
+    <div style={{ display: "flex", height: 520 }}>
+      <Sidebar
+        brand={<strong>Óptica</strong>}
+        brandCollapsed={<strong>Ó</strong>}
+        currentPath="#/ayuda"
+        sections={[
+          {
+            items: [
+              { label: "Inicio", href: "#/", icon: <HomeIcon /> },
+              { label: "Pacientes", href: "#/pacientes", icon: <UsersIcon /> },
+              { label: "Recetas", href: "#/recetas", icon: <DocumentIcon /> },
+            ],
+          },
+        ]}
+        bottomSections={[
+          {
+            items: [
+              {
+                label: "Configuración",
+                href: "#/configuracion",
+                icon: <SettingsIcon />,
+              },
+              {
+                label: "Ayuda",
+                href: "#/ayuda",
+                icon: <PresentationChartIcon />,
+              },
+            ],
+          },
+        ]}
+      />
+    </div>
+  ),
+};

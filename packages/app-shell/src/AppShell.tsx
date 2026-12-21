@@ -10,6 +10,7 @@ import styles from "./AppShell.module.css";
 export interface AppShellProps extends Pick<
   SidebarProps,
   | "sections"
+  | "bottomSections"
   | "currentPath"
   | "brand"
   | "brandCollapsed"
@@ -85,6 +86,7 @@ const cx = (...c: Array<string | false | undefined>) =>
  */
 export default function AppShell({
   sections,
+  bottomSections,
   currentPath,
   brand,
   brandCollapsed,
@@ -118,6 +120,7 @@ export default function AppShell({
       </a>
       <Sidebar
         sections={sections}
+        bottomSections={bottomSections}
         currentPath={currentPath}
         brand={brand}
         brandCollapsed={brandCollapsed}
