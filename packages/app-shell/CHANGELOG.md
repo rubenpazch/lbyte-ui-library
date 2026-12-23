@@ -1,5 +1,21 @@
 # @rubenpazch/app-shell
 
+## 0.12.0
+
+### Minor Changes
+
+- b3aff6c: Sidebar y AppShell: un solo grupo del menú abierto a la vez. Abrir otro cierra el anterior, también entre `sections` y `bottomSections`, y al ir a una página de otro grupo se abre el suyo.
+
+  Con `collapsePosition="top"` y la barra colapsada, el botón queda a la altura del logo, sobre el borde, y no debajo de él.
+
+- 47c7a75: Pie del menú: `bottomSections` y el usuario forman un solo grupo, sin línea entre los dos, y en SidebarUser «Cerrar sesión» queda aparte, tras una línea y más espacio, para no tocarlo por accidente. En el celular, el pie y la cabecera del cajón ya no se encogen si la barra quedó colapsada en escritorio.
+
+### Patch Changes
+
+- Updated dependencies [b3aff6c]
+- Updated dependencies [47c7a75]
+  - @rubenpazch/sidebar@0.7.0
+
 ## 0.11.1
 
 ### Patch Changes

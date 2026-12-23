@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/sidebar-user",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Usuario con sesión y «Cerrar sesión» para el pie del menú lateral",
   "repository": {
     "type": "git",
