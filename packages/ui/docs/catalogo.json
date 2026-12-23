@@ -142,7 +142,7 @@
               "tipo": "SidebarSection[]",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Secciones al fondo de la barra, separadas por una línea y siempre a la vista: las opciones de\nla persona (Configuración, Ayuda). Se ven y se marcan igual que `sections`."
+              "descripcion": "Secciones al fondo de la barra, separadas por una línea y siempre a la vista: las opciones de\nla persona (Configuración, Ayuda). Se ven y se marcan igual que `sections`, y forman un solo\ngrupo con el pie (`footer`), sin línea entre los dos."
             },
             {
               "nombre": "brand",
@@ -10132,7 +10132,7 @@
               "tipo": "SidebarSection[]",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Secciones al fondo de la barra, separadas por una línea y siempre a la vista: las opciones de\nla persona (Configuración, Ayuda). Se ven y se marcan igual que `sections`."
+              "descripcion": "Secciones al fondo de la barra, separadas por una línea y siempre a la vista: las opciones de\nla persona (Configuración, Ayuda). Se ven y se marcan igual que `sections`, y forman un solo\ngrupo con el pie (`footer`), sin línea entre los dos."
             },
             {
               "nombre": "brand",
@@ -10277,7 +10277,7 @@
         {
           "nombre": "SidebarUser",
           "importar": "import { SidebarUser } from \"@rubenpazch/ui\";",
-          "descripcion": "Quién tiene la sesión y \"Cerrar sesión\", para el pie de Sidebar o AppShell. Con la barra\ncolapsada se reduce al avatar y un botón con icono, sin desbordar la barra.",
+          "descripcion": "Quién tiene la sesión y \"Cerrar sesión\", para el pie de Sidebar o AppShell. Con la barra\ncolapsada se reduce al avatar y un botón con icono, sin desbordar la barra. \"Cerrar sesión\" va\nseparado por una línea, para no tocarlo por accidente al ir al perfil.",
           "props": [
             {
               "nombre": "name",

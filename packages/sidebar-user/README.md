@@ -16,7 +16,8 @@ npm install @rubenpazch/sidebar-user
 ## SidebarUser
 
 Quién tiene la sesión y "Cerrar sesión", para el pie de Sidebar o AppShell. Con la barra
-colapsada se reduce al avatar y un botón con icono, sin desbordar la barra.
+colapsada se reduce al avatar y un botón con icono, sin desbordar la barra. "Cerrar sesión" va
+separado por una línea, para no tocarlo por accidente al ir al perfil.
 
 | Prop            | Tipo                                                                                                                  | Req. | Por defecto | Descripción                                                                                                                                                                                                                                                                            |
 | --------------- | --------------------------------------------------------------------------------------------------------------------- | ---- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

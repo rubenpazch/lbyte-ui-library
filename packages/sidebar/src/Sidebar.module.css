@@ -380,6 +380,12 @@
   border-top: 1px solid var(--lb-color-border);
 }
 
+/* The bottom sections and the user are one group: no line between them */
+.joined {
+  padding-top: 0;
+  border-top: 0;
+}
+
 .collapsed .bottom {
   flex-direction: column;
 }
@@ -446,6 +452,14 @@
   }
 
   /* En móvil nunca se muestra colapsado. */
+  /* The drawer always opens wide: as if it were not collapsed */
+  .collapsed .top {
+    justify-content: space-between;
+    padding-inline: var(--lb-space-4);
+  }
+  .collapsed .bottom {
+    flex-direction: row;
+  }
   .collapsed .label {
     position: static;
     width: auto;
