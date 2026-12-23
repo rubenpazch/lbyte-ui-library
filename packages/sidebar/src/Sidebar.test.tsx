@@ -56,6 +56,43 @@ describe("Sidebar", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("un solo grupo abierto: abrir otro, arriba o abajo, cierra el anterior", () => {
+    const grupo = (label: string, href: string) => ({
+      label,
+      children: [{ label: `Lista de ${label}`, href }],
+    });
+    const menu = (path: string) => (
+      <Sidebar
+        sections={[
+          {
+            items: [grupo("Usuarios", "/usuarios"), grupo("Ventas", "/ventas")],
+          },
+        ]}
+        bottomSections={[{ items: [grupo("Ajustes", "/ajustes")] }]}
+        currentPath={path}
+      />
+    );
+    const abiertos = () =>
+      ["Usuarios", "Ventas", "Ajustes"].filter(
+        (name) =>
+          screen.getByRole("button", { name }).getAttribute("aria-expanded") ===
+          "true",
+      );
+    const { rerender } = render(menu("/usuarios"));
+    expect(abiertos()).toEqual(["Usuarios"]);
+    fireEvent.click(screen.getByRole("button", { name: "Ventas" }));
+    expect(abiertos()).toEqual(["Ventas"]);
+    fireEvent.click(screen.getByRole("button", { name: "Ajustes" }));
+    expect(abiertos()).toEqual(["Ajustes"]);
+    // Going to a page opens the group of that page; one outside every group changes nothing
+    rerender(menu("/ventas"));
+    expect(abiertos()).toEqual(["Ventas"]);
+    rerender(menu("/perfil"));
+    expect(abiertos()).toEqual(["Ventas"]);
+    rerender(menu("/ventas"));
+    expect(abiertos()).toEqual(["Ventas"]);
+  });
+
   it("colapsa, mantiene los nombres accesibles y recuerda la preferencia", () => {
     const { unmount } = render(
       <Sidebar sections={sections} storageKey="menu" />,

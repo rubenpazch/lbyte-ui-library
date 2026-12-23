@@ -170,7 +170,7 @@
               "tipo": "\"top\" | \"bottom\"",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Dónde va el botón para colapsar: `bottom` (por defecto), al pie junto al usuario; `top`, arriba\njunto al logo, donde se busca primero y lejos de \"Cerrar sesión\". Con la barra colapsada, en\n`top` queda bajo el logo compacto."
+              "descripcion": "Dónde va el botón para colapsar: `bottom` (por defecto), al pie junto al usuario; `top`, arriba\njunto al logo, donde se busca primero y lejos de \"Cerrar sesión\". Con la barra colapsada, en\n`top` queda a la altura del logo compacto, sobre el borde de la barra."
             },
             {
               "nombre": "currentPath",
@@ -10167,7 +10167,7 @@
               "tipo": "\"top\" | \"bottom\"",
               "requerido": false,
               "porDefecto": "bottom",
-              "descripcion": "Dónde va el botón para colapsar: `bottom` (por defecto), al pie junto al usuario; `top`, arriba\njunto al logo, donde se busca primero y lejos de \"Cerrar sesión\". Con la barra colapsada, en\n`top` queda bajo el logo compacto."
+              "descripcion": "Dónde va el botón para colapsar: `bottom` (por defecto), al pie junto al usuario; `top`, arriba\njunto al logo, donde se busca primero y lejos de \"Cerrar sesión\". Con la barra colapsada, en\n`top` queda a la altura del logo compacto, sobre el borde de la barra."
             },
             {
               "nombre": "collapsible",
