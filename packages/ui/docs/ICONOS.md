@@ -2,7 +2,7 @@
 
 # Iconos de @rubenpazch/ui
 
-131 iconos SVG. Se importan por nombre y solo los que uses entran en el bundle:
+142 iconos SVG. Se importan por nombre y solo los que uses entran en el bundle:
 
 ```tsx
 import { TrashIcon, PlusIcon } from "@rubenpazch/ui";
@@ -89,6 +89,7 @@ Reglas: usa el color del texto (`currentColor`); un botón solo con icono necesi
 | `HistoryIcon`             | Historial o auditoría de cambios.                                   | historial, auditoría, antes, cambios          |
 | `RadioIcon`               | Algo que ocurre en vivo o se transmite en directo.                  | en vivo, transmisión, señal, directo, emisión |
 | `SadFaceIcon`             | Página no encontrada o un error amable, en grande sobre un círculo. | cara triste, no encontrado, error, vacío, 404 |
+| `StepsIcon`               | Bitácora de ejecución o lista de pasos verificados.                 | bitácora, pasos, ejecución, tareas            |
 
 ## archivos
 
@@ -110,6 +111,8 @@ Reglas: usa el color del texto (`currentColor`); un botón solo con icono necesi
 | `PurchaseOrderIcon`     | La nota de pedido que se entrega al cliente (NP).        | nota de pedido, pedido, np, orden de compra    |
 | `WorkOrderIcon`         | La orden de trabajo que va al taller o laboratorio (OT). | orden de trabajo, ot, taller, laboratorio      |
 | `PrintedTicketIcon`     | El ticket que sale de la ticketera.                      | ticket, ticketera, boleta impresa, comprobante |
+| `TemplateIcon`          | Plantillas reutilizables.                                | plantilla, modelo, diseño, formato             |
+| `FileUpIcon`            | Importar o subir un archivo.                             | importar, subir archivo, csv, cargar           |
 
 ## comunicacion
 
@@ -126,21 +129,24 @@ Reglas: usa el color del texto (`currentColor`); un botón solo con icono necesi
 
 ## personas
 
-| Icono                  | Usar para                              | Palabras clave                                       |
-| ---------------------- | -------------------------------------- | ---------------------------------------------------- |
-| `UsersIcon`            | Lista o gestión de usuarios.           | usuarios, personas, grupo, equipo                    |
-| `UserPlusIcon`         | Invitar o crear un usuario.            | agregar usuario, invitar, nuevo usuario              |
-| `UserSelectIcon`       | Asignar o elegir una persona.          | seleccionar usuario, asignar, persona                |
-| `UserManagementIcon`   | Administración de usuarios y roles.    | administrar usuarios, roles, permisos                |
-| `ManualIdentifierIcon` | Identificación ingresada a mano.       | identificador manual, documento, dni                 |
-| `SystemIdentifierIcon` | Identificador generado por el sistema. | identificador del sistema, código, id                |
-| `BrandingIcon`         | Configuración de marca o logo.         | marca, logo, identidad, empresa                      |
-| `KeyIcon`              | Contraseñas y claves de acceso.        | llave, contraseña, clave, acceso                     |
-| `FingerprintIcon`      | Passkeys o acceso biométrico.          | huella, biometría, passkey, llave de acceso          |
-| `UserCogIcon`          | Ajustes de la cuenta del usuario.      | perfil, cuenta, ajustes de usuario                   |
-| `BriefcaseIcon`        | Cargos, empleos o negocios.            | trabajo, cargo, empleo, negocio                      |
-| `IdCardIcon`           | Carnets, credenciales y membresías.    | carnet, credencial, socio, identificación, membresía |
-| `UserIcon`             | Una persona o la cuenta del usuario.   | usuario, persona, cuenta, perfil, mi cuenta          |
+| Icono                  | Usar para                                     | Palabras clave                                       |
+| ---------------------- | --------------------------------------------- | ---------------------------------------------------- |
+| `UsersIcon`            | Lista o gestión de usuarios.                  | usuarios, personas, grupo, equipo                    |
+| `UserPlusIcon`         | Invitar o crear un usuario.                   | agregar usuario, invitar, nuevo usuario              |
+| `UserSelectIcon`       | Asignar o elegir una persona.                 | seleccionar usuario, asignar, persona                |
+| `UserManagementIcon`   | Administración de usuarios y roles.           | administrar usuarios, roles, permisos                |
+| `ManualIdentifierIcon` | Identificación ingresada a mano.              | identificador manual, documento, dni                 |
+| `SystemIdentifierIcon` | Identificador generado por el sistema.        | identificador del sistema, código, id                |
+| `BrandingIcon`         | Configuración de marca o logo.                | marca, logo, identidad, empresa                      |
+| `KeyIcon`              | Contraseñas y claves de acceso.               | llave, contraseña, clave, acceso                     |
+| `FingerprintIcon`      | Passkeys o acceso biométrico.                 | huella, biometría, passkey, llave de acceso          |
+| `UserCogIcon`          | Ajustes de la cuenta del usuario.             | perfil, cuenta, ajustes de usuario                   |
+| `BriefcaseIcon`        | Cargos, empleos o negocios.                   | trabajo, cargo, empleo, negocio                      |
+| `IdCardIcon`           | Carnets, credenciales y membresías.           | carnet, credencial, socio, identificación, membresía |
+| `UserIcon`             | Una persona o la cuenta del usuario.          | usuario, persona, cuenta, perfil, mi cuenta          |
+| `HandshakeIcon`        | Proveedores, socios o convenios.              | proveedor, acuerdo, socio, convenio                  |
+| `TeamIcon`             | Personal o equipo de trabajo.                 | personal, equipo, grupo, staff                       |
+| `CircleUserIcon`       | La cuenta o el perfil de quien inició sesión. | cuenta, mi cuenta, perfil, usuario                   |
 
 ## dinero
 
@@ -170,14 +176,19 @@ Reglas: usa el color del texto (`currentColor`); un botón solo con icono necesi
 
 ## lugares
 
-| Icono          | Usar para                                | Palabras clave                                 |
-| -------------- | ---------------------------------------- | ---------------------------------------------- |
-| `LocationIcon` | Una dirección o ubicación.               | ubicación, dirección, pin, lugar               |
-| `MapIcon`      | Ver en mapa o zonas.                     | mapa, ruta, zona                               |
-| `CityIcon`     | Ciudad, sede o distrito.                 | ciudad, edificios, sede, distrito              |
-| `BuildingIcon` | Empresas u organizaciones.               | empresa, organización, edificio, oficina       |
-| `GlobeIcon`    | Sitio web o idioma.                      | web, idioma, internet, mundo                   |
-| `UtensilsIcon` | Restaurantes y comidas (almuerzo, cena). | restaurante, comida, cubiertos, almuerzo, cena |
+| Icono             | Usar para                                       | Palabras clave                                      |
+| ----------------- | ----------------------------------------------- | --------------------------------------------------- |
+| `LocationIcon`    | Una dirección o ubicación.                      | ubicación, dirección, pin, lugar                    |
+| `MapIcon`         | Ver en mapa o zonas.                            | mapa, ruta, zona                                    |
+| `CityIcon`        | Ciudad, sede o distrito.                        | ciudad, edificios, sede, distrito                   |
+| `BuildingIcon`    | Empresas u organizaciones.                      | empresa, organización, edificio, oficina            |
+| `GlobeIcon`       | Sitio web o idioma.                             | web, idioma, internet, mundo                        |
+| `UtensilsIcon`    | Restaurantes y comidas (almuerzo, cena).        | restaurante, comida, cubiertos, almuerzo, cena      |
+| `BusIcon`         | Transporte de grupos y empresas transportistas. | bus, transporte, transportista, vehículo, movilidad |
+| `TrainIcon`       | Trenes y sus horarios.                          | tren, estación, ferrocarril, viaje                  |
+| `LuggageIcon`     | Viajes, programas o salidas de un grupo.        | maleta, equipaje, viaje, programa, tour             |
+| `SkylineIcon`     | Catálogo de ciudades o destinos.                | ciudades, edificios, destino, lugar                 |
+| `ServiceBellIcon` | Servicios que se ofrecen al cliente.            | servicio, campanilla, recepción, atención           |
 
 ## otros
 
