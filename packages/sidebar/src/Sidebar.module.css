@@ -1,6 +1,7 @@
 .sidebar {
   --sb-width: 16rem;
   --sb-collapsed: 4.25rem;
+  --sb-fill: var(--lb-color-background);
   position: sticky;
   top: 0;
   z-index: 30;
@@ -10,7 +11,7 @@
   height: 100dvh;
   flex: none;
   border-right: 1px solid var(--lb-color-border);
-  background: var(--lb-color-background);
+  background: var(--sb-fill);
   color: var(--lb-color-foreground);
   font-family: var(--lb-font-sans);
   transition: width 200ms ease;
@@ -45,11 +46,7 @@
   );
   --lb-color-primary-foreground: var(--lb-color-background);
   --lb-color-ring: var(--lb-color-primary);
-  background: color-mix(
-    in srgb,
-    var(--sb-tone) 10%,
-    var(--lb-color-background)
-  );
+  --sb-fill: color-mix(in srgb, var(--sb-tone) 10%, var(--lb-color-background));
 }
 
 /* --sb-on: text over the colour; --sb-against: text over --sb-on (active option, avatar) */
@@ -69,7 +66,7 @@
   --lb-color-primary: var(--sb-against);
   --lb-color-primary-subtle: var(--sb-on);
   --lb-color-primary-foreground: var(--sb-on);
-  background: var(--sb-tone);
+  --sb-fill: var(--sb-tone);
 }
 
 .darkText {
@@ -105,10 +102,26 @@
   padding-inline: var(--lb-space-2);
 }
 
-/* Botón para colapsar arriba: con la barra colapsada va bajo el logo compacto. */
+/* Botón para colapsar arriba: con la barra colapsada va a la altura del logo, sobre el borde, para
+   que no se mueva de fila al abrir y cerrar. */
 .collapsed .topWithCollapse {
-  flex-direction: column;
-  gap: var(--lb-space-1);
+  position: relative;
+}
+
+.collapsed .topWithCollapse .collapseButton {
+  position: absolute;
+  top: calc(2rem - 0.875rem);
+  right: -0.875rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--lb-color-border);
+  border-radius: var(--lb-radius-full);
+  background: var(--sb-fill);
+}
+
+.collapsed .topWithCollapse .collapseButton:hover {
+  background: linear-gradient(var(--lb-color-muted), var(--lb-color-muted))
+    var(--sb-fill);
 }
 
 .brand {

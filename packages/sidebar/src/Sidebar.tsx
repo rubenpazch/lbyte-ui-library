@@ -85,7 +85,7 @@ export interface SidebarProps {
   /**
    * Dónde va el botón para colapsar: `bottom` (por defecto), al pie junto al usuario; `top`, arriba
    * junto al logo, donde se busca primero y lejos de "Cerrar sesión". Con la barra colapsada, en
-   * `top` queda bajo el logo compacto.
+   * `top` queda a la altura del logo compacto, sobre el borde de la barra.
    */
   collapsePosition?: "top" | "bottom";
   /** Clave de localStorage para recordar si estaba colapsado. */
