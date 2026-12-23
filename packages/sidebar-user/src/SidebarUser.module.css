@@ -92,6 +92,16 @@
   font-size: var(--lb-font-size-xs);
 }
 
+/* «Cerrar sesión» away from the profile, so it is not touched by accident */
+.apart {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: var(--lb-space-1);
+  padding-top: var(--lb-space-4);
+  border-top: 1px solid var(--lb-color-border);
+}
+
 .signOut {
   display: inline-flex;
   align-items: center;

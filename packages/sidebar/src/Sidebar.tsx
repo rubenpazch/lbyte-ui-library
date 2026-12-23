@@ -59,7 +59,8 @@ export interface SidebarProps {
   sections: SidebarSection[];
   /**
    * Secciones al fondo de la barra, separadas por una línea y siempre a la vista: las opciones de
-   * la persona (Configuración, Ayuda). Se ven y se marcan igual que `sections`.
+   * la persona (Configuración, Ayuda). Se ven y se marcan igual que `sections`, y forman un solo
+   * grupo con el pie (`footer`), sin línea entre los dos.
    */
   bottomSections?: SidebarSection[];
   /** Ruta actual (p. ej. usePathname() de Next) para marcar la opción activa. */
@@ -448,7 +449,12 @@ export default function Sidebar({
         </nav>
 
         {(footer || (collapsible && !collapseOnTop)) && (
-          <div className={styles.bottom}>
+          <div
+            className={cx(
+              styles.bottom,
+              Boolean(footer && bottomSections?.length) && styles.joined,
+            )}
+          >
             {footer && (
               <div className={styles.footer}>
                 {typeof footer === "function"

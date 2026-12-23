@@ -88,7 +88,8 @@ const ChevronUpDown = () => (
 
 /**
  * Quién tiene la sesión y "Cerrar sesión", para el pie de Sidebar o AppShell. Con la barra
- * colapsada se reduce al avatar y un botón con icono, sin desbordar la barra.
+ * colapsada se reduce al avatar y un botón con icono, sin desbordar la barra. "Cerrar sesión" va
+ * separado por una línea, para no tocarlo por accidente al ir al perfil.
  */
 export default function SidebarUser({
   name,
@@ -186,15 +187,17 @@ export default function SidebarUser({
           name,
         )}
         {onSignOut && (
-          <button
-            type="button"
-            className={styles.iconButton}
-            onClick={onSignOut}
-            aria-label={text.signOut}
-            title={text.signOut}
-          >
-            <SignOutIcon />
-          </button>
+          <div className={styles.apart}>
+            <button
+              type="button"
+              className={styles.iconButton}
+              onClick={onSignOut}
+              aria-label={text.signOut}
+              title={text.signOut}
+            >
+              <SignOutIcon />
+            </button>
+          </div>
         )}
       </div>
     );
@@ -212,10 +215,12 @@ export default function SidebarUser({
         </>,
       )}
       {onSignOut && (
-        <button type="button" className={styles.signOut} onClick={onSignOut}>
-          <SignOutIcon />
-          <span>{text.signOut}</span>
-        </button>
+        <div className={styles.apart}>
+          <button type="button" className={styles.signOut} onClick={onSignOut}>
+            <SignOutIcon />
+            <span>{text.signOut}</span>
+          </button>
+        </div>
       )}
     </div>
   );
