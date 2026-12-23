@@ -1,5 +1,11 @@
 # @rubenpazch/icons
 
+## 6.10.0
+
+### Minor Changes
+
+- 3a954da: Iconos para los menús de operación: BusIcon (transporte), TrainIcon, LuggageIcon (programas o viajes), SkylineIcon (ciudades), ServiceBellIcon (servicios), HandshakeIcon (proveedores), TeamIcon (personal), CircleUserIcon (mi cuenta), TemplateIcon (plantillas), FileUpIcon (importar) y StepsIcon (bitácora).
+
 ## 6.9.1
 
 ### Patch Changes

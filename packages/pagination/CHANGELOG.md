@@ -1,5 +1,12 @@
 # @rubenpazch/pagination
 
+## 3.4.12
+
+### Patch Changes
+
+- Updated dependencies [3a954da]
+  - @rubenpazch/icons@6.10.0
+
 ## 3.4.11
 
 ### Patch Changes

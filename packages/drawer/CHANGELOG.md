@@ -1,5 +1,12 @@
 # @rubenpazch/drawer
 
+## 4.5.9
+
+### Patch Changes
+
+- Updated dependencies [3a954da]
+  - @rubenpazch/icons@6.10.0
+
 ## 4.5.8
 
 ### Patch Changes
