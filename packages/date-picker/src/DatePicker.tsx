@@ -665,6 +665,12 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
                           handleSelectDate(day)
                         }
                         disabled={day === null || !isDateSelectable(day)}
+                        aria-pressed={
+                          day === null ? undefined : isSelected(day)
+                        }
+                        aria-current={
+                          day !== null && isToday(day) ? "date" : undefined
+                        }
                         variant="text"
                         color="secondary"
                         size="small"
