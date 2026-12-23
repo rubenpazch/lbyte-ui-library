@@ -400,6 +400,26 @@ describe("DatePicker Component", () => {
   });
 
   describe("Quick Actions", () => {
+    it("marks the chosen day and today when the calendar opens", async () => {
+      const now = new Date();
+      const iso = (day: number) =>
+        `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+      const { container, rerender } = render(
+        <DatePicker value={iso(now.getDate())} onChange={mockOnChange} />,
+      );
+      await userEvent.click(container.querySelector("input")!);
+      const day = (number: number) =>
+        screen.getByRole("button", { name: String(number) });
+      expect(day(now.getDate())).toHaveAttribute("aria-pressed", "true");
+      expect(day(now.getDate())).toHaveAttribute("aria-current", "date");
+
+      const other = now.getDate() === 1 ? 2 : 1;
+      rerender(<DatePicker value={iso(other)} onChange={mockOnChange} />);
+      expect(day(other)).toHaveAttribute("aria-pressed", "true");
+      expect(day(other)).not.toHaveAttribute("aria-current");
+      expect(day(now.getDate())).toHaveAttribute("aria-pressed", "false");
+    });
+
     it("selects today when clicking Today button", async () => {
       const user = userEvent.setup();
       const { container } = render(

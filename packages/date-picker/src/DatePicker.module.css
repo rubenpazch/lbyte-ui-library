@@ -226,38 +226,40 @@
   box-shadow: none;
 }
 
-.dayEmpty {
+/* Con la rejilla delante, los estados ganan a los colores de Button sea cual sea
+   el orden en que la app cargue las hojas de estilo. */
+.dayGrid .dayButton.dayEmpty {
   background: transparent;
   cursor: default;
 }
 
-.daySelectable {
+.dayGrid .daySelectable {
   background: transparent;
   color: var(--lb-color-foreground);
   cursor: pointer;
 }
 
-.daySelectable:hover {
+.dayGrid .daySelectable:hover {
   background: var(--lb-color-neutral-100);
 }
 
-.daySelected {
+.dayGrid .daySelected {
   background: var(--lb-color-primary);
   color: var(--lb-color-background);
   box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.4);
 }
 
-.daySelected:hover {
+.dayGrid .daySelected:hover {
   background: var(--lb-color-primary-hover);
 }
 
-.dayToday {
+.dayGrid .dayToday {
   background: var(--lb-color-neutral-100);
   color: var(--lb-color-primary);
   border: 2px solid var(--lb-color-primary-accent);
 }
 
-.dayToday:hover {
+.dayGrid .dayToday:hover {
   background: var(--lb-color-primary-subtle);
 }
 
@@ -296,15 +298,15 @@
   background: var(--lb-color-neutral-100);
 }
 
-.monthSelected,
-.yearSelected {
+.monthGrid .monthSelected,
+.yearGrid .yearSelected {
   background: var(--lb-color-primary);
   color: var(--lb-color-background);
   box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.4);
 }
 
-.monthCurrent,
-.yearCurrent {
+.monthGrid .monthCurrent,
+.yearGrid .yearCurrent {
   background: var(--lb-color-neutral-100);
   color: var(--lb-color-primary);
   border: 2px solid var(--lb-color-primary-accent);
