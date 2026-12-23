@@ -1,5 +1,32 @@
 # @rubenpazch/ui
 
+## 0.43.0
+
+### Minor Changes
+
+- 3a954da: Iconos para los menús de operación: BusIcon (transporte), TrainIcon, LuggageIcon (programas o viajes), SkylineIcon (ciudades), ServiceBellIcon (servicios), HandshakeIcon (proveedores), TeamIcon (personal), CircleUserIcon (mi cuenta), TemplateIcon (plantillas), FileUpIcon (importar) y StepsIcon (bitácora).
+
+### Patch Changes
+
+- Updated dependencies [3a954da]
+  - @rubenpazch/icons@6.10.0
+  - @rubenpazch/numeric-up-picker@6.3.7
+  - @rubenpazch/autocomplete@5.6.5
+  - @rubenpazch/breadcrumbs@0.1.10
+  - @rubenpazch/chip@4.1.12
+  - @rubenpazch/date-input@3.5.4
+  - @rubenpazch/date-picker@3.4.5
+  - @rubenpazch/drawer@4.5.9
+  - @rubenpazch/file-upload@0.3.8
+  - @rubenpazch/filters@0.2.8
+  - @rubenpazch/info-tip@1.1.5
+  - @rubenpazch/pagination@3.4.12
+  - @rubenpazch/patient-search@3.0.21
+  - @rubenpazch/text-input@6.9.7
+  - @rubenpazch/toast@4.2.12
+  - @rubenpazch/date-range-picker@0.2.15
+  - @rubenpazch/app-shell@0.12.1
+
 ## 0.42.0
 
 ### Minor Changes

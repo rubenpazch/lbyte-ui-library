@@ -1,5 +1,12 @@
 # @rubenpazch/patient-search
 
+## 3.0.21
+
+### Patch Changes
+
+- Updated dependencies [3a954da]
+  - @rubenpazch/icons@6.10.0
+
 ## 3.0.20
 
 ### Patch Changes

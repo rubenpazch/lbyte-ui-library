@@ -1,5 +1,12 @@
 # @rubenpazch/text-input
 
+## 6.9.7
+
+### Patch Changes
+
+- Updated dependencies [3a954da]
+  - @rubenpazch/icons@6.10.0
+
 ## 6.9.6
 
 ### Patch Changes

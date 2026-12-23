@@ -1,5 +1,12 @@
 # @rubenpazch/date-input
 
+## 3.5.4
+
+### Patch Changes
+
+- Updated dependencies [3a954da]
+  - @rubenpazch/icons@6.10.0
+
 ## 3.5.3
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @rubenpazch/app-shell
 
+## 0.12.1
+
+### Patch Changes
+
+- @rubenpazch/bottom-navigation@0.2.9
+  - @rubenpazch/toast@4.2.12
+
 ## 0.12.0
 
 ### Minor Changes
