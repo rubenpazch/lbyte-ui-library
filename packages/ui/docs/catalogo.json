@@ -6333,6 +6333,237 @@
           ]
         },
         {
+          "nombre": "BusIcon",
+          "importar": "import { BusIcon } from \"@rubenpazch/ui\";",
+          "descripcion": "Transporte de grupos y empresas transportistas.",
+          "props": [
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\"",
+              "requerido": false,
+              "porDefecto": "md",
+              "descripcion": "sm 16px · md 20px · lg 24px."
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
+            }
+          ]
+        },
+        {
+          "nombre": "TrainIcon",
+          "importar": "import { TrainIcon } from \"@rubenpazch/ui\";",
+          "descripcion": "Trenes y sus horarios.",
+          "props": [
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\"",
+              "requerido": false,
+              "porDefecto": "md",
+              "descripcion": "sm 16px · md 20px · lg 24px."
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
+            }
+          ]
+        },
+        {
+          "nombre": "LuggageIcon",
+          "importar": "import { LuggageIcon } from \"@rubenpazch/ui\";",
+          "descripcion": "Viajes, programas o salidas de un grupo.",
+          "props": [
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\"",
+              "requerido": false,
+              "porDefecto": "md",
+              "descripcion": "sm 16px · md 20px · lg 24px."
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
+            }
+          ]
+        },
+        {
+          "nombre": "SkylineIcon",
+          "importar": "import { SkylineIcon } from \"@rubenpazch/ui\";",
+          "descripcion": "Catálogo de ciudades o destinos.",
+          "props": [
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\"",
+              "requerido": false,
+              "porDefecto": "md",
+              "descripcion": "sm 16px · md 20px · lg 24px."
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
+            }
+          ]
+        },
+        {
+          "nombre": "ServiceBellIcon",
+          "importar": "import { ServiceBellIcon } from \"@rubenpazch/ui\";",
+          "descripcion": "Servicios que se ofrecen al cliente.",
+          "props": [
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\"",
+              "requerido": false,
+              "porDefecto": "md",
+              "descripcion": "sm 16px · md 20px · lg 24px."
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
+            }
+          ]
+        },
+        {
+          "nombre": "HandshakeIcon",
+          "importar": "import { HandshakeIcon } from \"@rubenpazch/ui\";",
+          "descripcion": "Proveedores, socios o convenios.",
+          "props": [
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\"",
+              "requerido": false,
+              "porDefecto": "md",
+              "descripcion": "sm 16px · md 20px · lg 24px."
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
+            }
+          ]
+        },
+        {
+          "nombre": "TeamIcon",
+          "importar": "import { TeamIcon } from \"@rubenpazch/ui\";",
+          "descripcion": "Personal o equipo de trabajo.",
+          "props": [
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\"",
+              "requerido": false,
+              "porDefecto": "md",
+              "descripcion": "sm 16px · md 20px · lg 24px."
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
+            }
+          ]
+        },
+        {
+          "nombre": "CircleUserIcon",
+          "importar": "import { CircleUserIcon } from \"@rubenpazch/ui\";",
+          "descripcion": "La cuenta o el perfil de quien inició sesión.",
+          "props": [
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\"",
+              "requerido": false,
+              "porDefecto": "md",
+              "descripcion": "sm 16px · md 20px · lg 24px."
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
+            }
+          ]
+        },
+        {
+          "nombre": "TemplateIcon",
+          "importar": "import { TemplateIcon } from \"@rubenpazch/ui\";",
+          "descripcion": "Plantillas reutilizables.",
+          "props": [
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\"",
+              "requerido": false,
+              "porDefecto": "md",
+              "descripcion": "sm 16px · md 20px · lg 24px."
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
+            }
+          ]
+        },
+        {
+          "nombre": "FileUpIcon",
+          "importar": "import { FileUpIcon } from \"@rubenpazch/ui\";",
+          "descripcion": "Importar o subir un archivo.",
+          "props": [
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\"",
+              "requerido": false,
+              "porDefecto": "md",
+              "descripcion": "sm 16px · md 20px · lg 24px."
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
+            }
+          ]
+        },
+        {
+          "nombre": "StepsIcon",
+          "importar": "import { StepsIcon } from \"@rubenpazch/ui\";",
+          "descripcion": "Bitácora de ejecución o lista de pasos verificados.",
+          "props": [
+            {
+              "nombre": "size",
+              "tipo": "\"sm\" | \"md\" | \"lg\"",
+              "requerido": false,
+              "porDefecto": "md",
+              "descripcion": "sm 16px · md 20px · lg 24px."
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
+            }
+          ]
+        },
+        {
           "nombre": "SadFaceIcon",
           "importar": "import { SadFaceIcon } from \"@rubenpazch/ui\";",
           "descripcion": "",
@@ -12900,6 +13131,78 @@
       "categoria": "estado",
       "palabras": ["cara triste", "no encontrado", "error", "vacío", "404"],
       "usarPara": "Página no encontrada o un error amable, en grande sobre un círculo."
+    },
+    {
+      "nombre": "BusIcon",
+      "categoria": "lugares",
+      "palabras": [
+        "bus",
+        "transporte",
+        "transportista",
+        "vehículo",
+        "movilidad"
+      ],
+      "usarPara": "Transporte de grupos y empresas transportistas."
+    },
+    {
+      "nombre": "TrainIcon",
+      "categoria": "lugares",
+      "palabras": ["tren", "estación", "ferrocarril", "viaje"],
+      "usarPara": "Trenes y sus horarios."
+    },
+    {
+      "nombre": "LuggageIcon",
+      "categoria": "lugares",
+      "palabras": ["maleta", "equipaje", "viaje", "programa", "tour"],
+      "usarPara": "Viajes, programas o salidas de un grupo."
+    },
+    {
+      "nombre": "SkylineIcon",
+      "categoria": "lugares",
+      "palabras": ["ciudades", "edificios", "destino", "lugar"],
+      "usarPara": "Catálogo de ciudades o destinos."
+    },
+    {
+      "nombre": "ServiceBellIcon",
+      "categoria": "lugares",
+      "palabras": ["servicio", "campanilla", "recepción", "atención"],
+      "usarPara": "Servicios que se ofrecen al cliente."
+    },
+    {
+      "nombre": "HandshakeIcon",
+      "categoria": "personas",
+      "palabras": ["proveedor", "acuerdo", "socio", "convenio"],
+      "usarPara": "Proveedores, socios o convenios."
+    },
+    {
+      "nombre": "TeamIcon",
+      "categoria": "personas",
+      "palabras": ["personal", "equipo", "grupo", "staff"],
+      "usarPara": "Personal o equipo de trabajo."
+    },
+    {
+      "nombre": "CircleUserIcon",
+      "categoria": "personas",
+      "palabras": ["cuenta", "mi cuenta", "perfil", "usuario"],
+      "usarPara": "La cuenta o el perfil de quien inició sesión."
+    },
+    {
+      "nombre": "TemplateIcon",
+      "categoria": "archivos",
+      "palabras": ["plantilla", "modelo", "diseño", "formato"],
+      "usarPara": "Plantillas reutilizables."
+    },
+    {
+      "nombre": "FileUpIcon",
+      "categoria": "archivos",
+      "palabras": ["importar", "subir archivo", "csv", "cargar"],
+      "usarPara": "Importar o subir un archivo."
+    },
+    {
+      "nombre": "StepsIcon",
+      "categoria": "estado",
+      "palabras": ["bitácora", "pasos", "ejecución", "tareas"],
+      "usarPara": "Bitácora de ejecución o lista de pasos verificados."
     }
   ]
 }

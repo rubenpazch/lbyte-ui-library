@@ -130,6 +130,17 @@ export { default as UtensilsIcon } from "./UtensilsIcon";
 export { default as PurchaseOrderIcon } from "./PurchaseOrderIcon";
 export { default as WorkOrderIcon } from "./WorkOrderIcon";
 export { default as PrintedTicketIcon } from "./PrintedTicketIcon";
+export { default as BusIcon } from "./BusIcon";
+export { default as TrainIcon } from "./TrainIcon";
+export { default as LuggageIcon } from "./LuggageIcon";
+export { default as SkylineIcon } from "./SkylineIcon";
+export { default as ServiceBellIcon } from "./ServiceBellIcon";
+export { default as HandshakeIcon } from "./HandshakeIcon";
+export { default as TeamIcon } from "./TeamIcon";
+export { default as CircleUserIcon } from "./CircleUserIcon";
+export { default as TemplateIcon } from "./TemplateIcon";
+export { default as FileUpIcon } from "./FileUpIcon";
+export { default as StepsIcon } from "./StepsIcon";
 
 // Metadatos para la galería, el catálogo y la IA
 export { ICONOS } from "./iconos";
