@@ -20,7 +20,10 @@ export interface SidebarItem {
   badge?: React.ReactNode;
   /** Acción en lugar de enlace. */
   onClick?: () => void;
-  /** Subopciones (un nivel). El grupo se abre solo si una subopción está activa. */
+  /**
+   * Subopciones (un nivel). El grupo se abre solo si una subopción está activa. Nunca hay dos
+   * abiertos: abrir uno cierra el anterior.
+   */
   children?: SidebarItem[];
 }
 
@@ -214,10 +217,29 @@ export default function Sidebar({
     }
   };
 
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   const groupKey = (s: string, i: number) => `${s}-${i}`;
-  const isGroupOpen = (key: string, item: SidebarItem) =>
-    openGroups[key] ?? hasActiveChild(item, currentPath);
+  const bottomId = (s: number) => `abajo-${s}`;
+  // The group of the current page
+  const activeGroup =
+    [
+      ...sections.map((section, s) => ({ section, id: `${s}` })),
+      ...(bottomSections ?? []).map((section, s) => ({
+        section,
+        id: bottomId(s),
+      })),
+    ]
+      .flatMap(({ section, id }) =>
+        section.items.map((item, i) => ({ item, key: groupKey(id, i) })),
+      )
+      .find(({ item }) => hasActiveChild(item, currentPath))?.key ?? null;
+  // One group open at a time: opening another closes it, and so does going to a page of another
+  // group. A page outside every group leaves the menu as it is.
+  const [openGroup, setOpenGroup] = useState(activeGroup);
+  const [followed, setFollowed] = useState(activeGroup);
+  if (activeGroup !== followed) {
+    setFollowed(activeGroup);
+    if (activeGroup) setOpenGroup(activeGroup);
+  }
 
   const closeMobile = () => onMobileOpenChange?.(false);
   useEscapeKey(closeMobile, mobileOpen);
@@ -284,7 +306,7 @@ export default function Sidebar({
           if (!item.children?.length)
             return <li key={i}>{renderLink(item, false)}</li>;
           const key = groupKey(id, i);
-          const open = isGroupOpen(key, item) && !collapsed;
+          const open = openGroup === key && !collapsed;
           const listId = `${baseId}-grupo-${key}`;
           const childActive = hasActiveChild(item, currentPath);
           return (
@@ -298,9 +320,9 @@ export default function Sidebar({
                 onClick={() => {
                   if (collapsed) {
                     setCollapsed(false);
-                    setOpenGroups((g) => ({ ...g, [key]: true }));
+                    setOpenGroup(key);
                   } else {
-                    setOpenGroups((g) => ({ ...g, [key]: !open }));
+                    setOpenGroup(open ? null : key);
                   }
                 }}
               >
@@ -419,7 +441,7 @@ export default function Sidebar({
           {bottomSections && bottomSections.length > 0 && (
             <div className={styles.navBottom} data-testid="sidebar-bottom">
               {bottomSections.map((section, s) =>
-                renderSection(section, `abajo-${s}`),
+                renderSection(section, bottomId(s)),
               )}
             </div>
           )}
