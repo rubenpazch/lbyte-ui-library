@@ -42,8 +42,24 @@ va arriba del número.
 | `size`              | `"sm" \| "md" \| "lg" \| "small" \| "medium" \| "large"` |      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Tamaño del selector de país y del número: `sm`, `md` (por defecto) o `lg`. Miden lo mismo que TextInput y Select del mismo tamaño. |
 | `warning`           | `string`                                                 |      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Advertencia que no bloquea el envío.                                                                                               |
 
-Otras exportaciones: `DEFAULT_PHONE_INPUT_LABELS`, `PHONE_COUNTRIES`, `formatPhone`, `isValidPhone`, `phoneDigits`, `countryName`.
+**Otras exportaciones de `@rubenpazch/phone-input`**
 
-Tipos: `PhoneInputProps`, `PhoneInputLabels`, `PhoneCountry`.
+- `DEFAULT_PHONE_INPUT_LABELS`: Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.
+- `PHONE_COUNTRIES`: Países disponibles por defecto. Perú primero.
+- `formatPhone(value: string, countryCode: string, countries?: PhoneCountry[]): string`: Da formato a los dígitos con la máscara del país, sin pasar del largo permitido: `formatPhone("912345678", "PE")` → `"912 345 678"`.
+- `isValidPhone(value: string, countryCode: string, countries?: PhoneCountry[]): boolean`: `true` si el número tiene exactamente los dígitos del país.
+- `phoneDigits(value: string): string`: Solo los dígitos de un número escrito con espacios, guiones o paréntesis.
+- `countryName(country: Pick<PhoneCountry, "code" | "name">, intlLocale?: string): string`: Nombre del país en el idioma indicado: `countryName({ code: "PE" }, "en-US")` → "Peru".
+
+**Tipos de `@rubenpazch/phone-input`**
+
+- `PhoneInputLabels`: Textos de `PhoneInput`. Claves: `label`, `country`, `invalid`, `digitsHint`.
+- `PhoneCountry`: Un país del selector de `PhoneInput`.
+  - `code: string` — Código ISO 3166-1 alfa-2: `PE`, `MX`…
+  - `name?: string` — Nombre que se muestra. Por defecto sale de `Intl.DisplayNames` en el idioma activo ("Perú" / "Peru"); ponlo solo para cambiarlo.
+  - `dialCode: string` — Prefijo internacional: `+51`.
+  - `digits: number` — Dígitos del número nacional (sin prefijo).
+  - `mask: string` — Máscara de presentación: cada `#` es un dígito.
+  - `example?: string` — Número de ejemplo, solo dígitos (`"912345678"`): se muestra con la máscara como guía en el campo vacío. Sin él, la máscara con ceros.
 
 <!-- catalogo:fin -->

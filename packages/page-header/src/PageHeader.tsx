@@ -2,6 +2,7 @@ import React from "react";
 import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import styles from "./PageHeader.module.css";
 
+/** Una miga de `PageHeader`. */
 export interface Breadcrumb {
   label: React.ReactNode;
   /** Enlace; el último (página actual) normalmente no lo lleva. */

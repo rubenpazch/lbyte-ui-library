@@ -26,6 +26,4 @@ en el contenedor con aria-busy o un texto oculto.
 | `variant`   | `"text" \| "rect" \| "circle"` |      | `text`      | text (línea de texto, por defecto), rect (bloque) o circle (avatar).                 |
 | `width`     | `string \| number`             |      |             | Ancho (número = px o cualquier valor CSS). Por defecto 100% (circle: igual al alto). |
 
-Tipos: `SkeletonProps`.
-
 <!-- catalogo:fin -->

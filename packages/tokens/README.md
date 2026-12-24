@@ -13,8 +13,23 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/tokens
 ```
 
-Otras exportaciones: `cssVar`, `fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, `letterSpacing`, `color`, `space`, `radius`, `controlHeight`, `shadow`, `tokens`.
+**Otras exportaciones de `@rubenpazch/tokens`**
 
-Tipos: `Tokens`.
+- `cssVar(name: string): string`: Reference a CSS custom property by token name, e.g. cssVar("color-primary").
+- `fontFamily`: Familias de letra (`sans`, `mono`).
+- `fontSize`: Tamaños de letra.
+- `fontWeight`: Pesos de letra.
+- `lineHeight`: Interlineados.
+- `letterSpacing`: Espacio entre letras.
+- `color`: Colores como valores fijos (tema claro): no cambian con el tema oscuro ni con la marca; en CSS usa `var(--lb-color-*)`.
+- `space`: Escala de espacios.
+- `radius`: Radios de borde.
+- `controlHeight`: Altura de los campos de formulario por tamaño (borde incluido): iguales entre componentes
+- `shadow`: Sombras.
+- `tokens`: Todos los tokens en un solo objeto.
+
+**Tipos de `@rubenpazch/tokens`**
+
+- `Tokens` = `typeof tokens`
 
 <!-- catalogo:fin -->

@@ -34,6 +34,4 @@ el foco inicial en "Cancelar", la opción segura.
 | `isLoading`   | `boolean`                                       |      | `false`     | Muestra el botón de confirmar cargando y bloquea los botones.                                                                               |
 | `labels`      | `Partial<{ confirm: string; cancel: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
 
-Tipos: `ConfirmationDialogProps`.
-
 <!-- catalogo:fin -->

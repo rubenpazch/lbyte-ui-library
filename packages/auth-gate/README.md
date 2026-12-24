@@ -48,6 +48,8 @@ Pantalla completa y neutra de la sesión: espera ("Verificando sesión…") o me
 | `description` | `ReactNode`            |      |             | Detalle bajo el texto (motivo de un error, indicación).                             |
 | `tone`        | `"neutral" \| "error"` |      | `neutral`   | error: el lector de pantalla lo anuncia de inmediato (role="alert").                |
 
-Tipos: `AuthGateLabels`, `AuthGateProps`, `AuthScreenProps`.
+**Tipos de `@rubenpazch/auth-gate`**
+
+- `AuthGateLabels`: Textos de `AuthGate`. Claves: `verifying`, `redirecting`, `expired`.
 
 <!-- catalogo:fin -->

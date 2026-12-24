@@ -35,6 +35,8 @@ página y se cierra con Escape. Para confirmar acciones usa ConfirmationDialog.
 | `size`                | `"sm" \| "md" \| "lg" \| "xl" \| "full"` |      | `md`        | Ancho máximo: sm (400px), md (520px, por defecto), lg (720px), xl (960px) o full.                                                           |
 | `title`               | `ReactNode`                              |      |             | Título (se anuncia como nombre del diálogo).                                                                                                |
 
-Tipos: `ModalProps`, `ModalSize`.
+**Tipos de `@rubenpazch/modal`**
+
+- `ModalSize` = `"sm" | "md" | "lg" | "xl" | "full"`
 
 <!-- catalogo:fin -->

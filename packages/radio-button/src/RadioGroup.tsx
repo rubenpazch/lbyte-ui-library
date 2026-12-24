@@ -5,9 +5,12 @@ import styles from "./RadioGroup.module.css";
 
 export type RadioGroupOrientation = "vertical" | "horizontal";
 
+/** Una opción de `RadioGroup`. */
 export interface RadioOption {
   label: string;
+  /** Valor que recibe la app al elegirla. */
   value: string;
+  /** Segunda línea con más detalle. */
   description?: string;
   disabled?: boolean;
 }

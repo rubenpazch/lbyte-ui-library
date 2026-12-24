@@ -65,6 +65,13 @@ bloques a los lados (`startAddon`, `endAddon`).
 | `validateEmail`          | `boolean`                                                                                                                  |      | `false`     | Valida el formato de correo mientras se escribe y sugiere correcciones de dominios mal escritos ("gmial.com" → "gmail.com"). Los mensajes solo se ven si pasas `emailValidMessage`, `emailInvalidMessage` y `emailSuggestionMessage`.                                                                                    |
 | `warning`                | `string`                                                                                                                   |      |             |                                                                                                                                                                                                                                                                                                                          |
 
-Tipos: `TextInputProps`, `TextInputNativeProps`, `PasswordRule`, `PasswordRulesLabels`.
+**Tipos de `@rubenpazch/text-input`**
+
+- `TextInputNativeProps` = `Omit< React.InputHTMLAttributes<HTMLInputElement>, | "value" | "onChange" | "onBlur" | "onFocus" | "type" | "size" | "className" | "id" | "name" | "required" | "disabled" | "placeholder" | "maxLength" | "minLength" | "pattern" | "autoComplete" | "min" | "max" | "step" >`: Atributos nativos del <input> que se pasan tal cual (autoFocus, inputMode, spellCheck, aria-_, data-_…).
+- `PasswordRule`: Una regla de contraseña: el texto que se ve y la prueba que dice si se cumple.
+  - `id: string` — Identificador estable (no se muestra).
+  - `label: string` — Texto de la regla, p. ej. "12 caracteres o más".
+  - `test: (value: string) => boolean` — true si el valor cumple la regla.
+- `PasswordRulesLabels`: Textos de la lista de reglas de contraseña. Claves: `title`, `met`, `unmet`.
 
 <!-- catalogo:fin -->

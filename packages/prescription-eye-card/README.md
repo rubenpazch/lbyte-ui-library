@@ -27,6 +27,23 @@ DescriptionList.
 | `labels`          | `PrescriptionEyeCardLabels`                  | sí   |             |             |
 | `prismBaseLookup` | `{ getNameByKey: (key: string) => string; }` | sí   |             |             |
 
-Tipos: `PrescriptionEyeInfo`, `PrescriptionEyeCardLabels`, `PrescriptionEyeCardProps`.
+**Tipos de `@rubenpazch/prescription-eye-card`**
+
+- `PrescriptionEyeInfo`
+  - `sphere?: number | string`
+  - `cylinder?: number | string`
+  - `axis?: number | string`
+  - `add?: number | string`
+  - `intermediate_add?: number | string`
+  - `prism?: number | string`
+  - `prism_base?: string`
+  - `dnp?: number | string`
+  - `height?: number | string`
+  - `notes?: string`
+  - `rx?: boolean`
+  - `neutro?: boolean`
+  - `balance?: boolean`
+  - `compensado?: boolean`
+- `PrescriptionEyeCardLabels` Claves: `eyeOD`, `eyeOI`, `rx`, `neutro`, `balance`, `compensado`, `sphere`, `cylinder`, `axis`, `dnp`, `add`, `intermediateAdd`, `prism`, `prismBase`, `height`, `notes`, `prismBaseFallback`, `axisUnit`, `millimetersUnit`, `prismUnit`.
 
 <!-- catalogo:fin -->

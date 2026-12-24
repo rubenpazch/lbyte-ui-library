@@ -3,7 +3,9 @@ import { normalizeSize } from "@rubenpazch/shared";
 import type { SizeProp } from "@rubenpazch/shared";
 import styles from "./Select.module.css";
 
+/** Una opción de `Select`. */
 export interface SelectOption {
+  /** Valor que recibe la app al elegirla. */
   value: string;
   label: string;
 }

@@ -17,6 +17,7 @@ const interpolate = (
   values: Record<string, string | number>,
 ) => template.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ""));
 
+/** Textos de `ImageUpload`. */
 export type ImageUploadLabels = {
   uploadImage: string;
   uploading: string;

@@ -39,6 +39,11 @@ listas largas, con búsqueda o con datos del servidor, usa Autocomplete.
 | `size`        | `"sm" \| "md" \| "lg" \| "small" \| "medium" \| "large"`  |      |             | Tamaño: sm (en filas compactas, p. ej. dentro de un panel), md (por defecto) o lg; también small, medium, large.                                 |
 | `warning`     | `string`                                                  |      |             | Advertencia que no bloquea el envío; no se muestra si hay `error`.                                                                               |
 
-Tipos: `SelectOption`, `SelectProps`, `SelectSize`.
+**Tipos de `@rubenpazch/select`**
+
+- `SelectOption`: Una opción de `Select`.
+  - `value: string` — Valor que recibe la app al elegirla.
+  - `label: string`
+- `SelectSize` = `SizeProp`
 
 <!-- catalogo:fin -->

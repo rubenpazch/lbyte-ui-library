@@ -36,6 +36,4 @@ npm install @rubenpazch/textarea
 | `size`       | `"sm" \| "md" \| "lg" \| "small" \| "medium" \| "large"` |      |             | Tamaño del texto y del relleno: `sm` (paneles compactos), `md` (por defecto) o `lg`, como los demás campos. La etiqueta no cambia.                       |
 | `warning`    | `string`                                                 |      |             | Advertencia (no bloquea).                                                                                                                                |
 
-Tipos: `TextareaProps`.
-
 <!-- catalogo:fin -->

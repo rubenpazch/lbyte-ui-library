@@ -47,6 +47,10 @@ Fila de Avatar superpuestos. Con `max` muestra solo los primeros y un "+N" con e
 | `spacing`       | `number \| "small" \| "medium"`  |      | `medium`    | Spacing between avatars                             |
 | `total`         | `number`                         |      |             | Total number of avatars (for showing +X count)      |
 
-Tipos: `AvatarProps`, `AvatarSize`, `AvatarVariant`, `AvatarGroupProps`, `AvatarGroupSpacing`.
+**Tipos de `@rubenpazch/avatar`**
+
+- `AvatarSize` = `"xs" | "sm" | "md" | "lg" | "xl"`
+- `AvatarVariant` = `"circular" | "rounded" | "square"`
+- `AvatarGroupSpacing` = `"small" | "medium" | number`
 
 <!-- catalogo:fin -->

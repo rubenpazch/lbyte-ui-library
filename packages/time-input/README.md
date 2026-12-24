@@ -42,8 +42,8 @@ Hora con lista desplegable: se escribe ("830", "17:45") o se elige de la lista d
 | `step`         | `number`                                                 |      | `15`        | Minutos entre las horas de la lista (por defecto 15).                                                               |
 | `warning`      | `string`                                                 |      |             |                                                                                                                     |
 
-Otras exportaciones: `normalizeTime`.
+**Otras exportaciones de `@rubenpazch/time-input`**
 
-Tipos: `TimeInputProps`.
+- `normalizeTime(text: string): string`: Lo escrito como hora "HH:MM" cuando no hay duda: "8" → "08:00", "830" → "08:30", "8:30", "8.30" y "8h30" → "08:30", "1745" → "17:45". Lo demás se devuelve tal cual (la app decide si es un error).
 
 <!-- catalogo:fin -->

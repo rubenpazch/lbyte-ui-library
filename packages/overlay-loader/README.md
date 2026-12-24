@@ -46,6 +46,9 @@ covering the rest of the shell (the sidebar stays interactive).
 | `spinnerLabel` | `string`                             |      |             | Accessible label for the spinner. Defaults to the message or "Cargando".                                                                                                                                      |
 | `variant`      | `"default" \| "success" \| "danger"` |      | `default`   | Tone for the spinner accent.                                                                                                                                                                                  |
 
-Tipos: `OverlayLoaderProps`, `OverlayLoaderVariant`, `InlineLoaderProps`, `InlineLoaderVariant`.
+**Tipos de `@rubenpazch/overlay-loader`**
+
+- `OverlayLoaderVariant` = `"default" | "success" | "danger"`
+- `InlineLoaderVariant` = `"default" | "success" | "danger"`
 
 <!-- catalogo:fin -->

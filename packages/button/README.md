@@ -33,6 +33,11 @@ Para un botón solo con icono usa IconButton.
 | `startIcon`        | `ReactNode`                                                               |      |             | Icon to display before text                                                                                                                                |
 | `variant`          | `"text" \| "contained" \| "outlined"`                                     |      |             | Button variant style                                                                                                                                       |
 
-Tipos: `ButtonVariant`, `ButtonColor`, `ButtonSize`, `ButtonSizeProp`, `ButtonProps`.
+**Tipos de `@rubenpazch/button`**
+
+- `ButtonVariant` = `"text" | "contained" | "outlined"`
+- `ButtonColor` = `"primary" | "secondary" | "success" | "error" | "warning" | "info"`
+- `ButtonSize` = `"small" | "medium" | "large"`
+- `ButtonSizeProp` = `ButtonSize | "sm" | "md" | "lg"`: Tamaño aceptado en la prop: sm/md/lg (estándar) o small/medium/large.
 
 <!-- catalogo:fin -->

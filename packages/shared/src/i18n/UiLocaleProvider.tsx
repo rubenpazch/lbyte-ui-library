@@ -33,6 +33,7 @@ const UiLocaleContext = createContext<UiLocaleContextValue>({
   intlLocale: INTL_POR_DEFECTO.es,
 });
 
+/** Props de `UiLocaleProvider`. */
 export interface UiLocaleProviderProps {
   /** Idioma de los textos de la librería. Por defecto `"es"`. */
   locale?: UiLocale;

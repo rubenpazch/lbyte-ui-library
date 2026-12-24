@@ -40,8 +40,12 @@ muestra "1,250.50". Devuelve siempre un número (no texto).
 | `size`          | `"sm" \| "md" \| "lg" \| "small" \| "medium" \| "large"` |      |             | Tamaño: `sm` (filas compactas, tablas), `md` (por defecto) o `lg`. Mide lo mismo que TextInput y Select del mismo tamaño.                   |
 | `warning`       | `string`                                                 |      |             | Advertencia (no bloquea).                                                                                                                   |
 
-Otras exportaciones: `formatMoney`.
+**Otras exportaciones de `@rubenpazch/money-input`**
 
-Tipos: `MoneyInputProps`, `Currency`.
+- `formatMoney(amount: number | null | undefined, currency?: Currency, decimals?: number, intlLocale?: string): string`: Formatea un monto: `formatMoney(1250.5, "PEN")` -> "S/ 1,250.50". El cuarto argumento es la etiqueta de `Intl` (por defecto la de Perú; dentro de un componente usa `useUiLocale()`). Usa coma de miles y punto decimal (es-PE).
+
+**Tipos de `@rubenpazch/money-input`**
+
+- `Currency` = `"PEN" | "USD"`
 
 <!-- catalogo:fin -->

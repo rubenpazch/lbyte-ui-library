@@ -27,6 +27,9 @@ Insignia de estado o categoría: "Pagado", "Vencido", "Borrador", "3 nuevos".
 | `size`       | `"sm" \| "md"`                                                                                             |      | `sm`        | sm (por defecto) o md.                                                                |
 | `variant`    | `"soft" \| "solid" \| "outline"`                                                                           |      | `soft`      | soft (fondo suave, por defecto), solid o outline.                                     |
 
-Tipos: `BadgeProps`, `BadgeColor`, `BadgeVariant`.
+**Tipos de `@rubenpazch/badge`**
+
+- `BadgeColor` = `"neutral" | "primary" | "success" | "warning" | "danger" | "info" | "violet" | "orange" | "pink"`
+- `BadgeVariant` = `"soft" | "solid" | "outline"`
 
 <!-- catalogo:fin -->

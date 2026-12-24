@@ -11,6 +11,7 @@ import TextInput from "@rubenpazch/text-input";
 import { CheckIcon } from "@rubenpazch/icons";
 import styles from "./PhoneInput.module.css";
 
+/** Un país del selector de `PhoneInput`. */
 export interface PhoneCountry {
   /** Código ISO 3166-1 alfa-2: `PE`, `MX`… */
   code: string;
@@ -156,6 +157,7 @@ export const isValidPhone = (
 ): boolean =>
   phoneDigits(value).length === findCountry(countryCode, countries).digits;
 
+/** Textos de `PhoneInput`. */
 export interface PhoneInputLabels {
   /** Etiqueta del campo del número (si no se pasa `label`). */
   label: string;

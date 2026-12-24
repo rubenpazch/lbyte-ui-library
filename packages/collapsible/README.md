@@ -26,6 +26,4 @@ sean cortos en el celular. Funciona sin JavaScript y con teclado.
 | `defaultOpen`  | `boolean`                 |      | `false`     | Abierta al montar (por defecto cerrada).                            |
 | `onOpenChange` | `(open: boolean) => void` |      |             | Se llama al abrir o cerrar.                                         |
 
-Tipos: `CollapsibleProps`.
-
 <!-- catalogo:fin -->

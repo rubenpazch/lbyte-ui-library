@@ -25,6 +25,7 @@ declare global {
   }
 }
 
+/** URL del script de Cloudflare Turnstile (para permitirla en la CSP de la app). */
 export const TURNSTILE_SCRIPT =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 

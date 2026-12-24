@@ -39,8 +39,16 @@ No sube nada: entrega los `File` a la app, que decide cuándo y cómo enviarlos.
 | `required`     | `boolean`                               |      | `false`     |                                                                                                                                                                                         |
 | `showFileList` | `boolean`                               |      | `true`      | Muestra la lista de archivos elegidos con su botón para quitarlos (por defecto sí). Apágala cuando la pantalla ya muestra cada archivo a su manera (con su propio botón para quitarlo). |
 
-Otras exportaciones: `DEFAULT_FILE_UPLOAD_LABELS`, `aceptaArchivo`.
+**Otras exportaciones de `@rubenpazch/file-upload`**
 
-Tipos: `FileRejection`, `FileUploadLabels`, `FileUploadProps`.
+- `DEFAULT_FILE_UPLOAD_LABELS`: Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.
+- `aceptaArchivo(file: File, accept?: string): boolean`: ¿El archivo cumple `accept`? (extensiones, tipos MIME exactos o con comodín).
+
+**Tipos de `@rubenpazch/file-upload`**
+
+- `FileRejection`: Un archivo que `FileUpload` no aceptó y por qué.
+  - `file: File` — El archivo rechazado.
+  - `reason: string` — Motivo legible, ya en español.
+- `FileUploadLabels`: Textos de `FileUpload`. Claves: `drop`, `choose`, `dropActive`, `remove`, `invalidType`, `tooLarge`, `tooMany`, `duplicate`, `maxSize`, `list`, `listNamed`.
 
 <!-- catalogo:fin -->

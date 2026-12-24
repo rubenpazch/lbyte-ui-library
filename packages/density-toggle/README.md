@@ -26,6 +26,8 @@ texto; la opción activa queda resaltada (radiogroup, flechas del teclado).
 | `labels`    | `Partial<{ label: string; comfortable: string; compact: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
 | `size`      | `"sm" \| "md"`                                                      |      | `sm`        | sm (por defecto, junto a filtros y tablas) o md.                                                                                            |
 
-Tipos: `DensityToggleProps`, `Density`.
+**Tipos de `@rubenpazch/density-toggle`**
+
+- `Density` = `"comfortable" | "compact"`: `comfortable` (filas holgadas) o `compact` (una línea por fila).
 
 <!-- catalogo:fin -->

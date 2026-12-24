@@ -54,9 +54,11 @@ Luego, en `packages/<nombre>/`:
    - `categoria`: `maquetacion`, `acciones`, `formularios`, `navegacion`, `retroalimentacion`, `presentacion`,
      `datos`, `iconos`, `salud` o `base`.
    - `resumen`, `usarCuando`, `evitarCuando` (en español; en `evitarCuando` nombra la alternativa).
-5. `pnpm catalogo` — lo agrega a `@rubenpazch/ui`, a `packages/ui/docs/` y a su README.
-6. `pnpm test && pnpm build`.
-7. `pnpm changeset` — `minor` para el paquete nuevo **y** para `@rubenpazch/ui`.
+5. `packages/ui/AGENTS.md` → una fila en "Qué usar para cada cosa": es lo primero que lee un agente
+   en una app, y `catalogo:check` falla si no nombra el componente.
+6. `pnpm catalogo` — lo agrega a `@rubenpazch/ui`, a `packages/ui/docs/` y a su README.
+7. `pnpm test && pnpm build`.
+8. `pnpm changeset` — `minor` para el paquete nuevo **y** para `@rubenpazch/ui`.
 
 ## Cambiar un componente
 
@@ -85,7 +87,9 @@ Luego, en `packages/<nombre>/`:
   si un componente no tiene comentario `/** … */` o si una prop no tiene JSDoc. Solo se libran las
   props que se entienden por el nombre (`className`, `id`, `name`, `disabled`, `label`, `hint`,
   `error`…: lista `PROPS_OBVIAS` en `scripts/catalogo.mjs`) y las de un componente `@deprecated`,
-  que solo necesita decir que es obsoleto y qué usar en su lugar.
+  que solo necesita decir que es obsoleto y qué usar en su lugar. También exige JSDoc en las
+  funciones y hooks exportados y en los tipos que arma la app (`DataTableColumn`, `TreeNode`…), con
+  cada campo; en los `…Labels` y en las uniones de valores basta el nombre.
 
 ## Publicación
 

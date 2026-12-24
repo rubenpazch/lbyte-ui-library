@@ -2,7 +2,7 @@
 
 <!-- catalogo:inicio (generado por pnpm catalogo, no editar) -->
 
-Más de 60 iconos SVG como componentes React (y MaterialIcon para Material Icons).
+Iconos SVG como componentes React, con su uso y palabras clave en docs/ICONOS.md (y MaterialIcon para Material Icons).
 
 - **Usar cuando:** Cualquier icono de la interfaz; combínalos con Button, IconButton, Chip o InfoRow.
 - **Evitar cuando:** Ilustraciones grandes o logos de marca.
@@ -15,9 +15,18 @@ npm install @rubenpazch/icons
 
 Iconos: `ArrowDetailsIcon`, `ArchiveIcon`, `BrandingIcon`, `BusinessPlanIcon`, `CalendarIcon`, `CheckIcon`, `CheckOutIcon`, `CheckmarkIcon`, `ChecksIcon`, `ChevronBarIcon`, `ChevronIcon`, `ClinicalNotesIcon`, `CityIcon`, `ClockIcon`, `CloseIcon`, `CopyIcon`, `CoinsHandIcon`, `CoinsAcceptedIcon`, `MenuGridIcon`, `DocumentIcon`, `DownloadIcon`, `DragHandleIcon`, `EditIcon`, `EmailIcon`, `ErrorIcon`, `ExclamationTriangleIcon`, `EyeIcon`, `EyeCheckIcon`, `FilterIcon`, `FoldersIcon`, `GalleryPhotoIcon`, `GlassesIcon`, `HomeIcon`, `InfoIcon`, `LinkIcon`, `LocationIcon`, `ManualIdentifierIcon`, `MapIcon`, `MenuIcon`, `MinusIcon`, `MoreIcon`, `NotificationIcon`, `PatientIcon`, `PatientListIcon`, `PatientsIcon`, `PhoneIcon`, `WhatsAppIcon`, `PlusIcon`, `PrescriptionIcon`, `PresentationChartIcon`, `PrintIcon`, `RefreshIcon`, `SearchIcon`, `SettingsIcon`, `SortIcon`, `SpinnerIcon`, `SystemIdentifierIcon`, `TrashIcon`, `ArrowLeftIcon`, `ArrowRightIcon`, `RobotOffIcon`, `UploadIcon`, `UserManagementIcon`, `UserPlusIcon`, `UserSelectIcon`, `UsersIcon`, `WalletOpenIcon`, `ZoomInIcon`, `ZoomOutIcon`, `RobotIcon`, `TargetIcon`, `MaterialIcon`, `ReceiptIcon`, `LockIcon`, `LockOpenIcon`, `KeyIcon`, `LogInIcon`, `LogOutIcon`, `ShieldCheckIcon`, `FingerprintIcon`, `EyeOffIcon`, `UserCogIcon`, `BankIcon`, `CreditCardIcon`, `BanknoteIcon`, `CalculatorIcon`, `PiggyBankIcon`, `TrendingUpIcon`, `TrendingDownIcon`, `ChartBarIcon`, `ChartPieIcon`, `CircleXIcon`, `HelpIcon`, `ExternalLinkIcon`, `BuildingIcon`, `BriefcaseIcon`, `TagIcon`, `ListIcon`, `DashboardIcon`, `SendIcon`, `SaveIcon`, `StarIcon`, `SunIcon`, `MoonIcon`, `GlobeIcon`, `QrCodeIcon`, `SmartphoneIcon`, `ClipboardListIcon`, `FileTextIcon`, `FileSpreadsheetIcon`, `HistoryIcon`, `PowerIcon`, `PaletteIcon`, `TrophyIcon`, `NewspaperIcon`, `VideoIcon`, `RadioIcon`, `UndoIcon`, `ArrowLeftRightIcon`, `IdCardIcon`, `ArrowUpIcon`, `ArrowDownIcon`, `FootballIcon`, `UserIcon`, `RectangleVerticalIcon`, `CameraIcon`, `UtensilsIcon`, `PurchaseOrderIcon`, `WorkOrderIcon`, `PrintedTicketIcon`, `BusIcon`, `TrainIcon`, `LuggageIcon`, `SkylineIcon`, `ServiceBellIcon`, `HandshakeIcon`, `TeamIcon`, `CircleUserIcon`, `TemplateIcon`, `FileUpIcon`, `StepsIcon`, `SadFaceIcon`.
 
-Otras exportaciones: `ICONOS`.
+**Otras exportaciones de `@rubenpazch/icons`**
 
-Tipos: `IconoInfo`, `CategoriaIcono`.
+- `ICONOS`
+
+**Tipos de `@rubenpazch/icons`**
+
+- `IconoInfo`
+  - `nombre: string` — Nombre exportado, p. ej. "TrashIcon".
+  - `categoria: CategoriaIcono`
+  - `palabras: string[]` — Palabras en español para buscarlo (sinónimos, lo que representa).
+  - `usarPara: string` — Cuándo usarlo, en una frase.
+- `CategoriaIcono` = `"acciones" | "navegacion" | "estado" | "archivos" | "comunicacion" | "personas" | "dinero" | "salud" | "lugares" | "otros"`: Metadatos de cada icono: la única fuente para la galería de Storybook, el catálogo (docs/catalogo.json, docs/ICONOS.md) y el contexto de la IA. Al agregar un icono, agrégalo aquí: un test falla si falta.
 
 <!-- catalogo:fin -->
 
@@ -52,7 +61,7 @@ El bundler de la app (Next.js, Vite) solo incluye los iconos que importa, sin im
 | --------------------- | ------------------------------ |
 | 1 icono               | ~1,3 KB                        |
 | 5 iconos              | ~3 KB                          |
-| los 72                | ~55 KB                         |
+| 72 iconos             | ~55 KB                         |
 
 El paquete en npm sí crece (≈1 KB por icono), pero eso solo afecta la descarga de `node_modules`,
 no lo que recibe el usuario. Antes de esta versión todo iba en un único archivo y 1 icono costaba ~22 KB.

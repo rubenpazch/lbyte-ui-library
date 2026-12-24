@@ -44,6 +44,4 @@ Fila de una `List`: icono, título y detalle a la izquierda; estado o acciones a
 | `trailing`      | `ReactNode`                                 |      |             | Contenido a la derecha: estado (Badge), monto, acciones.                                                                      |
 | `wrap`          | `boolean`                                   |      | `false`     | Muestra el título completo en varias líneas en vez de recortarlo con "…" (mensajes, descripciones largas).                    |
 
-Tipos: `ListProps`, `ListItemProps`.
-
 <!-- catalogo:fin -->

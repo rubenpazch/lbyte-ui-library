@@ -34,8 +34,8 @@ tarjeta no se llene de botones.
 | `muted`     | `boolean`                    |      | `false`     | Atenúa la tarjeta (p. ej. usuario inactivo).                                                                                                |
 | `subtitle`  | `ReactNode`                  |      |             | Dato secundario bajo el nombre: correo, documento, cargo…                                                                                   |
 
-Otras exportaciones: `initials`.
+**Otras exportaciones de `@rubenpazch/user-card`**
 
-Tipos: `UserCardProps`.
+- `initials(name: string): string`: Iniciales para el avatar: "Ana María Pérez" → "AP".
 
 <!-- catalogo:fin -->

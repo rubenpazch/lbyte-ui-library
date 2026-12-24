@@ -40,6 +40,8 @@ Campo de fecha con calendario desplegable. Se escribe en el formato del idioma
 | `required`         | `boolean`                                                |      | `false`     | Campo obligatorio.                                                                                                                 |
 | `size`             | `"sm" \| "md" \| "lg" \| "small" \| "medium" \| "large"` |      |             | Tamaño: `sm` (filas compactas, tablas), `md` (por defecto) o `lg`. Mide lo mismo que TextInput y Select del mismo tamaño.          |
 
-Tipos: `DateInputLabels`, `DateInputProps`.
+**Tipos de `@rubenpazch/date-input`**
+
+- `DateInputLabels`: Textos del calendario (accesibilidad y botones). Claves: `openCalendar`, `previousMonth`, `nextMonth`, `today`, `clear`, `calendar`, `close`.
 
 <!-- catalogo:fin -->

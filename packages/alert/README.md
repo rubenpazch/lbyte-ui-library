@@ -31,6 +31,8 @@ Aviso dentro de la página (no flotante): información, éxito, advertencia o er
 | `title`      | `ReactNode`                                    |      |             | Título en negrita (opcional).                                                                                                                                               |
 | `variant`    | `"info" \| "success" \| "warning" \| "danger"` |      | `info`      | Tipo de mensaje: info (por defecto), success, warning o danger.                                                                                                             |
 
-Tipos: `AlertProps`, `AlertVariant`.
+**Tipos de `@rubenpazch/alert`**
+
+- `AlertVariant` = `"info" | "success" | "warning" | "danger"`
 
 <!-- catalogo:fin -->

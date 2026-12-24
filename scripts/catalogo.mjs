@@ -230,6 +230,76 @@ function props(componentes) {
   return porNombre;
 }
 
+// Texto de un comentario JSDoc (sin las etiquetas @…).
+const jsdoc = (simbolo) =>
+  norm(ts.displayPartsToString(simbolo.getDocumentationComment(checker)))
+    .replace(/\s*\n\s*/g, " ")
+    .trim();
+const esObsoleto = (simbolo) =>
+  simbolo.getJsDocTags(checker).some((t) => t.name === "deprecated");
+const codigo = (nodo) =>
+  norm(nodo.getText())
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+// Tipos exportados: los campos con su JSDoc (lo que la app arma para `items`, `columns`, `options`…)
+// o la definición si es una unión. Los de las props del componente no se repiten: ya están en su tabla.
+function describirTipo(e) {
+  const decl = e.real.declarations?.[0];
+  const base = {
+    nombre: e.exportado,
+    descripcion: jsdoc(e.real),
+    ...(esObsoleto(e.real) ? { obsoleto: true } : {}),
+  };
+  if (!decl) return base;
+  const esObjeto =
+    ts.isInterfaceDeclaration(decl) ||
+    (ts.isTypeAliasDeclaration(decl) && ts.isTypeLiteralNode(decl.type));
+  if (!esObjeto)
+    return ts.isTypeAliasDeclaration(decl)
+      ? { ...base, definicion: codigo(decl.type).replace(/^\| /, "") }
+      : base;
+  const campos = checker
+    .getDeclaredTypeOfSymbol(e.real)
+    .getProperties()
+    .filter((c) => {
+      const d = c.declarations?.[0];
+      return d && !/node_modules/.test(d.getSourceFile().fileName);
+    })
+    .map((c) => {
+      const d = c.valueDeclaration ?? c.declarations[0];
+      return {
+        nombre: c.name,
+        tipo: d.type
+          ? codigo(d.type).replace(/^\| /, "")
+          : codigo(d).replace(/;$/, ""),
+        requerido: !(c.flags & ts.SymbolFlags.Optional),
+        descripcion: jsdoc(c),
+      };
+    });
+  return { ...base, campos };
+}
+
+// Funciones, hooks y constantes exportados: firma y JSDoc.
+function describirValor(e) {
+  const decl = e.real.valueDeclaration ?? e.real.declarations?.[0];
+  const base = {
+    nombre: e.como,
+    descripcion: jsdoc(e.real),
+    ...(esObsoleto(e.real) ? { obsoleto: true } : {}),
+  };
+  if (!decl) return base;
+  const firmas = checker
+    .getTypeOfSymbolAtLocation(e.real, decl)
+    .getCallSignatures();
+  if (!firmas.length) return base;
+  return {
+    ...base,
+    firma: `${e.como}${checker.signatureToString(firmas[0], decl, ts.TypeFormatFlags.NoTruncation)}`,
+  };
+}
+
 // ---------------------------------------------------------------- recorrer paquetes
 const usados = new Map(); // nombre exportado en ui -> paquete
 const lineasIndex = [];
@@ -305,6 +375,12 @@ for (const p of paquetes) {
       .filter((v) => !componentes.includes(v))
       .map((v) => v.como),
     tipos: tipos.map((t) => t.exportado),
+    valoresDetalle: valoresUi
+      .filter((v) => !componentes.includes(v))
+      .map(describirValor),
+    tiposDetalle: tipos
+      .filter((t) => !componentes.some((x) => `${x.como}Props` === t.exportado))
+      .map(describirTipo),
   });
 }
 
@@ -365,6 +441,43 @@ for (const c of catalogo) {
         `${c.paquete}: props de ${comp.nombre} sin JSDoc: ${sinDoc.join(", ")}`,
       );
   }
+}
+
+// Lo que se exporta además de componentes: funciones y hooks, y los tipos que la app arma a mano
+// (`items`, `columns`, `options`…). Los `…Labels` solo listan textos: basta el nombre de la clave.
+for (const c of catalogo) {
+  if (c.categoria === "iconos") continue;
+  if (c.componentes.length && c.componentes.every((x) => x.obsoleto)) continue;
+  for (const v of c.valoresDetalle)
+    if (!v.descripcion)
+      errores.push(`${c.paquete}: ${v.nombre} se exporta sin JSDoc`);
+  for (const t of c.tiposDetalle) {
+    if (!t.campos) continue; // uniones: la definición se entiende sola
+    if (!t.descripcion)
+      errores.push(`${c.paquete}: tipo ${t.nombre} sin JSDoc`);
+    if (/Labels$/.test(t.nombre)) continue;
+    const sinDoc = t.campos
+      .filter((x) => !x.descripcion && !PROPS_OBVIAS.has(x.nombre))
+      .map((x) => x.nombre);
+    if (sinDoc.length)
+      errores.push(
+        `${c.paquete}: campos de ${t.nombre} sin JSDoc: ${sinDoc.join(", ")}`,
+      );
+  }
+}
+
+// La guía (packages/ui/AGENTS.md) es lo primero que lee un agente: si no nombra un componente, no
+// se entera de que existe. Los obsoletos no van.
+const guia = fs.readFileSync(path.join(UI, "AGENTS.md"), "utf8");
+for (const c of catalogo) {
+  if (c.categoria === "iconos") continue; // la guía remite a ICONOS.md
+  const faltan = c.componentes
+    .filter((x) => !x.obsoleto && !new RegExp(`\\b${x.nombre}\\b`).test(guia))
+    .map((x) => x.nombre);
+  if (faltan.length)
+    errores.push(
+      `${c.paquete}: packages/ui/AGENTS.md no nombra ${faltan.join(", ")} (agrégalo a "Qué usar para cada cosa")`,
+    );
 }
 
 // ---------------------------------------------------------------- packages/ui/src/index.ts
@@ -451,6 +564,40 @@ const tablaProps = (lista) =>
         .join("\n")
     : "_Sin props documentadas._";
 
+// Funciones y tipos como listas (más cortas que una tabla). En los `…Labels`, solo las claves.
+function mdExtras(c) {
+  const nota = (x) =>
+    `${x.obsoleto ? " (obsoleto)" : ""}${x.descripcion ? `: ${x.descripcion}` : ""}`;
+  let t = "";
+  if (c.valoresDetalle.length)
+    t +=
+      `\n**Otras exportaciones de \`${c.paquete}\`**\n\n` +
+      c.valoresDetalle
+        .map((v) => `- \`${v.firma ?? v.nombre}\`${nota(v)}`)
+        .join("\n") +
+      "\n";
+  if (c.tiposDetalle.length)
+    t +=
+      `\n**Tipos de \`${c.paquete}\`**\n\n` +
+      c.tiposDetalle
+        .map((x) => {
+          const cab = `- \`${x.nombre}\`${x.definicion ? ` = \`${x.definicion}\`` : ""}${nota(x)}`;
+          if (!x.campos?.length) return cab;
+          if (/Labels$/.test(x.nombre))
+            return `${cab} Claves: ${x.campos.map((f) => `\`${f.nombre}\``).join(", ")}.`;
+          return [
+            cab,
+            ...x.campos.map(
+              (f) =>
+                `  - \`${f.nombre}${f.requerido ? "" : "?"}: ${f.tipo}\`${f.descripcion ? ` — ${f.descripcion}` : ""}`,
+            ),
+          ].join("\n");
+        })
+        .join("\n") +
+      "\n";
+  return t;
+}
+
 let md = `<!-- GENERADO por scripts/catalogo.mjs (pnpm catalogo). No editar a mano. -->
 # Componentes de @rubenpazch/ui
 
@@ -488,10 +635,7 @@ for (const [cat, titulo] of Object.entries(CATEGORIAS)) {
     for (const comp of c.componentes) {
       md += `\n#### ${comp.nombre}\n\n${comp.descripcion ? comp.descripcion + "\n\n" : ""}\`\`\`tsx\n${comp.importar}\n\`\`\`\n\n${tablaProps(comp.props)}\n`;
     }
-    if (c.otrosValores.length)
-      md += `\nOtras exportaciones: ${c.otrosValores.map((v) => `\`${v}\``).join(", ")}.\n`;
-    if (c.tipos.length)
-      md += `\nTipos: ${c.tipos.map((t) => `\`${t}\``).join(", ")}.\n`;
+    md += mdExtras(c);
   }
 }
 salidas.set(path.join(UI, "docs", "COMPONENTES.md"), md);
@@ -513,12 +657,7 @@ for (const p of paquetes) {
               `\n## ${comp.nombre}\n\n${comp.descripcion ? comp.descripcion + "\n\n" : ""}${tablaProps(comp.props)}\n`,
           )
           .join("")) +
-    (c.otrosValores.length
-      ? `\nOtras exportaciones: ${c.otrosValores.map((v) => `\`${v}\``).join(", ")}.\n`
-      : "") +
-    (c.tipos.length
-      ? `\nTipos: ${c.tipos.map((t) => `\`${t}\``).join(", ")}.\n`
-      : "") +
+    mdExtras(c) +
     `\n${FIN}`;
   const f = path.join(p.dir, "README.md");
   const actual = fs.existsSync(f)

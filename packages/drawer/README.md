@@ -42,6 +42,10 @@ se cierra con Escape o el fondo, según `closeOnEscape` y `closeOnOverlayClick`.
 | `size`                | `"sm" \| "md" \| "lg" \| "xl" \| "full"`           |      | `md`            | Size of the drawer                                                                                                                                                                                                            |
 | `title`               | `string`                                           |      |                 | Title displayed in the drawer header                                                                                                                                                                                          |
 
-Tipos: `DrawerPosition`, `DrawerSize`, `DrawerAlign`, `DrawerProps`.
+**Tipos de `@rubenpazch/drawer`**
+
+- `DrawerPosition` = `"left" | "right" | "top" | "bottom"`
+- `DrawerSize` = `"sm" | "md" | "lg" | "xl" | "full"`
+- `DrawerAlign` = `"left" | "center" | "right" | "space-between"`
 
 <!-- catalogo:fin -->

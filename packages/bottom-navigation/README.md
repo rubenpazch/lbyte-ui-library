@@ -28,6 +28,14 @@ al alcance del pulgar. En pantallas anchas se oculta (la navegación va en el me
 | `labels`        | `Partial<{ label: string; }>`               |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
 | `linkComponent` | `ElementType<any, keyof IntrinsicElements>` |      | `a`         | Componente de enlace (p. ej. Link de Next.js). Por defecto <a>.                                                                             |
 
-Tipos: `BottomNavigationItem`, `BottomNavigationProps`.
+**Tipos de `@rubenpazch/bottom-navigation`**
+
+- `BottomNavigationItem`: Una opción de `BottomNavigation`.
+  - `label: string` — Texto bajo el icono (corto: "Partidos").
+  - `icon: React.ReactNode` — Icono (obligatorio: es lo que se reconoce de un vistazo).
+  - `href?: string` — Enlace. Si coincide con `currentPath` la opción se marca activa.
+  - `onClick?: () => void` — Acción en lugar de enlace (p. ej. "Más" abre el menú).
+  - `active?: boolean` — Fuerza el estado activo.
+  - `badge?: React.ReactNode` — Insignia sobre el icono: "3".
 
 <!-- catalogo:fin -->

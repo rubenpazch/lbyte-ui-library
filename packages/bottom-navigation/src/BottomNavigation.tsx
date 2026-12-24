@@ -5,6 +5,7 @@ import styles from "./BottomNavigation.module.css";
 const cx = (...c: Array<string | false | undefined>) =>
   c.filter(Boolean).join(" ");
 
+/** Una opción de `BottomNavigation`. */
 export interface BottomNavigationItem {
   /** Texto bajo el icono (corto: "Partidos"). */
   label: string;

@@ -12,6 +12,12 @@ botón, un campo, un modal, una paginación, un loader o un icono, búscalo en e
   cuándo usarlo, cuándo no, y sus props con tipos y valores posibles.
 - `node_modules/@rubenpazch/ui/docs/catalogo.json` — lo mismo en JSON (también exportado como
   `@rubenpazch/ui/catalogo.json`).
+- `node_modules/@rubenpazch/ui/docs/ICONOS.md` — todos los iconos con su uso y palabras clave en
+  español.
+
+`COMPONENTES.md` es largo: no lo leas entero. Busca `#### NombreDelComponente` para sus props y
+`Tipos de` en el mismo paquete para los objetos que se le pasan (`DataTableColumn`, `SidebarItem`,
+`TreeNode`…), con cada campo explicado.
 
 Si un componente existe, úsalo; no lo reescribas ni lo copies con Tailwind.
 
@@ -33,8 +39,12 @@ npm install @rubenpazch/ui
 
 ```tsx
 import "@rubenpazch/ui/tokens.css";
+import "@rubenpazch/ui/reset.css"; // quita márgenes, bordes y estilos del navegador (como el preflight de Tailwind)
 import "@rubenpazch/ui/base.css"; // opcional: tipografía y colores base en body, h1…h6, a
 ```
+
+`reset.css` vive en la capa `lb-reset`: cualquier estilo sin capa (componentes, la app) le gana. No
+lo importes si la app usa Tailwind, que ya trae el suyo.
 
 No hace falta configurar nada más: cada componente trae su propio CSS.
 
@@ -102,6 +112,7 @@ con props. Los espacios (`gap`, `padding`, `paddingX`, `paddingY`) usan la escal
 | Centrar vertical y horizontalmente (login)  | `<Center minHeight="screen">`                                                 |
 | Columna en móvil, fila en escritorio        | `<Flex direction={{ base: "column", md: "row" }} gap={4}>`                    |
 | Tarjetas en grilla que se acomodan solas    | `<Grid minItemWidth="16rem">`; columnas fijas: `columns={{ base: 1, md: 3 }}` |
+| Una línea entre secciones o elementos       | `<Divider />`; en una fila: `<Divider orientation="vertical" />`              |
 | Una celda que ocupa varias columnas         | `<GridItem span={2}>` (o `"full"`)                                            |
 | El ancho máximo de la página                | `<Container size="lg">`                                                       |
 | Ocultar algo en móvil                       | `hide={{ base: true, md: false }}`                                            |
@@ -132,6 +143,9 @@ Todos aceptan `as` (`section`, `ul`, `nav`, `main`…) para usar la etiqueta HTM
 | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | El layout de un panel (menú lateral, cabecera, contenido)          | `AppShell` (o solo `Sidebar`) en `app/(panel)/layout.tsx`, con `currentPath={usePathname()}` y `linkComponent={Link}`                                                                               |
 | Usuario y «Cerrar sesión» al pie del menú                          | `SidebarUser` en `sidebarFooter` como función: `sidebarFooter={({ collapsed }) => <SidebarUser name={…} detail={rol} collapsed={collapsed} onSignOut={salir} />}` (compacto con la barra colapsada) |
+| Opciones de la persona (perfil, configuración, ayuda)              | `menuItems` en `SidebarUser` (menú desde su fila) o `bottomSections` en `AppShell` (fijas abajo)                                                                                                    |
+| Menú lateral con el color de la marca                              | `sidebarTone="subtle"` o `"solid"` y `sidebarColor` en `AppShell` (en `Sidebar`: `tone`, `toneColor`)                                                                                               |
+| Secciones principales al alcance del pulgar en el celular          | `bottomNav` en `AppShell` (usa `BottomNavigation`)                                                                                                                                                  |
 | La cabecera de cada página                                         | `PageHeader` (migas, título h1, acciones)                                                                                                                                                           |
 | Migas de pan globales, fijas bajo la cabecera                      | `Breadcrumbs` en el `subheader` de `AppShell` (la app arma `items`; en el teléfono se pliegan en «…»)                                                                                               |
 | Un listado de registros                                            | `DataTable` + `Pagination` (`onPageChange`) + `EmptyState`                                                                                                                                          |
@@ -140,14 +154,36 @@ Todos aceptan `as` (`section`, `ul`, `nav`, `main`…) para usar la etiqueta HTM
 | Prefijo o sufijo pegado al campo ("S/", ".pe", "kg", botón Buscar) | `TextInput` con `startAddon` / `endAddon`                                                                                                                                                           |
 | Elegir varias opciones de una lista corta (permisos, días)         | `CheckboxGroup` (`selectAll`, `maxSelected`, `columns`)                                                                                                                                             |
 | Código de verificación (OTP) o PIN                                 | `PinInput` (`onComplete` para enviar; pegar el código funciona solo)                                                                                                                                |
+| Sí o no / activar algo al instante                                 | `CheckboxInput` / `Switch`                                                                                                                                                                          |
+| Elegir una opción entre pocas                                      | `RadioGroup` (con etiqueta, en un formulario; `RadioButton` suelto solo para armar uno propio), `SegmentedControl` (cambiar vista o filtro)                                                         |
+| Teléfono / documento de identidad peruano                          | `PhoneInput` (valida con `isValidPhone`) / `IdentificationInput`                                                                                                                                    |
+| Una hora del día                                                   | `TimeInput`                                                                                                                                                                                         |
+| Cantidades y números                                               | `NumericPicker`; con signo o por pasos (graduaciones): `NumericUpPicker`                                                                                                                            |
+| Un control propio o de terceros con etiqueta y error               | `FormField` (los campos de la librería ya lo traen)                                                                                                                                                 |
+| Campos opcionales que no todos necesitan ver                       | `Collapsible`                                                                                                                                                                                       |
+| Explicar un campo o un título                                      | `hint` del campo; en filas compactas, `InfoTip` (ⓘ, o ⚠ con `tone="warning"`)                                                                                                                       |
 | Montos de dinero                                                   | `MoneyInput` para editar, `formatMoney()` para mostrar                                                                                                                                              |
+| Filtros de una lista                                               | `Filters` (los campos en un cajón, los aplicados como chips; búsqueda en `leading`, densidad en `trailing`)                                                                                         |
+| Filas holgadas o compactas en una tabla                            | `DensityToggle` + `DataTable` con `dense` y `nowrap`                                                                                                                                                |
+| Listado corto o en el celular                                      | `List` + `ListItem`                                                                                                                                                                                 |
+| Datos por niveles (ciudad → provincia → distrito)                  | `TreeView`                                                                                                                                                                                          |
+| Que el usuario ordene elementos                                    | `DraggableList` (con `handle` si las filas llevan campos)                                                                                                                                           |
 | Elegir el mes de trabajo                                           | `MonthNavigator`                                                                                                                                                                                    |
 | Filtrar por un periodo (desde/hasta)                               | `DateRangePicker` (con atajos); una sola fecha: `DateInput`                                                                                                                                         |
 | Anti-robots en un formulario público                               | `Turnstile` (cambia `resetKey` tras cada envío)                                                                                                                                                     |
+| Título, texto secundario, rótulo, monto                            | `Heading` (el tamaño sale de `level`) y `Text` (`size`, `tone`, `weight`, `truncate`, `numeric`), sin márgenes ni clases                                                                            |
+| Texto solo para lectores de pantalla                               | `VisuallyHidden`                                                                                                                                                                                    |
+| Etiqueta que se puede quitar                                       | `Chip`                                                                                                                                                                                              |
+| Código cuyas partes significan algo (PE-10DAFFPEW-27)              | `CodeParts`                                                                                                                                                                                         |
+| Foto o iniciales de una persona / varias                           | `Avatar` / `AvatarGroup`                                                                                                                                                                            |
+| Ver fotos en grande, con zoom                                      | `ImageViewer`                                                                                                                                                                                       |
 | Mostrar un estado                                                  | `Badge`                                                                                                                                                                                             |
 | Agrupar información                                                | `Card` + `CardHeader` / `CardBody` / `CardFooter`                                                                                                                                                   |
 | Aviso fijo en la página / mensaje del servidor                     | `Alert` / `useToast()` (ver **Mensajes**)                                                                                                                                                           |
 | Confirmar / editar en ventana                                      | `ConfirmationDialog` / `Modal`                                                                                                                                                                      |
+| Acción con solo un icono                                           | `IconButton` (`variant="danger"` para borrar)                                                                                                                                                       |
+| Aclarar un botón o un dato abreviado                               | `Tooltip` (en móvil no hay hover: nada esencial ahí)                                                                                                                                                |
+| Secciones dentro de una página                                     | `Tabs`                                                                                                                                                                                              |
 | Acciones de una fila                                               | `Menu` (⋮)                                                                                                                                                                                          |
 | Historial / seguimiento de algo en orden                           | `Timeline` (la app convierte sus estados en `items`); pasos que el usuario recorre ahora: `Stepper`                                                                                                 |
 | Resumen de datos de un registro (solo lectura)                     | `DescriptionList` (etiqueta/valor en columnas)                                                                                                                                                      |
@@ -155,7 +191,7 @@ Todos aceptan `as` (`section`, `ul`, `nav`, `main`…) para usar la etiqueta HTM
 | Personas en cuadrícula (usuarios, socios, clientes)                | `UserCard`                                                                                                                                                                                          |
 | Raíz de una app con sesión                                         | `AuthGate` envolviendo `AppShell` (ver decisión 0006)                                                                                                                                               |
 | Login único: espera, "Cerraste sesión", error al volver            | `AuthScreen` (`busy={false}`, `description`, `action`, `tone="error"`); sin pantalla de login propia (decisión 0011)                                                                                |
-| Cargando                                                           | `Skeleton` (contenido), `LoadingSpinner` (botón), `OverlayLoader` (pantalla), `ProgressBar` (avance)                                                                                                |
+| Cargando                                                           | `Skeleton` (contenido), `LoadingSpinner` (botón), `OverlayLoader` (pantalla), `InlineLoader` (una zona), `ProgressBar` (avance)                                                                     |
 
 ```tsx
 // app/(panel)/layout.tsx
@@ -205,6 +241,8 @@ export default function PanelLayout({
 | Confirmar algo destructivo                                                                                                          | `ConfirmationDialog`. Nunca `window.alert` ni `window.confirm`                                                     |
 
 `AppShell` ya incluye `ToastProvider`, así que en un panel `useToast()` funciona sin configurar nada.
+`ToastBanner` (la app maneja la lista) y `ToastRegion` (dónde se pintan con
+`ToastProvider placement="inline"`) son para casos especiales, igual que `PaginationItem` en la paginación.
 Fuera de `AppShell` (las pantallas públicas) `useToast()` lanza un error a propósito: ahí el mensaje
 va en el formulario.
 
@@ -230,6 +268,12 @@ function GuardarUsuario() {
 - `Button` es `variant="text"` (sin fondo) por defecto: el botón principal de una acción lleva
   `variant="contained"`, el secundario `variant="outlined"`. Su `type` por defecto es `"button"`:
   para enviar un formulario usa `type="submit"`.
+- `Textarea` **crece con el texto** (`maxRows` pone un tope; `autoResize={false}` lo desactiva).
+- `Autocomplete`, `DateInput`, `DatePicker`, `Tooltip` e `InfoTip` abren su panel por encima de
+  todo: se ven completos dentro de `Modal`, `Drawer` y tablas, sin `z-index` ni `overflow` en la
+  app. Escape cierra una capa a la vez.
+- En el menú (`Sidebar`, `AppShell`) solo hay **un grupo abierto a la vez**.
+- `AppShell` oculta la cabecera en escritorio si no recibe `title` ni `headerActions`.
 - `TextInput` con `maxLength` muestra un contador de caracteres. Úsalo cuando el límite importa al
   usuario, no como validación de seguridad (esa va en el servidor).
 
@@ -262,6 +306,18 @@ import { UiLocaleProvider } from "@rubenpazch/ui";
 - Props viejas como `closeLabel`, `closeAriaLabel`, `deleteAriaLabel`, `passwordToggleLabels` u
   `openCalendarLabel` siguen funcionando, pero están obsoletas: usa `labels`.
 
+## Iconos
+
+Se importan por nombre (`BusIcon`, `HandshakeIcon`…) y solo los usados entran en el bundle. Búscalos
+en `docs/ICONOS.md` por palabra en español. Toman el color del texto y miden `sm` (16 px), `md` (20 px) o
+`lg` (24 px). Son decorativos: si el icono informa algo por sí solo, agrega el texto con `VisuallyHidden` (solo los más nuevos aceptan `title`). Si falta uno, se
+agrega a la librería (`pnpm icono:nuevo`), no se dibuja en la app.
+
+## Obsoletos (no los uses en código nuevo)
+
+`PatientDetails`, `PatientSearch`, `PrescriptionCard` y `PrescriptionEyeCard`: son de una sola app
+(optica), que los mantiene en su código.
+
 ## Si falta un componente
 
 1. Confirma en `COMPONENTES.md` que no existe (revisa también variantes de uno parecido).
@@ -275,6 +331,6 @@ import { UiLocaleProvider } from "@rubenpazch/ui";
 
 ## Categorías
 
-`base` (tokens, utilidades) · `acciones` · `formularios` · `navegacion` · `retroalimentacion` ·
-`presentacion` · `datos` · `iconos` · `salud` (pacientes y recetas ópticas: úsalos solo en apps
-clínicas u ópticas).
+`base` (tokens, utilidades) · `maquetacion` · `acciones` · `formularios` · `navegacion` · `retroalimentacion` ·
+`presentacion` · `datos` · `iconos` · `salud` (`IdentificationInput`, que sirve en cualquier app
+peruana, y los obsoletos de pacientes y recetas).

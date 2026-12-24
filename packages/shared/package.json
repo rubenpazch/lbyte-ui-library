@@ -67,8 +67,8 @@
   },
   "lbyte": {
     "categoria": "base",
-    "resumen": "Utilidades (classList) y tipos comunes; la usan internamente los componentes.",
-    "usarCuando": "Solo si construyes un componente nuevo dentro de la librería.",
-    "evitarCuando": "En las apps: no hace falta importarla."
+    "resumen": "UiLocaleProvider (idioma es/en de toda la librería) y las utilidades internas de los componentes: fechas ISO, paneles flotantes, foco y tipos comunes.",
+    "usarCuando": "En una app: UiLocaleProvider, para cambiar idioma, formatos o textos. El resto, al construir un componente dentro de la librería.",
+    "evitarCuando": "En las apps no hace falta importar las demás utilidades."
   }
 }

@@ -37,6 +37,15 @@ al visitarlas (`onLoad`, `lazy`).
 | `renderContent`    | `(tabId: string) => ReactNode`             |      |              | Render function for tab content (alternative to content prop in Tab)                                                                                                                       |
 | `value`            | `string`                                   |      |              | Pestaña activa (modo controlado). Úsalo cuando la pestaña vive en la URL o en el estado de la app: el componente no la cambia solo, avisa con `onChange`. Sin `value` funciona como antes. |
 
-Tipos: `Tab`, `TabOrientation`, `TabsProps`.
+**Tipos de `@rubenpazch/tabs`**
+
+- `Tab`: Una pestaña de `Tabs`.
+  - `id: string`
+  - `label: string`
+  - `icon?: React.ReactNode` — Icono antes del texto.
+  - `content?: React.ReactNode` — Contenido de la pestaña; o usa `renderContent` en `Tabs`.
+  - `disabled?: boolean`
+  - `badge?: string | number` — Contador o texto corto junto al nombre.
+- `TabOrientation` = `"horizontal" | "vertical"`
 
 <!-- catalogo:fin -->

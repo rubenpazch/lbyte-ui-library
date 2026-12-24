@@ -8,6 +8,7 @@ import {
 import { ChevronIcon, HomeIcon } from "@rubenpazch/icons";
 import styles from "./Breadcrumbs.module.css";
 
+/** Un nivel de `Breadcrumbs`. */
 export interface BreadcrumbItem {
   /** Texto del nivel (también es su `title` cuando se corta con «…»). */
   label: string;

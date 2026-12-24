@@ -35,6 +35,4 @@ Lista vertical que se reordena arrastrando (ratón, toque o teclado). Es control
 | `size`          | `"sm" \| "md" \| "lg"`                              |      | `md`        | Relleno y tamaño de letra de cada elemento: sm, md (por defecto) o lg.                                                                                             |
 | `variant`       | `"default" \| "outline" \| "subtle"`                |      | `default`   | Marco de cada elemento: default (con sombra), outline (solo borde) o subtle (fondo gris).                                                                          |
 
-Tipos: `DraggableListProps`.
-
 <!-- catalogo:fin -->

@@ -28,6 +28,12 @@ las flechas del teclado. Ej.: Personal | Empresa, Mes | Año.
 | `fullWidth`  | `boolean`              |      | `false`     | Ocupa todo el ancho.                           |
 | `size`       | `"sm" \| "md"`         |      | `md`        | sm o md (por defecto).                         |
 
-Tipos: `SegmentedControlProps`, `SegmentedOption`.
+**Tipos de `@rubenpazch/segmented-control`**
+
+- `SegmentedOption`: Una opción de `SegmentedControl`.
+  - `value: T` — Valor que recibe `onChange` al elegirla.
+  - `label: React.ReactNode`
+  - `icon?: React.ReactNode` — Icono opcional antes del texto.
+  - `disabled?: boolean`
 
 <!-- catalogo:fin -->

@@ -19,6 +19,7 @@ import { Button, TextInput } from "@rubenpazch/ui";
 ```
 
 - Catálogo de componentes con props: [docs/COMPONENTES.md](docs/COMPONENTES.md)
+- Iconos por uso y palabra clave: [docs/ICONOS.md](docs/ICONOS.md)
 - Instrucciones para agentes de IA y reglas de uso: [AGENTS.md](AGENTS.md)
 - Storybook (todas las variantes en vivo): https://ui.lbyte.pe
 

@@ -29,6 +29,16 @@ convierte los estados del trámite en `items`).
 | `highlightLast` | `boolean`                     |      | `false`     | El último evento se marca como el estado actual (anillo y negrita).                                                                         |
 | `labels`        | `Partial<{ empty: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
 
-Tipos: `TimelineItem`, `TimelineProps`, `TimelineStatus`.
+**Tipos de `@rubenpazch/timeline`**
+
+- `TimelineItem`: Un hito de `Timeline`.
+  - `id?: string | number` — Clave estable (por defecto, la posición).
+  - `title: React.ReactNode` — Qué pasó: "Documento derivado", "Pago registrado".
+  - `description?: React.ReactNode` — Detalle opcional: quién, a dónde, observaciones.
+  - `date?: string` — Cuándo. Texto ya formateado o fecha ISO (se muestra tal cual en `<time>`).
+  - `dateTime?: string` — Valor ISO para `<time dateTime>` si `date` es texto ya formateado.
+  - `status?: TimelineStatus` — Color del punto según el significado del evento.
+  - `icon?: React.ReactNode` — Icono dentro del punto (en lugar del punto simple).
+- `TimelineStatus` = `"default" | "primary" | "success" | "warning" | "danger" | "info"`
 
 <!-- catalogo:fin -->

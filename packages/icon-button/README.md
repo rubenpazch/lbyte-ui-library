@@ -39,6 +39,15 @@ Botón con icono, solo o con texto. Solo con icono necesita `aria-label` (y conv
 | `tooltipPosition`  | `"top" \| "bottom" \| "left" \| "right"`                                                                                |      | `top`       | Lado del tooltip: top (por defecto), bottom, left o right.                                                                       |
 | `variant`          | `"default" \| "secondary" \| "black" \| "gradient-green" \| "solid-green" \| "blue" \| "pink" \| "warning" \| "danger"` |      | `default`   | Color: default (primario), secondary, black, gradient-green, solid-green, blue, pink, warning o danger.                          |
 
-Tipos: `IconButtonVariant`, `IconButtonSize`, `IconButtonShape`, `IconButtonFocusStyle`, `IconButtonFocusTrigger`, `IconPosition`, `LabelPosition`, `TooltipPosition`, `IconButtonProps`.
+**Tipos de `@rubenpazch/icon-button`**
+
+- `IconButtonVariant` = `"default" | "secondary" | "black" | "gradient-green" | "solid-green" | "blue" | "pink" | "warning" | "danger"`
+- `IconButtonSize` = `"small" | "medium" | "large" | "sm" | "md" | "lg"`: Tamaño: sm o md (estándar); también small o medium.
+- `IconButtonShape` = `"rounded" | "square"`
+- `IconButtonFocusStyle` = `"filled" | "outline" | "underline"`
+- `IconButtonFocusTrigger` = `"self" | "sibling" | "parent" | "grandparent"`
+- `IconPosition` = `"start" | "end"`
+- `LabelPosition` = `"start" | "end" | "top" | "bottom"`
+- `TooltipPosition` = `"top" | "bottom" | "left" | "right"`
 
 <!-- catalogo:fin -->

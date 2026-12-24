@@ -6,11 +6,13 @@
  * single-spa microfrontends). Keep this file in sync with tokens.css.
  */
 
+/** Familias de letra (`sans`, `mono`). */
 export const fontFamily = {
   sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
   mono: 'ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace',
 } as const;
 
+/** Tamaños de letra. */
 export const fontSize = {
   xs: "0.75rem",
   sm: "0.875rem",
@@ -31,6 +33,7 @@ export const fontSize = {
   small: "0.875rem",
 } as const;
 
+/** Pesos de letra. */
 export const fontWeight = {
   regular: 400,
   medium: 500,
@@ -38,6 +41,7 @@ export const fontWeight = {
   bold: 700,
 } as const;
 
+/** Interlineados. */
 export const lineHeight = {
   tight: 1.15,
   snug: 1.3,
@@ -45,12 +49,14 @@ export const lineHeight = {
   relaxed: 1.7,
 } as const;
 
+/** Espacio entre letras. */
 export const letterSpacing = {
   tight: "-0.01em",
   normal: "0",
   wide: "0.04em",
 } as const;
 
+/** Colores como valores fijos (tema claro): no cambian con el tema oscuro ni con la marca; en CSS usa `var(--lb-color-*)`. */
 export const color = {
   neutral: {
     50: "#f8fafc",
@@ -136,6 +142,7 @@ export const color = {
   overlay: "rgb(15 23 42 / 0.45)",
 } as const;
 
+/** Escala de espacios. */
 export const space = {
   0: "0",
   1: "0.25rem",
@@ -150,6 +157,7 @@ export const space = {
   16: "4rem",
 } as const;
 
+/** Radios de borde. */
 export const radius = {
   sm: "0.25rem",
   md: "0.5rem",
@@ -166,12 +174,14 @@ export const controlHeight = {
   lg: "3.5rem",
 } as const;
 
+/** Sombras. */
 export const shadow = {
   sm: "0 1px 2px rgba(15, 23, 42, 0.08)",
   md: "0 8px 20px rgba(15, 23, 42, 0.08)",
   lg: "0 12px 30px rgba(15, 23, 42, 0.12)",
 } as const;
 
+/** Todos los tokens en un solo objeto. */
 export const tokens = {
   fontFamily,
   fontSize,

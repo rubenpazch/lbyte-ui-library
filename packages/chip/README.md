@@ -94,6 +94,10 @@ Etiqueta compacta: un estado, un filtro o un valor elegido. Puede ser clicable (
 | `size`            | `"sm" \| "md"`                                                          |      | `md`        | Chip size                                                                                                                                   |
 | `variant`         | `"filled" \| "outlined" \| "soft"`                                      |      | `filled`    | Visual style for the chip                                                                                                                   |
 
-Tipos: `ChipVariant`, `ChipColor`, `ChipSize`, `ChipProps`.
+**Tipos de `@rubenpazch/chip`**
+
+- `ChipVariant` = `"filled" | "outlined" | "soft"`
+- `ChipColor` = `"default" | "primary" | "success" | "warning" | "error" | "info"`
+- `ChipSize` = `"sm" | "md"`
 
 <!-- catalogo:fin -->

@@ -28,6 +28,12 @@ Pares etiqueta/valor de solo lectura (`<dl>`): resumen de un registro.
 | `labels`     | `Partial<{ empty: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
 | `title`      | `ReactNode`                   |      |             | Título opcional sobre la lista.                                                                                                             |
 
-Tipos: `DescriptionItem`, `DescriptionListProps`.
+**Tipos de `@rubenpazch/description-list`**
+
+- `DescriptionItem`: Un par etiqueta–valor de `DescriptionList`.
+  - `label: React.ReactNode` — Etiqueta: "Remitente", "Fecha de ingreso".
+  - `value?: React.ReactNode` — Valor. Vacío (null, undefined o "") muestra `emptyValue`.
+  - `highlight?: boolean` — Resalta el valor (p. ej. un dato importante o inferido).
+  - `fullWidth?: boolean` — Ocupa toda la fila (textos largos: asunto, observaciones).
 
 <!-- catalogo:fin -->
