@@ -48,6 +48,15 @@ Pie de formulario con los botones (Cancelar / Guardar).
 | `align`  | `"start" \| "end" \| "between" \| "center"` |      | `end`       | Alineación de los botones: end (por defecto), start, between o center. |
 | `sticky` | `boolean`                                   |      | `false`     | Fija el pie al fondo de la pantalla en formularios largos.             |
 
-Tipos: `FormFieldProps`, `FormFieldControlProps`, `FormRowProps`, `FormActionsProps`.
+**Tipos de `@rubenpazch/form-field`**
+
+- `FormFieldControlProps`: Atributos que FormField pasa al control (id y ARIA).
+  - `id: string`
+  - `name?: string`
+  - `required?: boolean`
+  - `disabled?: boolean`
+  - `aria-invalid?: true` — Presente solo si el campo tiene error.
+  - `aria-describedby?: string`
+  - `aria-required?: true` — Presente solo si el campo es obligatorio.
 
 <!-- catalogo:fin -->

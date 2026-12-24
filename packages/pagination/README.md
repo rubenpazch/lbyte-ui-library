@@ -60,6 +60,17 @@ los arma sola; úsalo directo solo para armar una paginación a medida.
 | `size`     | `"small" \| "medium" \| "large" \| "sm" \| "md" \| "lg"`                                                                                                                 |      | `medium`    | The size of the component                                                                 |
 | `variant`  | `"text" \| "outlined"`                                                                                                                                                   |      | `text`      | The variant to use                                                                        |
 
-Tipos: `PaginationProps`, `PaginationShape`, `PaginationSize`, `PaginationVariant`, `PaginationItemType`, `PaginationLabels`, `PaginationItemProps`.
+**Tipos de `@rubenpazch/pagination`**
+
+- `PaginationShape` = `"rounded" | "circular"`
+- `PaginationSize` = `"small" | "medium" | "large" | "sm" | "md" | "lg"`: Tamaño: sm, md, lg (estándar) o small, medium, large.
+- `PaginationVariant` = `"text" | "outlined"`
+- `PaginationItemType`: Datos de un botón de la paginación.
+  - `page: number` — Página a la que lleva.
+  - `type: "page" | "first" | "last" | "next" | "previous" | "start-ellipsis" | "end-ellipsis"` — Qué botón es: un número (`page`), un salto o los puntos suspensivos.
+  - `selected: boolean` — Es la página actual.
+  - `disabled: boolean`
+  - `onClick: (event: React.MouseEvent<HTMLButtonElement>) => void` — Al hacer clic.
+- `PaginationLabels`: Textos de `Pagination`. Claves: `label`, `first`, `last`, `next`, `previous`, `page`, `summaryRange`, `summaryTotal`, `mobilePage`.
 
 <!-- catalogo:fin -->

@@ -12,8 +12,10 @@ export interface FormFieldControlProps {
   name?: string;
   required?: boolean;
   disabled?: boolean;
+  /** Presente solo si el campo tiene error. */
   "aria-invalid"?: true;
   "aria-describedby"?: string;
+  /** Presente solo si el campo es obligatorio. */
   "aria-required"?: true;
 }
 

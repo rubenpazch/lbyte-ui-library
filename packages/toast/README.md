@@ -51,8 +51,33 @@ Pinta los toasts de un `ToastProvider placement="inline"` en el lugar del layout
 | ----------- | -------- | ---- | ----------- | ----------- |
 | `className` | `string` |      |             |             |
 
-Otras exportaciones: `useToast`.
+**Otras exportaciones de `@rubenpazch/toast`**
 
-Tipos: `ToastAction`, `ToastBannerProps`, `ToastItem`, `ToastType`, `ToastApi`, `ToastOptions`, `ToastProviderProps`.
+- `useToast(): ToastApi`: `const toast = useToast(); toast.exito("Guardado"); toast.error(err.message);` Solo dentro de la app (AppShell o ToastProvider). En el login usa un mensaje en el formulario.
+
+**Tipos de `@rubenpazch/toast`**
+
+- `ToastAction`: Botón dentro de un aviso ("Deshacer").
+  - `label: string`
+  - `onClick: () => void` — Al pulsar el botón.
+- `ToastItem`: Un aviso de `ToastBanner`.
+  - `id: string`
+  - `type: ToastType` — Tipo: define el color y el icono.
+  - `title?: string` — Título en negrita.
+  - `message: string` — Texto del aviso.
+  - `duration?: number` — Milisegundos antes de cerrarse solo; sin valor, se queda hasta que lo cierran.
+  - `action?: ToastAction` — Botón de acción.
+- `ToastType` = `"success" | "error" | "warning" | "info" | "default"`
+- `ToastApi`: Lo que devuelve `useToast()`.
+  - `exito: (mensaje: string, opciones?: ToastOptions) => string` — Resultado correcto de una acción ("Usuario guardado").
+  - `error: (mensaje: string, opciones?: ToastOptions) => string` — Error devuelto por el servidor o de red.
+  - `aviso: (mensaje: string, opciones?: ToastOptions) => string` — Algo salió, pero con un detalle a revisar.
+  - `info: (mensaje: string, opciones?: ToastOptions) => string` — Información neutra.
+  - `mostrar: ( toast: { type: ToastType; message: string } & ToastOptions, ) => string` — Forma general; devuelve el id del toast.
+  - `cerrar: (id: string) => void` — Cierra un toast por id.
+- `ToastOptions`: Opciones de cada aviso de `useToast()`.
+  - `title?: string` — Título opcional en negrita.
+  - `duration?: number` — Milisegundos hasta cerrarse solo (0 = no se cierra solo). Por defecto según el tipo.
+  - `action?: ToastAction` — Botón de acción (p. ej. "Deshacer").
 
 <!-- catalogo:fin -->

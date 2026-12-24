@@ -9,7 +9,9 @@ import styles from "./DateRangePicker.module.css";
 
 /** Rango de fechas en ISO `AAAA-MM-DD` ("" = sin fecha). */
 export interface DateRange {
+  /** Primer día (incluido). */
   from: string;
+  /** Último día (incluido). */
   to: string;
 }
 
@@ -22,6 +24,7 @@ export type DateRangePresetId =
   | "previousMonth"
   | "thisYear";
 
+/** Un atajo de `DateRangePicker` ("Este mes"). */
 export interface DateRangePreset {
   /** Texto del atajo: "Este mes". En los atajos de la librería se traduce solo. */
   label: string;
@@ -31,6 +34,7 @@ export interface DateRangePreset {
   range: (today: Date) => DateRange;
 }
 
+/** Textos de `DateRangePicker`. */
 export interface DateRangePickerLabels {
   from: string;
   to: string;

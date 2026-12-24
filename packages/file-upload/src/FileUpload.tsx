@@ -3,12 +3,15 @@ import { uiMessagesEs, useUiMessages, formatMessage } from "@rubenpazch/shared";
 import { DocumentIcon, TrashIcon, UploadIcon } from "@rubenpazch/icons";
 import styles from "./FileUpload.module.css";
 
+/** Un archivo que `FileUpload` no aceptó y por qué. */
 export interface FileRejection {
+  /** El archivo rechazado. */
   file: File;
   /** Motivo legible, ya en español. */
   reason: string;
 }
 
+/** Textos de `FileUpload`. */
 export interface FileUploadLabels {
   /** Texto principal de la zona. */
   drop: string;

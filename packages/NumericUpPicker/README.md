@@ -48,6 +48,8 @@ Campo numérico con botones − y +, signo opcional, solo enteros, ayuda, advert
 | `useMinAsDefault` | `boolean`                                                         |      | `false`     | Campo obligatorio que queda vacío al salir: con true se rellena con `min` solo si el usuario llegó a enfocarlo; con false (por defecto) se rellena con `min` siempre.      |
 | `warning`         | `string`                                                          |      |             |                                                                                                                                                                            |
 
-Tipos: `NumericUpPickerProps`, `NumericUpPickerSize`.
+**Tipos de `@rubenpazch/numeric-up-picker`**
+
+- `NumericUpPickerSize` = `SizeProp`: Tamaño: `sm`, `md`, `lg` (también acepta los nombres antiguos small, medium, large).
 
 <!-- catalogo:fin -->

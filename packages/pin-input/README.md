@@ -40,6 +40,4 @@ borrar, acepta pegar el código completo y el autocompletado del SMS en móviles
 | `size`       | `"sm" \| "md" \| "lg"`                      |      | `md`        | Tamaño de las casillas.                                                                                                                     |
 | `type`       | `"numeric" \| "alphanumeric"`               |      | `numeric`   | `numeric` (solo dígitos, teclado numérico) o `alphanumeric` (letras y números, en mayúsculas).                                              |
 
-Tipos: `PinInputProps`.
-
 <!-- catalogo:fin -->

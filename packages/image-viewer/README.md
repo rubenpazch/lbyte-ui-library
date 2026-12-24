@@ -32,8 +32,17 @@ restablece y Escape cierra (sin llegar a lo que está debajo, como un Drawer).
 | `onIndexChange`  | `(index: number) => void`                         |      |             | Se llama al cambiar de imagen (flechas, teclado o deslizar).     |
 | `onOpenInNewTab` | `(image: ImageViewerItem, index: number) => void` |      |             | Muestra "Abrir en una pestaña nueva" (solo en pantallas anchas). |
 
-Otras exportaciones: `DEFAULT_IMAGE_VIEWER_LABELS`.
+**Otras exportaciones de `@rubenpazch/image-viewer`**
 
-Tipos: `ImageViewerProps`, `ImageViewerItem`, `ImageViewerLabels`.
+- `DEFAULT_IMAGE_VIEWER_LABELS`: Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.
+
+**Tipos de `@rubenpazch/image-viewer`**
+
+- `ImageViewerItem`: Una imagen de `ImageViewer`.
+  - `id?: string | number` — Identificador estable (clave de React). Si falta, se usa la posición.
+  - `src?: string` — URL de la imagen. Si todavía no está (p. ej. se pide con la sesión y se convierte en `blob:`), se muestra "Cargando…" hasta que llegue.
+  - `caption: string` — Texto de la imagen: título en la barra y texto alternativo.
+  - `status?: "loading" | "error"` — `"error"` muestra el aviso de que no se pudo cargar.
+- `ImageViewerLabels`: Textos de `ImageViewer`. Claves: `title`, `counter`, `close`, `download`, `openInNewTab`, `zoomIn`, `zoomOut`, `reset`, `previous`, `next`, `loading`, `loadFailed`, `hintTouch`, `hintMouse`.
 
 <!-- catalogo:fin -->

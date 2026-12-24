@@ -29,7 +29,11 @@ No se muestra si solo hay un nivel.
 | `labels`        | `Partial<{ navigation: string; showMore: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`.                 |
 | `linkComponent` | `ElementType<any, keyof IntrinsicElements>`          |      | `a`         | Componente de enlace (p. ej. Link de Next.js o de React Router); recibe `href`. Por defecto <a>.                                                            |
 
-Tipos: `BreadcrumbsProps`, `BreadcrumbItem`.
+**Tipos de `@rubenpazch/breadcrumbs`**
+
+- `BreadcrumbItem`: Un nivel de `Breadcrumbs`.
+  - `label: string` — Texto del nivel (también es su `title` cuando se corta con «…»).
+  - `href?: string` — Enlace del nivel. Sin `href` se muestra como texto, sin navegar (p. ej. un registro que todavía no se puede abrir). En el último (página actual) se ignora.
 
 <!-- catalogo:fin -->
 

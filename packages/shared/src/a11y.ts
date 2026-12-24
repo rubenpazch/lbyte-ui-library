@@ -72,11 +72,15 @@ export interface FieldProps {
   className?: string;
 }
 
+/** Ids de un campo y sus mensajes (`useFieldIds`). */
 export interface FieldIds {
   /** id para el control (input, select, textarea…). */
   inputId: string;
+  /** id del texto de ayuda. */
   hintId: string;
+  /** id del mensaje de error. */
   errorId: string;
+  /** id de la advertencia. */
   warningId: string;
   /** Atributos listos para poner en el control. */
   controlProps: {

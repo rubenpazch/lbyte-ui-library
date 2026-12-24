@@ -32,6 +32,11 @@ solo muestra los filtros aplicados (chips que se quitan uno por uno) y "Quitar t
 | `title`        | `string`                                                                                                                        |      |             | Título del cajón (por defecto "Filtros").                                                                                                                   |
 | `trailing`     | `ReactNode`                                                                                                                     |      |             | Controles al final de la misma fila, a la derecha (densidad de la tabla, exportar).                                                                         |
 
-Tipos: `FiltersProps`, `AppliedFilter`.
+**Tipos de `@rubenpazch/filters`**
+
+- `AppliedFilter`: Un filtro aplicado, como se muestra en la vista.
+  - `id: string` — Identificador estable (la clave del filtro).
+  - `label: string` — Qué filtra, en palabras: "Estado: Activo".
+  - `onRemove: () => void` — Quita solo este filtro.
 
 <!-- catalogo:fin -->

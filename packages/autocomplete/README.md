@@ -59,6 +59,14 @@ Selector con búsqueda (combobox accesible): filtra mientras se escribe, teclado
 | `size`            | `"sm" \| "md" \| "lg" \| "small" \| "medium" \| "large"`                                                                            |      |             | Tamaño: `sm` (filas compactas, tablas), `md` (por defecto) o `lg`. Mide lo mismo que TextInput y Select del mismo tamaño.                                                                                                                                                |
 | `warning`         | `string`                                                                                                                            |      |             |                                                                                                                                                                                                                                                                          |
 
-Tipos: `AutocompleteOption`, `AutocompleteProps`, `AutocompleteSize`.
+**Tipos de `@rubenpazch/autocomplete`**
+
+- `AutocompleteOption`: Una opción de `Autocomplete`.
+  - `value: string | number` — Valor que recibe la app al elegirla (único en la lista).
+  - `label: string`
+  - `description?: string` — Segunda línea con más detalle; también se busca en ella.
+  - `disabled?: boolean`
+  - `metadata?: Record<string, any>` — Datos propios de la app que viajan con la opción; el componente no los usa.
+- `AutocompleteSize` = `SizeProp`
 
 <!-- catalogo:fin -->

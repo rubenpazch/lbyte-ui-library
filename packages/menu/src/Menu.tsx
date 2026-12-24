@@ -15,6 +15,7 @@ import {
 } from "@rubenpazch/shared";
 import styles from "./Menu.module.css";
 
+/** Una opción de `Menu` (y de `menuItems` en `SidebarUser`). */
 export interface MenuItem {
   /** Texto de la opción. */
   label: React.ReactNode;

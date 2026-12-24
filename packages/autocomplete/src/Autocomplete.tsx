@@ -18,11 +18,15 @@ export type AutocompleteSize = SizeProp;
 const classNames = (...classes: Array<string | undefined | false>) =>
   classes.filter(Boolean).join(" ");
 
+/** Una opción de `Autocomplete`. */
 export interface AutocompleteOption {
+  /** Valor que recibe la app al elegirla (único en la lista). */
   value: string | number;
   label: string;
+  /** Segunda línea con más detalle; también se busca en ella. */
   description?: string;
   disabled?: boolean;
+  /** Datos propios de la app que viajan con la opción; el componente no los usa. */
   metadata?: Record<string, any>;
 }
 

@@ -7,6 +7,7 @@ type Fase<T> =
   | { tipo: "lista"; datos: T }
   | { tipo: "saliendo"; motivo: "sin-sesion" | "vencida" };
 
+/** Textos de `AuthGate`. */
 export interface AuthGateLabels {
   /** Mientras se confirma la sesión con el servidor. */
   verifying: string;

@@ -28,6 +28,4 @@ Barra de progreso accesible (role="progressbar"), determinada o indeterminada.
 | `value`     | `number`                                          |      |             | Valor actual (0 a max). Sin valor = indeterminado (animación continua). |
 | `valueText` | `string`                                          |      |             | Texto del valor (por defecto "45 %").                                   |
 
-Tipos: `ProgressBarProps`.
-
 <!-- catalogo:fin -->

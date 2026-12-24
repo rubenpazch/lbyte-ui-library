@@ -9,11 +9,15 @@ import Skeleton from "@rubenpazch/skeleton";
 import styles from "./DataTable.module.css";
 
 export type SortDirection = "asc" | "desc";
+/** Orden actual de `DataTable`. */
 export interface SortState {
+  /** `key` de la columna por la que se ordena. */
   key: string;
+  /** Ascendente (`asc`) o descendente (`desc`). */
   direction: SortDirection;
 }
 
+/** Una columna de `DataTable`. */
 export interface DataTableColumn<T> {
   /** Identificador de la columna (y propiedad de la fila si no hay render/accessor). */
   key: string;

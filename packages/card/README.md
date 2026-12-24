@@ -47,6 +47,4 @@ Pie de Card (botones o totales).
 
 _Sin props documentadas._
 
-Tipos: `CardProps`, `CardHeaderProps`.
-
 <!-- catalogo:fin -->

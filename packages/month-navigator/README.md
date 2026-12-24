@@ -28,8 +28,9 @@ Navegador de periodos: ‹ noviembre de 2026 › para finanzas, contabilidad y c
 | `min`       | `string`                                                                      |      |             | Primer mes permitido "AAAA-MM".                                                     |
 | `showToday` | `boolean`                                                                     |      | `false`     | Muestra el botón "Hoy" para volver al mes actual.                                   |
 
-Otras exportaciones: `addMonths`, `currentMonth`.
+**Otras exportaciones de `@rubenpazch/month-navigator`**
 
-Tipos: `MonthNavigatorProps`.
+- `addMonths(value: string, delta: number): string`: Suma meses a "AAAA-MM": addMonths("2026-12", 1) === "2027-01".
+- `currentMonth(): string`: Mes actual "AAAA-MM" en hora local.
 
 <!-- catalogo:fin -->

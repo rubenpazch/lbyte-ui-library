@@ -26,6 +26,4 @@ elemento con aria-describedby. No pongas acciones dentro: usa Menu o Modal.
 | `placement` | `"top" \| "bottom" \| "left" \| "right"`                      |      | `top`       | Posición: top (por defecto), bottom, left o right. Si ahí no cabe, pasa al lado opuesto. |
 | `tone`      | `"default" \| "warning"`                                      |      | `default`   | default (oscuro) o warning (color de advertencia, para lo que aún falta o no cuadra).    |
 
-Tipos: `TooltipProps`.
-
 <!-- catalogo:fin -->

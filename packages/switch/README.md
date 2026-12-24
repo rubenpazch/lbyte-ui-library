@@ -29,6 +29,4 @@ Interruptor encendido/apagado (role="switch") para opciones que se aplican al in
 | `name`        | `string`                     |      |             | name, para formularios.          |
 | `size`        | `"sm" \| "md"`               |      | `md`        | sm o md (por defecto).           |
 
-Tipos: `SwitchProps`.
-
 <!-- catalogo:fin -->

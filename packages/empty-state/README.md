@@ -27,6 +27,4 @@ Estado vacío: lo que se muestra cuando una lista o búsqueda no tiene resultado
 | `secondaryAction` | `ReactNode`    |      |             | Acción secundaria (enlace o botón de texto).                            |
 | `size`            | `"sm" \| "md"` |      | `md`        | sm para dentro de tablas o tarjetas; md (por defecto) para una página.  |
 
-Tipos: `EmptyStateProps`.
-
 <!-- catalogo:fin -->

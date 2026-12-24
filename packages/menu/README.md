@@ -29,6 +29,14 @@ desplazar la página o cambiar el tamaño de la ventana, y se cierra si el botó
 | `labels`  | `Partial<{ label: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
 | `trigger` | `ReactNode`                   |      |             | Botón que lo abre. Por defecto un botón "⋮" con el texto accesible de `label`.                                                              |
 
-Tipos: `MenuProps`, `MenuItem`.
+**Tipos de `@rubenpazch/menu`**
+
+- `MenuItem`: Una opción de `Menu` (y de `menuItems` en `SidebarUser`).
+  - `label: React.ReactNode` — Texto de la opción.
+  - `onSelect?: () => void` — Al elegirla.
+  - `href?: string` — Si es un enlace.
+  - `icon?: React.ReactNode` — Icono a la izquierda.
+  - `danger?: boolean` — Acción destructiva (en rojo).
+  - `disabled?: boolean`
 
 <!-- catalogo:fin -->

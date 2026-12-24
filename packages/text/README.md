@@ -77,6 +77,30 @@ pantalla muestra con color.
 | `children` | `ReactNode`                                                             |      |             | Texto que solo leen los lectores de pantalla.              |
 | `htmlFor`  | `string`                                                                |      |             | Para `as="label"`: id del campo que describe.              |
 
-Tipos: `TextProps`, `TextStyleProps`, `TextSize`, `TextWeight`, `TextTone`, `TextAlign`, `TextWrap`, `TextLeading`, `TextElement`, `TextBreakpoint`, `TextResponsive`, `HeadingProps`, `HeadingLevel`, `VisuallyHiddenProps`.
+**Tipos de `@rubenpazch/text`**
+
+- `TextStyleProps`: Props de estilo comunes a `Text` y `Heading`.
+  - `size?: TextResponsive<TextSize>` — Tamaño de letra; acepta valores por punto de quiebre (`{ base: "sm", md: "md" }`). Sin valor hereda el del contenedor.
+  - `weight?: TextWeight` — Peso de la letra. Sin valor hereda el del contenedor.
+  - `tone?: TextTone` — Color según su papel: `muted` (secundario), `danger`, `link`…
+  - `align?: TextAlign` — Alineación horizontal.
+  - `caps?: boolean` — Mayúsculas con un poco más de espacio entre letras (rótulos como «ESFERA»).
+  - `truncate?: boolean` — Corta con «…» lo que no entra en una línea.
+  - `lineClamp?: 1 | 2 | 3 | 4` — Muestra a lo más este número de líneas y corta el resto con «…».
+  - `wrap?: TextWrap` — Cómo se cortan las líneas.
+  - `leading?: TextLeading` — Interlineado. Sin valor, el que corresponde al tamaño.
+  - `mono?: boolean` — Letra monoespaciada (códigos, montos alineados).
+  - `numeric?: boolean` — Cifras del mismo ancho, para columnas de números.
+  - `italic?: boolean` — Cursiva.
+- `TextSize` = `"xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl"`: Tamaños de la escala `--lb-font-size-*` (md = 16 px, el del cuerpo).
+- `TextWeight` = `"regular" | "medium" | "semibold" | "bold"`: Pesos de la escala `--lb-font-weight-*`.
+- `TextTone` = `"inherit" | "default" | "muted" | "primary" | "link" | "danger" | "warning" | "success" | "info" | "violet" | "indigo" | "onColor"`: Color del texto según su papel. `inherit` (por defecto en Text) toma el color del contenedor, p. ej. dentro de un Alert o un botón.
+- `TextAlign` = `"start" | "center" | "end"`
+- `TextWrap` = `"normal" | "nowrap" | "break" | "preLine"`: Cómo se cortan las líneas: `nowrap` (una sola línea), `break` (parte palabras largas) o `preLine` (respeta los saltos de línea del texto).
+- `TextLeading` = `"none" | "tight" | "snug" | "normal" | "relaxed"`
+- `TextElement` = `"p" | "span" | "div" | "label" | "strong" | "em" | "small" | "dt" | "dd" | "li" | "legend" | "figcaption" | "time" | "code" | "abbr"`: Etiquetas de texto que puede renderizar Text.
+- `TextBreakpoint` = `"base" | "sm" | "md" | "lg" | "xl"`: Puntos de quiebre (ancho mínimo): sm 640px, md 768px, lg 1024px, xl 1280px.
+- `TextResponsive` = `T | Partial<Record<TextBreakpoint, T>>`: Un valor fijo o uno por punto de quiebre: `{ base: "xl", md: "2xl" }`.
+- `HeadingLevel` = `1 | 2 | 3 | 4 | 5 | 6`
 
 <!-- catalogo:fin -->

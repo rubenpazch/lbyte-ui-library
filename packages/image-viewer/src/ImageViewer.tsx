@@ -11,6 +11,7 @@ import {
 } from "@rubenpazch/icons";
 import styles from "./ImageViewer.module.css";
 
+/** Una imagen de `ImageViewer`. */
 export interface ImageViewerItem {
   /** Identificador estable (clave de React). Si falta, se usa la posición. */
   id?: string | number;
@@ -25,6 +26,7 @@ export interface ImageViewerItem {
   status?: "loading" | "error";
 }
 
+/** Textos de `ImageViewer`. */
 export interface ImageViewerLabels {
   /** Nombre del diálogo, con `{name}` (el `caption`). */
   title: string;

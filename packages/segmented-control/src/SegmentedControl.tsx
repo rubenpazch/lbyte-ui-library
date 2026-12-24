@@ -1,7 +1,9 @@
 import React, { useRef } from "react";
 import styles from "./SegmentedControl.module.css";
 
+/** Una opción de `SegmentedControl`. */
 export interface SegmentedOption<T extends string = string> {
+  /** Valor que recibe `onChange` al elegirla. */
   value: T;
   label: React.ReactNode;
   /** Icono opcional antes del texto. */

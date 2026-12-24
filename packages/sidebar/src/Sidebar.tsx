@@ -7,6 +7,7 @@ import {
 } from "@rubenpazch/shared";
 import styles from "./Sidebar.module.css";
 
+/** Una opción del menú de `Sidebar` o `AppShell`. */
 export interface SidebarItem {
   /** Texto de la opción. */
   label: string;
@@ -27,12 +28,15 @@ export interface SidebarItem {
   children?: SidebarItem[];
 }
 
+/** Un grupo de opciones del menú. */
 export interface SidebarSection {
   /** Título de la sección ("Gestión"). Se oculta en modo colapsado. */
   title?: string;
+  /** Opciones de la sección, en orden. */
   items: SidebarItem[];
 }
 
+/** Textos de `Sidebar`. */
 export interface SidebarLabels {
   collapse: string;
   expand: string;

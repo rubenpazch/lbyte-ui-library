@@ -64,6 +64,16 @@ para 2 a 5 opciones visibles; con más, usa Select o Autocomplete.
 | `value`             | `string`                                                       |      |             | `value` de la opción elegida (controlado); undefined si ninguna.                                                                            |
 | `variant`           | `"default" \| "primary" \| "success" \| "warning" \| "danger"` |      | `default`   | Color de la opción elegida: default, primary, success, warning o danger.                                                                    |
 
-Tipos: `RadioButtonProps`, `RadioButtonNativeProps`, `RadioSize`, `RadioVariant`, `RadioGroupProps`, `RadioOption`, `RadioGroupOrientation`.
+**Tipos de `@rubenpazch/radio-button`**
+
+- `RadioButtonNativeProps` = `Omit< React.InputHTMLAttributes<HTMLInputElement>, | "id" | "name" | "value" | "checked" | "defaultChecked" | "onChange" | "disabled" | "className" | "required" | "size" | "type" >`: Atributos nativos del <input> que se pasan tal cual (aria-_, data-_, autoFocus, form…).
+- `RadioSize` = `"sm" | "md" | "lg"`
+- `RadioVariant` = `"default" | "primary" | "success" | "warning" | "danger"`
+- `RadioOption`: Una opción de `RadioGroup`.
+  - `label: string`
+  - `value: string` — Valor que recibe la app al elegirla.
+  - `description?: string` — Segunda línea con más detalle.
+  - `disabled?: boolean`
+- `RadioGroupOrientation` = `"vertical" | "horizontal"`
 
 <!-- catalogo:fin -->

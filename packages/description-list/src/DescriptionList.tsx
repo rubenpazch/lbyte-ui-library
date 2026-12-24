@@ -2,6 +2,7 @@ import React from "react";
 import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import styles from "./DescriptionList.module.css";
 
+/** Un par etiqueta–valor de `DescriptionList`. */
 export interface DescriptionItem {
   /** Etiqueta: "Remitente", "Fecha de ingreso". */
   label: React.ReactNode;

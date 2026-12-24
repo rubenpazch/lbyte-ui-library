@@ -14,17 +14,25 @@ const classNames = (...classes: Array<string | false | undefined>) =>
 
 export type ToastType = "success" | "error" | "warning" | "info" | "default";
 
+/** Botón dentro de un aviso ("Deshacer"). */
 export type ToastAction = {
   label: string;
+  /** Al pulsar el botón. */
   onClick: () => void;
 };
 
+/** Un aviso de `ToastBanner`. */
 export type ToastItem = {
   id: string;
+  /** Tipo: define el color y el icono. */
   type: ToastType;
+  /** Título en negrita. */
   title?: string;
+  /** Texto del aviso. */
   message: string;
+  /** Milisegundos antes de cerrarse solo; sin valor, se queda hasta que lo cierran. */
   duration?: number;
+  /** Botón de acción. */
   action?: ToastAction;
 };
 

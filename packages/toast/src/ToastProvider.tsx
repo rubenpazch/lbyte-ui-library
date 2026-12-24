@@ -15,6 +15,7 @@ import {
 } from "./Toast";
 import styles from "./Toast.module.css";
 
+/** Opciones de cada aviso de `useToast()`. */
 export interface ToastOptions {
   /** Título opcional en negrita. */
   title?: string;
@@ -24,6 +25,7 @@ export interface ToastOptions {
   action?: ToastAction;
 }
 
+/** Lo que devuelve `useToast()`. */
 export interface ToastApi {
   /** Resultado correcto de una acción ("Usuario guardado"). */
   exito: (mensaje: string, opciones?: ToastOptions) => string;

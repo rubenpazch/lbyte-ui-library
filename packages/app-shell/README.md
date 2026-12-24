@@ -46,6 +46,4 @@ Es la base de todas las pantallas de administración.
 | `title`             | `ReactNode`                                                                                               |      |             | Título en la cabecera (en móvil se ve junto al botón ☰). Sin `title` ni `headerActions` la cabecera se oculta en tablet y escritorio, y en celular queda solo el ☰.                                                                                               |
 | `toasts`            | `boolean`                                                                                                 |      | `true`      | Incluye `ToastProvider`: dentro del panel, `useToast()` muestra los mensajes del servidor como toast bajo la cabecera. Pon `false` solo si la app ya tiene su propio proveedor más arriba.                                                                          |
 
-Tipos: `AppShellProps`.
-
 <!-- catalogo:fin -->

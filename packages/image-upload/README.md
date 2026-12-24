@@ -41,8 +41,12 @@ El `ref` apunta al `<input type="file">`.
 | `previewWidth`       | `number`                                                                                |      | `200`                                          | Ancho máximo de la vista previa en px (por defecto 200).                                                                                                                                                            |
 | `required`           | `boolean`                                                                               |      | `false`                                        |                                                                                                                                                                                                                     |
 
-Otras exportaciones: `DEFAULT_IMAGE_UPLOAD_LABELS`.
+**Otras exportaciones de `@rubenpazch/image-upload`**
 
-Tipos: `ImageUploadProps`, `ImageUploadLabels`.
+- `DEFAULT_IMAGE_UPLOAD_LABELS`: Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.
+
+**Tipos de `@rubenpazch/image-upload`**
+
+- `ImageUploadLabels`: Textos de `ImageUpload`. Claves: `uploadImage`, `uploading`, `uploadingPercent`, `processing`, `progressLabel`, `invalidFileType`, `fileSizeExceeded`, `uploadFailed`, `removeFailed`, `viewDocument`, `downloadDocument`, `downloadImage`, `changeImage`, `remove`, `clickToUpload`, `dragAndDrop`, `upTo`, `maxSize`, `uploadError`, `pdfDocument`, `previewAltText`, `takePhoto`, `capturePhoto`, `cancelCamera`, `cameraInstructions`, `cameraError`, `cameraCaptureFailed`.
 
 <!-- catalogo:fin -->

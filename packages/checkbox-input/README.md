@@ -63,6 +63,13 @@ opciones de una lista corta (permisos, días, especialidades).
 | `size`        | `"sm" \| "md" \| "lg"`                                         |      | `md`        | Tamaño de las casillas.                                                                                                                       |
 | `variant`     | `"default" \| "primary" \| "success" \| "warning" \| "danger"` |      | `primary`   | Color de las casillas marcadas.                                                                                                               |
 
-Tipos: `CheckboxInputProps`, `CheckboxInputNativeProps`, `CheckboxGroupProps`, `CheckboxOption`.
+**Tipos de `@rubenpazch/checkbox-input`**
+
+- `CheckboxInputNativeProps` = `Omit< React.InputHTMLAttributes<HTMLInputElement>, | "id" | "name" | "value" | "checked" | "defaultChecked" | "onChange" | "disabled" | "className" | "required" | "size" | "type" >`: Atributos nativos del <input> que se pasan tal cual (aria-_, data-_, autoFocus, form…).
+- `CheckboxOption`: Una casilla de `CheckboxGroup`.
+  - `label: string` — Texto visible de la casilla.
+  - `value: string` — Valor que se agrega a la lista al marcarla.
+  - `description?: string` — Texto secundario bajo la etiqueta.
+  - `disabled?: boolean` — Deshabilita solo esta casilla.
 
 <!-- catalogo:fin -->

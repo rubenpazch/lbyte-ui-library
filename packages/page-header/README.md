@@ -29,6 +29,10 @@ Cabecera de página: migas, volver, título h1, subtítulo y acciones.
 | `linkComponent` | `ElementType<any, keyof IntrinsicElements>`                                                         |      | `a`         | Componente de enlace (p. ej. Link de Next.js). Por defecto <a>.                                                                             |
 | `subtitle`      | `ReactNode`                                                                                         |      |             | Texto secundario bajo el título.                                                                                                            |
 
-Tipos: `PageHeaderProps`, `Breadcrumb`.
+**Tipos de `@rubenpazch/page-header`**
+
+- `Breadcrumb`: Una miga de `PageHeader`.
+  - `label: React.ReactNode`
+  - `href?: string` — Enlace; el último (página actual) normalmente no lo lleva.
 
 <!-- catalogo:fin -->

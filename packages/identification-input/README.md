@@ -34,6 +34,8 @@ El `ref` apunta al campo del número de documento.
 | `name`                         | `string`                                         |      |             | `name` del campo de número (el tipo usa `${name}-tipo`).                                                                                |
 | `required`                     | `boolean`                                        |      | `false`     |                                                                                                                                         |
 
-Otras exportaciones: `DEFAULT_IDENTIFICATION_LABELS`.
+**Otras exportaciones de `@rubenpazch/identification-input`**
+
+- `DEFAULT_IDENTIFICATION_LABELS`: Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.
 
 <!-- catalogo:fin -->

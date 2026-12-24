@@ -26,6 +26,4 @@ su texto es su nombre accesible.
 | `placement` | `"top" \| "bottom" \| "left" \| "right"` |      | `top`       | Posición del tooltip: top (por defecto), bottom, left o right.                                     |
 | `tone`      | `"info" \| "warning"`                    |      | `info`      | info (ⓘ, qué significa el campo) o warning (⚠, qué le falta o no cuadra, en color de advertencia). |
 
-Tipos: `InfoTipProps`.
-
 <!-- catalogo:fin -->

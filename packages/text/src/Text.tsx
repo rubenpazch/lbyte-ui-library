@@ -50,6 +50,7 @@ export type TextElement =
   | "code"
   | "abbr";
 
+/** Props de estilo comunes a `Text` y `Heading`. */
 export interface TextStyleProps {
   /** Tamaño de letra; acepta valores por punto de quiebre (`{ base: "sm", md: "md" }`). Sin valor hereda el del contenedor. */
   size?: TextResponsive<TextSize>;

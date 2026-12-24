@@ -13,6 +13,7 @@ export type PaginationShape = "rounded" | "circular";
 export type PaginationSize = "small" | "medium" | "large" | "sm" | "md" | "lg";
 export type PaginationVariant = "text" | "outlined";
 
+/** Textos de `Pagination`. */
 export interface PaginationLabels {
   /** Nombre del `<nav>` (si no se pasa `aria-label`). */
   label: string;
@@ -95,8 +96,11 @@ export interface PaginationProps extends Omit<
   labels?: Partial<PaginationLabels>;
 }
 
+/** Datos de un botón de la paginación. */
 export interface PaginationItemType {
+  /** Página a la que lleva. */
   page: number;
+  /** Qué botón es: un número (`page`), un salto o los puntos suspensivos. */
   type:
     | "page"
     | "first"
@@ -105,8 +109,10 @@ export interface PaginationItemType {
     | "previous"
     | "start-ellipsis"
     | "end-ellipsis";
+  /** Es la página actual. */
   selected: boolean;
   disabled: boolean;
+  /** Al hacer clic. */
   onClick: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }
 

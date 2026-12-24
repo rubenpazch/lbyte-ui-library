@@ -23,6 +23,11 @@ puede ir dentro de un Tooltip que explique sus partes.
 | ------- | ------------ | ---- | ----------- | -------------------------------------------------------------- |
 | `parts` | `CodePart[]` | sí   |             | Partes del código, en orden: juntas forman el código completo. |
 
-Tipos: `CodePartsProps`, `CodePart`, `CodePartTone`.
+**Tipos de `@rubenpazch/code-parts`**
+
+- `CodePart`: Una parte del código: su texto y su color.
+  - `text: string` — Texto de la parte, tal como va en el código (con sus guiones).
+  - `tone: CodePartTone` — Color de la parte: uno por tipo de parte (serie, duración, día…).
+- `CodePartTone` = `"red" | "violet" | "emerald" | "blue" | "amber" | "indigo" | "plain" | "muted"`: El aspecto de cada tipo de parte de un código; colores de los tokens `--lb-color-*`.
 
 <!-- catalogo:fin -->

@@ -40,6 +40,22 @@ se colapsa a iconos (y lo recuerda); en móvil es un cajón con foco retenido y 
 | `tone`               | `"default" \| "subtle" \| "solid"`          |      | `default`   | Fondo de la barra: `default`, el de la página; `subtle`, con un tinte de `toneColor`, para tenerla a la vista todo el día; `solid`, de ese color entero. Textos, iconos, opción activa y pie se ajustan solos.                                                      |
 | `toneColor`          | `string`                                    |      |             | Color para `tone`, en hex de 6 dígitos (el de la marca). Por defecto, el primario oscuro. En `solid` el texto es blanco si contrasta al menos 3:1 con él, y oscuro si no.                                                                                           |
 
-Tipos: `SidebarProps`, `SidebarItem`, `SidebarSection`, `SidebarLabels`, `SidebarFooterState`, `SidebarTone`.
+**Tipos de `@rubenpazch/sidebar`**
+
+- `SidebarItem`: Una opción del menú de `Sidebar` o `AppShell`.
+  - `label: string` — Texto de la opción.
+  - `href?: string` — Enlace. Si coincide con `currentPath` la opción se marca activa.
+  - `icon?: React.ReactNode` — Icono (recomendado: en modo colapsado solo se ve el icono).
+  - `active?: boolean` — Fuerza el estado activo.
+  - `badge?: React.ReactNode` — Insignia a la derecha: "3", "Nuevo".
+  - `onClick?: () => void` — Acción en lugar de enlace.
+  - `children?: SidebarItem[]` — Subopciones (un nivel). El grupo se abre solo si una subopción está activa. Nunca hay dos abiertos: abrir uno cierra el anterior.
+- `SidebarSection`: Un grupo de opciones del menú.
+  - `title?: string` — Título de la sección ("Gestión"). Se oculta en modo colapsado.
+  - `items: SidebarItem[]` — Opciones de la sección, en orden.
+- `SidebarLabels`: Textos de `Sidebar`. Claves: `collapse`, `expand`, `close`, `navigation`, `signOut`.
+- `SidebarFooterState`: Lo que el pie necesita saber para acomodarse.
+  - `collapsed: boolean` — La barra se ve colapsada (solo iconos). En el celular el cajón siempre se abre ancho, así que ahí es `false` aunque la preferencia guardada sea colapsada.
+- `SidebarTone` = `"default" | "subtle" | "solid"`: Fondo de la barra: el de la página, con un tinte del color o del color entero.
 
 <!-- catalogo:fin -->

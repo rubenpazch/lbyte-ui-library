@@ -3,6 +3,7 @@ import type { RefObject } from "react";
 
 export type FloatingSide = "top" | "bottom" | "left" | "right";
 
+/** Opciones de `useFloatingPanel`. */
 export interface FloatingPanelOptions {
   /** Si el panel está en pantalla. */
   open: boolean;

@@ -5,6 +5,7 @@ import styles from "./Timeline.module.css";
 export type TimelineStatus =
   "default" | "primary" | "success" | "warning" | "danger" | "info";
 
+/** Un hito de `Timeline`. */
 export interface TimelineItem {
   /** Clave estable (por defecto, la posición). */
   id?: string | number;

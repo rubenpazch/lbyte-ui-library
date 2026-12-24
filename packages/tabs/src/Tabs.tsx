@@ -5,12 +5,16 @@ import styles from "./Tabs.module.css";
 const classNames = (...classes: Array<string | false | undefined>) =>
   classes.filter(Boolean).join(" ");
 
+/** Una pestaña de `Tabs`. */
 export interface Tab {
   id: string;
   label: string;
+  /** Icono antes del texto. */
   icon?: React.ReactNode;
+  /** Contenido de la pestaña; o usa `renderContent` en `Tabs`. */
   content?: React.ReactNode;
   disabled?: boolean;
+  /** Contador o texto corto junto al nombre. */
   badge?: string | number; // Badge to show count or notification
 }
 

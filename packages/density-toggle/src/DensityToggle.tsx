@@ -1,6 +1,7 @@
 import SegmentedControl from "@rubenpazch/segmented-control";
 import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 
+/** `comfortable` (filas holgadas) o `compact` (una línea por fila). */
 export type Density = "comfortable" | "compact";
 
 export interface DensityToggleProps {

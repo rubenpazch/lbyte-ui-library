@@ -31,6 +31,4 @@ separado por una línea, para no tocarlo por accidente al ir al perfil.
 | `onOpenProfile` | `() => void`                                                                                                          |      |             | Abrir el perfil de la persona. Con esta función, el avatar y el nombre son un botón (título "Ver mi perfil"). Sin ella, son solo texto.                                                                                                                                                |
 | `onSignOut`     | `() => void`                                                                                                          |      |             | Cerrar sesión. Sin esta función no se muestra el botón.                                                                                                                                                                                                                                |
 
-Tipos: `SidebarUserProps`.
-
 <!-- catalogo:fin -->

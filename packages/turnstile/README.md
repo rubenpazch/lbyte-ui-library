@@ -31,8 +31,9 @@ Requiere que la CSP permita `https://challenges.cloudflare.com` en script-src y 
 | `size`      | `"normal" \| "flexible" \| "compact"` |      | `flexible`  | Tamaño del widget: normal (300 px), flexible (ocupa el ancho) o compact.                                                                    |
 | `theme`     | `"auto" \| "light" \| "dark"`         |      | `auto`      | Colores del widget: auto (según el sistema), light o dark.                                                                                  |
 
-Otras exportaciones: `TURNSTILE_SCRIPT`, `cargarTurnstile`.
+**Otras exportaciones de `@rubenpazch/turnstile`**
 
-Tipos: `TurnstileProps`.
+- `TURNSTILE_SCRIPT`: URL del script de Cloudflare Turnstile (para permitirla en la CSP de la app).
+- `cargarTurnstile(src?: string): Promise<void>`: Carga el script de Turnstile una sola vez por página (varios widgets lo comparten).
 
 <!-- catalogo:fin -->

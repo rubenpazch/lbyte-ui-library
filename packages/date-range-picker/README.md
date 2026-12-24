@@ -35,8 +35,22 @@ y limita cada calendario según la otra fecha.
 | `required`  | `boolean`                        |      | `false`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                                                                                                         |
 | `today`     | `Date`                           |      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Para pruebas: fecha que se toma como "hoy" en los atajos.                                               |
 
-Otras exportaciones: `DEFAULT_DATE_RANGE_LABELS`, `DEFAULT_DATE_RANGE_PRESETS`, `rangoValido`.
+**Otras exportaciones de `@rubenpazch/date-range-picker`**
 
-Tipos: `DateRange`, `DateRangePickerLabels`, `DateRangePickerProps`, `DateRangePreset`, `DateRangePresetId`.
+- `DEFAULT_DATE_RANGE_LABELS`: Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.
+- `DEFAULT_DATE_RANGE_PRESETS`: Atajos habituales (fechas locales, sin corrimiento de zona horaria).
+- `rangoValido(r: DateRange): boolean`: true si el rango está completo y "hasta" no es anterior a "desde".
+
+**Tipos de `@rubenpazch/date-range-picker`**
+
+- `DateRange`: Rango de fechas en ISO `AAAA-MM-DD` ("" = sin fecha).
+  - `from: string` — Primer día (incluido).
+  - `to: string` — Último día (incluido).
+- `DateRangePickerLabels`: Textos de `DateRangePicker`. Claves: `from`, `to`, `order`, `presets`, `today`, `last7Days`, `last30Days`, `thisMonth`, `previousMonth`, `thisYear`.
+- `DateRangePreset`: Un atajo de `DateRangePicker` ("Este mes").
+  - `label: string` — Texto del atajo: "Este mes". En los atajos de la librería se traduce solo.
+  - `id?: DateRangePresetId` — Atajo de la librería: su texto se toma del idioma activo en lugar de `label`.
+  - `range: (today: Date) => DateRange` — Calcula el rango a partir de "hoy" (fecha local).
+- `DateRangePresetId` = `"today" | "last7Days" | "last30Days" | "thisMonth" | "previousMonth" | "thisYear"`: Atajos que vienen con la librería (su texto sale del diccionario).
 
 <!-- catalogo:fin -->

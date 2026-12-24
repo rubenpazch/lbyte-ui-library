@@ -43,7 +43,7 @@ librería (ver AGENTS.md del repo lbyte-ui-library), no lo copies en la app.
 | [`@rubenpazch/filters`](#rubenpazchfilters)                             | Datos                      | Filters                                                                                            | Filtros de una lista: botón «Filtros (n)» que abre un cajón a la derecha con los campos, y en la vista solo los filtros aplicados como chips que se quitan uno por uno y «Quitar todos los filtros».                                                                                                                                                                                                                                                                         |
 | [`@rubenpazch/form-field`](#rubenpazchform-field)                       | Formularios                | FormField, FormRow, FormActions                                                                    | FormField (etiqueta, ayuda y error asociados a cualquier control), FormRow (columnas que se apilan en móvil) y FormActions (pie con botones).                                                                                                                                                                                                                                                                                                                                |
 | [`@rubenpazch/icon-button`](#rubenpazchicon-button)                     | Acciones                   | IconButton                                                                                         | Botón de solo icono con variantes, formas, tooltip y etiqueta accesible.                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [`@rubenpazch/icons`](#rubenpazchicons)                                 | Iconos                     | ArrowDetailsIcon, ArchiveIcon, BrandingIcon, BusinessPlanIcon, CalendarIcon, CheckIcon, …          | Más de 60 iconos SVG como componentes React (y MaterialIcon para Material Icons).                                                                                                                                                                                                                                                                                                                                                                                            |
+| [`@rubenpazch/icons`](#rubenpazchicons)                                 | Iconos                     | ArrowDetailsIcon, ArchiveIcon, BrandingIcon, BusinessPlanIcon, CalendarIcon, CheckIcon, …          | Iconos SVG como componentes React, con su uso y palabras clave en docs/ICONOS.md (y MaterialIcon para Material Icons).                                                                                                                                                                                                                                                                                                                                                       |
 | [`@rubenpazch/identification-input`](#rubenpazchidentification-input)   | Salud (pacientes y óptica) | IdentificationInput, DEFAULT_IDENTIFICATION_LABELS                                                 | Tipo y número de documento peruano (DNI, CE, pasaporte) con validación de longitud y formato.                                                                                                                                                                                                                                                                                                                                                                                |
 | [`@rubenpazch/image-upload`](#rubenpazchimage-upload)                   | Formularios                | ImageUpload, DEFAULT_IMAGE_UPLOAD_LABELS                                                           | Subida de imagen o PDF con vista previa, arrastrar y soltar, validación de tipo y tamaño.                                                                                                                                                                                                                                                                                                                                                                                    |
 | [`@rubenpazch/image-viewer`](#rubenpazchimage-viewer)                   | Presentación de datos      | ImageViewer, DEFAULT_IMAGE_VIEWER_LABELS                                                           | Visor de imágenes a pantalla completa con zoom (botones, rueda, pellizco, doble toque), arrastre y paso entre imágenes por flechas, teclado o deslizando.                                                                                                                                                                                                                                                                                                                    |
@@ -71,7 +71,7 @@ librería (ver AGENTS.md del repo lbyte-ui-library), no lo copies en la app.
 | [`@rubenpazch/radio-button`](#rubenpazchradio-button)                   | Formularios                | RadioButton, RadioGroup                                                                            | RadioButton y RadioGroup accesibles con variantes y validación.                                                                                                                                                                                                                                                                                                                                                                                                              |
 | [`@rubenpazch/segmented-control`](#rubenpazchsegmented-control)         | Formularios                | SegmentedControl                                                                                   | Botones unidos para elegir una opción entre pocas (radiogroup con flechas del teclado): Personal \| Empresa, Mes \| Año.                                                                                                                                                                                                                                                                                                                                                     |
 | [`@rubenpazch/select`](#rubenpazchselect)                               | Formularios                | Select                                                                                             | Lista desplegable simple con etiqueta, placeholder y error.                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| [`@rubenpazch/shared`](#rubenpazchshared)                               | Base (tokens y utilidades) | classList, normalizeSize, toLegacySize, useFieldIds, useEscapeKey, useFocusTrap, …                 | Utilidades (classList) y tipos comunes; la usan internamente los componentes.                                                                                                                                                                                                                                                                                                                                                                                                |
+| [`@rubenpazch/shared`](#rubenpazchshared)                               | Base (tokens y utilidades) | classList, normalizeSize, toLegacySize, useFieldIds, useEscapeKey, useFocusTrap, …                 | UiLocaleProvider (idioma es/en de toda la librería) y las utilidades internas de los componentes: fechas ISO, paneles flotantes, foco y tipos comunes.                                                                                                                                                                                                                                                                                                                       |
 | [`@rubenpazch/sidebar`](#rubenpazchsidebar)                             | Navegación                 | Sidebar                                                                                            | Barra de navegación vertical: secciones (y `bottomSections`, fijas abajo para las opciones de la persona), subniveles plegables, insignias y página activa (también subrutas); en escritorio se colapsa a iconos y lo recuerda (storageKey); en móvil es un cajón con foco retenido y Escape. Acepta el Link de Next.js. El pie puede ser una función que recibe { collapsed } para acomodarse a la barra colapsada; el pie listo es SidebarUser (@rubenpazch/sidebar-user). |
 | [`@rubenpazch/sidebar-user`](#rubenpazchsidebar-user)                   | Navegación                 | SidebarUser                                                                                        | SidebarUser: quién tiene la sesión (avatar o iniciales, nombre y rol) y el botón «Cerrar sesión» (o, con `menuItems`, un menú que se abre desde la fila con las opciones de la persona y «Cerrar sesión» al final), para el pie de Sidebar o AppShell. Con la barra colapsada se reduce al avatar y un botón con icono, sin desbordar.                                                                                                                                       |
 | [`@rubenpazch/skeleton`](#rubenpazchskeleton)                           | Retroalimentación          | Skeleton                                                                                           | Marcador de carga (texto, bloque o círculo) con la forma del contenido; respeta reducir movimiento.                                                                                                                                                                                                                                                                                                                                                                          |
@@ -94,14 +94,92 @@ librería (ver AGENTS.md del repo lbyte-ui-library), no lo copies en la app.
 
 ### @rubenpazch/shared
 
-Utilidades (classList) y tipos comunes; la usan internamente los componentes.
+UiLocaleProvider (idioma es/en de toda la librería) y las utilidades internas de los componentes: fechas ISO, paneles flotantes, foco y tipos comunes.
 
-- **Usar cuando:** Solo si construyes un componente nuevo dentro de la librería.
-- **Evitar cuando:** En las apps: no hace falta importarla.
+- **Usar cuando:** En una app: UiLocaleProvider, para cambiar idioma, formatos o textos. El resto, al construir un componente dentro de la librería.
+- **Evitar cuando:** En las apps no hace falta importar las demás utilidades.
 
-Otras exportaciones: `classList`, `normalizeSize`, `toLegacySize`, `useFieldIds`, `useEscapeKey`, `useFocusTrap`, `useLockBodyScroll`, `useClickOutside`, `mergeRefs`, `useMediaQuery`, `MOBILE_QUERY`, `useFloatingPanel`, `parseISODate`, `toISODate`, `isDayFirst`, `datePlaceholder`, `parseLocalDate`, `formatLocalDate`, `formatMonthYear`, `shortWeekdays`, `shortMonths`, `isSameDay`, `uiMessagesEs`, `uiMessagesEn`, `UiLocaleProvider`, `useUiLocale`, `useUiMessages`, `getUiMessages`, `formatMessage`, `DEFAULT_INTL_LOCALE`, `uiLocaleOf`.
+**Otras exportaciones de `@rubenpazch/shared`**
 
-Tipos: `Size`, `Color`, `Variant`, `ComponentSize`, `LegacySize`, `SizeProp`, `FieldProps`, `FieldIds`, `FloatingSide`, `FloatingPanelOptions`, `UiMessages`, `UiMessageSection`, `UiLocale`, `UiLocaleProviderProps`, `UiMessagesOverrides`.
+- `classList(...args: classNames.ArgumentArray): string`: A simple JavaScript utility for conditionally joining classNames together.
+- `normalizeSize(size: SizeProp | undefined, fallback?: ComponentSize): ComponentSize`: Convierte cualquier valor aceptado de `size` al estándar `sm | md | lg`. `normalizeSize("medium") === "md"`.
+- `toLegacySize(size: SizeProp | undefined, fallback?: LegacySize): LegacySize`: Inverso de normalizeSize, para componentes cuyos estilos internos usan los nombres largos. `toLegacySize("sm") === "small"`.
+- `useFieldIds(opts: Pick<FieldProps, "id" | "name" | "hint" | "error" | "warning" | "required">): FieldIds`: Ids y atributos ARIA de un campo: asocia etiqueta, ayuda, error y advertencia al control. `tsx const f = useFieldIds({ id, name, hint, error, warning, required }); <label htmlFor={f.inputId}>…</label> <input {...f.controlProps} /> {error && <p id={f.errorId}>{error}</p>} `
+- `useEscapeKey(onEscape: (() => void) | undefined, active?: boolean, { passive }?: { passive?: boolean; }): void`: Llama a `onEscape` al pulsar Escape mientras `active` sea true. Con varias capas abiertas (un calendario dentro de un Modal) responde solo la última que se abrió: cada Escape cierra una. Con `passive` se entera sin gastar la tecla, que sigue hacia la capa de abajo: es para lo que acompaña y no se abrió a propósito, como un Tooltip.
+- `useFocusTrap<T extends HTMLElement>(containerRef: RefObject<T | null>, active: boolean): void`: Mantiene el foco dentro de `containerRef` mientras `active` sea true (Tab y Shift+Tab giran dentro), enfoca el primer elemento al abrir y devuelve el foco a donde estaba al cerrar.
+- `useLockBodyScroll(active: boolean): void`: Bloquea el scroll del documento mientras `active` sea true (modales y drawers).
+- `useClickOutside<T extends HTMLElement>(ref: RefObject<T | null>, onOutside: () => void, active?: boolean): void`: Llama a `onOutside` cuando se hace clic fuera de `ref` (menús, tooltips, listas).
+- `mergeRefs<T>(...refs: Array<Ref<T> | undefined>): RefCallback<T>`: Une varias refs (la interna del componente y la que pasa el usuario con forwardRef).
+- `useMediaQuery(query: string): boolean`: true mientras se cumpla la media query (se actualiza al girar o redimensionar). En el servidor o sin `matchMedia` (pruebas) devuelve `false`.
+- `MOBILE_QUERY`: Pantallas donde los selectores (calendarios…) se abren a pantalla completa.
+- `useFloatingPanel(options: FloatingPanelOptions): void`: Coloca un panel (lista, calendario, ayuda) junto a su elemento y por encima de todo: ni un Modal, ni un Drawer, ni una tabla con desplazamiento lo recortan. Lo sigue mientras se mueve. Usa la capa superior del navegador (Popover API) en vez de un portal a `body`: el panel sigue dentro del diálogo, y un lector de pantalla lo encuentra aunque este sea `aria-modal`. En un navegador sin Popover queda con posición fija, que tampoco recorta un contenedor con scroll. En el panel deja, para su CSS: `data-side` (el lado donde quedó), `--lb-anchor-width` (el ancho del elemento) y `--lb-anchor-x` / `--lb-anchor-y` (su centro, medido desde el panel, para una flecha).
+- `parseISODate(value: string | null | undefined): Date | null`: "2026-11-20" -> Date local (20/11/2026 00:00). Devuelve null si no es válida.
+- `toISODate(date: Date): string`: Date local -> "2026-11-20".
+- `isDayFirst(locale?: string): boolean`: true si el idioma ordena día/mes (es, pt, fr…); false para en-US (mes/día).
+- `datePlaceholder(locale?: string): string`: Placeholder del formato que espera `parseLocalDate`: "DD/MM/AAAA" (castellano), "DD/MM/YYYY" (otros idiomas día/mes, p. ej. en-GB) o "MM/DD/YYYY" (en-US).
+- `parseLocalDate(text: string, locale?: string): Date | null`: Interpreta lo que escribe el usuario: "25/12/2026", "25-12-2026", "25.12.2026" (o mes/día en inglés) y también ISO "2026-12-25". Devuelve null si está incompleta o no existe (31/02).
+- `formatLocalDate(date: Date, locale?: string): string`: Date -> texto según el idioma: "25/12/2026" (es) o "12/25/2026" (en).
+- `formatMonthYear(date: Date, locale?: string): string`: Nombre del mes con año: "noviembre de 2026".
+- `shortWeekdays(locale?: string): string[]`: Nombres cortos de los días, de domingo a sábado, según el idioma: `["Dom", "Lun", …, "Sáb"]` (es) o `["Sun", "Mon", …, "Sat"]` (en).
+- `shortMonths(locale?: string): string[]`: Nombres cortos de los meses: `["Ene", "Feb", …]` (es-PE usa "Set") o `["Jan", …]`.
+- `isSameDay(a: Date | null | undefined, b: Date | null | undefined): boolean`: Mismo día de calendario.
+- `uiMessagesEs`: Diccionario en castellano: la fuente de verdad de todos los textos de la librería. Cada sección es un componente; las claves son las de su prop `labels`. Los textos con datos usan marcadores `{nombre}` (ver `formatMessage`). Al agregar un texto aquí, agrégalo también en `en.ts` (TypeScript lo exige).
+- `uiMessagesEn`: Diccionario en inglés. Debe tener las mismas secciones y claves que `es.ts`.
+- `UiLocaleProvider({ locale, intlLocale, messages, children, }: UiLocaleProviderProps): React.JSX.Element`: Idioma de los componentes de la librería. Envuelve la app una vez: `tsx <UiLocaleProvider locale="en"> <App /> </UiLocaleProvider> ` Prioridad de cada texto: prop `labels` del componente > `messages` del proveedor > diccionario del idioma. Sin proveedor, todo queda en castellano (`es-PE`).
+- `useUiLocale(): { locale: UiLocale; intlLocale: string; }`: Idioma activo y su etiqueta para `Intl`.
+- `useUiMessages<K extends UiMessageSection>(section: K, ...overrides: Array<Partial<UiMessages[K]> | undefined>): UiMessages[K]`: Textos de una sección para el idioma activo, con los ajustes del proveedor y los del componente encima. Se aplican en orden; cada capa gana a la anterior y las claves `undefined` no tapan nada: `tsx // labels: la prop uniforme; { close: closeLabel }: una prop vieja que sigue funcionando const t = useUiMessages("drawer", labels, { close: closeLabel }); <button aria-label={t.close}>… `
+- `getUiMessages(locale?: UiLocale): UiMessages`: Diccionario completo de un idioma (para leer textos fuera de un componente).
+- `formatMessage(template: string, values?: Record<string, string | number>): string`: Reemplaza los marcadores `{nombre}` de un texto: `formatMessage("Página {page}", { page: 3 })` → `"Página 3"`.
+- `DEFAULT_INTL_LOCALE`: Formato regional sin proveedor: el de Perú.
+- `uiLocaleOf(tag: string): UiLocale`: Idioma de la librería que corresponde a una etiqueta cualquiera: `uiLocaleOf("es-PE")` → `"es"`, `uiLocaleOf("en-GB")` → `"en"`. Otros idiomas → `"en"`.
+
+**Tipos de `@rubenpazch/shared`**
+
+- `Size` = `"xs" | "sm" | "md" | "lg" | "xl"`
+- `Color` = `"primary" | "secondary" | "success" | "danger" | "warning" | "info" | "light" | "dark"`
+- `Variant` = `"filled" | "outline" | "ghost" | "text"`
+- `ComponentSize` = `"sm" | "md" | "lg"`: Tamaño estándar de la librería.
+- `LegacySize` = `"small" | "medium" | "large"`: Nombres antiguos que algunos componentes aceptaban; siguen funcionando.
+- `SizeProp` = `ComponentSize | LegacySize`: Lo que aceptan los componentes: el estándar y, por compatibilidad, los nombres antiguos.
+- `FieldProps`: Props comunes a todos los campos de formulario.
+  - `label?: string` — Etiqueta visible del campo (se asocia al control para lectores de pantalla).
+  - `hint?: string` — Texto de ayuda bajo el campo.
+  - `error?: string` — Mensaje de error; marca el campo como inválido.
+  - `warning?: string` — Advertencia (no bloquea).
+  - `required?: boolean` — Campo obligatorio: muestra * y marca el control como requerido.
+  - `disabled?: boolean` — Campo deshabilitado.
+  - `id?: string` — id del control. Si no se pasa, se genera uno.
+  - `name?: string` — name del control (formularios nativos y librerías de formularios).
+  - `className?: string` — Clase extra para el contenedor (márgenes, ancho).
+- `FieldIds`: Ids de un campo y sus mensajes (`useFieldIds`).
+  - `inputId: string` — id para el control (input, select, textarea…).
+  - `hintId: string` — id del texto de ayuda.
+  - `errorId: string` — id del mensaje de error.
+  - `warningId: string` — id de la advertencia.
+  - `controlProps: { id: string; "aria-invalid"?: true; "aria-describedby"?: string; "aria-required"?: true; }` — Atributos listos para poner en el control.
+- `FloatingSide` = `"top" | "bottom" | "left" | "right"`
+- `FloatingPanelOptions`: Opciones de `useFloatingPanel`.
+  - `open: boolean` — Si el panel está en pantalla.
+  - `anchorRef: RefObject<HTMLElement | null>` — El elemento junto al que se coloca (el campo, el botón).
+  - `panelRef: RefObject<HTMLElement | null>` — El panel. Su CSS lleva `position: fixed; inset: auto; margin: 0` y su propio borde y fondo.
+  - `side?: FloatingSide` — Lado preferido (por defecto, debajo). Si no cabe ahí, pasa a otro donde quepa.
+  - `fallbackSides?: FloatingSide[]` — Lados que se prueban, en orden, cuando no cabe en el preferido. Por defecto, solo el opuesto. Si no cabe en ninguno, queda donde hay más sitio con su alto limitado: su CSS debe desplazarse.
+  - `align?: "start" | "center"` — Alineado con el inicio del elemento (por defecto) o centrado en él.
+  - `gap?: number` — Separación con el elemento, en píxeles (por defecto 4).
+  - `matchWidth?: boolean` — El panel mide lo mismo de ancho que el elemento (listas de opciones).
+  - `maxHeight?: string` — Alto máximo en CSS (`"16rem"`), aunque haya más sitio.
+  - `scrollSelector?: string` — Lo que se desplaza dentro del panel; conserva su posición al volver a medir.
+  - `fullScreen?: boolean` — Ocupa toda la pantalla (móvil): pasa por encima de todo, y su lugar lo da su CSS.
+  - `onAnchorHidden?: () => void` — El elemento dejó de verse al desplazar lo que lo contiene: lo normal es cerrar el panel.
+- `UiMessages` = `typeof es`: Todos los textos de la librería, por componente.
+- `UiMessageSection` = `keyof UiMessages`: Nombre de una sección del diccionario (un componente).
+- `UiLocale` = `"es" | "en"`: Idiomas con diccionario completo.
+- `UiLocaleProviderProps`: Props de `UiLocaleProvider`.
+  - `locale?: UiLocale` — Idioma de los textos de la librería. Por defecto `"es"`.
+  - `intlLocale?: string` — Etiqueta BCP 47 para `Intl` (números, fechas y orden alfabético): `"es-PE"` o `"en-US"` por defecto según `locale`. P. ej. `"en-GB"`.
+  - `messages?: UiMessagesOverrides` — Cambia textos para toda la app sin pasar `labels` en cada uso: `{ drawer: { close: "Dismiss" } }`. La prop `labels` de un componente gana.
+  - `children: React.ReactNode`
+- `UiMessagesOverrides` = `{ [K in UiMessageSection]?: Partial<UiMessages[K]>; }`: Ajustes de textos por sección, para `UiLocaleProvider` (`messages`).
 
 ### @rubenpazch/tokens
 
@@ -110,9 +188,24 @@ Tokens de diseño (colores, tipografía, espacios, radios, sombras) como variabl
 - **Usar cuando:** Siempre: importar tokens.css una vez por app; usar var(--lb-_) o las clases de Tailwind lb-_.
 - **Evitar cuando:** No escribir colores en hexadecimal en las apps.
 
-Otras exportaciones: `cssVar`, `fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, `letterSpacing`, `color`, `space`, `radius`, `controlHeight`, `shadow`, `tokens`.
+**Otras exportaciones de `@rubenpazch/tokens`**
 
-Tipos: `Tokens`.
+- `cssVar(name: string): string`: Reference a CSS custom property by token name, e.g. cssVar("color-primary").
+- `fontFamily`: Familias de letra (`sans`, `mono`).
+- `fontSize`: Tamaños de letra.
+- `fontWeight`: Pesos de letra.
+- `lineHeight`: Interlineados.
+- `letterSpacing`: Espacio entre letras.
+- `color`: Colores como valores fijos (tema claro): no cambian con el tema oscuro ni con la marca; en CSS usa `var(--lb-color-*)`.
+- `space`: Escala de espacios.
+- `radius`: Radios de borde.
+- `controlHeight`: Altura de los campos de formulario por tamaño (borde incluido): iguales entre componentes
+- `shadow`: Sombras.
+- `tokens`: Todos los tokens en un solo objeto.
+
+**Tipos de `@rubenpazch/tokens`**
+
+- `Tokens` = `typeof tokens`
 
 ## Maquetación (layout)
 
@@ -307,7 +400,21 @@ import { Divider } from "@rubenpazch/ui";
 | `orientation` | `"horizontal" \| "vertical"`                             |      | `horizontal` | `horizontal` (por defecto, entre bloques apilados) o `vertical` (entre elementos de una fila).                   |
 | `spacing`     | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 8 \| 10 \| 12 \| 16` |      | `0`          | Espacio a cada lado de la línea (escala `--lb-space-*`). Por defecto 0: el espacio suele darlo el gap del Stack. |
 
-Tipos: `FlexProps`, `StackProps`, `InlineProps`, `SpacerProps`, `GridProps`, `GridItemProps`, `GridColumns`, `CenterProps`, `DividerProps`, `ContainerProps`, `ContainerSize`, `Responsive`, `LayoutBreakpoint`, `Space`, `Align`, `Justify`, `Direction`, `LayoutElement`, `PaddingProps`.
+**Tipos de `@rubenpazch/layout`**
+
+- `GridColumns` = `1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12`
+- `ContainerSize` = `"sm" | "md" | "lg" | "xl" | "2xl" | "full"`
+- `Responsive` = `T | Partial<Record<LayoutBreakpoint, T>>`: Un valor fijo o un valor por punto de quiebre (mobile first): `gap={4}` o `gap={{ base: 2, md: 6 }}`.
+- `LayoutBreakpoint` = `"base" | "sm" | "md" | "lg" | "xl"`: Puntos de quiebre (ancho mínimo): sm 640px, md 768px, lg 1024px, xl 1280px.
+- `Space` = `0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16`: Escala de espacios: corresponde a los tokens `--lb-space-*`.
+- `Align` = `"start" | "center" | "end" | "stretch" | "baseline"`: Alineación en el eje cruzado (vertical en una fila, horizontal en una columna).
+- `Justify` = `"start" | "center" | "end" | "between" | "around" | "evenly"`: Distribución en el eje principal.
+- `Direction` = `"row" | "column" | "row-reverse" | "column-reverse"`
+- `LayoutElement` = `keyof React.JSX.IntrinsicElements`: Etiqueta HTML que se renderiza (`div` por defecto).
+- `PaddingProps`: Espaciado interno, común a todos los contenedores de maquetación.
+  - `padding?: Responsive<Space>` — Espacio interno en los cuatro lados (escala `--lb-space-*`).
+  - `paddingX?: Responsive<Space>` — Espacio interno a izquierda y derecha.
+  - `paddingY?: Responsive<Space>` — Espacio interno arriba y abajo.
 
 ## Acciones
 
@@ -342,7 +449,12 @@ import { Button } from "@rubenpazch/ui";
 | `startIcon`        | `ReactNode`                                                               |      |             | Icon to display before text                                                                                                                                |
 | `variant`          | `"text" \| "contained" \| "outlined"`                                     |      |             | Button variant style                                                                                                                                       |
 
-Tipos: `ButtonVariant`, `ButtonColor`, `ButtonSize`, `ButtonSizeProp`, `ButtonProps`.
+**Tipos de `@rubenpazch/button`**
+
+- `ButtonVariant` = `"text" | "contained" | "outlined"`
+- `ButtonColor` = `"primary" | "secondary" | "success" | "error" | "warning" | "info"`
+- `ButtonSize` = `"small" | "medium" | "large"`
+- `ButtonSizeProp` = `ButtonSize | "sm" | "md" | "lg"`: Tamaño aceptado en la prop: sm/md/lg (estándar) o small/medium/large.
 
 ### @rubenpazch/icon-button
 
@@ -379,7 +491,16 @@ import { IconButton } from "@rubenpazch/ui";
 | `tooltipPosition`  | `"top" \| "bottom" \| "left" \| "right"`                                                                                |      | `top`       | Lado del tooltip: top (por defecto), bottom, left o right.                                                                       |
 | `variant`          | `"default" \| "secondary" \| "black" \| "gradient-green" \| "solid-green" \| "blue" \| "pink" \| "warning" \| "danger"` |      | `default`   | Color: default (primario), secondary, black, gradient-green, solid-green, blue, pink, warning o danger.                          |
 
-Tipos: `IconButtonVariant`, `IconButtonSize`, `IconButtonShape`, `IconButtonFocusStyle`, `IconButtonFocusTrigger`, `IconPosition`, `LabelPosition`, `TooltipPosition`, `IconButtonProps`.
+**Tipos de `@rubenpazch/icon-button`**
+
+- `IconButtonVariant` = `"default" | "secondary" | "black" | "gradient-green" | "solid-green" | "blue" | "pink" | "warning" | "danger"`
+- `IconButtonSize` = `"small" | "medium" | "large" | "sm" | "md" | "lg"`: Tamaño: sm o md (estándar); también small o medium.
+- `IconButtonShape` = `"rounded" | "square"`
+- `IconButtonFocusStyle` = `"filled" | "outline" | "underline"`
+- `IconButtonFocusTrigger` = `"self" | "sibling" | "parent" | "grandparent"`
+- `IconPosition` = `"start" | "end"`
+- `LabelPosition` = `"start" | "end" | "top" | "bottom"`
+- `TooltipPosition` = `"top" | "bottom" | "left" | "right"`
 
 ### @rubenpazch/menu
 
@@ -408,7 +529,15 @@ import { Menu } from "@rubenpazch/ui";
 | `labels`  | `Partial<{ label: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
 | `trigger` | `ReactNode`                   |      |             | Botón que lo abre. Por defecto un botón "⋮" con el texto accesible de `label`.                                                              |
 
-Tipos: `MenuProps`, `MenuItem`.
+**Tipos de `@rubenpazch/menu`**
+
+- `MenuItem`: Una opción de `Menu` (y de `menuItems` en `SidebarUser`).
+  - `label: React.ReactNode` — Texto de la opción.
+  - `onSelect?: () => void` — Al elegirla.
+  - `href?: string` — Si es un enlace.
+  - `icon?: React.ReactNode` — Icono a la izquierda.
+  - `danger?: boolean` — Acción destructiva (en rojo).
+  - `disabled?: boolean`
 
 ## Formularios
 
@@ -467,7 +596,15 @@ import { Autocomplete } from "@rubenpazch/ui";
 | `size`            | `"sm" \| "md" \| "lg" \| "small" \| "medium" \| "large"`                                                                            |      |             | Tamaño: `sm` (filas compactas, tablas), `md` (por defecto) o `lg`. Mide lo mismo que TextInput y Select del mismo tamaño.                                                                                                                                                |
 | `warning`         | `string`                                                                                                                            |      |             |                                                                                                                                                                                                                                                                          |
 
-Tipos: `AutocompleteOption`, `AutocompleteProps`, `AutocompleteSize`.
+**Tipos de `@rubenpazch/autocomplete`**
+
+- `AutocompleteOption`: Una opción de `Autocomplete`.
+  - `value: string | number` — Valor que recibe la app al elegirla (único en la lista).
+  - `label: string`
+  - `description?: string` — Segunda línea con más detalle; también se busca en ella.
+  - `disabled?: boolean`
+  - `metadata?: Record<string, any>` — Datos propios de la app que viajan con la opción; el componente no los usa.
+- `AutocompleteSize` = `SizeProp`
 
 ### @rubenpazch/checkbox-input
 
@@ -532,7 +669,14 @@ import { CheckboxGroup } from "@rubenpazch/ui";
 | `size`        | `"sm" \| "md" \| "lg"`                                         |      | `md`        | Tamaño de las casillas.                                                                                                                       |
 | `variant`     | `"default" \| "primary" \| "success" \| "warning" \| "danger"` |      | `primary`   | Color de las casillas marcadas.                                                                                                               |
 
-Tipos: `CheckboxInputProps`, `CheckboxInputNativeProps`, `CheckboxGroupProps`, `CheckboxOption`.
+**Tipos de `@rubenpazch/checkbox-input`**
+
+- `CheckboxInputNativeProps` = `Omit< React.InputHTMLAttributes<HTMLInputElement>, | "id" | "name" | "value" | "checked" | "defaultChecked" | "onChange" | "disabled" | "className" | "required" | "size" | "type" >`: Atributos nativos del <input> que se pasan tal cual (aria-_, data-_, autoFocus, form…).
+- `CheckboxOption`: Una casilla de `CheckboxGroup`.
+  - `label: string` — Texto visible de la casilla.
+  - `value: string` — Valor que se agrega a la lista al marcarla.
+  - `description?: string` — Texto secundario bajo la etiqueta.
+  - `disabled?: boolean` — Deshabilita solo esta casilla.
 
 ### @rubenpazch/date-input
 
@@ -570,7 +714,9 @@ import { DateInput } from "@rubenpazch/ui";
 | `required`         | `boolean`                                                |      | `false`     | Campo obligatorio.                                                                                                                 |
 | `size`             | `"sm" \| "md" \| "lg" \| "small" \| "medium" \| "large"` |      |             | Tamaño: `sm` (filas compactas, tablas), `md` (por defecto) o `lg`. Mide lo mismo que TextInput y Select del mismo tamaño.          |
 
-Tipos: `DateInputLabels`, `DateInputProps`.
+**Tipos de `@rubenpazch/date-input`**
+
+- `DateInputLabels`: Textos del calendario (accesibilidad y botones). Claves: `openCalendar`, `previousMonth`, `nextMonth`, `today`, `clear`, `calendar`, `close`.
 
 ### @rubenpazch/date-picker
 
@@ -608,8 +754,6 @@ import { DatePicker } from "@rubenpazch/ui";
 | `readOnly`          | `boolean`                |      | `false`     |                                                                                                                                    |
 | `required`          | `boolean`                |      | `false`     |                                                                                                                                    |
 
-Tipos: `DatePickerProps`.
-
 ### @rubenpazch/date-range-picker
 
 Dos fechas (desde y hasta) con validación del orden y atajos (este mes, mes anterior, últimos 30 días…). Valores ISO AAAA-MM-DD.
@@ -643,9 +787,23 @@ import { DateRangePicker } from "@rubenpazch/ui";
 | `required`  | `boolean`                        |      | `false`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                                                                                                         |
 | `today`     | `Date`                           |      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Para pruebas: fecha que se toma como "hoy" en los atajos.                                               |
 
-Otras exportaciones: `DEFAULT_DATE_RANGE_LABELS`, `DEFAULT_DATE_RANGE_PRESETS`, `rangoValido`.
+**Otras exportaciones de `@rubenpazch/date-range-picker`**
 
-Tipos: `DateRange`, `DateRangePickerLabels`, `DateRangePickerProps`, `DateRangePreset`, `DateRangePresetId`.
+- `DEFAULT_DATE_RANGE_LABELS`: Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.
+- `DEFAULT_DATE_RANGE_PRESETS`: Atajos habituales (fechas locales, sin corrimiento de zona horaria).
+- `rangoValido(r: DateRange): boolean`: true si el rango está completo y "hasta" no es anterior a "desde".
+
+**Tipos de `@rubenpazch/date-range-picker`**
+
+- `DateRange`: Rango de fechas en ISO `AAAA-MM-DD` ("" = sin fecha).
+  - `from: string` — Primer día (incluido).
+  - `to: string` — Último día (incluido).
+- `DateRangePickerLabels`: Textos de `DateRangePicker`. Claves: `from`, `to`, `order`, `presets`, `today`, `last7Days`, `last30Days`, `thisMonth`, `previousMonth`, `thisYear`.
+- `DateRangePreset`: Un atajo de `DateRangePicker` ("Este mes").
+  - `label: string` — Texto del atajo: "Este mes". En los atajos de la librería se traduce solo.
+  - `id?: DateRangePresetId` — Atajo de la librería: su texto se toma del idioma activo en lugar de `label`.
+  - `range: (today: Date) => DateRange` — Calcula el rango a partir de "hoy" (fecha local).
+- `DateRangePresetId` = `"today" | "last7Days" | "last30Days" | "thisMonth" | "previousMonth" | "thisYear"`: Atajos que vienen con la librería (su texto sale del diccionario).
 
 ### @rubenpazch/file-upload
 
@@ -684,9 +842,17 @@ import { FileUpload } from "@rubenpazch/ui";
 | `required`     | `boolean`                               |      | `false`     |                                                                                                                                                                                         |
 | `showFileList` | `boolean`                               |      | `true`      | Muestra la lista de archivos elegidos con su botón para quitarlos (por defecto sí). Apágala cuando la pantalla ya muestra cada archivo a su manera (con su propio botón para quitarlo). |
 
-Otras exportaciones: `DEFAULT_FILE_UPLOAD_LABELS`, `aceptaArchivo`.
+**Otras exportaciones de `@rubenpazch/file-upload`**
 
-Tipos: `FileRejection`, `FileUploadLabels`, `FileUploadProps`.
+- `DEFAULT_FILE_UPLOAD_LABELS`: Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.
+- `aceptaArchivo(file: File, accept?: string): boolean`: ¿El archivo cumple `accept`? (extensiones, tipos MIME exactos o con comodín).
+
+**Tipos de `@rubenpazch/file-upload`**
+
+- `FileRejection`: Un archivo que `FileUpload` no aceptó y por qué.
+  - `file: File` — El archivo rechazado.
+  - `reason: string` — Motivo legible, ya en español.
+- `FileUploadLabels`: Textos de `FileUpload`. Claves: `drop`, `choose`, `dropActive`, `remove`, `invalidType`, `tooLarge`, `tooMany`, `duplicate`, `maxSize`, `list`, `listNamed`.
 
 ### @rubenpazch/form-field
 
@@ -742,7 +908,16 @@ import { FormActions } from "@rubenpazch/ui";
 | `align`  | `"start" \| "end" \| "between" \| "center"` |      | `end`       | Alineación de los botones: end (por defecto), start, between o center. |
 | `sticky` | `boolean`                                   |      | `false`     | Fija el pie al fondo de la pantalla en formularios largos.             |
 
-Tipos: `FormFieldProps`, `FormFieldControlProps`, `FormRowProps`, `FormActionsProps`.
+**Tipos de `@rubenpazch/form-field`**
+
+- `FormFieldControlProps`: Atributos que FormField pasa al control (id y ARIA).
+  - `id: string`
+  - `name?: string`
+  - `required?: boolean`
+  - `disabled?: boolean`
+  - `aria-invalid?: true` — Presente solo si el campo tiene error.
+  - `aria-describedby?: string`
+  - `aria-required?: true` — Presente solo si el campo es obligatorio.
 
 ### @rubenpazch/image-upload
 
@@ -781,9 +956,13 @@ import { ImageUpload } from "@rubenpazch/ui";
 | `previewWidth`       | `number`                                                                                |      | `200`                                          | Ancho máximo de la vista previa en px (por defecto 200).                                                                                                                                                            |
 | `required`           | `boolean`                                                                               |      | `false`                                        |                                                                                                                                                                                                                     |
 
-Otras exportaciones: `DEFAULT_IMAGE_UPLOAD_LABELS`.
+**Otras exportaciones de `@rubenpazch/image-upload`**
 
-Tipos: `ImageUploadProps`, `ImageUploadLabels`.
+- `DEFAULT_IMAGE_UPLOAD_LABELS`: Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.
+
+**Tipos de `@rubenpazch/image-upload`**
+
+- `ImageUploadLabels`: Textos de `ImageUpload`. Claves: `uploadImage`, `uploading`, `uploadingPercent`, `processing`, `progressLabel`, `invalidFileType`, `fileSizeExceeded`, `uploadFailed`, `removeFailed`, `viewDocument`, `downloadDocument`, `downloadImage`, `changeImage`, `remove`, `clickToUpload`, `dragAndDrop`, `upTo`, `maxSize`, `uploadError`, `pdfDocument`, `previewAltText`, `takePhoto`, `capturePhoto`, `cancelCamera`, `cameraInstructions`, `cameraError`, `cameraCaptureFailed`.
 
 ### @rubenpazch/money-input
 
@@ -823,9 +1002,13 @@ import { MoneyInput } from "@rubenpazch/ui";
 | `size`          | `"sm" \| "md" \| "lg" \| "small" \| "medium" \| "large"` |      |             | Tamaño: `sm` (filas compactas, tablas), `md` (por defecto) o `lg`. Mide lo mismo que TextInput y Select del mismo tamaño.                   |
 | `warning`       | `string`                                                 |      |             | Advertencia (no bloquea).                                                                                                                   |
 
-Otras exportaciones: `formatMoney`.
+**Otras exportaciones de `@rubenpazch/money-input`**
 
-Tipos: `MoneyInputProps`, `Currency`.
+- `formatMoney(amount: number | null | undefined, currency?: Currency, decimals?: number, intlLocale?: string): string`: Formatea un monto: `formatMoney(1250.5, "PEN")` -> "S/ 1,250.50". El cuarto argumento es la etiqueta de `Intl` (por defecto la de Perú; dentro de un componente usa `useUiLocale()`). Usa coma de miles y punto decimal (es-PE).
+
+**Tipos de `@rubenpazch/money-input`**
+
+- `Currency` = `"PEN" | "USD"`
 
 ### @rubenpazch/numeric-picker
 
@@ -862,8 +1045,6 @@ import { NumericPicker } from "@rubenpazch/ui";
 | `placeholder` | `string`                                             |      | `0.00`      | Texto de ejemplo.                                                                  |
 | `required`    | `boolean`                                            |      | `false`     | Campo obligatorio.                                                                 |
 | `step`        | `number`                                             |      | `1`         | Paso de los botones + y −.                                                         |
-
-Tipos: `NumericPickerProps`.
 
 ### @rubenpazch/numeric-up-picker
 
@@ -909,7 +1090,9 @@ import { NumericUpPicker } from "@rubenpazch/ui";
 | `useMinAsDefault` | `boolean`                                                         |      | `false`     | Campo obligatorio que queda vacío al salir: con true se rellena con `min` solo si el usuario llegó a enfocarlo; con false (por defecto) se rellena con `min` siempre.      |
 | `warning`         | `string`                                                          |      |             |                                                                                                                                                                            |
 
-Tipos: `NumericUpPickerProps`, `NumericUpPickerSize`.
+**Tipos de `@rubenpazch/numeric-up-picker`**
+
+- `NumericUpPickerSize` = `SizeProp`: Tamaño: `sm`, `md`, `lg` (también acepta los nombres antiguos small, medium, large).
 
 ### @rubenpazch/phone-input
 
@@ -951,9 +1134,25 @@ import { PhoneInput } from "@rubenpazch/ui";
 | `size`              | `"sm" \| "md" \| "lg" \| "small" \| "medium" \| "large"` |      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Tamaño del selector de país y del número: `sm`, `md` (por defecto) o `lg`. Miden lo mismo que TextInput y Select del mismo tamaño. |
 | `warning`           | `string`                                                 |      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Advertencia que no bloquea el envío.                                                                                               |
 
-Otras exportaciones: `DEFAULT_PHONE_INPUT_LABELS`, `PHONE_COUNTRIES`, `formatPhone`, `isValidPhone`, `phoneDigits`, `countryName`.
+**Otras exportaciones de `@rubenpazch/phone-input`**
 
-Tipos: `PhoneInputProps`, `PhoneInputLabels`, `PhoneCountry`.
+- `DEFAULT_PHONE_INPUT_LABELS`: Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.
+- `PHONE_COUNTRIES`: Países disponibles por defecto. Perú primero.
+- `formatPhone(value: string, countryCode: string, countries?: PhoneCountry[]): string`: Da formato a los dígitos con la máscara del país, sin pasar del largo permitido: `formatPhone("912345678", "PE")` → `"912 345 678"`.
+- `isValidPhone(value: string, countryCode: string, countries?: PhoneCountry[]): boolean`: `true` si el número tiene exactamente los dígitos del país.
+- `phoneDigits(value: string): string`: Solo los dígitos de un número escrito con espacios, guiones o paréntesis.
+- `countryName(country: Pick<PhoneCountry, "code" | "name">, intlLocale?: string): string`: Nombre del país en el idioma indicado: `countryName({ code: "PE" }, "en-US")` → "Peru".
+
+**Tipos de `@rubenpazch/phone-input`**
+
+- `PhoneInputLabels`: Textos de `PhoneInput`. Claves: `label`, `country`, `invalid`, `digitsHint`.
+- `PhoneCountry`: Un país del selector de `PhoneInput`.
+  - `code: string` — Código ISO 3166-1 alfa-2: `PE`, `MX`…
+  - `name?: string` — Nombre que se muestra. Por defecto sale de `Intl.DisplayNames` en el idioma activo ("Perú" / "Peru"); ponlo solo para cambiarlo.
+  - `dialCode: string` — Prefijo internacional: `+51`.
+  - `digits: number` — Dígitos del número nacional (sin prefijo).
+  - `mask: string` — Máscara de presentación: cada `#` es un dígito.
+  - `example?: string` — Número de ejemplo, solo dígitos (`"912345678"`): se muestra con la máscara como guía en el campo vacío. Sin él, la máscara con ceros.
 
 ### @rubenpazch/pin-input
 
@@ -992,8 +1191,6 @@ import { PinInput } from "@rubenpazch/ui";
 | `required`   | `boolean`                                   |      | `false`     | Campo obligatorio.                                                                                                                          |
 | `size`       | `"sm" \| "md" \| "lg"`                      |      | `md`        | Tamaño de las casillas.                                                                                                                     |
 | `type`       | `"numeric" \| "alphanumeric"`               |      | `numeric`   | `numeric` (solo dígitos, teclado numérico) o `alphanumeric` (letras y números, en mayúsculas).                                              |
-
-Tipos: `PinInputProps`.
 
 ### @rubenpazch/radio-button
 
@@ -1059,7 +1256,17 @@ import { RadioGroup } from "@rubenpazch/ui";
 | `value`             | `string`                                                       |      |             | `value` de la opción elegida (controlado); undefined si ninguna.                                                                            |
 | `variant`           | `"default" \| "primary" \| "success" \| "warning" \| "danger"` |      | `default`   | Color de la opción elegida: default, primary, success, warning o danger.                                                                    |
 
-Tipos: `RadioButtonProps`, `RadioButtonNativeProps`, `RadioSize`, `RadioVariant`, `RadioGroupProps`, `RadioOption`, `RadioGroupOrientation`.
+**Tipos de `@rubenpazch/radio-button`**
+
+- `RadioButtonNativeProps` = `Omit< React.InputHTMLAttributes<HTMLInputElement>, | "id" | "name" | "value" | "checked" | "defaultChecked" | "onChange" | "disabled" | "className" | "required" | "size" | "type" >`: Atributos nativos del <input> que se pasan tal cual (aria-_, data-_, autoFocus, form…).
+- `RadioSize` = `"sm" | "md" | "lg"`
+- `RadioVariant` = `"default" | "primary" | "success" | "warning" | "danger"`
+- `RadioOption`: Una opción de `RadioGroup`.
+  - `label: string`
+  - `value: string` — Valor que recibe la app al elegirla.
+  - `description?: string` — Segunda línea con más detalle.
+  - `disabled?: boolean`
+- `RadioGroupOrientation` = `"vertical" | "horizontal"`
 
 ### @rubenpazch/segmented-control
 
@@ -1087,7 +1294,13 @@ import { SegmentedControl } from "@rubenpazch/ui";
 | `fullWidth`  | `boolean`              |      | `false`     | Ocupa todo el ancho.                           |
 | `size`       | `"sm" \| "md"`         |      | `md`        | sm o md (por defecto).                         |
 
-Tipos: `SegmentedControlProps`, `SegmentedOption`.
+**Tipos de `@rubenpazch/segmented-control`**
+
+- `SegmentedOption`: Una opción de `SegmentedControl`.
+  - `value: T` — Valor que recibe `onChange` al elegirla.
+  - `label: React.ReactNode`
+  - `icon?: React.ReactNode` — Icono opcional antes del texto.
+  - `disabled?: boolean`
 
 ### @rubenpazch/select
 
@@ -1126,7 +1339,12 @@ import { Select } from "@rubenpazch/ui";
 | `size`        | `"sm" \| "md" \| "lg" \| "small" \| "medium" \| "large"`  |      |             | Tamaño: sm (en filas compactas, p. ej. dentro de un panel), md (por defecto) o lg; también small, medium, large.                                 |
 | `warning`     | `string`                                                  |      |             | Advertencia que no bloquea el envío; no se muestra si hay `error`.                                                                               |
 
-Tipos: `SelectOption`, `SelectProps`, `SelectSize`.
+**Tipos de `@rubenpazch/select`**
+
+- `SelectOption`: Una opción de `Select`.
+  - `value: string` — Valor que recibe la app al elegirla.
+  - `label: string`
+- `SelectSize` = `SizeProp`
 
 ### @rubenpazch/switch
 
@@ -1154,8 +1372,6 @@ import { Switch } from "@rubenpazch/ui";
 | `id`          | `string`                     |      |             | id del interruptor.              |
 | `name`        | `string`                     |      |             | name, para formularios.          |
 | `size`        | `"sm" \| "md"`               |      | `md`        | sm o md (por defecto).           |
-
-Tipos: `SwitchProps`.
 
 ### @rubenpazch/text-input
 
@@ -1220,7 +1436,14 @@ import { TextInput } from "@rubenpazch/ui";
 | `validateEmail`          | `boolean`                                                                                                                  |      | `false`     | Valida el formato de correo mientras se escribe y sugiere correcciones de dominios mal escritos ("gmial.com" → "gmail.com"). Los mensajes solo se ven si pasas `emailValidMessage`, `emailInvalidMessage` y `emailSuggestionMessage`.                                                                                    |
 | `warning`                | `string`                                                                                                                   |      |             |                                                                                                                                                                                                                                                                                                                          |
 
-Tipos: `TextInputProps`, `TextInputNativeProps`, `PasswordRule`, `PasswordRulesLabels`.
+**Tipos de `@rubenpazch/text-input`**
+
+- `TextInputNativeProps` = `Omit< React.InputHTMLAttributes<HTMLInputElement>, | "value" | "onChange" | "onBlur" | "onFocus" | "type" | "size" | "className" | "id" | "name" | "required" | "disabled" | "placeholder" | "maxLength" | "minLength" | "pattern" | "autoComplete" | "min" | "max" | "step" >`: Atributos nativos del <input> que se pasan tal cual (autoFocus, inputMode, spellCheck, aria-_, data-_…).
+- `PasswordRule`: Una regla de contraseña: el texto que se ve y la prueba que dice si se cumple.
+  - `id: string` — Identificador estable (no se muestra).
+  - `label: string` — Texto de la regla, p. ej. "12 caracteres o más".
+  - `test: (value: string) => boolean` — true si el valor cumple la regla.
+- `PasswordRulesLabels`: Textos de la lista de reglas de contraseña. Claves: `title`, `met`, `unmet`.
 
 ### @rubenpazch/textarea
 
@@ -1255,8 +1478,6 @@ import { Textarea } from "@rubenpazch/ui";
 | `showCount`  | `boolean`                                                |      | `true`      | Muestra el contador "120/500" cuando hay maxLength.                                                                                                      |
 | `size`       | `"sm" \| "md" \| "lg" \| "small" \| "medium" \| "large"` |      |             | Tamaño del texto y del relleno: `sm` (paneles compactos), `md` (por defecto) o `lg`, como los demás campos. La etiqueta no cambia.                       |
 | `warning`    | `string`                                                 |      |             | Advertencia (no bloquea).                                                                                                                                |
-
-Tipos: `TextareaProps`.
 
 ### @rubenpazch/time-input
 
@@ -1298,9 +1519,9 @@ import { TimeInput } from "@rubenpazch/ui";
 | `step`         | `number`                                                 |      | `15`        | Minutos entre las horas de la lista (por defecto 15).                                                               |
 | `warning`      | `string`                                                 |      |             |                                                                                                                     |
 
-Otras exportaciones: `normalizeTime`.
+**Otras exportaciones de `@rubenpazch/time-input`**
 
-Tipos: `TimeInputProps`.
+- `normalizeTime(text: string): string`: Lo escrito como hora "HH:MM" cuando no hay duda: "8" → "08:00", "830" → "08:30", "8:30", "8.30" y "8h30" → "08:30", "1745" → "17:45". Lo demás se devuelve tal cual (la app decide si es un error).
 
 ### @rubenpazch/turnstile
 
@@ -1331,9 +1552,10 @@ import { Turnstile } from "@rubenpazch/ui";
 | `size`      | `"normal" \| "flexible" \| "compact"` |      | `flexible`  | Tamaño del widget: normal (300 px), flexible (ocupa el ancho) o compact.                                                                    |
 | `theme`     | `"auto" \| "light" \| "dark"`         |      | `auto`      | Colores del widget: auto (según el sistema), light o dark.                                                                                  |
 
-Otras exportaciones: `TURNSTILE_SCRIPT`, `cargarTurnstile`.
+**Otras exportaciones de `@rubenpazch/turnstile`**
 
-Tipos: `TurnstileProps`.
+- `TURNSTILE_SCRIPT`: URL del script de Cloudflare Turnstile (para permitirla en la CSP de la app).
+- `cargarTurnstile(src?: string): Promise<void>`: Carga el script de Turnstile una sola vez por página (varios widgets lo comparten).
 
 ## Navegación
 
@@ -1380,8 +1602,6 @@ import { AppShell } from "@rubenpazch/ui";
 | `subheader`         | `ReactNode`                                                                                               |      |             | Barra bajo la cabecera que sigue fija al bajar (migas de pan, datos del registro abierto). Ocupa el ancho de la columna del contenido; los mensajes de `useToast()` salen debajo.                                                                                   |
 | `title`             | `ReactNode`                                                                                               |      |             | Título en la cabecera (en móvil se ve junto al botón ☰). Sin `title` ni `headerActions` la cabecera se oculta en tablet y escritorio, y en celular queda solo el ☰.                                                                                               |
 | `toasts`            | `boolean`                                                                                                 |      | `true`      | Incluye `ToastProvider`: dentro del panel, `useToast()` muestra los mensajes del servidor como toast bajo la cabecera. Pon `false` solo si la app ya tiene su propio proveedor más arriba.                                                                          |
-
-Tipos: `AppShellProps`.
 
 ### @rubenpazch/auth-gate
 
@@ -1433,7 +1653,9 @@ import { AuthScreen } from "@rubenpazch/ui";
 | `description` | `ReactNode`            |      |             | Detalle bajo el texto (motivo de un error, indicación).                             |
 | `tone`        | `"neutral" \| "error"` |      | `neutral`   | error: el lector de pantalla lo anuncia de inmediato (role="alert").                |
 
-Tipos: `AuthGateLabels`, `AuthGateProps`, `AuthScreenProps`.
+**Tipos de `@rubenpazch/auth-gate`**
+
+- `AuthGateLabels`: Textos de `AuthGate`. Claves: `verifying`, `redirecting`, `expired`.
 
 ### @rubenpazch/bottom-navigation
 
@@ -1461,7 +1683,15 @@ import { BottomNavigation } from "@rubenpazch/ui";
 | `labels`        | `Partial<{ label: string; }>`               |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
 | `linkComponent` | `ElementType<any, keyof IntrinsicElements>` |      | `a`         | Componente de enlace (p. ej. Link de Next.js). Por defecto <a>.                                                                             |
 
-Tipos: `BottomNavigationItem`, `BottomNavigationProps`.
+**Tipos de `@rubenpazch/bottom-navigation`**
+
+- `BottomNavigationItem`: Una opción de `BottomNavigation`.
+  - `label: string` — Texto bajo el icono (corto: "Partidos").
+  - `icon: React.ReactNode` — Icono (obligatorio: es lo que se reconoce de un vistazo).
+  - `href?: string` — Enlace. Si coincide con `currentPath` la opción se marca activa.
+  - `onClick?: () => void` — Acción en lugar de enlace (p. ej. "Más" abre el menú).
+  - `active?: boolean` — Fuerza el estado activo.
+  - `badge?: React.ReactNode` — Insignia sobre el icono: "3".
 
 ### @rubenpazch/breadcrumbs
 
@@ -1490,7 +1720,11 @@ import { Breadcrumbs } from "@rubenpazch/ui";
 | `labels`        | `Partial<{ navigation: string; showMore: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`.                 |
 | `linkComponent` | `ElementType<any, keyof IntrinsicElements>`          |      | `a`         | Componente de enlace (p. ej. Link de Next.js o de React Router); recibe `href`. Por defecto <a>.                                                            |
 
-Tipos: `BreadcrumbsProps`, `BreadcrumbItem`.
+**Tipos de `@rubenpazch/breadcrumbs`**
+
+- `BreadcrumbItem`: Un nivel de `Breadcrumbs`.
+  - `label: string` — Texto del nivel (también es su `title` cuando se corta con «…»).
+  - `href?: string` — Enlace del nivel. Sin `href` se muestra como texto, sin navegar (p. ej. un registro que todavía no se puede abrir). En el último (página actual) se ignora.
 
 ### @rubenpazch/drawer
 
@@ -1530,7 +1764,11 @@ import { Drawer } from "@rubenpazch/ui";
 | `size`                | `"sm" \| "md" \| "lg" \| "xl" \| "full"`           |      | `md`            | Size of the drawer                                                                                                                                                                                                            |
 | `title`               | `string`                                           |      |                 | Title displayed in the drawer header                                                                                                                                                                                          |
 
-Tipos: `DrawerPosition`, `DrawerSize`, `DrawerAlign`, `DrawerProps`.
+**Tipos de `@rubenpazch/drawer`**
+
+- `DrawerPosition` = `"left" | "right" | "top" | "bottom"`
+- `DrawerSize` = `"sm" | "md" | "lg" | "xl" | "full"`
+- `DrawerAlign` = `"left" | "center" | "right" | "space-between"`
 
 ### @rubenpazch/month-navigator
 
@@ -1558,9 +1796,10 @@ import { MonthNavigator } from "@rubenpazch/ui";
 | `min`       | `string`                                                                      |      |             | Primer mes permitido "AAAA-MM".                                                     |
 | `showToday` | `boolean`                                                                     |      | `false`     | Muestra el botón "Hoy" para volver al mes actual.                                   |
 
-Otras exportaciones: `addMonths`, `currentMonth`.
+**Otras exportaciones de `@rubenpazch/month-navigator`**
 
-Tipos: `MonthNavigatorProps`.
+- `addMonths(value: string, delta: number): string`: Suma meses a "AAAA-MM": addMonths("2026-12", 1) === "2027-01".
+- `currentMonth(): string`: Mes actual "AAAA-MM" en hora local.
 
 ### @rubenpazch/page-header
 
@@ -1589,7 +1828,11 @@ import { PageHeader } from "@rubenpazch/ui";
 | `linkComponent` | `ElementType<any, keyof IntrinsicElements>`                                                         |      | `a`         | Componente de enlace (p. ej. Link de Next.js). Por defecto <a>.                                                                             |
 | `subtitle`      | `ReactNode`                                                                                         |      |             | Texto secundario bajo el título.                                                                                                            |
 
-Tipos: `PageHeaderProps`, `Breadcrumb`.
+**Tipos de `@rubenpazch/page-header`**
+
+- `Breadcrumb`: Una miga de `PageHeader`.
+  - `label: React.ReactNode`
+  - `href?: string` — Enlace; el último (página actual) normalmente no lo lleva.
 
 ### @rubenpazch/pagination
 
@@ -1651,7 +1894,18 @@ import { PaginationItem } from "@rubenpazch/ui";
 | `size`     | `"small" \| "medium" \| "large" \| "sm" \| "md" \| "lg"`                                                                                                                 |      | `medium`    | The size of the component                                                                 |
 | `variant`  | `"text" \| "outlined"`                                                                                                                                                   |      | `text`      | The variant to use                                                                        |
 
-Tipos: `PaginationProps`, `PaginationShape`, `PaginationSize`, `PaginationVariant`, `PaginationItemType`, `PaginationLabels`, `PaginationItemProps`.
+**Tipos de `@rubenpazch/pagination`**
+
+- `PaginationShape` = `"rounded" | "circular"`
+- `PaginationSize` = `"small" | "medium" | "large" | "sm" | "md" | "lg"`: Tamaño: sm, md, lg (estándar) o small, medium, large.
+- `PaginationVariant` = `"text" | "outlined"`
+- `PaginationItemType`: Datos de un botón de la paginación.
+  - `page: number` — Página a la que lleva.
+  - `type: "page" | "first" | "last" | "next" | "previous" | "start-ellipsis" | "end-ellipsis"` — Qué botón es: un número (`page`), un salto o los puntos suspensivos.
+  - `selected: boolean` — Es la página actual.
+  - `disabled: boolean`
+  - `onClick: (event: React.MouseEvent<HTMLButtonElement>) => void` — Al hacer clic.
+- `PaginationLabels`: Textos de `Pagination`. Claves: `label`, `first`, `last`, `next`, `previous`, `page`, `summaryRange`, `summaryTotal`, `mobilePage`.
 
 ### @rubenpazch/sidebar
 
@@ -1691,7 +1945,23 @@ import { Sidebar } from "@rubenpazch/ui";
 | `tone`               | `"default" \| "subtle" \| "solid"`          |      | `default`   | Fondo de la barra: `default`, el de la página; `subtle`, con un tinte de `toneColor`, para tenerla a la vista todo el día; `solid`, de ese color entero. Textos, iconos, opción activa y pie se ajustan solos.                                                      |
 | `toneColor`          | `string`                                    |      |             | Color para `tone`, en hex de 6 dígitos (el de la marca). Por defecto, el primario oscuro. En `solid` el texto es blanco si contrasta al menos 3:1 con él, y oscuro si no.                                                                                           |
 
-Tipos: `SidebarProps`, `SidebarItem`, `SidebarSection`, `SidebarLabels`, `SidebarFooterState`, `SidebarTone`.
+**Tipos de `@rubenpazch/sidebar`**
+
+- `SidebarItem`: Una opción del menú de `Sidebar` o `AppShell`.
+  - `label: string` — Texto de la opción.
+  - `href?: string` — Enlace. Si coincide con `currentPath` la opción se marca activa.
+  - `icon?: React.ReactNode` — Icono (recomendado: en modo colapsado solo se ve el icono).
+  - `active?: boolean` — Fuerza el estado activo.
+  - `badge?: React.ReactNode` — Insignia a la derecha: "3", "Nuevo".
+  - `onClick?: () => void` — Acción en lugar de enlace.
+  - `children?: SidebarItem[]` — Subopciones (un nivel). El grupo se abre solo si una subopción está activa. Nunca hay dos abiertos: abrir uno cierra el anterior.
+- `SidebarSection`: Un grupo de opciones del menú.
+  - `title?: string` — Título de la sección ("Gestión"). Se oculta en modo colapsado.
+  - `items: SidebarItem[]` — Opciones de la sección, en orden.
+- `SidebarLabels`: Textos de `Sidebar`. Claves: `collapse`, `expand`, `close`, `navigation`, `signOut`.
+- `SidebarFooterState`: Lo que el pie necesita saber para acomodarse.
+  - `collapsed: boolean` — La barra se ve colapsada (solo iconos). En el celular el cajón siempre se abre ancho, así que ahí es `false` aunque la preferencia guardada sea colapsada.
+- `SidebarTone` = `"default" | "subtle" | "solid"`: Fondo de la barra: el de la página, con un tinte del color o del color entero.
 
 ### @rubenpazch/sidebar-user
 
@@ -1721,8 +1991,6 @@ import { SidebarUser } from "@rubenpazch/ui";
 | `menuItems`     | `MenuItem[]`                                                                                                          |      |             | Opciones de la persona (Mi perfil, Configuración, Ayuda…). Con ellas, toda la fila (avatar, nombre y dato) es un botón que abre un menú, hacia arriba si está al pie; "Cerrar sesión" (`onSignOut`) va al final, en rojo, y ya no hay botón aparte. Contraído, abre el menú el avatar. |
 | `onOpenProfile` | `() => void`                                                                                                          |      |             | Abrir el perfil de la persona. Con esta función, el avatar y el nombre son un botón (título "Ver mi perfil"). Sin ella, son solo texto.                                                                                                                                                |
 | `onSignOut`     | `() => void`                                                                                                          |      |             | Cerrar sesión. Sin esta función no se muestra el botón.                                                                                                                                                                                                                                |
-
-Tipos: `SidebarUserProps`.
 
 ### @rubenpazch/stepper
 
@@ -1784,7 +2052,16 @@ import { Tabs } from "@rubenpazch/ui";
 | `renderContent`    | `(tabId: string) => ReactNode`             |      |              | Render function for tab content (alternative to content prop in Tab)                                                                                                                       |
 | `value`            | `string`                                   |      |              | Pestaña activa (modo controlado). Úsalo cuando la pestaña vive en la URL o en el estado de la app: el componente no la cambia solo, avisa con `onChange`. Sin `value` funciona como antes. |
 
-Tipos: `Tab`, `TabOrientation`, `TabsProps`.
+**Tipos de `@rubenpazch/tabs`**
+
+- `Tab`: Una pestaña de `Tabs`.
+  - `id: string`
+  - `label: string`
+  - `icon?: React.ReactNode` — Icono antes del texto.
+  - `content?: React.ReactNode` — Contenido de la pestaña; o usa `renderContent` en `Tabs`.
+  - `disabled?: boolean`
+  - `badge?: string | number` — Contador o texto corto junto al nombre.
+- `TabOrientation` = `"horizontal" | "vertical"`
 
 ## Retroalimentación
 
@@ -1817,7 +2094,9 @@ import { Alert } from "@rubenpazch/ui";
 | `title`      | `ReactNode`                                    |      |             | Título en negrita (opcional).                                                                                                                                               |
 | `variant`    | `"info" \| "success" \| "warning" \| "danger"` |      | `info`      | Tipo de mensaje: info (por defecto), success, warning o danger.                                                                                                             |
 
-Tipos: `AlertProps`, `AlertVariant`.
+**Tipos de `@rubenpazch/alert`**
+
+- `AlertVariant` = `"info" | "success" | "warning" | "danger"`
 
 ### @rubenpazch/confirmation-dialog
 
@@ -1849,8 +2128,6 @@ import { ConfirmationDialog } from "@rubenpazch/ui";
 | `isLoading`   | `boolean`                                       |      | `false`     | Muestra el botón de confirmar cargando y bloquea los botones.                                                                               |
 | `labels`      | `Partial<{ confirm: string; cancel: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
 
-Tipos: `ConfirmationDialogProps`.
-
 ### @rubenpazch/empty-state
 
 Estado vacío con icono, título, descripción y acciones ("No hay convocatorias · Crear").
@@ -1876,8 +2153,6 @@ import { EmptyState } from "@rubenpazch/ui";
 | `secondaryAction` | `ReactNode`    |      |             | Acción secundaria (enlace o botón de texto).                            |
 | `size`            | `"sm" \| "md"` |      | `md`        | sm para dentro de tablas o tarjetas; md (por defecto) para una página.  |
 
-Tipos: `EmptyStateProps`.
-
 ### @rubenpazch/info-tip
 
 Icono ⓘ o ⚠ junto a un campo o título que muestra su explicación en un tooltip al pasar el mouse o enfocarlo; el texto es su nombre accesible.
@@ -1901,8 +2176,6 @@ import { InfoTip } from "@rubenpazch/ui";
 | `className` | `string`                                 |      |             | Clase extra para márgenes o posición.                                                              |
 | `placement` | `"top" \| "bottom" \| "left" \| "right"` |      | `top`       | Posición del tooltip: top (por defecto), bottom, left o right.                                     |
 | `tone`      | `"info" \| "warning"`                    |      | `info`      | info (ⓘ, qué significa el campo) o warning (⚠, qué le falta o no cuadra, en color de advertencia). |
-
-Tipos: `InfoTipProps`.
 
 ### @rubenpazch/loading-spinner
 
@@ -1962,7 +2235,9 @@ import { Modal } from "@rubenpazch/ui";
 | `size`                | `"sm" \| "md" \| "lg" \| "xl" \| "full"` |      | `md`        | Ancho máximo: sm (400px), md (520px, por defecto), lg (720px), xl (960px) o full.                                                           |
 | `title`               | `ReactNode`                              |      |             | Título (se anuncia como nombre del diálogo).                                                                                                |
 
-Tipos: `ModalProps`, `ModalSize`.
+**Tipos de `@rubenpazch/modal`**
+
+- `ModalSize` = `"sm" | "md" | "lg" | "xl" | "full"`
 
 ### @rubenpazch/overlay-loader
 
@@ -2012,7 +2287,10 @@ import { InlineLoader } from "@rubenpazch/ui";
 | `spinnerLabel` | `string`                             |      |             | Accessible label for the spinner. Defaults to the message or "Cargando".                                                                                                                                      |
 | `variant`      | `"default" \| "success" \| "danger"` |      | `default`   | Tone for the spinner accent.                                                                                                                                                                                  |
 
-Tipos: `OverlayLoaderProps`, `OverlayLoaderVariant`, `InlineLoaderProps`, `InlineLoaderVariant`.
+**Tipos de `@rubenpazch/overlay-loader`**
+
+- `OverlayLoaderVariant` = `"default" | "success" | "danger"`
+- `InlineLoaderVariant` = `"default" | "success" | "danger"`
 
 ### @rubenpazch/progress-bar
 
@@ -2040,8 +2318,6 @@ import { ProgressBar } from "@rubenpazch/ui";
 | `value`     | `number`                                          |      |             | Valor actual (0 a max). Sin valor = indeterminado (animación continua). |
 | `valueText` | `string`                                          |      |             | Texto del valor (por defecto "45 %").                                   |
 
-Tipos: `ProgressBarProps`.
-
 ### @rubenpazch/skeleton
 
 Marcador de carga (texto, bloque o círculo) con la forma del contenido; respeta reducir movimiento.
@@ -2065,8 +2341,6 @@ import { Skeleton } from "@rubenpazch/ui";
 | `lines`     | `number`                       |      | `1`         | Con variant="text": cuántas líneas (la última más corta).                            |
 | `variant`   | `"text" \| "rect" \| "circle"` |      | `text`      | text (línea de texto, por defecto), rect (bloque) o circle (avatar).                 |
 | `width`     | `string \| number`             |      |             | Ancho (número = px o cualquier valor CSS). Por defecto 100% (circle: igual al alto). |
-
-Tipos: `SkeletonProps`.
 
 ### @rubenpazch/toast
 
@@ -2123,9 +2397,34 @@ import { ToastRegion } from "@rubenpazch/ui";
 | ----------- | -------- | ---- | ----------- | ----------- |
 | `className` | `string` |      |             |             |
 
-Otras exportaciones: `useToast`.
+**Otras exportaciones de `@rubenpazch/toast`**
 
-Tipos: `ToastAction`, `ToastBannerProps`, `ToastItem`, `ToastType`, `ToastApi`, `ToastOptions`, `ToastProviderProps`.
+- `useToast(): ToastApi`: `const toast = useToast(); toast.exito("Guardado"); toast.error(err.message);` Solo dentro de la app (AppShell o ToastProvider). En el login usa un mensaje en el formulario.
+
+**Tipos de `@rubenpazch/toast`**
+
+- `ToastAction`: Botón dentro de un aviso ("Deshacer").
+  - `label: string`
+  - `onClick: () => void` — Al pulsar el botón.
+- `ToastItem`: Un aviso de `ToastBanner`.
+  - `id: string`
+  - `type: ToastType` — Tipo: define el color y el icono.
+  - `title?: string` — Título en negrita.
+  - `message: string` — Texto del aviso.
+  - `duration?: number` — Milisegundos antes de cerrarse solo; sin valor, se queda hasta que lo cierran.
+  - `action?: ToastAction` — Botón de acción.
+- `ToastType` = `"success" | "error" | "warning" | "info" | "default"`
+- `ToastApi`: Lo que devuelve `useToast()`.
+  - `exito: (mensaje: string, opciones?: ToastOptions) => string` — Resultado correcto de una acción ("Usuario guardado").
+  - `error: (mensaje: string, opciones?: ToastOptions) => string` — Error devuelto por el servidor o de red.
+  - `aviso: (mensaje: string, opciones?: ToastOptions) => string` — Algo salió, pero con un detalle a revisar.
+  - `info: (mensaje: string, opciones?: ToastOptions) => string` — Información neutra.
+  - `mostrar: ( toast: { type: ToastType; message: string } & ToastOptions, ) => string` — Forma general; devuelve el id del toast.
+  - `cerrar: (id: string) => void` — Cierra un toast por id.
+- `ToastOptions`: Opciones de cada aviso de `useToast()`.
+  - `title?: string` — Título opcional en negrita.
+  - `duration?: number` — Milisegundos hasta cerrarse solo (0 = no se cierra solo). Por defecto según el tipo.
+  - `action?: ToastAction` — Botón de acción (p. ej. "Deshacer").
 
 ## Presentación de datos
 
@@ -2176,7 +2475,11 @@ import { AvatarGroup } from "@rubenpazch/ui";
 | `spacing`       | `number \| "small" \| "medium"`  |      | `medium`    | Spacing between avatars                             |
 | `total`         | `number`                         |      |             | Total number of avatars (for showing +X count)      |
 
-Tipos: `AvatarProps`, `AvatarSize`, `AvatarVariant`, `AvatarGroupProps`, `AvatarGroupSpacing`.
+**Tipos de `@rubenpazch/avatar`**
+
+- `AvatarSize` = `"xs" | "sm" | "md" | "lg" | "xl"`
+- `AvatarVariant` = `"circular" | "rounded" | "square"`
+- `AvatarGroupSpacing` = `"small" | "medium" | number`
 
 ### @rubenpazch/badge
 
@@ -2203,7 +2506,10 @@ import { Badge } from "@rubenpazch/ui";
 | `size`       | `"sm" \| "md"`                                                                                             |      | `sm`        | sm (por defecto) o md.                                                                |
 | `variant`    | `"soft" \| "solid" \| "outline"`                                                                           |      | `soft`      | soft (fondo suave, por defecto), solid o outline.                                     |
 
-Tipos: `BadgeProps`, `BadgeColor`, `BadgeVariant`.
+**Tipos de `@rubenpazch/badge`**
+
+- `BadgeColor` = `"neutral" | "primary" | "success" | "warning" | "danger" | "info" | "violet" | "orange" | "pink"`
+- `BadgeVariant` = `"soft" | "solid" | "outline"`
 
 ### @rubenpazch/card
 
@@ -2262,8 +2568,6 @@ import { CardFooter } from "@rubenpazch/ui";
 
 _Sin props documentadas._
 
-Tipos: `CardProps`, `CardHeaderProps`.
-
 ### @rubenpazch/chip
 
 Chip/etiqueta con variantes, icono y acción de borrar.
@@ -2297,7 +2601,11 @@ import { Chip } from "@rubenpazch/ui";
 | `size`            | `"sm" \| "md"`                                                          |      | `md`        | Chip size                                                                                                                                   |
 | `variant`         | `"filled" \| "outlined" \| "soft"`                                      |      | `filled`    | Visual style for the chip                                                                                                                   |
 
-Tipos: `ChipVariant`, `ChipColor`, `ChipSize`, `ChipProps`.
+**Tipos de `@rubenpazch/chip`**
+
+- `ChipVariant` = `"filled" | "outlined" | "soft"`
+- `ChipColor` = `"default" | "primary" | "success" | "warning" | "error" | "info"`
+- `ChipSize` = `"sm" | "md"`
 
 ### @rubenpazch/code-parts
 
@@ -2320,7 +2628,12 @@ import { CodeParts } from "@rubenpazch/ui";
 | ------- | ------------ | ---- | ----------- | -------------------------------------------------------------- |
 | `parts` | `CodePart[]` | sí   |             | Partes del código, en orden: juntas forman el código completo. |
 
-Tipos: `CodePartsProps`, `CodePart`, `CodePartTone`.
+**Tipos de `@rubenpazch/code-parts`**
+
+- `CodePart`: Una parte del código: su texto y su color.
+  - `text: string` — Texto de la parte, tal como va en el código (con sus guiones).
+  - `tone: CodePartTone` — Color de la parte: uno por tipo de parte (serie, duración, día…).
+- `CodePartTone` = `"red" | "violet" | "emerald" | "blue" | "amber" | "indigo" | "plain" | "muted"`: El aspecto de cada tipo de parte de un código; colores de los tokens `--lb-color-*`.
 
 ### @rubenpazch/collapsible
 
@@ -2345,8 +2658,6 @@ import { Collapsible } from "@rubenpazch/ui";
 | `className`    | `string`                  |      |             | Clase extra para márgenes o posición.                               |
 | `defaultOpen`  | `boolean`                 |      | `false`     | Abierta al montar (por defecto cerrada).                            |
 | `onOpenChange` | `(open: boolean) => void` |      |             | Se llama al abrir o cerrar.                                         |
-
-Tipos: `CollapsibleProps`.
 
 ### @rubenpazch/description-list
 
@@ -2374,7 +2685,13 @@ import { DescriptionList } from "@rubenpazch/ui";
 | `labels`     | `Partial<{ empty: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
 | `title`      | `ReactNode`                   |      |             | Título opcional sobre la lista.                                                                                                             |
 
-Tipos: `DescriptionItem`, `DescriptionListProps`.
+**Tipos de `@rubenpazch/description-list`**
+
+- `DescriptionItem`: Un par etiqueta–valor de `DescriptionList`.
+  - `label: React.ReactNode` — Etiqueta: "Remitente", "Fecha de ingreso".
+  - `value?: React.ReactNode` — Valor. Vacío (null, undefined o "") muestra `emptyValue`.
+  - `highlight?: boolean` — Resalta el valor (p. ej. un dato importante o inferido).
+  - `fullWidth?: boolean` — Ocupa toda la fila (textos largos: asunto, observaciones).
 
 ### @rubenpazch/image-viewer
 
@@ -2406,9 +2723,18 @@ import { ImageViewer } from "@rubenpazch/ui";
 | `onIndexChange`  | `(index: number) => void`                         |      |             | Se llama al cambiar de imagen (flechas, teclado o deslizar).     |
 | `onOpenInNewTab` | `(image: ImageViewerItem, index: number) => void` |      |             | Muestra "Abrir en una pestaña nueva" (solo en pantallas anchas). |
 
-Otras exportaciones: `DEFAULT_IMAGE_VIEWER_LABELS`.
+**Otras exportaciones de `@rubenpazch/image-viewer`**
 
-Tipos: `ImageViewerProps`, `ImageViewerItem`, `ImageViewerLabels`.
+- `DEFAULT_IMAGE_VIEWER_LABELS`: Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.
+
+**Tipos de `@rubenpazch/image-viewer`**
+
+- `ImageViewerItem`: Una imagen de `ImageViewer`.
+  - `id?: string | number` — Identificador estable (clave de React). Si falta, se usa la posición.
+  - `src?: string` — URL de la imagen. Si todavía no está (p. ej. se pide con la sesión y se convierte en `blob:`), se muestra "Cargando…" hasta que llegue.
+  - `caption: string` — Texto de la imagen: título en la barra y texto alternativo.
+  - `status?: "loading" | "error"` — `"error"` muestra el aviso de que no se pudo cargar.
+- `ImageViewerLabels`: Textos de `ImageViewer`. Claves: `title`, `counter`, `close`, `download`, `openInNewTab`, `zoomIn`, `zoomOut`, `reset`, `previous`, `next`, `loading`, `loadFailed`, `hintTouch`, `hintMouse`.
 
 ### @rubenpazch/info-row
 
@@ -2485,8 +2811,6 @@ import { ListItem } from "@rubenpazch/ui";
 | `onClick`       | `() => void`                                |      |             | Hace la fila clicable (botón). Si la fila lleva botones propios, no la hagas clicable: pon un `<li>` propio dentro de `List`. |
 | `trailing`      | `ReactNode`                                 |      |             | Contenido a la derecha: estado (Badge), monto, acciones.                                                                      |
 | `wrap`          | `boolean`                                   |      | `false`     | Muestra el título completo en varias líneas en vez de recortarlo con "…" (mensajes, descripciones largas).                    |
-
-Tipos: `ListProps`, `ListItemProps`.
 
 ### @rubenpazch/text
 
@@ -2571,7 +2895,31 @@ import { VisuallyHidden } from "@rubenpazch/ui";
 | `children` | `ReactNode`                                                             |      |             | Texto que solo leen los lectores de pantalla.              |
 | `htmlFor`  | `string`                                                                |      |             | Para `as="label"`: id del campo que describe.              |
 
-Tipos: `TextProps`, `TextStyleProps`, `TextSize`, `TextWeight`, `TextTone`, `TextAlign`, `TextWrap`, `TextLeading`, `TextElement`, `TextBreakpoint`, `TextResponsive`, `HeadingProps`, `HeadingLevel`, `VisuallyHiddenProps`.
+**Tipos de `@rubenpazch/text`**
+
+- `TextStyleProps`: Props de estilo comunes a `Text` y `Heading`.
+  - `size?: TextResponsive<TextSize>` — Tamaño de letra; acepta valores por punto de quiebre (`{ base: "sm", md: "md" }`). Sin valor hereda el del contenedor.
+  - `weight?: TextWeight` — Peso de la letra. Sin valor hereda el del contenedor.
+  - `tone?: TextTone` — Color según su papel: `muted` (secundario), `danger`, `link`…
+  - `align?: TextAlign` — Alineación horizontal.
+  - `caps?: boolean` — Mayúsculas con un poco más de espacio entre letras (rótulos como «ESFERA»).
+  - `truncate?: boolean` — Corta con «…» lo que no entra en una línea.
+  - `lineClamp?: 1 | 2 | 3 | 4` — Muestra a lo más este número de líneas y corta el resto con «…».
+  - `wrap?: TextWrap` — Cómo se cortan las líneas.
+  - `leading?: TextLeading` — Interlineado. Sin valor, el que corresponde al tamaño.
+  - `mono?: boolean` — Letra monoespaciada (códigos, montos alineados).
+  - `numeric?: boolean` — Cifras del mismo ancho, para columnas de números.
+  - `italic?: boolean` — Cursiva.
+- `TextSize` = `"xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl"`: Tamaños de la escala `--lb-font-size-*` (md = 16 px, el del cuerpo).
+- `TextWeight` = `"regular" | "medium" | "semibold" | "bold"`: Pesos de la escala `--lb-font-weight-*`.
+- `TextTone` = `"inherit" | "default" | "muted" | "primary" | "link" | "danger" | "warning" | "success" | "info" | "violet" | "indigo" | "onColor"`: Color del texto según su papel. `inherit` (por defecto en Text) toma el color del contenedor, p. ej. dentro de un Alert o un botón.
+- `TextAlign` = `"start" | "center" | "end"`
+- `TextWrap` = `"normal" | "nowrap" | "break" | "preLine"`: Cómo se cortan las líneas: `nowrap` (una sola línea), `break` (parte palabras largas) o `preLine` (respeta los saltos de línea del texto).
+- `TextLeading` = `"none" | "tight" | "snug" | "normal" | "relaxed"`
+- `TextElement` = `"p" | "span" | "div" | "label" | "strong" | "em" | "small" | "dt" | "dd" | "li" | "legend" | "figcaption" | "time" | "code" | "abbr"`: Etiquetas de texto que puede renderizar Text.
+- `TextBreakpoint` = `"base" | "sm" | "md" | "lg" | "xl"`: Puntos de quiebre (ancho mínimo): sm 640px, md 768px, lg 1024px, xl 1280px.
+- `TextResponsive` = `T | Partial<Record<TextBreakpoint, T>>`: Un valor fijo o uno por punto de quiebre: `{ base: "xl", md: "2xl" }`.
+- `HeadingLevel` = `1 | 2 | 3 | 4 | 5 | 6`
 
 ### @rubenpazch/timeline
 
@@ -2600,7 +2948,17 @@ import { Timeline } from "@rubenpazch/ui";
 | `highlightLast` | `boolean`                     |      | `false`     | El último evento se marca como el estado actual (anillo y negrita).                                                                         |
 | `labels`        | `Partial<{ empty: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
 
-Tipos: `TimelineItem`, `TimelineProps`, `TimelineStatus`.
+**Tipos de `@rubenpazch/timeline`**
+
+- `TimelineItem`: Un hito de `Timeline`.
+  - `id?: string | number` — Clave estable (por defecto, la posición).
+  - `title: React.ReactNode` — Qué pasó: "Documento derivado", "Pago registrado".
+  - `description?: React.ReactNode` — Detalle opcional: quién, a dónde, observaciones.
+  - `date?: string` — Cuándo. Texto ya formateado o fecha ISO (se muestra tal cual en `<time>`).
+  - `dateTime?: string` — Valor ISO para `<time dateTime>` si `date` es texto ya formateado.
+  - `status?: TimelineStatus` — Color del punto según el significado del evento.
+  - `icon?: React.ReactNode` — Icono dentro del punto (en lugar del punto simple).
+- `TimelineStatus` = `"default" | "primary" | "success" | "warning" | "danger" | "info"`
 
 ### @rubenpazch/tooltip
 
@@ -2625,8 +2983,6 @@ import { Tooltip } from "@rubenpazch/ui";
 | `delay`     | `number`                                                      |      | `300`       | Espera en ms antes de mostrarse al pasar el mouse (por defecto 300).                     |
 | `placement` | `"top" \| "bottom" \| "left" \| "right"`                      |      | `top`       | Posición: top (por defecto), bottom, left o right. Si ahí no cabe, pasa al lado opuesto. |
 | `tone`      | `"default" \| "warning"`                                      |      | `default`   | default (oscuro) o warning (color de advertencia, para lo que aún falta o no cuadra).    |
-
-Tipos: `TooltipProps`.
 
 ### @rubenpazch/user-card
 
@@ -2660,9 +3016,9 @@ import { UserCard } from "@rubenpazch/ui";
 | `muted`     | `boolean`                    |      | `false`     | Atenúa la tarjeta (p. ej. usuario inactivo).                                                                                                |
 | `subtitle`  | `ReactNode`                  |      |             | Dato secundario bajo el nombre: correo, documento, cargo…                                                                                   |
 
-Otras exportaciones: `initials`.
+**Otras exportaciones de `@rubenpazch/user-card`**
 
-Tipos: `UserCardProps`.
+- `initials(name: string): string`: Iniciales para el avatar: "Ana María Pérez" → "AP".
 
 ## Datos
 
@@ -2703,7 +3059,21 @@ import { DataTable } from "@rubenpazch/ui";
 | `sort`             | `null \| SortState`                            |      |             | Orden controlado. Sin él, la tabla ordena sola en el navegador.                                                                             |
 | `stickyHeader`     | `boolean`                                      |      | `false`     | Encabezado fijo al hacer scroll vertical.                                                                                                   |
 
-Tipos: `DataTableProps`, `DataTableColumn`, `SortState`, `SortDirection`.
+**Tipos de `@rubenpazch/data-table`**
+
+- `DataTableColumn`: Una columna de `DataTable`.
+  - `key: string` — Identificador de la columna (y propiedad de la fila si no hay render/accessor).
+  - `header: React.ReactNode` — Encabezado.
+  - `render?: (row: T) => React.ReactNode` — Contenido de la celda. Por defecto `row[key]`.
+  - `accessor?: (row: T) => string | number | null | undefined` — Valor para ordenar (número, texto o fecha ISO). Por defecto `row[key]`.
+  - `sortable?: boolean` — Se puede ordenar haciendo clic en el encabezado.
+  - `align?: "left" | "center" | "right"` — Alineación: left (por defecto), center o right (montos).
+  - `width?: string` — Ancho CSS ("8rem", "20%").
+  - `hideBelow?: "sm" | "md"` — Ocultar en pantallas pequeñas: sm (<640px) o md (<768px).
+- `SortState`: Orden actual de `DataTable`.
+  - `key: string` — `key` de la columna por la que se ordena.
+  - `direction: SortDirection` — Ascendente (`asc`) o descendente (`desc`).
+- `SortDirection` = `"asc" | "desc"`
 
 ### @rubenpazch/density-toggle
 
@@ -2729,7 +3099,9 @@ import { DensityToggle } from "@rubenpazch/ui";
 | `labels`    | `Partial<{ label: string; comfortable: string; compact: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
 | `size`      | `"sm" \| "md"`                                                      |      | `sm`        | sm (por defecto, junto a filtros y tablas) o md.                                                                                            |
 
-Tipos: `DensityToggleProps`, `Density`.
+**Tipos de `@rubenpazch/density-toggle`**
+
+- `Density` = `"comfortable" | "compact"`: `comfortable` (filas holgadas) o `compact` (una línea por fila).
 
 ### @rubenpazch/draggable-list
 
@@ -2762,8 +3134,6 @@ import { DraggableList } from "@rubenpazch/ui";
 | `size`          | `"sm" \| "md" \| "lg"`                              |      | `md`        | Relleno y tamaño de letra de cada elemento: sm, md (por defecto) o lg.                                                                                             |
 | `variant`       | `"default" \| "outline" \| "subtle"`                |      | `default`   | Marco de cada elemento: default (con sombra), outline (solo borde) o subtle (fondo gris).                                                                          |
 
-Tipos: `DraggableListProps`.
-
 ### @rubenpazch/filters
 
 Filtros de una lista: botón «Filtros (n)» que abre un cajón a la derecha con los campos, y en la vista solo los filtros aplicados como chips que se quitan uno por uno y «Quitar todos los filtros».
@@ -2794,7 +3164,12 @@ import { Filters } from "@rubenpazch/ui";
 | `title`        | `string`                                                                                                                        |      |             | Título del cajón (por defecto "Filtros").                                                                                                                   |
 | `trailing`     | `ReactNode`                                                                                                                     |      |             | Controles al final de la misma fila, a la derecha (densidad de la tabla, exportar).                                                                         |
 
-Tipos: `FiltersProps`, `AppliedFilter`.
+**Tipos de `@rubenpazch/filters`**
+
+- `AppliedFilter`: Un filtro aplicado, como se muestra en la vista.
+  - `id: string` — Identificador estable (la clave del filtro).
+  - `label: string` — Qué filtra, en palabras: "Estado: Activo".
+  - `onRemove: () => void` — Quita solo este filtro.
 
 ### @rubenpazch/tree-view
 
@@ -2821,13 +3196,21 @@ import { TreeView } from "@rubenpazch/ui";
 | `defaultClosed` | `string[]`                                       |      |             | Ids de los nodos que empiezan cerrados; todos los demás, también los que se agreguen después, empiezan abiertos.      |
 | `labels`        | `Partial<{ expand: string; collapse: string; }>` |      |             | Textos de la interfaz (`expand`, `collapse`, con `{label}`). Por defecto, los del idioma activo (`UiLocaleProvider`). |
 
-Tipos: `TreeViewProps`, `TreeNode`.
+**Tipos de `@rubenpazch/tree-view`**
+
+- `TreeNode`: Un nodo del árbol: su nombre, un icono, una nota tras el nombre (un conteo) y sus acciones.
+  - `id: string` — Identificador único en todo el árbol.
+  - `label: string` — Nombre que se ve y que nombra al botón de abrir o cerrar.
+  - `icon?: React.ReactNode` — Icono decorativo antes del nombre.
+  - `meta?: React.ReactNode` — Nota tras el nombre, más tenue (p. ej. «3 distritos»).
+  - `actions?: React.ReactNode` — Acciones del nodo (IconButton): aparecen al pasar el mouse o al enfocar; siempre en pantallas táctiles.
+  - `children?: TreeNode[]` — Hijos del nodo.
 
 ## Iconos
 
 ### @rubenpazch/icons
 
-Más de 60 iconos SVG como componentes React (y MaterialIcon para Material Icons).
+Iconos SVG como componentes React, con su uso y palabras clave en docs/ICONOS.md (y MaterialIcon para Material Icons).
 
 - **Usar cuando:** Cualquier icono de la interfaz; combínalos con Button, IconButton, Chip o InfoRow.
 - **Evitar cuando:** Ilustraciones grandes o logos de marca.
@@ -2868,7 +3251,9 @@ import { IdentificationInput } from "@rubenpazch/ui";
 | `name`                         | `string`                                         |      |             | `name` del campo de número (el tipo usa `${name}-tipo`).                                                                                |
 | `required`                     | `boolean`                                        |      | `false`     |                                                                                                                                         |
 
-Otras exportaciones: `DEFAULT_IDENTIFICATION_LABELS`.
+**Otras exportaciones de `@rubenpazch/identification-input`**
+
+- `DEFAULT_IDENTIFICATION_LABELS`: Textos en castellano (los del diccionario `es`). Con `UiLocaleProvider` cambian solos.
 
 ### @rubenpazch/patient-details
 
@@ -2981,4 +3366,21 @@ import { PrescriptionEyeCard } from "@rubenpazch/ui";
 | `labels`          | `PrescriptionEyeCardLabels`                  | sí   |             |             |
 | `prismBaseLookup` | `{ getNameByKey: (key: string) => string; }` | sí   |             |             |
 
-Tipos: `PrescriptionEyeInfo`, `PrescriptionEyeCardLabels`, `PrescriptionEyeCardProps`.
+**Tipos de `@rubenpazch/prescription-eye-card`**
+
+- `PrescriptionEyeInfo`
+  - `sphere?: number | string`
+  - `cylinder?: number | string`
+  - `axis?: number | string`
+  - `add?: number | string`
+  - `intermediate_add?: number | string`
+  - `prism?: number | string`
+  - `prism_base?: string`
+  - `dnp?: number | string`
+  - `height?: number | string`
+  - `notes?: string`
+  - `rx?: boolean`
+  - `neutro?: boolean`
+  - `balance?: boolean`
+  - `compensado?: boolean`
+- `PrescriptionEyeCardLabels` Claves: `eyeOD`, `eyeOI`, `rx`, `neutro`, `balance`, `compensado`, `sphere`, `cylinder`, `axis`, `dnp`, `add`, `intermediateAdd`, `prism`, `prismBase`, `height`, `notes`, `prismBaseFallback`, `axisUnit`, `millimetersUnit`, `prismUnit`.

@@ -39,6 +39,20 @@ clicables y scroll horizontal en móvil. Pagina con Pagination debajo.
 | `sort`             | `null \| SortState`                            |      |             | Orden controlado. Sin él, la tabla ordena sola en el navegador.                                                                             |
 | `stickyHeader`     | `boolean`                                      |      | `false`     | Encabezado fijo al hacer scroll vertical.                                                                                                   |
 
-Tipos: `DataTableProps`, `DataTableColumn`, `SortState`, `SortDirection`.
+**Tipos de `@rubenpazch/data-table`**
+
+- `DataTableColumn`: Una columna de `DataTable`.
+  - `key: string` — Identificador de la columna (y propiedad de la fila si no hay render/accessor).
+  - `header: React.ReactNode` — Encabezado.
+  - `render?: (row: T) => React.ReactNode` — Contenido de la celda. Por defecto `row[key]`.
+  - `accessor?: (row: T) => string | number | null | undefined` — Valor para ordenar (número, texto o fecha ISO). Por defecto `row[key]`.
+  - `sortable?: boolean` — Se puede ordenar haciendo clic en el encabezado.
+  - `align?: "left" | "center" | "right"` — Alineación: left (por defecto), center o right (montos).
+  - `width?: string` — Ancho CSS ("8rem", "20%").
+  - `hideBelow?: "sm" | "md"` — Ocultar en pantallas pequeñas: sm (<640px) o md (<768px).
+- `SortState`: Orden actual de `DataTable`.
+  - `key: string` — `key` de la columna por la que se ordena.
+  - `direction: SortDirection` — Ascendente (`asc`) o descendente (`desc`).
+- `SortDirection` = `"asc" | "desc"`
 
 <!-- catalogo:fin -->

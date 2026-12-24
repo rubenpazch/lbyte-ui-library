@@ -3,6 +3,7 @@ import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import CheckboxInput from "./CheckboxInput";
 import styles from "./CheckboxGroup.module.css";
 
+/** Una casilla de `CheckboxGroup`. */
 export interface CheckboxOption {
   /** Texto visible de la casilla. */
   label: string;
