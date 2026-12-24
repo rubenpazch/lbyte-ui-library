@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/radio-button",
-  "version": "4.4.10",
+  "version": "4.4.11",
   "description": "Accessible radio button and radio group components with variants and validation",
   "private": false,
   "main": "dist/index.cjs.js",

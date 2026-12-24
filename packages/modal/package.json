@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/modal",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "description": "Ventana modal accesible (portal, foco retenido, Escape, bloqueo de scroll)",
   "repository": {
     "type": "git",

@@ -1,5 +1,13 @@
 # @rubenpazch/collapsible
 
+## 0.1.11
+
+### Patch Changes
+
+- Updated dependencies [ff9e062]
+  - @rubenpazch/shared@5.12.1
+  - @rubenpazch/tokens@0.7.1
+
 ## 0.1.10
 
 ### Patch Changes

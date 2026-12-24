@@ -1,5 +1,14 @@
 # @rubenpazch/tree-view
 
+## 1.1.4
+
+### Patch Changes
+
+- Updated dependencies [ff9e062]
+  - @rubenpazch/shared@5.12.1
+  - @rubenpazch/tokens@0.7.1
+  - @rubenpazch/icon-button@4.5.3
+
 ## 1.1.3
 
 ### Patch Changes

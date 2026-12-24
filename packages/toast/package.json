@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/toast",
-  "version": "4.2.12",
+  "version": "4.2.13",
   "description": "Toast component",
   "private": false,
   "main": "dist/index.cjs.js",

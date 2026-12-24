@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/loading-spinner",
-  "version": "4.1.3",
+  "version": "4.1.4",
   "description": "LoadingSpinner component",
   "private": false,
   "main": "dist/index.cjs.js",

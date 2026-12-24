@@ -1,5 +1,13 @@
 # @rubenpazch/button
 
+## 6.2.18
+
+### Patch Changes
+
+- Updated dependencies [ff9e062]
+  - @rubenpazch/shared@5.12.1
+  - @rubenpazch/tokens@0.7.1
+
 ## 6.2.17
 
 ### Patch Changes
