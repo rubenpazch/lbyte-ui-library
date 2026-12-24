@@ -1,5 +1,86 @@
 # @rubenpazch/ui
 
+## 0.43.1
+
+### Patch Changes
+
+- ff9e062: Contexto para agentes al día: el catálogo (`docs/COMPONENTES.md` y `catalogo.json`) explica también los tipos que arma la app (`DataTableColumn`, `SidebarItem`, `TreeNode`…), campo por campo, y las funciones y hooks con su firma. La guía `AGENTS.md` nombra todos los componentes vigentes, `reset.css`, los iconos, los obsoletos y cómo buscar en el catálogo.
+- Updated dependencies [ff9e062]
+  - @rubenpazch/auth-gate@0.3.11
+  - @rubenpazch/autocomplete@5.6.6
+  - @rubenpazch/bottom-navigation@0.2.10
+  - @rubenpazch/breadcrumbs@0.1.11
+  - @rubenpazch/checkbox-input@3.5.12
+  - @rubenpazch/data-table@0.3.7
+  - @rubenpazch/date-range-picker@0.2.16
+  - @rubenpazch/density-toggle@1.1.6
+  - @rubenpazch/description-list@0.2.11
+  - @rubenpazch/file-upload@0.3.9
+  - @rubenpazch/form-field@0.1.13
+  - @rubenpazch/icons@6.10.1
+  - @rubenpazch/image-upload@3.3.11
+  - @rubenpazch/image-viewer@1.2.12
+  - @rubenpazch/menu@0.3.10
+  - @rubenpazch/page-header@0.2.10
+  - @rubenpazch/pagination@3.4.13
+  - @rubenpazch/phone-input@1.4.6
+  - @rubenpazch/radio-button@4.4.11
+  - @rubenpazch/segmented-control@0.1.13
+  - @rubenpazch/select@1.7.4
+  - @rubenpazch/shared@5.12.1
+  - @rubenpazch/sidebar@0.7.1
+  - @rubenpazch/tabs@3.3.12
+  - @rubenpazch/text@1.1.2
+  - @rubenpazch/timeline@0.2.11
+  - @rubenpazch/toast@4.2.13
+  - @rubenpazch/tokens@0.7.1
+  - @rubenpazch/turnstile@0.2.11
+  - @rubenpazch/app-shell@0.12.2
+  - @rubenpazch/prescription-eye-card@3.0.24
+  - @rubenpazch/numeric-up-picker@6.3.8
+  - @rubenpazch/chip@4.1.13
+  - @rubenpazch/date-input@3.5.5
+  - @rubenpazch/date-picker@3.4.6
+  - @rubenpazch/drawer@4.5.10
+  - @rubenpazch/filters@0.2.9
+  - @rubenpazch/info-tip@1.1.6
+  - @rubenpazch/patient-search@3.0.22
+  - @rubenpazch/text-input@6.9.8
+  - @rubenpazch/tree-view@1.1.4
+  - @rubenpazch/sidebar-user@0.4.1
+  - @rubenpazch/user-card@0.2.12
+  - @rubenpazch/numeric-picker@5.2.10
+  - @rubenpazch/alert@0.3.10
+  - @rubenpazch/badge@0.1.13
+  - @rubenpazch/button@6.2.18
+  - @rubenpazch/card@0.2.6
+  - @rubenpazch/code-parts@1.1.4
+  - @rubenpazch/collapsible@0.1.11
+  - @rubenpazch/confirmation-dialog@3.2.12
+  - @rubenpazch/draggable-list@3.1.6
+  - @rubenpazch/empty-state@0.1.13
+  - @rubenpazch/icon-button@4.5.3
+  - @rubenpazch/identification-input@2.2.11
+  - @rubenpazch/layout@0.2.2
+  - @rubenpazch/list@0.2.7
+  - @rubenpazch/modal@0.2.10
+  - @rubenpazch/money-input@0.3.5
+  - @rubenpazch/month-navigator@0.2.10
+  - @rubenpazch/overlay-loader@1.2.10
+  - @rubenpazch/pin-input@0.2.10
+  - @rubenpazch/progress-bar@0.1.13
+  - @rubenpazch/skeleton@0.1.13
+  - @rubenpazch/stepper@4.2.11
+  - @rubenpazch/switch@0.1.13
+  - @rubenpazch/textarea@0.3.2
+  - @rubenpazch/time-input@0.1.6
+  - @rubenpazch/tooltip@0.3.3
+  - @rubenpazch/avatar@3.1.7
+  - @rubenpazch/info-row@3.1.4
+  - @rubenpazch/loading-spinner@4.1.4
+  - @rubenpazch/patient-details@3.1.10
+  - @rubenpazch/prescription-card@3.0.11
+
 ## 0.43.0
 
 ### Minor Changes

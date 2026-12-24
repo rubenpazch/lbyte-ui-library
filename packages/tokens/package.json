@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/tokens",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "repository": "https://github.com/rubenpazch/lbyte-ui-library.git",
   "publishConfig": {
     "access": "public"

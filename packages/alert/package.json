@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/alert",
-  "version": "0.3.9",
+  "version": "0.3.10",
   "description": "Aviso dentro de la página: info, éxito, advertencia o error",
   "repository": {
     "type": "git",

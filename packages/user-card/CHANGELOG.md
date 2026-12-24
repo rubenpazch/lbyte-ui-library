@@ -1,5 +1,15 @@
 # @rubenpazch/user-card
 
+## 0.2.12
+
+### Patch Changes
+
+- Updated dependencies [ff9e062]
+  - @rubenpazch/menu@0.3.10
+  - @rubenpazch/shared@5.12.1
+  - @rubenpazch/tokens@0.7.1
+  - @rubenpazch/avatar@3.1.7
+
 ## 0.2.11
 
 ### Patch Changes

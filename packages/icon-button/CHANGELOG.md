@@ -1,5 +1,13 @@
 # @rubenpazch/icon-button
 
+## 4.5.3
+
+### Patch Changes
+
+- Updated dependencies [ff9e062]
+  - @rubenpazch/shared@5.12.1
+  - @rubenpazch/tokens@0.7.1
+
 ## 4.5.2
 
 ### Patch Changes

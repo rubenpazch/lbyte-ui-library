@@ -1,5 +1,13 @@
 # @rubenpazch/card
 
+## 0.2.6
+
+### Patch Changes
+
+- Updated dependencies [ff9e062]
+  - @rubenpazch/shared@5.12.1
+  - @rubenpazch/tokens@0.7.1
+
 ## 0.2.5
 
 ### Patch Changes

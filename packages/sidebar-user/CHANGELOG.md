@@ -1,5 +1,14 @@
 # @rubenpazch/sidebar-user
 
+## 0.4.1
+
+### Patch Changes
+
+- Updated dependencies [ff9e062]
+  - @rubenpazch/menu@0.3.10
+  - @rubenpazch/shared@5.12.1
+  - @rubenpazch/tokens@0.7.1
+
 ## 0.4.0
 
 ### Minor Changes

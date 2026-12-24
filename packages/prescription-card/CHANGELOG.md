@@ -1,5 +1,15 @@
 # @rubenpazch/prescription-card
 
+## 3.0.11
+
+### Patch Changes
+
+- Updated dependencies [ff9e062]
+  - @rubenpazch/icons@6.10.1
+  - @rubenpazch/tokens@0.7.1
+  - @rubenpazch/chip@4.1.13
+  - @rubenpazch/icon-button@4.5.3
+
 ## 3.0.10
 
 ### Patch Changes

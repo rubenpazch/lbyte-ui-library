@@ -1,5 +1,13 @@
 # @rubenpazch/alert
 
+## 0.3.10
+
+### Patch Changes
+
+- Updated dependencies [ff9e062]
+  - @rubenpazch/shared@5.12.1
+  - @rubenpazch/tokens@0.7.1
+
 ## 0.3.9
 
 ### Patch Changes
