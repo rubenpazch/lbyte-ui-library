@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/app-shell",
-  "version": "0.12.3",
+  "version": "0.12.4",
   "description": "Estructura de panel: barra lateral, cabecera y contenido",
   "repository": {
     "type": "git",

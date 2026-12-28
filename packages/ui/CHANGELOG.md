@@ -1,5 +1,86 @@
 # @rubenpazch/ui
 
+## 0.45.0
+
+### Minor Changes
+
+- be44d1d: Instalación más ligera, `open` en todos los diálogos y menos movimiento para quien lo pide.
+
+  - **Retirado `MaterialIcon`** y sus fuentes: ninguna app lo usaba y cada instalación descargaba 16 MB. Usa los iconos SVG.
+  - **`open`** también en `Drawer`, `ConfirmationDialog` y `OverlayLoader`, como en `Modal`. `isOpen` y `visible` siguen funcionando.
+  - **Movimiento reducido**: los componentes que se desplazan, rebotan o giran respetan `prefers-reduced-motion`.
+
+### Patch Changes
+
+- Updated dependencies [be44d1d]
+  - @rubenpazch/icons@7.0.0
+  - @rubenpazch/shared@5.14.0
+  - @rubenpazch/drawer@4.6.0
+  - @rubenpazch/confirmation-dialog@3.3.0
+  - @rubenpazch/overlay-loader@1.3.0
+  - @rubenpazch/filters@0.2.11
+  - @rubenpazch/autocomplete@5.6.8
+  - @rubenpazch/button@6.2.20
+  - @rubenpazch/chip@4.1.15
+  - @rubenpazch/draggable-list@3.1.8
+  - @rubenpazch/loading-spinner@4.1.6
+  - @rubenpazch/stepper@4.2.13
+  - @rubenpazch/tabs@3.3.14
+  - @rubenpazch/toast@4.2.15
+  - @rubenpazch/numeric-up-picker@6.4.1
+  - @rubenpazch/bottom-navigation@0.2.12
+  - @rubenpazch/breadcrumbs@0.1.13
+  - @rubenpazch/date-input@3.5.7
+  - @rubenpazch/date-picker@3.4.8
+  - @rubenpazch/file-upload@0.3.11
+  - @rubenpazch/image-upload@3.3.13
+  - @rubenpazch/image-viewer@1.2.14
+  - @rubenpazch/info-tip@1.1.8
+  - @rubenpazch/pagination@3.4.15
+  - @rubenpazch/phone-input@1.4.8
+  - @rubenpazch/text-input@6.9.10
+  - @rubenpazch/tree-view@1.1.6
+  - @rubenpazch/numeric-picker@5.2.12
+  - @rubenpazch/alert@0.3.12
+  - @rubenpazch/app-shell@0.12.4
+  - @rubenpazch/auth-gate@0.3.13
+  - @rubenpazch/badge@0.1.15
+  - @rubenpazch/card@0.2.8
+  - @rubenpazch/checkbox-input@3.5.14
+  - @rubenpazch/code-parts@1.1.6
+  - @rubenpazch/collapsible@0.1.13
+  - @rubenpazch/data-table@0.3.9
+  - @rubenpazch/date-range-picker@0.2.18
+  - @rubenpazch/density-toggle@1.1.8
+  - @rubenpazch/description-list@0.2.13
+  - @rubenpazch/empty-state@0.1.15
+  - @rubenpazch/form-field@0.1.15
+  - @rubenpazch/icon-button@4.6.1
+  - @rubenpazch/identification-input@2.2.13
+  - @rubenpazch/layout@0.2.4
+  - @rubenpazch/list@0.2.9
+  - @rubenpazch/menu@0.3.12
+  - @rubenpazch/modal@0.2.12
+  - @rubenpazch/money-input@0.4.1
+  - @rubenpazch/month-navigator@0.2.12
+  - @rubenpazch/page-header@0.2.12
+  - @rubenpazch/pin-input@0.2.12
+  - @rubenpazch/progress-bar@0.1.15
+  - @rubenpazch/radio-button@4.4.13
+  - @rubenpazch/segmented-control@0.1.15
+  - @rubenpazch/select@1.7.6
+  - @rubenpazch/sidebar@0.7.3
+  - @rubenpazch/sidebar-user@0.4.3
+  - @rubenpazch/skeleton@0.1.15
+  - @rubenpazch/switch@0.1.15
+  - @rubenpazch/text@1.1.4
+  - @rubenpazch/textarea@0.3.4
+  - @rubenpazch/time-input@0.1.8
+  - @rubenpazch/timeline@0.2.13
+  - @rubenpazch/tooltip@0.3.5
+  - @rubenpazch/turnstile@0.2.13
+  - @rubenpazch/user-card@0.2.14
+
 ## 0.44.0
 
 ### Minor Changes

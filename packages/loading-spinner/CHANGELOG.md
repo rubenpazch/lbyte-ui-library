@@ -1,5 +1,15 @@
 # @rubenpazch/loading-spinner
 
+## 4.1.6
+
+### Patch Changes
+
+- be44d1d: Instalación más ligera, `open` en todos los diálogos y menos movimiento para quien lo pide.
+
+  - **Retirado `MaterialIcon`** y sus fuentes: ninguna app lo usaba y cada instalación descargaba 16 MB. Usa los iconos SVG.
+  - **`open`** también en `Drawer`, `ConfirmationDialog` y `OverlayLoader`, como en `Modal`. `isOpen` y `visible` siguen funcionando.
+  - **Movimiento reducido**: los componentes que se desplazan, rebotan o giran respetan `prefers-reduced-motion`.
+
 ## 4.1.5
 
 ### Patch Changes

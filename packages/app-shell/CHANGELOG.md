@@ -1,5 +1,15 @@
 # @rubenpazch/app-shell
 
+## 0.12.4
+
+### Patch Changes
+
+- Updated dependencies [be44d1d]
+  - @rubenpazch/shared@5.14.0
+  - @rubenpazch/toast@4.2.15
+  - @rubenpazch/bottom-navigation@0.2.12
+  - @rubenpazch/sidebar@0.7.3
+
 ## 0.12.3
 
 ### Patch Changes

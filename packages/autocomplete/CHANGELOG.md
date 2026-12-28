@@ -1,5 +1,20 @@
 # @rubenpazch/autocomplete
 
+## 5.6.8
+
+### Patch Changes
+
+- be44d1d: Instalación más ligera, `open` en todos los diálogos y menos movimiento para quien lo pide.
+
+  - **Retirado `MaterialIcon`** y sus fuentes: ninguna app lo usaba y cada instalación descargaba 16 MB. Usa los iconos SVG.
+  - **`open`** también en `Drawer`, `ConfirmationDialog` y `OverlayLoader`, como en `Modal`. `isOpen` y `visible` siguen funcionando.
+  - **Movimiento reducido**: los componentes que se desplazan, rebotan o giran respetan `prefers-reduced-motion`.
+
+- Updated dependencies [be44d1d]
+  - @rubenpazch/icons@7.0.0
+  - @rubenpazch/shared@5.14.0
+  - @rubenpazch/loading-spinner@4.1.6
+
 ## 5.6.7
 
 ### Patch Changes

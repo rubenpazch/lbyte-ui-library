@@ -1,5 +1,12 @@
 # @rubenpazch/segmented-control
 
+## 0.1.15
+
+### Patch Changes
+
+- Updated dependencies [be44d1d]
+  - @rubenpazch/shared@5.14.0
+
 ## 0.1.14
 
 ### Patch Changes

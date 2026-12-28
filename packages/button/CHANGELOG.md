@@ -1,5 +1,18 @@
 # @rubenpazch/button
 
+## 6.2.20
+
+### Patch Changes
+
+- be44d1d: Instalación más ligera, `open` en todos los diálogos y menos movimiento para quien lo pide.
+
+  - **Retirado `MaterialIcon`** y sus fuentes: ninguna app lo usaba y cada instalación descargaba 16 MB. Usa los iconos SVG.
+  - **`open`** también en `Drawer`, `ConfirmationDialog` y `OverlayLoader`, como en `Modal`. `isOpen` y `visible` siguen funcionando.
+  - **Movimiento reducido**: los componentes que se desplazan, rebotan o giran respetan `prefers-reduced-motion`.
+
+- Updated dependencies [be44d1d]
+  - @rubenpazch/shared@5.14.0
+
 ## 6.2.19
 
 ### Patch Changes
