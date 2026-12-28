@@ -133,7 +133,7 @@ export const NumericUpPickerInteractive = ({
     <div className="space-y-4">
       <NumericUpPicker {...props} value={value} onChange={handleChange} />
       {showFeedback && showMessage && (
-        <div className="p-3 bg-green-50 border border-green-200 rounded text-green-700">
+        <div className="p-3 bg-lb-emerald-subtle border border-lb-emerald-border rounded text-lb-emerald-strong">
           Value updated: {value}
         </div>
       )}
@@ -271,7 +271,7 @@ export const NumericUpPickerWithErrorRecovery = ({
         error={hasError ? `Maximum value is ${max}` : ""}
         hint={!hasError ? `Range: ${min} to ${max}` : ""}
       />
-      <div className="p-3 bg-blue-50 border border-blue-200 rounded text-blue-700">
+      <div className="p-3 bg-lb-blue-subtle border border-lb-blue-border rounded text-lb-blue-strong">
         Current value: {value} {hasError && "(OUT OF RANGE)"}
       </div>
     </div>

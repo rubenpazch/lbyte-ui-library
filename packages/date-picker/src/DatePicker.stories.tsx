@@ -400,7 +400,7 @@ export const DarkBackground: Story = {
   render: () => {
     const [value, setValue] = useState("");
     return (
-      <div className="bg-gray-900 p-8 rounded-lg">
+      <div data-theme="dark" className="bg-lb-background p-8 rounded-lg">
         <DatePicker
           label="Select Date"
           value={value}

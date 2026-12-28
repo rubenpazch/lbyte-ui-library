@@ -1,6 +1,8 @@
 /* Container */
 .container {
   display: flex;
+  /* Separa los centros de dos opciones al menos 24 px (WCAG 2.5.8) */
+  min-height: 1.5rem;
 }
 
 /* Radio wrapper */
@@ -17,19 +19,14 @@
   border-style: solid;
 }
 
-.radio:focus {
-  outline: none;
-  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
-  border-color: currentColor;
+.radio:focus-visible {
+  outline: 2px solid var(--lb-color-ring);
+  outline-offset: 2px;
 }
 
 .radioDisabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-.radioDisabled:focus {
-  box-shadow: none;
 }
 
 /* Radio sizes */
@@ -76,7 +73,7 @@
 }
 
 .radioPrimary {
-  color: var(--lb-color-indigo-accent);
+  color: var(--lb-color-indigo-strong);
 }
 
 .radioSuccess {
@@ -84,32 +81,11 @@
 }
 
 .radioWarning {
-  color: var(--lb-color-amber-accent);
+  color: var(--lb-color-amber-strong);
 }
 
 .radioDanger {
   color: var(--lb-color-danger);
-}
-
-/* Radio focus ring colors */
-.radioFocusDefault:focus {
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
-}
-
-.radioFocusPrimary:focus {
-  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
-}
-
-.radioFocusSuccess:focus {
-  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
-}
-
-.radioFocusWarning:focus {
-  box-shadow: 0 0 0 2px rgba(202, 138, 4, 0.2);
-}
-
-.radioFocusDanger:focus {
-  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
 }
 
 /* Content wrapper */
@@ -145,7 +121,7 @@
 }
 
 .labelDisabled {
-  color: var(--lb-color-neutral-400);
+  color: var(--lb-color-muted-foreground);
   cursor: not-allowed;
 }
 
@@ -157,7 +133,7 @@
 /* Description styles */
 .description {
   margin-top: 0.125rem;
-  color: var(--lb-color-neutral-500);
+  color: var(--lb-color-muted-foreground);
 }
 
 .descriptionSm {

@@ -13,6 +13,21 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/text-input
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [correo, setCorreo] = useState("");
+return (
+  <TextInput
+    label="Correo"
+    type="email"
+    value={correo}
+    onChange={setCorreo}
+    required
+  />
+);
+```
+
 ## TextInput
 
 Campo de texto de una línea con etiqueta, ayuda, advertencia y error. Incluye validación

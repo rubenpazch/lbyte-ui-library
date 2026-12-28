@@ -1,5 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
+  formatMessage,
+  mergeRefs,
   normalizeSize,
   useFieldIds,
   useUiMessages,
@@ -78,6 +80,12 @@ export interface MoneyInputProps extends FieldProps {
   min?: number;
   /** Máximo. */
   max?: number;
+  /**
+   * Al salir del campo, ajustar a `min`/`max` lo que se escribió (por defecto true). Con false el
+   * monto se queda como se escribió y el campo se marca con error y dice el límite: úsalo cuando
+   * el monto se cobra o se registra, para no guardar uno que nadie escribió.
+   */
+  clampOnBlur?: boolean;
   /** Permite montos negativos (por defecto no). */
   allowNegative?: boolean;
   /** Texto de ejemplo. */
@@ -110,11 +118,12 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
       decimals = 2,
       min = 0,
       max,
+      clampOnBlur = true,
       allowNegative = false,
       placeholder = "0.00",
       label,
       hint,
-      error,
+      error: errorProp,
       warning,
       required = false,
       disabled = false,
@@ -126,6 +135,26 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
     },
     ref,
   ) {
+    const t = useUiMessages("moneyInput", labels);
+    const { intlLocale } = useUiLocale();
+    const [left, setLeft] = useState(false);
+    // Con montos negativos permitidos, el min 0 por defecto no cuenta como límite.
+    const floor = allowNegative && min === 0 ? undefined : min;
+    const low = value !== null && floor !== undefined && value < floor;
+    const high = value !== null && max !== undefined && value > max;
+    const outOfRange = !clampOnBlur && left && (low || high);
+    const limits = {
+      min: toText(floor ?? null, decimals, intlLocale),
+      max: toText(max ?? null, decimals, intlLocale),
+    };
+    const rangeText =
+      floor !== undefined && max !== undefined
+        ? t.outOfRange
+        : low
+          ? t.belowMin
+          : t.aboveMax;
+    const error =
+      errorProp ?? (outOfRange ? formatMessage(rangeText, limits) : undefined);
     const field = useFieldIds({
       id,
       name,
@@ -134,10 +163,16 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
       warning: !error ? warning : undefined,
       hint,
     });
-    const t = useUiMessages("moneyInput", labels);
-    const { intlLocale } = useUiLocale();
     const [text, setText] = useState(() => toText(value, decimals, intlLocale));
     const editing = useRef(false);
+    const inputRef = useRef<HTMLInputElement>(null);
+    const [focused, setFocused] = useState(false);
+
+    // Al enfocar, el texto cambia de "70.00" a "70" y el navegador suelta la selección: lo que se
+    // escribiera se pegaba detrás (70 + 700 = 70,700). Se vuelve a seleccionar todo.
+    useLayoutEffect(() => {
+      if (focused) inputRef.current?.select();
+    }, [focused]);
 
     useEffect(() => {
       if (!editing.current) setText(toText(value, decimals, intlLocale));
@@ -146,9 +181,8 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
     const clamp = (n: number) => {
       let v = n;
       if (!allowNegative && v < 0) v = Math.abs(v);
-      if (min !== undefined && !(allowNegative && min === 0) && v < min)
-        v = min;
-      if (max !== undefined && v > max) v = max;
+      if (clampOnBlur && floor !== undefined && v < floor) v = floor;
+      if (clampOnBlur && max !== undefined && v > max) v = max;
       return Number(v.toFixed(decimals));
     };
 
@@ -185,7 +219,7 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
             {SYMBOL[currency]}
           </span>
           <input
-            ref={ref}
+            ref={mergeRefs(inputRef, ref)}
             {...field.controlProps}
             aria-label={
               label ? undefined : currency === "PEN" ? t.amountPEN : t.amountUSD
@@ -201,6 +235,7 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
             className={styles.input}
             onFocus={() => {
               editing.current = true;
+              setFocused(true);
               // Sin separadores de miles para editar cómodo.
               setText(
                 value === null || value === undefined ? "" : String(value),
@@ -216,6 +251,8 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
             }}
             onBlur={() => {
               editing.current = false;
+              setLeft(true);
+              setFocused(false);
               const n = parseAmount(text);
               if (n === null) {
                 setText("");

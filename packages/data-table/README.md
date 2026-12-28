@@ -13,6 +13,20 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/data-table
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<DataTable
+  caption="Clientes"
+  rows={clientes}
+  getRowId={(c) => c.id}
+  columns={[
+    { key: "nombre", header: "Nombre", render: (c) => c.nombre },
+    { key: "ciudad", header: "Ciudad", render: (c) => c.ciudad },
+  ]}
+/>
+```
+
 ## DataTable
 
 Tabla de datos accesible: orden por columnas (aria-sort), carga, estado vacío, filas

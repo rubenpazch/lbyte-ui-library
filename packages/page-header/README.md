@@ -13,6 +13,16 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/page-header
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<PageHeader
+  title="Clientes"
+  breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Clientes" }]}
+  actions={<Button variant="contained">Nuevo</Button>}
+/>
+```
+
 ## PageHeader
 
 Cabecera de página: migas, volver, título h1, subtítulo y acciones.

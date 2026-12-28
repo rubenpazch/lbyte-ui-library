@@ -51,13 +51,11 @@
   --color-lb-neutral-700: var(--lb-color-neutral-700);
   --color-lb-neutral-800: var(--lb-color-neutral-800);
   --color-lb-neutral-900: var(--lb-color-neutral-900);
+  --color-lb-brand: var(--lb-color-brand);
   --color-lb-primary: var(--lb-color-primary);
-  --color-lb-primary-hover: var(--lb-color-primary-hover);
+  --color-lb-on-dark: var(--lb-color-on-dark);
+  --color-lb-media: var(--lb-color-media);
   --color-lb-primary-foreground: var(--lb-color-primary-foreground);
-  --color-lb-primary-subtle: var(--lb-color-primary-subtle);
-  --color-lb-primary-border: var(--lb-color-primary-border);
-  --color-lb-primary-accent: var(--lb-color-primary-accent);
-  --color-lb-primary-strong: var(--lb-color-primary-strong);
   --color-lb-success: var(--lb-color-success);
   --color-lb-success-foreground: var(--lb-color-success-foreground);
   --color-lb-warning: var(--lb-color-warning);
@@ -99,13 +97,6 @@
   --color-lb-pink-accent: var(--lb-color-pink-accent);
   --color-lb-pink-strong: var(--lb-color-pink-strong);
   --color-lb-background: var(--lb-color-background);
-  --color-lb-foreground: var(--lb-color-foreground);
-  --color-lb-muted: var(--lb-color-muted);
-  --color-lb-muted-foreground: var(--lb-color-muted-foreground);
-  --color-lb-border: var(--lb-color-border);
-  --color-lb-ring: var(--lb-color-ring);
-  --color-lb-link: var(--lb-color-link);
-  --color-lb-link-hover: var(--lb-color-link-hover);
   --color-lb-overlay: var(--lb-color-overlay);
   --spacing-lb-0: var(--lb-space-0);
   --spacing-lb-1: var(--lb-space-1);
@@ -130,4 +121,16 @@
   --shadow-lb-sm: var(--lb-shadow-sm);
   --shadow-lb-md: var(--lb-shadow-md);
   --shadow-lb-lg: var(--lb-shadow-lg);
+  --color-lb-primary-hover: var(--lb-color-primary-hover);
+  --color-lb-primary-subtle: var(--lb-color-primary-subtle);
+  --color-lb-primary-border: var(--lb-color-primary-border);
+  --color-lb-primary-accent: var(--lb-color-primary-accent);
+  --color-lb-primary-strong: var(--lb-color-primary-strong);
+  --color-lb-foreground: var(--lb-color-foreground);
+  --color-lb-muted: var(--lb-color-muted);
+  --color-lb-muted-foreground: var(--lb-color-muted-foreground);
+  --color-lb-border: var(--lb-color-border);
+  --color-lb-ring: var(--lb-color-ring);
+  --color-lb-link: var(--lb-color-link);
+  --color-lb-link-hover: var(--lb-color-link-hover);
 }

@@ -58,49 +58,32 @@
   --lb-color-neutral-200: #e2e8f0;
   --lb-color-neutral-300: #cbd5e1;
   --lb-color-neutral-400: #94a3b8;
-  --lb-color-neutral-500: #64748b;
+  --lb-color-neutral-500: #596980;
   --lb-color-neutral-600: #475569;
   --lb-color-neutral-700: #334155;
   --lb-color-neutral-800: #1e293b;
   --lb-color-neutral-900: #0f172a;
 
   /* ----- Color: brand & status ----- */
-  --lb-color-primary: #2563eb;
-  --lb-color-primary-hover: #1d4ed8;
+  /* La marca de la app. Personaliza ESTE token: en modo oscuro y en alto contraste
+     --lb-color-primary se deriva de él para que se siga leyendo. */
+  --lb-color-brand: #2563eb;
+  --lb-color-primary: var(--lb-color-brand);
+  /* Lo que va siempre sobre fondo oscuro o de color, en cualquier tema (fotos, marca). */
+  --lb-color-on-dark: #ffffff;
+  --lb-color-media: #0f172a;
   --lb-color-primary-foreground: #ffffff;
-  /* Tonos del color principal, derivados de él: para personalizar la marca basta con
-     redefinir --lb-color-primary (y opcionalmente -hover). Funcionan también en modo oscuro. */
-  --lb-color-primary-subtle: color-mix(
-    in srgb,
-    var(--lb-color-primary) 10%,
-    var(--lb-color-background)
-  );
-  --lb-color-primary-border: color-mix(
-    in srgb,
-    var(--lb-color-primary) 35%,
-    var(--lb-color-background)
-  );
-  --lb-color-primary-accent: color-mix(
-    in srgb,
-    var(--lb-color-primary) 85%,
-    var(--lb-color-background)
-  );
-  --lb-color-primary-strong: color-mix(
-    in srgb,
-    var(--lb-color-primary) 75%,
-    var(--lb-color-foreground)
-  );
-
-  --lb-color-success: #16a34a;
+  /* Tonos del color principal: se derivan de él (abajo, en ":root, [data-theme]…"). */
+  --lb-color-success: #15803d;
   --lb-color-success-foreground: #ffffff;
 
-  --lb-color-warning: #d97706;
+  --lb-color-warning: #b45309;
   --lb-color-warning-foreground: #ffffff;
 
   --lb-color-danger: #dc2626;
   --lb-color-danger-foreground: #ffffff;
 
-  --lb-color-info: #0ea5e9;
+  --lb-color-info: #0369a1;
   --lb-color-info-foreground: #ffffff;
 
   /* ----- Color: accent palettes (subtle bg / border / accent / strong text) ----- */
@@ -112,7 +95,7 @@
   --lb-color-amber-subtle: #fef3c7;
   --lb-color-amber-border: #fde68a;
   --lb-color-amber-accent: #ca8a04;
-  --lb-color-amber-strong: #a16207;
+  --lb-color-amber-strong: #854d0e;
 
   --lb-color-emerald-subtle: #ecfdf5;
   --lb-color-emerald-border: #a7f3d0;
@@ -145,13 +128,6 @@
 
   /* ----- Color: semantic surface roles ----- */
   --lb-color-background: #ffffff;
-  --lb-color-foreground: var(--lb-color-neutral-900);
-  --lb-color-muted: var(--lb-color-neutral-100);
-  --lb-color-muted-foreground: var(--lb-color-neutral-500);
-  --lb-color-border: var(--lb-color-neutral-200);
-  --lb-color-ring: var(--lb-color-primary);
-  --lb-color-link: var(--lb-color-primary);
-  --lb-color-link-hover: var(--lb-color-primary-hover);
   /* Fondo semitransparente detrás de modales y drawers. */
   --lb-color-overlay: rgb(15 23 42 / 0.45);
 
@@ -191,13 +167,199 @@
   --lb-shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.12);
 }
 
-/* Optional dark theme: apply `data-theme="dark"` on <html> or a container. */
+/* ----- Colores derivados -----
+ * Se declaran también en cada [data-theme] y [data-contrast]: una variable que usa var() se
+ * resuelve donde se declara, y así el tema puede ponerse en <html> o solo en un contenedor. */
+:root,
+[data-theme],
+[data-contrast] {
+  --lb-color-primary-hover: color-mix(
+    in srgb,
+    var(--lb-color-primary) 84%,
+    black
+  );
+  --lb-color-primary-subtle: color-mix(
+    in srgb,
+    var(--lb-color-primary) 10%,
+    var(--lb-color-background)
+  );
+  --lb-color-primary-border: color-mix(
+    in srgb,
+    var(--lb-color-primary) 35%,
+    var(--lb-color-background)
+  );
+  --lb-color-primary-accent: color-mix(
+    in srgb,
+    var(--lb-color-primary) 85%,
+    var(--lb-color-background)
+  );
+  --lb-color-primary-strong: color-mix(
+    in srgb,
+    var(--lb-color-primary) 75%,
+    var(--lb-color-foreground)
+  );
+  --lb-color-foreground: var(--lb-color-neutral-900);
+  --lb-color-muted: var(--lb-color-neutral-100);
+  --lb-color-muted-foreground: var(--lb-color-neutral-500);
+  --lb-color-border: var(--lb-color-neutral-200);
+  --lb-color-ring: var(--lb-color-primary);
+  --lb-color-link: var(--lb-color-primary);
+  --lb-color-link-hover: var(--lb-color-primary-hover);
+}
+
+/* ----- Modo oscuro -----
+ * data-theme="dark" en <html> o en un contenedor. La escala neutral se invierte (50 = fondo,
+ * 900 = texto) y los colores de estado pasan a tonos claros con texto oscuro encima. */
 [data-theme="dark"] {
+  color-scheme: dark;
+  --lb-color-neutral-50: #172135;
+  --lb-color-neutral-100: #1e293b;
+  --lb-color-neutral-200: #334155;
+  --lb-color-neutral-300: #475569;
+  --lb-color-neutral-400: #7488a3;
+  --lb-color-neutral-500: #a3b1c5;
+  --lb-color-neutral-600: #cbd5e1;
+  --lb-color-neutral-700: #e2e8f0;
+  --lb-color-neutral-800: #f1f5f9;
+  --lb-color-neutral-900: #f8fafc;
+  --lb-color-background: #0f172a;
   --lb-color-overlay: rgb(2 6 23 / 0.7);
-  --lb-color-background: var(--lb-color-neutral-900);
-  --lb-color-foreground: var(--lb-color-neutral-50);
-  --lb-color-muted: var(--lb-color-neutral-800);
-  --lb-color-muted-foreground: var(--lb-color-neutral-400);
-  --lb-color-border: var(--lb-color-neutral-700);
-  --lb-color-primary-foreground: #ffffff;
+  --lb-color-primary: color-mix(in srgb, var(--lb-color-brand) 55%, white);
+  --lb-color-primary-hover: color-mix(in srgb, var(--lb-color-brand) 40%, white);
+  --lb-color-primary-foreground: #0b1220;
+  --lb-color-success: #4ade80;
+  --lb-color-success-foreground: #052e16;
+  --lb-color-warning: #fbbf24;
+  --lb-color-warning-foreground: #451a03;
+  --lb-color-danger: #f87171;
+  --lb-color-danger-foreground: #2a0606;
+  --lb-color-info: #38bdf8;
+  --lb-color-info-foreground: #082f49;
+  --lb-color-blue-subtle: #14264f;
+  --lb-color-blue-border: #1e40af;
+  --lb-color-blue-accent: #60a5fa;
+  --lb-color-blue-strong: #93c5fd;
+  --lb-color-amber-subtle: #3a2506;
+  --lb-color-amber-border: #854d0e;
+  --lb-color-amber-accent: #fbbf24;
+  --lb-color-amber-strong: #fcd34d;
+  --lb-color-emerald-subtle: #06301f;
+  --lb-color-emerald-border: #065f46;
+  --lb-color-emerald-accent: #34d399;
+  --lb-color-emerald-strong: #6ee7b7;
+  --lb-color-red-subtle: #3f1519;
+  --lb-color-red-border: #991b1b;
+  --lb-color-red-accent: #f87171;
+  --lb-color-red-strong: #fca5a5;
+  --lb-color-violet-subtle: #2f1650;
+  --lb-color-violet-border: #6b21a8;
+  --lb-color-violet-accent: #c084fc;
+  --lb-color-violet-strong: #d8b4fe;
+  --lb-color-indigo-subtle: #211f52;
+  --lb-color-indigo-border: #3730a3;
+  --lb-color-indigo-accent: #818cf8;
+  --lb-color-indigo-strong: #a5b4fc;
+  --lb-color-orange-subtle: #3d1a0a;
+  --lb-color-orange-border: #9a3412;
+  --lb-color-orange-accent: #fb923c;
+  --lb-color-orange-strong: #fdba74;
+  --lb-color-pink-subtle: #431029;
+  --lb-color-pink-border: #9d174d;
+  --lb-color-pink-accent: #f472b6;
+  --lb-color-pink-strong: #f9a8d4;
+  --lb-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --lb-shadow-md: 0 8px 20px rgb(0 0 0 / 0.4);
+  --lb-shadow-lg: 0 12px 30px rgb(0 0 0 / 0.5);
+}
+
+/* ----- Alto contraste (WCAG AAA, 7:1) -----
+ * data-contrast="more" junto a data-theme, en el mismo elemento. */
+[data-contrast="more"] {
+  --lb-color-neutral-50: #f8fafc;
+  --lb-color-neutral-100: #eef2f7;
+  --lb-color-neutral-200: #64748b;
+  --lb-color-neutral-300: #475569;
+  --lb-color-neutral-400: #475569;
+  --lb-color-neutral-500: #334155;
+  --lb-color-neutral-600: #1e293b;
+  --lb-color-neutral-700: #1e293b;
+  --lb-color-neutral-800: #0f172a;
+  --lb-color-neutral-900: #000000;
+  --lb-color-primary: color-mix(in srgb, var(--lb-color-brand) 55%, black);
+  --lb-color-primary-hover: color-mix(in srgb, var(--lb-color-brand) 35%, black);
+  --lb-color-success: #14532d;
+  --lb-color-warning: #713f12;
+  --lb-color-danger: #8b1212;
+  --lb-color-info: #0c4a6e;
+  --lb-color-ring: #000000;
+  --lb-color-blue-border: #1e3a8a;
+  --lb-color-blue-accent: #1e3a8a;
+  --lb-color-blue-strong: #1e3a8a;
+  --lb-color-amber-border: #5f370e;
+  --lb-color-amber-accent: #5f370e;
+  --lb-color-amber-strong: #5f370e;
+  --lb-color-emerald-border: #064e3b;
+  --lb-color-emerald-accent: #064e3b;
+  --lb-color-emerald-strong: #064e3b;
+  --lb-color-red-border: #7f1d1d;
+  --lb-color-red-accent: #7f1d1d;
+  --lb-color-red-strong: #7f1d1d;
+  --lb-color-violet-border: #581c87;
+  --lb-color-violet-accent: #581c87;
+  --lb-color-violet-strong: #581c87;
+  --lb-color-indigo-border: #312e81;
+  --lb-color-indigo-accent: #312e81;
+  --lb-color-indigo-strong: #312e81;
+  --lb-color-orange-border: #6c2410;
+  --lb-color-orange-accent: #6c2410;
+  --lb-color-orange-strong: #6c2410;
+  --lb-color-pink-border: #831843;
+  --lb-color-pink-accent: #831843;
+  --lb-color-pink-strong: #831843;
+}
+
+[data-theme="dark"][data-contrast="more"] {
+  --lb-color-neutral-50: #0a0f1a;
+  --lb-color-neutral-100: #141c2b;
+  --lb-color-neutral-200: #94a3b8;
+  --lb-color-neutral-300: #cbd5e1;
+  --lb-color-neutral-400: #cbd5e1;
+  --lb-color-neutral-500: #e2e8f0;
+  --lb-color-neutral-600: #f1f5f9;
+  --lb-color-neutral-700: #f8fafc;
+  --lb-color-neutral-800: #ffffff;
+  --lb-color-neutral-900: #ffffff;
+  --lb-color-background: #000000;
+  --lb-color-primary: color-mix(in srgb, var(--lb-color-brand) 35%, white);
+  --lb-color-primary-hover: color-mix(in srgb, var(--lb-color-brand) 20%, white);
+  --lb-color-primary-foreground: #000000;
+  --lb-color-success: #86efac;
+  --lb-color-warning: #fde047;
+  --lb-color-danger: #fecaca;
+  --lb-color-info: #bae6fd;
+  --lb-color-ring: #ffffff;
+  --lb-color-blue-border: #bfdbfe;
+  --lb-color-blue-accent: #bfdbfe;
+  --lb-color-blue-strong: #bfdbfe;
+  --lb-color-amber-border: #fde68a;
+  --lb-color-amber-accent: #fde68a;
+  --lb-color-amber-strong: #fde68a;
+  --lb-color-emerald-border: #a7f3d0;
+  --lb-color-emerald-accent: #a7f3d0;
+  --lb-color-emerald-strong: #a7f3d0;
+  --lb-color-red-border: #fecaca;
+  --lb-color-red-accent: #fecaca;
+  --lb-color-red-strong: #fecaca;
+  --lb-color-violet-border: #e9d5ff;
+  --lb-color-violet-accent: #e9d5ff;
+  --lb-color-violet-strong: #e9d5ff;
+  --lb-color-indigo-border: #c7d2fe;
+  --lb-color-indigo-accent: #c7d2fe;
+  --lb-color-indigo-strong: #c7d2fe;
+  --lb-color-orange-border: #fed7aa;
+  --lb-color-orange-accent: #fed7aa;
+  --lb-color-orange-strong: #fed7aa;
+  --lb-color-pink-border: #fbcfe8;
+  --lb-color-pink-accent: #fbcfe8;
+  --lb-color-pink-strong: #fbcfe8;
 }

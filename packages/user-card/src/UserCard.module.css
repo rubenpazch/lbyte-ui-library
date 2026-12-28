@@ -15,8 +15,11 @@
   box-shadow: var(--lb-shadow-md);
 }
 
+/* Inactivo: fondo apagado y borde discontinuo. Con opacidad, el nombre no se podía leer. */
 .muted {
-  opacity: 0.7;
+  background: var(--lb-color-muted);
+  border-style: dashed;
+  box-shadow: none;
 }
 
 /* Avatar + nombre en una fila, centrados verticalmente; el menú ⋮ a la derecha. */

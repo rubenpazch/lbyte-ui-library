@@ -13,6 +13,12 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/progress-bar
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<ProgressBar label="Subiendo archivos" value={40} showValue />
+```
+
 ## ProgressBar
 
 Barra de progreso accesible (role="progressbar"), determinada o indeterminada.

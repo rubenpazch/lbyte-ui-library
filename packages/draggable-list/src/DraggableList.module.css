@@ -79,7 +79,7 @@
   border: 0;
   border-radius: var(--lb-radius-sm);
   background: transparent;
-  color: var(--lb-color-neutral-400);
+  color: var(--lb-color-muted-foreground);
   cursor: grab;
   touch-action: none;
 }

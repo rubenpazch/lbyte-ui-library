@@ -13,6 +13,21 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/tree-view
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<TreeView
+  label="Ubicaciones"
+  nodes={[
+    {
+      id: "cusco",
+      label: "Cusco",
+      children: [{ id: "urubamba", label: "Urubamba" }],
+    },
+  ]}
+/>
+```
+
 ## TreeView
 
 Árbol como un explorador de archivos: cada nodo abre y cierra a sus hijos, con líneas guía en la

@@ -13,6 +13,16 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/sidebar-user
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<SidebarUser
+  name="Ana Quispe"
+  detail="Administradora"
+  onSignOut={sesion.login}
+/>
+```
+
 ## SidebarUser
 
 Quién tiene la sesión y "Cerrar sesión", para el pie de Sidebar o AppShell. Con la barra

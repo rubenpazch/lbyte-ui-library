@@ -13,6 +13,19 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/layout
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<Stack gap={6}>
+  <Inline>
+    <Heading level={1}>Clientes</Heading>
+    <Spacer />
+    <Button variant="contained">Nuevo</Button>
+  </Inline>
+  {contenido}
+</Stack>
+```
+
 ## Flex
 
 Contenedor flexible: alinea y distribuye a sus hijos en fila o en columna solo con props

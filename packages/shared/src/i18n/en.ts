@@ -190,6 +190,9 @@ export const en: UiMessages = {
   moneyInput: {
     amountPEN: "Amount in soles",
     amountUSD: "Amount in dollars",
+    outOfRange: "Enter a value between {min} and {max}.",
+    belowMin: "The minimum is {min}.",
+    aboveMax: "The maximum is {max}.",
   },
   monthNavigator: {
     period: "Period",
@@ -205,6 +208,9 @@ export const en: UiMessages = {
     increase: "Increase",
     decrease: "Decrease",
     clear: "Clear",
+    outOfRange: "Enter a value between {min} and {max}.",
+    belowMin: "The minimum is {min}.",
+    aboveMax: "The maximum is {max}.",
   },
   overlayLoader: {
     loading: "Loading",

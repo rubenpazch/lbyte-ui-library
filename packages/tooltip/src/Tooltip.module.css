@@ -16,7 +16,7 @@
   padding: var(--lb-space-1) var(--lb-space-2);
   border-radius: var(--lb-radius-md);
   background: var(--lb-color-neutral-900);
-  color: var(--lb-color-neutral-50);
+  color: var(--lb-color-background);
   font-family: var(--lb-font-sans);
   font-size: var(--lb-font-size-xs);
   line-height: var(--lb-line-height-snug);

@@ -176,7 +176,7 @@ export const Interactive: Story = {
             checked ? "Checkbox is checked" : "Checkbox is unchecked"
           }
         />
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-lb-muted-foreground">
           Current state: <strong>{checked ? "Checked" : "Unchecked"}</strong>
         </p>
       </div>
@@ -194,7 +194,7 @@ export const MultipleCheckboxes: Story = {
 
     return (
       <div className="space-y-4 w-96">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">
+        <h3 className="text-lg font-semibold text-lb-foreground mb-4">
           Notification Preferences
         </h3>
         <CheckboxInput
@@ -221,16 +221,16 @@ export const MultipleCheckboxes: Story = {
           }
           description="Receive updates in your browser"
         />
-        <div className="mt-6 p-4 bg-gray-50 rounded-lg">
-          <p className="text-sm font-medium text-gray-700">
+        <div className="mt-6 p-4 bg-lb-neutral-50 rounded-lg">
+          <p className="text-sm font-medium text-lb-foreground">
             Selected preferences:
           </p>
-          <ul className="mt-2 text-sm text-gray-600">
+          <ul className="mt-2 text-sm text-lb-muted-foreground">
             {preferences.email && <li>✓ Email</li>}
             {preferences.sms && <li>✓ SMS</li>}
             {preferences.push && <li>✓ Push</li>}
             {!preferences.email && !preferences.sms && !preferences.push && (
-              <li className="text-gray-400">None selected</li>
+              <li className="text-lb-muted-foreground">None selected</li>
             )}
           </ul>
         </div>
@@ -255,11 +255,13 @@ export const FilterExample: Story = {
     const activeCount = Object.values(filters).filter(Boolean).length;
 
     return (
-      <div className="w-96 p-6 bg-white border border-gray-200 rounded-lg">
+      <div className="w-96 p-6 bg-lb-background border border-lb-border rounded-lg">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-gray-900">Filter Status</h3>
+          <h3 className="text-lg font-semibold text-lb-foreground">
+            Filter Status
+          </h3>
           {activeCount > 0 && (
-            <span className="px-2 py-1 text-xs font-semibold text-blue-700 bg-blue-100 rounded-full">
+            <span className="px-2 py-1 text-xs font-semibold text-lb-blue-strong bg-lb-blue-subtle rounded-full">
               {activeCount} active
             </span>
           )}
@@ -303,8 +305,8 @@ export const FormValidation: Story = {
 
     return (
       <form onSubmit={handleSubmit} className="w-96 space-y-6">
-        <div className="p-6 bg-white border border-gray-200 rounded-lg">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">
+        <div className="p-6 bg-lb-background border border-lb-border rounded-lg">
+          <h3 className="text-lg font-semibold text-lb-foreground mb-4">
             Terms and Conditions
           </h3>
           <CheckboxInput
@@ -325,8 +327,8 @@ export const FormValidation: Story = {
             </Button>
           </div>
           {submitted && accepted && (
-            <div className="mt-4 p-3 bg-green-50 border border-green-200 rounded-lg">
-              <p className="text-sm text-green-800">
+            <div className="mt-4 p-3 bg-lb-emerald-subtle border border-lb-emerald-border rounded-lg">
+              <p className="text-sm text-lb-emerald-strong">
                 ✓ Form submitted successfully!
               </p>
             </div>
@@ -341,7 +343,7 @@ export const AllStates: Story = {
   render: () => (
     <div className="space-y-8 w-96">
       <div>
-        <h4 className="text-sm font-semibold text-gray-700 mb-3">
+        <h4 className="text-sm font-semibold text-lb-foreground mb-3">
           Basic States
         </h4>
         <div className="space-y-3">
@@ -355,7 +357,7 @@ export const AllStates: Story = {
       </div>
 
       <div>
-        <h4 className="text-sm font-semibold text-gray-700 mb-3">
+        <h4 className="text-sm font-semibold text-lb-foreground mb-3">
           Disabled States
         </h4>
         <div className="space-y-3">
@@ -373,7 +375,7 @@ export const AllStates: Story = {
       </div>
 
       <div>
-        <h4 className="text-sm font-semibold text-gray-700 mb-3">
+        <h4 className="text-sm font-semibold text-lb-foreground mb-3">
           Error States
         </h4>
         <div className="space-y-3">
@@ -417,7 +419,7 @@ export const SizeLarge: Story = {
 export const AllSizes: Story = {
   render: () => (
     <div className="space-y-6 w-96">
-      <h4 className="text-sm font-semibold text-gray-700 mb-3">
+      <h4 className="text-sm font-semibold text-lb-foreground mb-3">
         Size Variants
       </h4>
       <CheckboxInput
@@ -491,7 +493,7 @@ export const VariantDanger: Story = {
 export const AllVariants: Story = {
   render: () => (
     <div className="space-y-6 w-96">
-      <h4 className="text-sm font-semibold text-gray-700 mb-3">
+      <h4 className="text-sm font-semibold text-lb-foreground mb-3">
         Color Variants
       </h4>
       <CheckboxInput
@@ -552,13 +554,15 @@ export const SmallWarning: Story = {
 export const SizeVariantCombinations: Story = {
   render: () => (
     <div className="space-y-8 w-[600px]">
-      <h4 className="text-sm font-semibold text-gray-700 mb-3">
+      <h4 className="text-sm font-semibold text-lb-foreground mb-3">
         Size & Variant Combinations
       </h4>
 
       <div className="grid grid-cols-3 gap-4">
         <div className="space-y-3">
-          <p className="text-xs font-semibold text-gray-600 mb-2">Small</p>
+          <p className="text-xs font-semibold text-lb-muted-foreground mb-2">
+            Small
+          </p>
           <CheckboxInput
             label="Default"
             size="sm"
@@ -592,7 +596,9 @@ export const SizeVariantCombinations: Story = {
         </div>
 
         <div className="space-y-3">
-          <p className="text-xs font-semibold text-gray-600 mb-2">Medium</p>
+          <p className="text-xs font-semibold text-lb-muted-foreground mb-2">
+            Medium
+          </p>
           <CheckboxInput
             label="Default"
             size="md"
@@ -626,7 +632,9 @@ export const SizeVariantCombinations: Story = {
         </div>
 
         <div className="space-y-3">
-          <p className="text-xs font-semibold text-gray-600 mb-2">Large</p>
+          <p className="text-xs font-semibold text-lb-muted-foreground mb-2">
+            Large
+          </p>
           <CheckboxInput
             label="Default"
             size="lg"
@@ -674,8 +682,8 @@ export const StatusFilters: Story = {
     });
 
     return (
-      <div className="w-96 p-6 bg-white border border-gray-200 rounded-lg">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">
+      <div className="w-96 p-6 bg-lb-background border border-lb-border rounded-lg">
+        <h3 className="text-lg font-semibold text-lb-foreground mb-4">
           Filter by Status
         </h3>
         <div className="space-y-3">
@@ -722,8 +730,8 @@ export const CompactList: Story = {
     };
 
     return (
-      <div className="w-96 p-4 bg-white border border-gray-200 rounded-lg">
-        <h3 className="text-sm font-semibold text-gray-900 mb-3">
+      <div className="w-96 p-4 bg-lb-background border border-lb-border rounded-lg">
+        <h3 className="text-sm font-semibold text-lb-foreground mb-3">
           Select Items (Compact)
         </h3>
         <div className="space-y-2">
@@ -752,7 +760,7 @@ export const CompactList: Story = {
             onChange={() => toggleItem("item4")}
           />
         </div>
-        <p className="mt-3 text-xs text-gray-600">
+        <p className="mt-3 text-xs text-lb-muted-foreground">
           {selected.length} item{selected.length !== 1 ? "s" : ""} selected
         </p>
       </div>

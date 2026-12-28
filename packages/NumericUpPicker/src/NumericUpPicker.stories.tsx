@@ -830,8 +830,10 @@ export const SizeComparison: Story = {
         <h3 className="text-lg font-semibold mb-4">All Size Variants</h3>
         <div className="space-y-6">
           {/* Small */}
-          <div className="bg-gray-50 p-4 rounded-lg">
-            <p className="text-xs font-medium text-gray-600 mb-2">SMALL</p>
+          <div className="bg-lb-neutral-50 p-4 rounded-lg">
+            <p className="text-xs font-medium text-lb-muted-foreground mb-2">
+              SMALL
+            </p>
             <NumericUpPicker
               label="Small Size"
               value="5"
@@ -844,8 +846,8 @@ export const SizeComparison: Story = {
           </div>
 
           {/* Medium */}
-          <div className="bg-gray-50 p-4 rounded-lg">
-            <p className="text-xs font-medium text-gray-600 mb-2">
+          <div className="bg-lb-neutral-50 p-4 rounded-lg">
+            <p className="text-xs font-medium text-lb-muted-foreground mb-2">
               MEDIUM (DEFAULT)
             </p>
             <NumericUpPicker
@@ -860,8 +862,10 @@ export const SizeComparison: Story = {
           </div>
 
           {/* Large */}
-          <div className="bg-gray-50 p-4 rounded-lg">
-            <p className="text-xs font-medium text-gray-600 mb-2">LARGE</p>
+          <div className="bg-lb-neutral-50 p-4 rounded-lg">
+            <p className="text-xs font-medium text-lb-muted-foreground mb-2">
+              LARGE
+            </p>
             <NumericUpPicker
               label="Large Size"
               value="5"
@@ -882,13 +886,13 @@ export const SizeComparison: Story = {
         </h3>
         <div className="space-y-6">
           {/* Disabled states */}
-          <div className="bg-blue-50 p-4 rounded-lg">
-            <p className="text-xs font-medium text-gray-600 mb-4">
+          <div className="bg-lb-blue-subtle p-4 rounded-lg">
+            <p className="text-xs font-medium text-lb-muted-foreground mb-4">
               DISABLED STATE
             </p>
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <p className="text-xs mb-2 text-gray-500">Small</p>
+                <p className="text-xs mb-2 text-lb-muted-foreground">Small</p>
                 <NumericUpPicker
                   value="5"
                   onChange={() => {}}
@@ -897,7 +901,7 @@ export const SizeComparison: Story = {
                 />
               </div>
               <div>
-                <p className="text-xs mb-2 text-gray-500">Medium</p>
+                <p className="text-xs mb-2 text-lb-muted-foreground">Medium</p>
                 <NumericUpPicker
                   value="5"
                   onChange={() => {}}
@@ -906,7 +910,7 @@ export const SizeComparison: Story = {
                 />
               </div>
               <div>
-                <p className="text-xs mb-2 text-gray-500">Large</p>
+                <p className="text-xs mb-2 text-lb-muted-foreground">Large</p>
                 <NumericUpPicker
                   value="5"
                   onChange={() => {}}
@@ -918,13 +922,13 @@ export const SizeComparison: Story = {
           </div>
 
           {/* Error states */}
-          <div className="bg-red-50 p-4 rounded-lg">
-            <p className="text-xs font-medium text-gray-600 mb-4">
+          <div className="border border-lb-red-border p-4 rounded-lg">
+            <p className="text-xs font-medium text-lb-muted-foreground mb-4">
               ERROR STATE
             </p>
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <p className="text-xs mb-2 text-gray-500">Small</p>
+                <p className="text-xs mb-2 text-lb-muted-foreground">Small</p>
                 <NumericUpPicker
                   value="5"
                   onChange={() => {}}
@@ -933,7 +937,7 @@ export const SizeComparison: Story = {
                 />
               </div>
               <div>
-                <p className="text-xs mb-2 text-gray-500">Medium</p>
+                <p className="text-xs mb-2 text-lb-muted-foreground">Medium</p>
                 <NumericUpPicker
                   value="5"
                   onChange={() => {}}
@@ -942,7 +946,7 @@ export const SizeComparison: Story = {
                 />
               </div>
               <div>
-                <p className="text-xs mb-2 text-gray-500">Large</p>
+                <p className="text-xs mb-2 text-lb-muted-foreground">Large</p>
                 <NumericUpPicker
                   value="5"
                   onChange={() => {}}

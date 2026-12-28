@@ -13,6 +13,30 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/filters
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [ciudad, setCiudad] = useState("cusco");
+return (
+  <Filters
+    applied={
+      ciudad
+        ? [
+            {
+              id: "ciudad",
+              label: `Ciudad: ${ciudad}`,
+              onRemove: () => setCiudad(""),
+            },
+          ]
+        : []
+    }
+    onClearAll={() => setCiudad("")}
+  >
+    <TextInput label="Ciudad" value={ciudad} onChange={setCiudad} />
+  </Filters>
+);
+```
+
 ## Filters
 
 Filtros de una lista: los campos van en un cajón que se abre desde la derecha y la vista

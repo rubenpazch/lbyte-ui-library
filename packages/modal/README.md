@@ -13,6 +13,22 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/modal
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [abierto, setAbierto] = useState(false);
+return (
+  <Modal
+    open={abierto}
+    onClose={() => setAbierto(false)}
+    title="Editar cliente"
+    footer={<Button variant="contained">Guardar</Button>}
+  >
+    {contenido}
+  </Modal>
+);
+```
+
 ## Modal
 
 Ventana modal accesible: se monta en un portal, retiene el foco, bloquea el scroll de la

@@ -22,7 +22,7 @@
 }
 
 .button:hover:not(.disabled) {
-  background-color: rgba(0, 0, 0, 0.04);
+  background-color: color-mix(in srgb, var(--lb-color-foreground) 4%, transparent);
 }
 
 .button:focus-visible {
@@ -92,17 +92,17 @@
     var(--lb-color-primary) 12%,
     transparent
   );
-  color: var(--lb-color-primary);
+  color: var(--lb-color-primary-strong);
   font-weight: 600;
 }
 
 .variant-outlined {
-  border: 1px solid rgba(0, 0, 0, 0.23);
+  border: 1px solid color-mix(in srgb, var(--lb-color-foreground) 23%, transparent);
 }
 
 .variant-outlined:hover:not(.disabled) {
-  border-color: rgba(0, 0, 0, 0.87);
-  background-color: rgba(0, 0, 0, 0.04);
+  border-color: color-mix(in srgb, var(--lb-color-foreground) 87%, transparent);
+  background-color: color-mix(in srgb, var(--lb-color-foreground) 4%, transparent);
 }
 
 .variant-outlined.selected {
@@ -111,7 +111,7 @@
     var(--lb-color-primary) 12%,
     transparent
   );
-  color: var(--lb-color-primary);
+  color: var(--lb-color-primary-strong);
   border-color: var(--lb-color-primary);
   font-weight: 600;
 }
@@ -141,4 +141,14 @@
 .size-large .icon {
   width: 22px;
   height: 22px;
+}
+
+/* Contraste del sistema (Windows): quita fondos y sombras; el estado se marca con sus colores */
+@media (forced-colors: active) {
+  .variant-text.selected,
+  .variant-outlined.selected {
+    background-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
 }

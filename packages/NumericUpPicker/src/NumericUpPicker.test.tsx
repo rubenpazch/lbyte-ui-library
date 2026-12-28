@@ -2766,3 +2766,71 @@ describe("NumericUpPicker: API común", () => {
     expect(ref.current).toBe(screen.getByLabelText("X"));
   });
 });
+
+describe("clampOnBlur={false}: no cambia en silencio lo escrito", () => {
+  const Campo = ({
+    alCambiar,
+    inicial = "",
+    ...props
+  }: {
+    alCambiar: (v: string) => void;
+    inicial?: string;
+    min?: number;
+    max?: number;
+    error?: string;
+  }) => {
+    const [v, setV] = React.useState(inicial);
+    return (
+      <NumericUpPicker
+        label="Adelanto"
+        value={v}
+        onChange={(x) => {
+          alCambiar(x);
+          setV(x);
+        }}
+        clampOnBlur={false}
+        {...props}
+      />
+    );
+  };
+
+  it("deja 700 con máximo 370 y lo marca con error al salir", async () => {
+    const alCambiar = jest.fn();
+    render(<Campo alCambiar={alCambiar} min={0} max={370} />);
+    const input = screen.getByLabelText("Adelanto");
+    await userEvent.type(input, "700");
+    expect(input).not.toHaveAttribute("aria-invalid", "true");
+    fireEvent.blur(input);
+    expect(input).toHaveValue("700");
+    expect(alCambiar).toHaveBeenLastCalledWith("700");
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(
+      screen.getByText("El valor debe estar entre 0 y 370."),
+    ).toBeInTheDocument();
+  });
+
+  it("dice solo el límite que existe y respeta el error de la app", async () => {
+    const { rerender } = render(
+      <Campo alCambiar={jest.fn()} inicial="9" max={5} />,
+    );
+    fireEvent.blur(screen.getByLabelText("Adelanto"));
+    expect(screen.getByText("El máximo es 5.")).toBeInTheDocument();
+    rerender(<Campo alCambiar={jest.fn()} max={5} error="Supera el total" />);
+    expect(screen.getByText("Supera el total")).toBeInTheDocument();
+    expect(screen.queryByText("El máximo es 5.")).not.toBeInTheDocument();
+  });
+
+  it("al salir no llama a onChange si el número no cambió", () => {
+    const alCambiar = jest.fn();
+    render(<Campo alCambiar={alCambiar} inicial="70" max={370} />);
+    fireEvent.blur(screen.getByLabelText("Adelanto"));
+    expect(alCambiar).not.toHaveBeenCalled();
+  });
+
+  it("restar en un campo vacío empieza en el mínimo, no en el máximo", async () => {
+    const alCambiar = jest.fn();
+    render(<Campo alCambiar={alCambiar} min={0} max={370} />);
+    await userEvent.click(screen.getByRole("button", { name: "Disminuir" }));
+    expect(alCambiar).toHaveBeenLastCalledWith("0.00");
+  });
+});

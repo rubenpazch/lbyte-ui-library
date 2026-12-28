@@ -13,6 +13,15 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/date-range-picker
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [periodo, setPeriodo] = useState<DateRange>({ from: "", to: "" });
+return (
+  <DateRangePicker label="Periodo" value={periodo} onChange={setPeriodo} />
+);
+```
+
 ## DateRangePicker
 
 Periodo desde/hasta con dos `DateInput` y atajos. Valida que "hasta" no sea anterior a "desde"

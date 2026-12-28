@@ -85,21 +85,27 @@ export const Default: Story = {
         id: "tab1",
         label: "Tab 1",
         content: (
-          <div className="p-4 bg-gray-50 rounded-lg">Content for Tab 1</div>
+          <div className="p-4 bg-lb-neutral-50 rounded-lg">
+            Content for Tab 1
+          </div>
         ),
       },
       {
         id: "tab2",
         label: "Tab 2",
         content: (
-          <div className="p-4 bg-gray-50 rounded-lg">Content for Tab 2</div>
+          <div className="p-4 bg-lb-neutral-50 rounded-lg">
+            Content for Tab 2
+          </div>
         ),
       },
       {
         id: "tab3",
         label: "Tab 3",
         content: (
-          <div className="p-4 bg-gray-50 rounded-lg">Content for Tab 3</div>
+          <div className="p-4 bg-lb-neutral-50 rounded-lg">
+            Content for Tab 3
+          </div>
         ),
       },
     ],
@@ -119,9 +125,9 @@ export const WithIcons: Story = {
         label: "Profile",
         icon: <PatientIcon size="sm" />,
         content: (
-          <div className="p-6 bg-white border border-gray-200 rounded-lg">
+          <div className="p-6 bg-lb-background border border-lb-border rounded-lg">
             <h3 className="text-lg font-semibold mb-4">User Profile</h3>
-            <p className="text-gray-600">
+            <p className="text-lb-muted-foreground">
               Manage your personal information and preferences.
             </p>
           </div>
@@ -132,9 +138,11 @@ export const WithIcons: Story = {
         label: "Documents",
         icon: <DocumentIcon size="sm" />,
         content: (
-          <div className="p-6 bg-white border border-gray-200 rounded-lg">
+          <div className="p-6 bg-lb-background border border-lb-border rounded-lg">
             <h3 className="text-lg font-semibold mb-4">Documents</h3>
-            <p className="text-gray-600">View and manage your documents.</p>
+            <p className="text-lb-muted-foreground">
+              View and manage your documents.
+            </p>
           </div>
         ),
       },
@@ -143,9 +151,9 @@ export const WithIcons: Story = {
         label: "Settings",
         icon: <SettingsIcon size="sm" />,
         content: (
-          <div className="p-6 bg-white border border-gray-200 rounded-lg">
+          <div className="p-6 bg-lb-background border border-lb-border rounded-lg">
             <h3 className="text-lg font-semibold mb-4">Settings</h3>
-            <p className="text-gray-600">
+            <p className="text-lb-muted-foreground">
               Configure your application settings.
             </p>
           </div>
@@ -228,10 +236,10 @@ export const Interactive: Story = {
         label: "Home",
         icon: <HomeIcon size="sm" />,
         content: (
-          <div className="p-6 bg-gray-50 rounded-lg">
+          <div className="p-6 bg-lb-neutral-50 rounded-lg">
             <h3 className="text-lg font-semibold mb-2">Home Tab</h3>
-            <p className="text-gray-600">Current tab: {activeTab}</p>
-            <p className="text-sm text-gray-500 mt-2">
+            <p className="text-lb-muted-foreground">Current tab: {activeTab}</p>
+            <p className="text-sm text-lb-muted-foreground mt-2">
               Tabs loaded: {loadCount} times
             </p>
           </div>
@@ -243,10 +251,12 @@ export const Interactive: Story = {
         icon: <DocumentIcon size="sm" />,
         badge: 3,
         content: (
-          <div className="p-6 bg-gray-50 rounded-lg">
+          <div className="p-6 bg-lb-neutral-50 rounded-lg">
             <h3 className="text-lg font-semibold mb-2">Documentation</h3>
-            <p className="text-gray-600">Read the docs and learn more.</p>
-            <p className="text-sm text-gray-500 mt-2">
+            <p className="text-lb-muted-foreground">
+              Read the docs and learn more.
+            </p>
+            <p className="text-sm text-lb-muted-foreground mt-2">
               Load count: {loadCount}
             </p>
           </div>
@@ -257,9 +267,11 @@ export const Interactive: Story = {
         label: "Settings",
         icon: <SettingsIcon size="sm" />,
         content: (
-          <div className="p-6 bg-gray-50 rounded-lg">
+          <div className="p-6 bg-lb-neutral-50 rounded-lg">
             <h3 className="text-lg font-semibold mb-2">Settings</h3>
-            <p className="text-gray-600">Configure your preferences.</p>
+            <p className="text-lb-muted-foreground">
+              Configure your preferences.
+            </p>
           </div>
         ),
       },
@@ -267,8 +279,8 @@ export const Interactive: Story = {
 
     return (
       <div className="space-y-4">
-        <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-          <p className="text-sm text-blue-800">
+        <div className="p-4 bg-lb-blue-subtle border border-lb-blue-border rounded-lg">
+          <p className="text-sm text-lb-blue-strong">
             <strong>Active Tab:</strong> {activeTab}
           </p>
         </div>
@@ -306,19 +318,21 @@ export const LazyLoading: Story = {
       const isLoaded = loadedTabs[tabId];
 
       return (
-        <div className="p-6 bg-gray-50 rounded-lg">
+        <div className="p-6 bg-lb-neutral-50 rounded-lg">
           <h3 className="text-lg font-semibold mb-2">
             {tabId.charAt(0).toUpperCase() + tabId.slice(1)} Content
           </h3>
           {isLoaded ? (
             <div>
-              <p className="text-green-600 mb-2">✓ Data loaded successfully!</p>
-              <p className="text-gray-600">
+              <p className="text-lb-success mb-2">
+                ✓ Data loaded successfully!
+              </p>
+              <p className="text-lb-muted-foreground">
                 This content was loaded on-demand.
               </p>
             </div>
           ) : (
-            <p className="text-gray-500">Waiting to load...</p>
+            <p className="text-lb-muted-foreground">Waiting to load...</p>
           )}
         </div>
       );
@@ -326,12 +340,12 @@ export const LazyLoading: Story = {
 
     return (
       <div className="space-y-4">
-        <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-          <p className="text-sm text-yellow-800">
+        <div className="p-4 bg-lb-amber-subtle border border-lb-amber-border rounded-lg">
+          <p className="text-sm text-lb-amber-strong">
             <strong>Lazy Loading:</strong> Each tab loads data only on first
             visit
           </p>
-          <p className="text-xs text-yellow-700 mt-1">
+          <p className="text-xs text-lb-amber-strong mt-1">
             Loaded tabs: {Object.keys(loadedTabs).join(", ") || "none"}
           </p>
         </div>
@@ -394,7 +408,7 @@ export const CategoriesExample: Story = {
 
       if (!items.length && !loading) {
         return (
-          <div className="text-center py-8 text-gray-500">
+          <div className="text-center py-8 text-lb-muted-foreground">
             No data loaded for this category type yet.
           </div>
         );
@@ -405,11 +419,13 @@ export const CategoriesExample: Story = {
           {items.map((item) => (
             <div
               key={item.id}
-              className="p-3 bg-white border border-gray-200 rounded-lg"
+              className="p-3 bg-lb-background border border-lb-border rounded-lg"
             >
               <div className="flex justify-between items-center">
                 <span className="font-medium">{item.name}</span>
-                <span className="text-sm text-gray-500">{item.key}</span>
+                <span className="text-sm text-lb-muted-foreground">
+                  {item.key}
+                </span>
               </div>
             </div>
           ))}
@@ -421,12 +437,14 @@ export const CategoriesExample: Story = {
       <div className="space-y-4">
         <div className="flex justify-between items-center">
           <div>
-            <h2 className="text-2xl font-bold text-gray-900">
+            <h2 className="text-2xl font-bold text-lb-foreground">
               Categories Management
             </h2>
-            <p className="text-gray-600 mt-1">Manage categories by type</p>
+            <p className="text-lb-muted-foreground mt-1">
+              Manage categories by type
+            </p>
           </div>
-          <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+          <button className="px-4 py-2 bg-lb-primary text-lb-primary-foreground rounded-lg hover:bg-lb-primary-hover">
             + New Category
           </button>
         </div>
@@ -462,11 +480,11 @@ export const CustomLoading: Story = {
     const customLoader = (
       <div className="flex flex-col items-center justify-center py-16">
         <div className="animate-pulse space-y-4 w-full max-w-md">
-          <div className="h-4 bg-gray-200 rounded w-3/4"></div>
-          <div className="h-4 bg-gray-200 rounded w-1/2"></div>
-          <div className="h-4 bg-gray-200 rounded w-5/6"></div>
+          <div className="h-4 bg-lb-neutral-200 rounded w-3/4"></div>
+          <div className="h-4 bg-lb-neutral-200 rounded w-1/2"></div>
+          <div className="h-4 bg-lb-neutral-200 rounded w-5/6"></div>
         </div>
-        <p className="text-gray-500 mt-4">Loading content...</p>
+        <p className="text-lb-muted-foreground mt-4">Loading content...</p>
       </div>
     );
 
@@ -527,9 +545,9 @@ export const VerticalTabs: Story = {
         label: "General",
         icon: <SettingsIcon size="sm" />,
         content: (
-          <div className="p-6 bg-white border border-gray-200 rounded-lg">
+          <div className="p-6 bg-lb-background border border-lb-border rounded-lg">
             <h3 className="text-lg font-semibold mb-4">General Settings</h3>
-            <p className="text-gray-600">
+            <p className="text-lb-muted-foreground">
               Configure general application settings.
             </p>
           </div>
@@ -540,9 +558,9 @@ export const VerticalTabs: Story = {
         label: "Branding",
         icon: <PatientIcon size="sm" />,
         content: (
-          <div className="p-6 bg-white border border-gray-200 rounded-lg">
+          <div className="p-6 bg-lb-background border border-lb-border rounded-lg">
             <h3 className="text-lg font-semibold mb-4">Branding</h3>
-            <p className="text-gray-600">
+            <p className="text-lb-muted-foreground">
               Customize your brand colors and logo.
             </p>
           </div>
@@ -554,9 +572,11 @@ export const VerticalTabs: Story = {
         icon: <DocumentIcon size="sm" />,
         badge: 3,
         content: (
-          <div className="p-6 bg-white border border-gray-200 rounded-lg">
+          <div className="p-6 bg-lb-background border border-lb-border rounded-lg">
             <h3 className="text-lg font-semibold mb-4">Notifications</h3>
-            <p className="text-gray-600">Manage notification preferences.</p>
+            <p className="text-lb-muted-foreground">
+              Manage notification preferences.
+            </p>
           </div>
         ),
       },
@@ -565,9 +585,9 @@ export const VerticalTabs: Story = {
         label: "Security",
         icon: <SettingsIcon size="sm" />,
         content: (
-          <div className="p-6 bg-white border border-gray-200 rounded-lg">
+          <div className="p-6 bg-lb-background border border-lb-border rounded-lg">
             <h3 className="text-lg font-semibold mb-4">Security</h3>
-            <p className="text-gray-600">
+            <p className="text-lb-muted-foreground">
               Configure security and privacy settings.
             </p>
           </div>
@@ -598,21 +618,21 @@ export const VerticalWithLazyLoading: Story = {
       const isLoaded = loadedTabs[tabId];
 
       return (
-        <div className="p-6 bg-white border border-gray-200 rounded-lg min-h-[300px]">
+        <div className="p-6 bg-lb-background border border-lb-border rounded-lg min-h-[300px]">
           <h3 className="text-lg font-semibold mb-2">
             {tabId.charAt(0).toUpperCase() + tabId.slice(1)} Settings
           </h3>
           {isLoaded ? (
             <div>
-              <p className="text-green-600 mb-2">
+              <p className="text-lb-success mb-2">
                 ✓ Settings loaded successfully!
               </p>
-              <p className="text-gray-600">
+              <p className="text-lb-muted-foreground">
                 Configure your {tabId} preferences here.
               </p>
             </div>
           ) : (
-            <p className="text-gray-500">Waiting to load...</p>
+            <p className="text-lb-muted-foreground">Waiting to load...</p>
           )}
         </div>
       );
@@ -694,7 +714,7 @@ export const VerticalCategoriesManagement: Story = {
 
       if (!items.length && !loading) {
         return (
-          <div className="text-center py-12 text-gray-500 bg-gray-50 rounded-lg">
+          <div className="text-center py-12 text-lb-muted-foreground bg-lb-neutral-50 rounded-lg">
             No data loaded yet. Select a category to load.
           </div>
         );
@@ -710,18 +730,20 @@ export const VerticalCategoriesManagement: Story = {
                     .replace("_", " ")
                     .replace(/\b\w/g, (l) => l.toUpperCase())}
             </h3>
-            <button className="px-3 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+            <button className="px-3 py-1.5 text-sm bg-lb-primary text-lb-primary-foreground rounded-lg hover:bg-lb-primary-hover">
               + Add New
             </button>
           </div>
           {items.map((item) => (
             <div
               key={item.id}
-              className="p-3 bg-white border border-gray-200 rounded-lg hover:shadow-sm transition-shadow"
+              className="p-3 bg-lb-background border border-lb-border rounded-lg hover:shadow-sm transition-shadow"
             >
               <div className="flex justify-between items-center">
                 <span className="font-medium">{item.name}</span>
-                <span className="text-sm text-gray-500">{item.key}</span>
+                <span className="text-sm text-lb-muted-foreground">
+                  {item.key}
+                </span>
               </div>
             </div>
           ))}
@@ -732,10 +754,10 @@ export const VerticalCategoriesManagement: Story = {
     return (
       <div className="max-w-5xl">
         <div className="mb-6">
-          <h2 className="text-2xl font-bold text-gray-900">
+          <h2 className="text-2xl font-bold text-lb-foreground">
             Categories Management
           </h2>
-          <p className="text-gray-600 mt-1">
+          <p className="text-lb-muted-foreground mt-1">
             Manage all category types in one place
           </p>
         </div>
@@ -807,7 +829,7 @@ export const RenderContentOverride: Story = {
       { id: "tab2", label: "Beta" },
     ],
     renderContent: (tabId) => (
-      <div className="p-4 bg-gray-50 rounded-lg">
+      <div className="p-4 bg-lb-neutral-50 rounded-lg">
         Rendered content for {tabId}
       </div>
     ),

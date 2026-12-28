@@ -346,7 +346,7 @@ export const TooltipPositionsShowcase: Story = {
     <div className="flex flex-col items-center gap-20 p-20">
       {/* Top */}
       <div>
-        <h3 className="text-sm font-semibold text-gray-600 mb-4">
+        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
           Top Position
         </h3>
         <IconButton
@@ -361,7 +361,7 @@ export const TooltipPositionsShowcase: Story = {
       <div className="flex gap-32 items-center justify-center w-full">
         {/* Left */}
         <div>
-          <h3 className="text-sm font-semibold text-gray-600 mb-4">
+          <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
             Left Position
           </h3>
           <IconButton
@@ -374,7 +374,7 @@ export const TooltipPositionsShowcase: Story = {
 
         {/* Right */}
         <div>
-          <h3 className="text-sm font-semibold text-gray-600 mb-4">
+          <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
             Right Position
           </h3>
           <IconButton
@@ -388,7 +388,7 @@ export const TooltipPositionsShowcase: Story = {
 
       {/* Bottom */}
       <div>
-        <h3 className="text-sm font-semibold text-gray-600 mb-4">
+        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
           Bottom Position
         </h3>
         <IconButton
@@ -463,7 +463,7 @@ export const LinkStyle: Story = {
   render: () => (
     <div className="space-y-8">
       <div>
-        <h3 className="text-sm font-semibold text-gray-600 mb-4">
+        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
           Link Style Icon + Text
         </h3>
         <div className="flex flex-wrap gap-4">
@@ -501,7 +501,7 @@ export const LinkStyle: Story = {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold text-gray-600 mb-4">
+        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
           Link Style Icon Only
         </h3>
         <div className="flex flex-wrap gap-4">
@@ -523,7 +523,7 @@ export const LinkStyle: Story = {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold text-gray-600 mb-4">
+        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
           Link Style Different Variants
         </h3>
         <div className="flex flex-wrap gap-4">
@@ -556,7 +556,7 @@ export const SquareShape: Story = {
   render: () => (
     <div className="flex flex-col gap-8">
       <div>
-        <h3 className="text-sm font-semibold text-gray-600 mb-4">
+        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
           Square Shape - Small Size
         </h3>
         <div className="flex flex-wrap gap-4">
@@ -592,7 +592,7 @@ export const SquareShape: Story = {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold text-gray-600 mb-4">
+        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
           Square Shape - Medium Size
         </h3>
         <div className="flex flex-wrap gap-4">
@@ -635,7 +635,7 @@ export const SquareShape: Story = {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold text-gray-600 mb-4">
+        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
           Square Shape - Outlined
         </h3>
         <div className="flex flex-wrap gap-4">
@@ -667,7 +667,7 @@ export const SquareShape: Story = {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold text-gray-600 mb-4">
+        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
           Square Shape - Quiet
         </h3>
         <div className="flex flex-wrap gap-4">
@@ -703,7 +703,7 @@ export const SquareShape: Story = {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold text-gray-600 mb-4">
+        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
           Square Shape - Disabled
         </h3>
         <div className="flex flex-wrap gap-4">
@@ -735,7 +735,7 @@ export const SquareShape: Story = {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold text-gray-600 mb-4">
+        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
           Square Shape - With Tooltip
         </h3>
         <div className="flex flex-wrap gap-4">
@@ -780,7 +780,7 @@ export const RoundedVsSquare: Story = {
   render: () => (
     <div className="flex flex-col gap-8">
       <div>
-        <h3 className="text-sm font-semibold text-gray-600 mb-4">
+        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
           Rounded (Default)
         </h3>
         <div className="flex flex-wrap gap-4">
@@ -816,7 +816,9 @@ export const RoundedVsSquare: Story = {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold text-gray-600 mb-4">Square</h3>
+        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
+          Square
+        </h3>
         <div className="flex flex-wrap gap-4">
           <IconButton
             shape="square"

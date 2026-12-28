@@ -15,6 +15,12 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/image-upload
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<ImageUpload label="Foto de la receta" onUpload={subir} />
+```
+
 ## ImageUpload
 
 El `ref` apunta al `<input type="file">`.

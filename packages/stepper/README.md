@@ -15,6 +15,18 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/stepper
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<Stepper
+  currentStep={2}
+  steps={[
+    { number: 1, title: "Cliente" },
+    { number: 2, title: "Pago" },
+  ]}
+/>
+```
+
 ## Stepper
 
 Progreso de un proceso en pasos numerados (asistente, formulario largo): marca los pasos

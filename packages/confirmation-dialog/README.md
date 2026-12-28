@@ -15,6 +15,21 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/confirmation-dialog
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [abierto, setAbierto] = useState(false);
+return (
+  <ConfirmationDialog
+    isOpen={abierto}
+    title="Eliminar cliente"
+    message="Se borrarán también sus recetas."
+    onConfirm={guardar}
+    onCancel={() => setAbierto(false)}
+  />
+);
+```
+
 ## ConfirmationDialog
 
 Diálogo de confirmación (alertdialog) sobre Modal: foco retenido, Escape para cancelar y

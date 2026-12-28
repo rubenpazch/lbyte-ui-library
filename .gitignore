@@ -65,3 +65,6 @@ tooling/eslint-config/node_modules
 
 #Ignore vscode AI rules
 .github/instructions/codacy.instructions.md
+
+# auditoría de contraste (apps/storybook)
+auditoria.json

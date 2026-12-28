@@ -13,6 +13,21 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/phone-input
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [pais, setPais] = useState("PE");
+const [telefono, setTelefono] = useState("");
+return (
+  <PhoneInput
+    country={pais}
+    onCountryChange={setPais}
+    value={telefono}
+    onChange={setTelefono}
+  />
+);
+```
+
 ## PhoneInput
 
 Teléfono con país: selector de país (prefijo) y número que se formatea

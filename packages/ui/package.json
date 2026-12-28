@@ -36,7 +36,8 @@
   "scripts": {
     "build": "rollup -c",
     "clean": "rm -rf dist",
-    "test": "jest --passWithNoTests"
+    "test": "jest --passWithNoTests",
+    "ejemplos:check": "tsc -p ejemplos"
   },
   "peerDependencies": {
     "react": "^19.2.3",
@@ -89,12 +90,8 @@
     "@rubenpazch/overlay-loader": "workspace:^",
     "@rubenpazch/page-header": "workspace:^",
     "@rubenpazch/pagination": "workspace:^",
-    "@rubenpazch/patient-details": "workspace:^",
-    "@rubenpazch/patient-search": "workspace:^",
     "@rubenpazch/phone-input": "workspace:^",
     "@rubenpazch/pin-input": "workspace:^",
-    "@rubenpazch/prescription-card": "workspace:^",
-    "@rubenpazch/prescription-eye-card": "workspace:^",
     "@rubenpazch/progress-bar": "workspace:^",
     "@rubenpazch/radio-button": "workspace:^",
     "@rubenpazch/segmented-control": "workspace:^",

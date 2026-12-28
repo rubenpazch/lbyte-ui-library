@@ -13,6 +13,14 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/alert
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<Alert variant="danger" title="No se pudo guardar">
+  Revisa tu conexión e inténtalo de nuevo.
+</Alert>
+```
+
 ## Alert
 
 Aviso dentro de la página (no flotante): información, éxito, advertencia o error.

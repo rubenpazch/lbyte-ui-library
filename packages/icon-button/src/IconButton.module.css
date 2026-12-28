@@ -89,6 +89,12 @@
   justify-content: center;
 }
 
+/* Texto encima o debajo del icono */
+.stacked {
+  flex-direction: column;
+  height: auto;
+}
+
 /* Disabled state */
 .disabled {
   opacity: 0.5;
@@ -96,22 +102,16 @@
 }
 
 /* Focus styles */
-.focusFilled:focus {
-  outline: none;
-  box-shadow:
-    0 0 0 2px white,
-    0 0 0 4px currentColor;
+/* El anillo usa el color de foco, no currentColor: en un botón lleno el texto es del color del
+   fondo de la página y el anillo no se veía. */
+.focusFilled:focus-visible,
+.focusOutline:focus-visible {
+  outline: 2px solid var(--lb-color-ring);
+  outline-offset: 2px;
 }
 
-.focusOutline:focus {
-  outline: none;
-  box-shadow:
-    0 0 0 2px white,
-    0 0 0 4px currentColor;
-}
-
-.focusUnderline:focus {
-  outline: none;
+.focusUnderline:focus-visible {
+  outline: 2px solid transparent;
   text-decoration: underline;
 }
 
@@ -127,7 +127,7 @@
 }
 
 .variantDefaultOutlined:hover:not(:disabled) {
-  background-color: color-mix(in srgb, var(--lb-color-primary) 8%, white);
+  background-color: color-mix(in srgb, var(--lb-color-primary) 8%, var(--lb-color-background));
 }
 
 .variantDefaultFilled {
@@ -145,7 +145,7 @@
 
 .variantDefaultQuiet:hover:not(:disabled) {
   color: var(--lb-color-primary-hover);
-  background-color: color-mix(in srgb, var(--lb-color-primary) 8%, white);
+  background-color: color-mix(in srgb, var(--lb-color-primary) 8%, var(--lb-color-background));
 }
 
 /* Variants - Secondary */
@@ -160,7 +160,7 @@
 
 .variantSecondaryFilled {
   background-color: var(--lb-color-neutral-600);
-  color: var(--lb-color-primary-foreground);
+  color: var(--lb-color-background);
 }
 
 .variantSecondaryFilled:hover:not(:disabled) {
@@ -188,7 +188,7 @@
 
 .variantBlackFilled {
   background-color: var(--lb-color-neutral-900);
-  color: white;
+  color: var(--lb-color-background);
 }
 
 .variantBlackFilled:hover:not(:disabled) {
@@ -206,7 +206,7 @@
 
 /* Variants - Gradient Green */
 .variantGradientGreenOutlined {
-  color: var(--lb-color-emerald-accent);
+  color: var(--lb-color-emerald-strong);
   border: 2px solid var(--lb-color-emerald-accent);
 }
 
@@ -217,10 +217,10 @@
 .variantGradientGreenFilled {
   background: linear-gradient(
     to right,
-    var(--lb-color-emerald-accent),
+    var(--lb-color-emerald-strong),
     var(--lb-color-info)
   );
-  color: white;
+  color: var(--lb-color-background);
 }
 
 .variantGradientGreenFilled:hover:not(:disabled) {
@@ -228,7 +228,7 @@
 }
 
 .variantGradientGreenQuiet {
-  color: var(--lb-color-emerald-accent);
+  color: var(--lb-color-emerald-strong);
 }
 
 .variantGradientGreenQuiet:hover:not(:disabled) {
@@ -238,7 +238,7 @@
 
 /* Variants - Solid Green */
 .variantSolidGreenOutlined {
-  color: var(--lb-color-emerald-accent);
+  color: var(--lb-color-emerald-strong);
   border: 2px solid var(--lb-color-emerald-accent);
 }
 
@@ -247,16 +247,16 @@
 }
 
 .variantSolidGreenFilled {
-  background-color: var(--lb-color-emerald-accent);
-  color: white;
+  background-color: var(--lb-color-emerald-strong);
+  color: var(--lb-color-background);
 }
 
 .variantSolidGreenFilled:hover:not(:disabled) {
-  background-color: var(--lb-color-emerald-strong);
+  background-color: color-mix(in srgb, var(--lb-color-emerald-strong) 88%, var(--lb-color-foreground));
 }
 
 .variantSolidGreenQuiet {
-  color: var(--lb-color-emerald-accent);
+  color: var(--lb-color-emerald-strong);
 }
 
 .variantSolidGreenQuiet:hover:not(:disabled) {
@@ -266,7 +266,7 @@
 
 /* Variants - Blue */
 .variantBlueOutlined {
-  color: var(--lb-color-primary-accent);
+  color: var(--lb-color-primary-strong);
   border: 2px solid var(--lb-color-primary-accent);
 }
 
@@ -275,16 +275,16 @@
 }
 
 .variantBlueFilled {
-  background-color: var(--lb-color-primary-accent);
-  color: white;
+  background-color: var(--lb-color-primary-strong);
+  color: var(--lb-color-background);
 }
 
 .variantBlueFilled:hover:not(:disabled) {
-  background-color: var(--lb-color-primary);
+  background-color: color-mix(in srgb, var(--lb-color-primary-strong) 88%, var(--lb-color-foreground));
 }
 
 .variantBlueQuiet {
-  color: var(--lb-color-primary-accent);
+  color: var(--lb-color-primary-strong);
 }
 
 .variantBlueQuiet:hover:not(:disabled) {
@@ -294,7 +294,7 @@
 
 /* Variants - Pink */
 .variantPinkOutlined {
-  color: var(--lb-color-pink-accent);
+  color: var(--lb-color-pink-strong);
   border: 2px solid var(--lb-color-pink-accent);
 }
 
@@ -303,16 +303,16 @@
 }
 
 .variantPinkFilled {
-  background-color: var(--lb-color-pink-accent);
-  color: white;
+  background-color: var(--lb-color-pink-strong);
+  color: var(--lb-color-background);
 }
 
 .variantPinkFilled:hover:not(:disabled) {
-  background-color: var(--lb-color-pink-strong);
+  background-color: color-mix(in srgb, var(--lb-color-pink-strong) 88%, var(--lb-color-foreground));
 }
 
 .variantPinkQuiet {
-  color: var(--lb-color-pink-accent);
+  color: var(--lb-color-pink-strong);
 }
 
 .variantPinkQuiet:hover:not(:disabled) {
@@ -327,7 +327,7 @@
 }
 
 .variantWarningOutlined:hover:not(:disabled) {
-  background-color: color-mix(in srgb, var(--lb-color-warning) 10%, white);
+  background-color: color-mix(in srgb, var(--lb-color-warning) 10%, var(--lb-color-background));
 }
 
 .variantWarningFilled {
@@ -336,7 +336,7 @@
 }
 
 .variantWarningFilled:hover:not(:disabled) {
-  background-color: color-mix(in srgb, var(--lb-color-warning), black 12%);
+  background-color: color-mix(in srgb, var(--lb-color-warning) 88%, var(--lb-color-foreground));
 }
 
 .variantWarningQuiet {
@@ -344,17 +344,13 @@
 }
 
 .variantWarningQuiet:hover:not(:disabled) {
-  color: color-mix(in srgb, var(--lb-color-warning), black 12%);
-  background-color: color-mix(in srgb, var(--lb-color-warning) 10%, white);
+  color: color-mix(in srgb, var(--lb-color-warning) 88%, var(--lb-color-foreground));
+  background-color: color-mix(in srgb, var(--lb-color-warning) 10%, var(--lb-color-background));
 }
 
 /* Disabled quiet */
 .disabledQuiet {
   color: var(--lb-color-neutral-600);
-}
-
-.disabledQuiet:focus {
-  outline: none;
 }
 
 /* Ayuda: su lugar lo pone el componente, junto al botón y sobre cualquier ventana */
@@ -369,7 +365,7 @@
   border: 0;
   overflow: visible;
   font-size: 0.75rem;
-  color: white;
+  color: var(--lb-color-background);
   background-color: var(--lb-color-neutral-900);
   border-radius: 0.25rem;
   white-space: nowrap;
@@ -427,7 +423,7 @@
 }
 
 .variantDangerOutlined:hover:not(:disabled) {
-  background-color: color-mix(in srgb, var(--lb-color-danger) 10%, white);
+  background-color: color-mix(in srgb, var(--lb-color-danger) 10%, var(--lb-color-background));
 }
 
 .variantDangerFilled {
@@ -436,7 +432,7 @@
 }
 
 .variantDangerFilled:hover:not(:disabled) {
-  background-color: color-mix(in srgb, var(--lb-color-danger), black 12%);
+  background-color: color-mix(in srgb, var(--lb-color-danger) 88%, var(--lb-color-foreground));
 }
 
 .variantDangerQuiet {
@@ -444,6 +440,6 @@
 }
 
 .variantDangerQuiet:hover:not(:disabled) {
-  color: color-mix(in srgb, var(--lb-color-danger), black 12%);
-  background-color: color-mix(in srgb, var(--lb-color-danger) 10%, white);
+  color: color-mix(in srgb, var(--lb-color-danger) 88%, var(--lb-color-foreground));
+  background-color: color-mix(in srgb, var(--lb-color-danger) 10%, var(--lb-color-background));
 }

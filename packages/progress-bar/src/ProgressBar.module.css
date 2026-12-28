@@ -63,3 +63,15 @@
     opacity: 0.5;
   }
 }
+
+/* Contraste del sistema (Windows): quita fondos y sombras; el estado se marca con sus colores */
+@media (forced-colors: active) {
+  .track {
+    outline: 1px solid CanvasText;
+  }
+
+  .bar {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}

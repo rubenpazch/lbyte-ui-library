@@ -12,7 +12,7 @@
 }
 
 .required {
-  color: var(--lb-color-red-accent);
+  color: var(--lb-color-red-strong);
   margin-left: 0.25rem;
 }
 
@@ -33,12 +33,12 @@
 
 .inputFocused {
   border-color: var(--lb-color-primary-accent);
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--lb-color-primary) 20%, transparent);
 }
 
 .inputError {
   border-color: var(--lb-color-red-accent);
-  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--lb-color-danger) 20%, transparent);
 }
 
 .inputRequired {
@@ -65,7 +65,7 @@
 }
 
 .input::placeholder {
-  color: var(--lb-color-neutral-400);
+  color: var(--lb-color-muted-foreground);
 }
 
 .inputPointer {
@@ -77,7 +77,7 @@
 }
 
 .inputDisabledText {
-  color: var(--lb-color-neutral-500);
+  color: var(--lb-color-muted-foreground);
   cursor: not-allowed;
 }
 
@@ -85,7 +85,7 @@
   padding: 0.5rem 0.75rem;
   border: none;
   background: transparent;
-  color: var(--lb-color-neutral-500);
+  color: var(--lb-color-muted-foreground);
   cursor: pointer;
   transition:
     color 150ms ease,
@@ -97,7 +97,7 @@
 }
 
 .iconButtonDisabled {
-  color: var(--lb-color-neutral-400);
+  color: var(--lb-color-muted-foreground);
   cursor: not-allowed;
 }
 
@@ -201,7 +201,7 @@
   text-align: center;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--lb-color-neutral-500);
+  color: var(--lb-color-muted-foreground);
 }
 
 .dayGrid {
@@ -246,7 +246,7 @@
 .dayGrid .daySelected {
   background: var(--lb-color-primary);
   color: var(--lb-color-background);
-  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 4px 6px -1px color-mix(in srgb, var(--lb-color-primary) 40%, transparent);
 }
 
 .dayGrid .daySelected:hover {
@@ -302,7 +302,7 @@
 .yearGrid .yearSelected {
   background: var(--lb-color-primary);
   color: var(--lb-color-background);
-  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 4px 6px -1px color-mix(in srgb, var(--lb-color-primary) 40%, transparent);
 }
 
 .monthGrid .monthCurrent,
@@ -325,7 +325,7 @@
 
 .hint {
   font-size: 0.75rem;
-  color: var(--lb-color-neutral-500);
+  color: var(--lb-color-muted-foreground);
 }
 
 .errorRow {
@@ -337,7 +337,7 @@
 .errorIcon {
   width: 1rem;
   height: 1rem;
-  color: var(--lb-color-red-accent);
+  color: var(--lb-color-red-strong);
   flex-shrink: 0;
   margin-top: 0.125rem;
 }
@@ -351,7 +351,7 @@
 .requiredHint {
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--lb-color-red-accent);
+  color: var(--lb-color-red-strong);
 }
 
 /* --------------------------------------------- móvil: pantalla completa */

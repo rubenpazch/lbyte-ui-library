@@ -15,6 +15,20 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/numeric-picker
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [cantidad, setCantidad] = useState("1");
+return (
+  <NumericPicker
+    label="Cantidad"
+    value={cantidad}
+    onChange={setCantidad}
+    min={1}
+  />
+);
+```
+
 ## NumericPicker
 
 Campo numérico para montos, cantidades y precios. Mientras se escribe no se reformatea

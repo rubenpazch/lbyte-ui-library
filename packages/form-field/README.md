@@ -13,6 +13,21 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/form-field
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<>
+  <FormRow>
+    <FormField label="Color" hint="El de la montura">
+      <input type="color" />
+    </FormField>
+  </FormRow>
+  <FormActions>
+    <Button variant="contained">Guardar</Button>
+  </FormActions>
+</>
+```
+
 ## FormField
 
 Envoltorio de campo: etiqueta, ayuda, advertencia y error asociados a cualquier control

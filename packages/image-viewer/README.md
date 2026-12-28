@@ -13,6 +13,18 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/image-viewer
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [abierto, setAbierto] = useState(true);
+return abierto ? (
+  <ImageViewer
+    images={[{ src: "/fotos/receta.jpg", caption: "Receta del 3 de marzo" }]}
+    onClose={() => setAbierto(false)}
+  />
+) : null;
+```
+
 ## ImageViewer
 
 Visor de imágenes a pantalla completa con zoom, para mouse y pantalla táctil:

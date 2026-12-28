@@ -51,8 +51,11 @@
   outline-offset: -2px;
 }
 
-.muted {
-  opacity: 0.6;
+/* Apagado pero legible: con opacidad el texto quedaba en 2.5:1 */
+.muted,
+.muted .title {
+  color: var(--lb-color-muted-foreground);
+  font-weight: var(--lb-font-weight-regular);
 }
 
 .leading {

@@ -15,6 +15,31 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/checkbox-input
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [acepto, setAcepto] = useState(false);
+const [dias, setDias] = useState<string[]>(["lun"]);
+return (
+  <Stack gap={4}>
+    <CheckboxInput
+      label="Acepto las condiciones"
+      checked={acepto}
+      onChange={setAcepto}
+    />
+    <CheckboxGroup
+      label="Días de atención"
+      value={dias}
+      onChange={setDias}
+      options={[
+        { value: "lun", label: "Lunes" },
+        { value: "mar", label: "Martes" },
+      ]}
+    />
+  </Stack>
+);
+```
+
 ## CheckboxInput
 
 Casilla de verificación con etiqueta, descripción y error.

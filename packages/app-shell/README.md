@@ -13,6 +13,22 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/app-shell
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<AppShell
+  sections={[
+    { items: [{ label: "Clientes", href: "/clientes", icon: <UserIcon /> }] },
+  ]}
+  currentPath="/clientes"
+  sidebarFooter={({ collapsed }) => (
+    <SidebarUser name="Ana Quispe" collapsed={collapsed} />
+  )}
+>
+  {contenido}
+</AppShell>
+```
+
 ## AppShell
 
 Estructura de un panel: barra lateral (Sidebar), cabecera con ☰ en móvil y contenido.

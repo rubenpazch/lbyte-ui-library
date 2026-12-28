@@ -13,6 +13,17 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/text
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<Stack gap={1}>
+  <Heading level={2}>Ventas del día</Heading>
+  <Text tone="muted" size="sm">
+    Actualizado hace un momento
+  </Text>
+</Stack>
+```
+
 ## Text
 
 Texto con la tipografía de la librería: tamaño, peso, color según su papel y

@@ -160,7 +160,7 @@ export const ColorGray: Story = {
 
 export const ColorWhite: Story = {
   render: () => (
-    <div className="bg-gray-800 p-8 rounded">
+    <div data-theme="dark" className="bg-lb-background p-8 rounded">
       <LoadingSpinner
         size="md"
         variant="spinner"
@@ -175,11 +175,11 @@ export const ColorWhite: Story = {
 export const InlineInButton: Story = {
   render: () => (
     <div className="flex gap-4">
-      <button className="px-4 py-2 bg-blue-600 text-white rounded flex items-center gap-2">
+      <button className="px-4 py-2 bg-lb-primary text-lb-primary-foreground rounded flex items-center gap-2">
         <LoadingSpinner size="sm" variant="dots" inline color="white" />
         Loading...
       </button>
-      <button className="px-4 py-2 bg-blue-600 text-white rounded flex items-center gap-2">
+      <button className="px-4 py-2 bg-lb-primary text-lb-primary-foreground rounded flex items-center gap-2">
         <LoadingSpinner size="sm" variant="spinner" inline color="white" />
         Processing
       </button>
@@ -194,7 +194,7 @@ export const InlineInInput: Story = {
         <input
           type="text"
           placeholder="Search..."
-          className="w-full px-4 py-2 border border-gray-300 rounded pr-10"
+          className="w-full px-4 py-2 border border-lb-border rounded pr-10"
         />
         <div className="absolute inset-y-0 right-0 flex items-center pr-3">
           <LoadingSpinner size="sm" variant="dots" inline />

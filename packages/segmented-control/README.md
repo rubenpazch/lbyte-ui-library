@@ -13,6 +13,24 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/segmented-control
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const { theme, setTheme } = useUiTheme();
+return (
+  <SegmentedControl
+    aria-label="Tema"
+    value={theme}
+    onChange={setTheme}
+    options={[
+      { value: "light", label: "Claro" },
+      { value: "dark", label: "Oscuro" },
+      { value: "system", label: "Sistema" },
+    ]}
+  />
+);
+```
+
 ## SegmentedControl
 
 Selector de una opción entre pocas, como botones unidos (role="radiogroup"). Se mueve con

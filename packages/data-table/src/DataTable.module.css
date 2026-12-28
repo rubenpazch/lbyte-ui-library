@@ -114,7 +114,7 @@
 
 .clickable:focus-visible td {
   background: var(--lb-color-primary-subtle);
-  outline: none;
+  outline: 2px solid transparent;
 }
 
 .srOnly {

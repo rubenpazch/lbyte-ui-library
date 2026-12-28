@@ -15,6 +15,14 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/toast
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+// <ToastProvider> va una vez en la raíz de la app.
+const toast = useToast();
+return <Button onClick={() => toast.exito("Cliente guardado")}>Guardar</Button>;
+```
+
 ## ToastBanner
 
 Pila de avisos pasajeros que la app controla (`toasts` + `onClose`). En la mayoría de las

@@ -379,7 +379,7 @@ describe("RadioButton Component", () => {
       );
 
       const radio = screen.getByRole("radio");
-      expect(radio).toHaveClass(styles.radioDefault, styles.radioFocusDefault);
+      expect(radio).toHaveClass(styles.radioDefault);
     });
 
     it("should apply primary variant classes", () => {
@@ -394,7 +394,7 @@ describe("RadioButton Component", () => {
       );
 
       const radio = screen.getByRole("radio");
-      expect(radio).toHaveClass(styles.radioPrimary, styles.radioFocusPrimary);
+      expect(radio).toHaveClass(styles.radioPrimary);
     });
 
     it("should apply success variant classes", () => {
@@ -409,7 +409,7 @@ describe("RadioButton Component", () => {
       );
 
       const radio = screen.getByRole("radio");
-      expect(radio).toHaveClass(styles.radioSuccess, styles.radioFocusSuccess);
+      expect(radio).toHaveClass(styles.radioSuccess);
     });
 
     it("should apply warning variant classes", () => {
@@ -424,7 +424,7 @@ describe("RadioButton Component", () => {
       );
 
       const radio = screen.getByRole("radio");
-      expect(radio).toHaveClass(styles.radioWarning, styles.radioFocusWarning);
+      expect(radio).toHaveClass(styles.radioWarning);
     });
 
     it("should apply danger variant classes", () => {
@@ -439,7 +439,7 @@ describe("RadioButton Component", () => {
       );
 
       const radio = screen.getByRole("radio");
-      expect(radio).toHaveClass(styles.radioDanger, styles.radioFocusDanger);
+      expect(radio).toHaveClass(styles.radioDanger);
     });
   });
 

@@ -22,6 +22,14 @@ describe("MoneyInput", () => {
     expect(onChange).toHaveBeenLastCalledWith(1250.75);
   });
 
+  it("al enfocar selecciona el monto: lo que se escribe lo reemplaza", () => {
+    render(<MoneyInput label="Monto" value={70} onChange={jest.fn()} />);
+    const input = screen.getByLabelText<HTMLInputElement>("Monto");
+    fireEvent.focus(input);
+    expect(input).toHaveValue("70");
+    expect([input.selectionStart, input.selectionEnd]).toEqual([0, 2]);
+  });
+
   it("al salir muestra el formato con miles", () => {
     const Demo = () => {
       const [v, setV] = React.useState<number | null>(null);
@@ -62,5 +70,49 @@ describe("MoneyInput", () => {
     fireEvent.focus(input);
     fireEvent.change(input, { target: { value: "" } });
     expect(onChange).toHaveBeenLastCalledWith(null);
+  });
+});
+
+describe("clampOnBlur={false}", () => {
+  const Campo = (props: { min?: number; max?: number }) => {
+    const [v, setV] = React.useState<number | null>(null);
+    return (
+      <>
+        <MoneyInput
+          label="Adelanto"
+          value={v}
+          onChange={setV}
+          clampOnBlur={false}
+          {...props}
+        />
+        <output>{String(v)}</output>
+      </>
+    );
+  };
+  const escribir = (texto: string) => {
+    const input = screen.getByLabelText("Adelanto");
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value: texto } });
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    fireEvent.blur(input);
+    return input;
+  };
+
+  it("conserva el monto fuera de rango y avisa el límite", () => {
+    render(<Campo max={1370} />);
+    const input = escribir("7000");
+    expect(input).toHaveValue("7,000.00");
+    expect(screen.getByRole("status")).toHaveTextContent("7000");
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "El valor debe estar entre 0.00 y 1,370.00.",
+    );
+  });
+
+  it("no avisa dentro del rango", () => {
+    render(<Campo max={370} />);
+    escribir("70");
+    expect(screen.getByRole("status")).toHaveTextContent("70");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 });

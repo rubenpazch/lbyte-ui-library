@@ -15,6 +15,15 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/avatar
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<AvatarGroup max={3}>
+  <Avatar alt="Ana Quispe" />
+  <Avatar alt="Luis Mamani" src="/fotos/luis.jpg" />
+</AvatarGroup>
+```
+
 ## Avatar
 
 Foto o iniciales de una persona. Si no hay `src` o la imagen falla, muestra `children`,

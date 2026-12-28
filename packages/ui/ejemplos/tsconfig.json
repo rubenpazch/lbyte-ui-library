@@ -1,0 +1,9 @@
+{
+  "extends": "@rubenpazch/typescript-config/react.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false
+  },
+  "include": ["."]
+}

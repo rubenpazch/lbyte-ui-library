@@ -15,6 +15,21 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/identification-input
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [tipo, setTipo] = useState<"dni" | "ce" | "passport" | null>("dni");
+const [numero, setNumero] = useState("");
+return (
+  <IdentificationInput
+    documentType={tipo}
+    onDocumentTypeChange={setTipo}
+    identificationNumber={numero}
+    onIdentificationNumberChange={setNumero}
+  />
+);
+```
+
 ## IdentificationInput
 
 El `ref` apunta al campo del número de documento.

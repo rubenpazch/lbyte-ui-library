@@ -13,6 +13,16 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/user-card
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<UserCard
+  name="Ana Quispe"
+  subtitle="ana@ejemplo.pe"
+  menuItems={[{ label: "Editar", onSelect: () => abrir("ana") }]}
+/>
+```
+
 ## UserCard
 
 Tarjeta de una persona: avatar, nombre, dato secundario, etiquetas y acciones.

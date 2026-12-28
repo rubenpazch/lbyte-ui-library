@@ -13,6 +13,19 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/list
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<List>
+  <ListItem
+    title="Ana Quispe"
+    description="Cusco"
+    onClick={() => abrir("ana")}
+  />
+  <ListItem title="Luis Mamani" description="Lima" muted />
+</List>
+```
+
 ## List
 
 Lista vertical de filas con separadores (`<ul>`): partidos, socios, registros de un catálogo.

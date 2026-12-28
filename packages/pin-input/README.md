@@ -13,6 +13,20 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/pin-input
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [codigo, setCodigo] = useState("");
+return (
+  <PinInput
+    label="Código"
+    value={codigo}
+    onChange={setCodigo}
+    onComplete={guardar}
+  />
+);
+```
+
 ## PinInput
 
 Código de verificación (OTP) o PIN en casillas: avanza solo al escribir, retrocede con

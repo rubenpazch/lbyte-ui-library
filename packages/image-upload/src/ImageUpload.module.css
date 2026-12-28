@@ -35,8 +35,9 @@
   background: var(--lb-color-primary-subtle);
 }
 
+/* Sin opacidad: «Ver» y «Descargar» siguen activos aunque no se pueda cambiar el archivo */
 .dropzoneDisabled {
-  opacity: 0.55;
+  background: var(--lb-color-muted);
   cursor: not-allowed;
 }
 
@@ -136,7 +137,7 @@
 
 .uploadIcon {
   margin: 0 auto;
-  color: var(--lb-color-neutral-400);
+  color: var(--lb-color-muted-foreground);
 }
 
 .promptText {
@@ -153,7 +154,7 @@
 .helperText {
   margin-top: 0.25rem;
   font-size: 0.75rem;
-  color: var(--lb-color-neutral-500);
+  color: var(--lb-color-muted-foreground);
 }
 
 .error {
@@ -239,7 +240,7 @@
   width: 100%;
   max-height: 60vh;
   border-radius: var(--lb-radius-md);
-  background: var(--lb-color-neutral-900);
+  background: var(--lb-color-media);
 }
 
 .cameraText {

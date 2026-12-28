@@ -74,6 +74,7 @@ export default [
       {
         file: packageJson.main,
         format: "cjs",
+        interop: "auto",
         sourcemap: true,
       },
       {

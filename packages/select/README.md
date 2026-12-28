@@ -13,6 +13,23 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/select
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [moneda, setMoneda] = useState("PEN");
+return (
+  <Select
+    label="Moneda"
+    value={moneda}
+    onChange={setMoneda}
+    options={[
+      { value: "PEN", label: "Soles" },
+      { value: "USD", label: "Dólares" },
+    ]}
+  />
+);
+```
+
 ## Select
 
 Lista desplegable nativa (`<select>`) con etiqueta, ayuda, advertencia y error. Para

@@ -13,6 +13,13 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/time-input
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [hora, setHora] = useState("09:30");
+return <TimeInput label="Hora de recojo" value={hora} onChange={setHora} />;
+```
+
 ## TimeInput
 
 Hora con lista desplegable: se escribe ("830", "17:45") o se elige de la lista de horas cada

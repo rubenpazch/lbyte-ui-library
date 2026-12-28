@@ -13,7 +13,7 @@
 }
 
 .required {
-  color: var(--lb-color-red-accent);
+  color: var(--lb-color-red-strong);
   margin-left: 0.25rem;
 }
 
@@ -37,7 +37,7 @@
 
 .inputContainer:focus-within {
   border-color: transparent;
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--lb-color-primary) 40%, transparent);
 }
 
 .inputError {
@@ -45,7 +45,7 @@
 }
 
 .inputError:focus-within {
-  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.3);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--lb-color-danger) 30%, transparent);
 }
 
 .inputDisabled {
@@ -84,16 +84,16 @@
 }
 
 .input::placeholder {
-  color: var(--lb-color-neutral-400);
+  color: var(--lb-color-muted-foreground);
 }
 
 .input:disabled {
-  color: var(--lb-color-neutral-500);
+  color: var(--lb-color-muted-foreground);
 }
 
 .iconButton {
   padding: 0.5rem 0.75rem;
-  color: var(--lb-color-neutral-500);
+  color: var(--lb-color-muted-foreground);
   background: transparent;
   border: none;
   cursor: pointer;
@@ -189,7 +189,7 @@
   text-align: center;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--lb-color-neutral-500);
+  color: var(--lb-color-muted-foreground);
   padding: 0.5rem 0;
 }
 
@@ -267,7 +267,7 @@
 .hint {
   margin-top: 0.25rem;
   font-size: 0.75rem;
-  color: var(--lb-color-neutral-500);
+  color: var(--lb-color-muted-foreground);
 }
 
 .errorRow {
@@ -280,7 +280,7 @@
 .errorIcon {
   width: 1rem;
   height: 1rem;
-  color: var(--lb-color-red-accent);
+  color: var(--lb-color-red-strong);
   flex-shrink: 0;
   margin-top: 0.125rem;
 }

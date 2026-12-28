@@ -13,6 +13,15 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/card
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<Card>
+  <CardHeader title="Resumen" />
+  <CardBody>3 ventas hoy</CardBody>
+</Card>
+```
+
 ## Card
 
 Contenedor con borde o sombra para agrupar información. Usa CardHeader, CardBody y CardFooter.

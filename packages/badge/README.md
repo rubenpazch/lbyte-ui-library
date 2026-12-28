@@ -13,6 +13,12 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/badge
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<Badge color="success">Pagado</Badge>
+```
+
 ## Badge
 
 Insignia de estado o categoría: "Pagado", "Vencido", "Borrador", "3 nuevos".

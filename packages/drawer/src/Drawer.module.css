@@ -13,7 +13,7 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--lb-color-overlay);
   transition: opacity 300ms ease;
 }
 
@@ -157,7 +157,7 @@
   border: none;
   border-radius: 0.5rem;
   background: transparent;
-  color: var(--lb-color-neutral-400);
+  color: var(--lb-color-muted-foreground);
   cursor: pointer;
   transition:
     color 150ms ease,
