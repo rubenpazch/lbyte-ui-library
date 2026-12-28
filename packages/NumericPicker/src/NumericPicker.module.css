@@ -36,6 +36,8 @@
 /* Input field */
 .input {
   width: 100%;
+  background-color: var(--lb-color-background);
+  color: var(--lb-color-foreground);
   padding: 0.625rem 3rem;
   border: 2px solid var(--lb-color-neutral-300);
   border-radius: 0.5rem;

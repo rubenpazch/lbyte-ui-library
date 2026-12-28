@@ -72,7 +72,8 @@
 }
 
 /* No elevation */
-.noElevation {
+/* Quita la sombra, no el anillo de foco: sin él no se ve dónde está el teclado. */
+.noElevation:not(:focus-visible) {
   box-shadow: none !important;
 }
 

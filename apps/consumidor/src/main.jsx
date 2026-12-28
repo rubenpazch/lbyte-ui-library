@@ -12,11 +12,13 @@ import {
   Chip,
   ChevronIcon,
   Container,
+  DateInput,
   Drawer,
   IconButton,
   Inline,
   Modal,
   MoneyInput,
+  NumericPicker,
   NumericUpPicker,
   Pagination,
   PhoneInput,
@@ -70,6 +72,8 @@ const CIUDADES = [
 function App() {
   const [monto, setMonto] = useState(70);
   const [cantidad, setCantidad] = useState("70");
+  const [piso, setPiso] = useState("2");
+  const [fecha, setFecha] = useState("");
   const [ciudad, setCiudad] = useState("cusco");
   const [telefono, setTelefono] = useState("");
   const [nota, setNota] = useState("");
@@ -103,6 +107,8 @@ function App() {
             variant="danger"
           />
           <IconButton icon={<TrashIcon />} aria-label="Quitar" filled />
+          <IconButton icon={<TrashIcon />} aria-label="Descartar" />
+          <IconButton icon={<TrashIcon />} aria-label="Ocultar" quiet />
         </Inline>
         <Inline gap={2}>
           <Badge color="success">Pagado</Badge>
@@ -140,6 +146,19 @@ function App() {
                 min={0}
                 max={370}
                 clampOnBlur={false}
+              />
+              <NumericPicker
+                label="Piso"
+                value={piso}
+                onChange={setPiso}
+                min={0}
+                max={9}
+              />
+              <TextInput
+                label="Clave"
+                type="password"
+                value={nota}
+                onChange={setNota}
               />
               <Autocomplete
                 label="Ciudad"
@@ -179,6 +198,8 @@ function App() {
         </Card>
         <ProgressBar value={40} label="Avance" />
         <Pagination page={pagina} count={5} onChange={(_, p) => setPagina(p)} />
+        {/* Al final: al enfocarlo abre su calendario, con decenas de paradas de teclado. */}
+        <DateInput label="Entrega" value={fecha} onChange={setFecha} />
       </Stack>
       <Modal open={modal} onClose={() => setModal(false)} title="Detalle">
         <Autocomplete

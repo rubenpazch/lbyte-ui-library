@@ -39,6 +39,7 @@
 /* Input */
 .input {
   width: 100%;
+  background-color: var(--lb-color-background);
   box-sizing: border-box;
   height: var(--lb-control-height-md);
   padding: 0.5rem 1rem;

@@ -135,7 +135,7 @@ test("la lista de Autocomplete no se corta dentro de un Modal", async ({
 test("todo lo que recibe foco con el teclado lo muestra", async ({ page }) => {
   // Se compara cada control con y sin foco: tiene que cambiar algo visible, suyo o de su caja.
   const sinFoco = [];
-  for (let i = 0; i < 45; i++) {
+  for (let i = 0; i < 90; i++) {
     await page.keyboard.press("Tab");
     const r = await page.evaluate(async () => {
       const el = document.activeElement;
@@ -184,4 +184,33 @@ test("contraste del sistema (Windows): el estado se distingue sin fondos", async
   );
   const otro = await fondo(page.getByRole("radio", { name: "Oscuro" }));
   expect(elegido).not.toBe(otro);
+});
+
+test("sin reset.css ningún control se queda con el fondo del navegador", async ({
+  page,
+}) => {
+  // En oscuro ese fondo es un gris que no es del tema. Las apps que no cargan reset.css lo veían.
+  await page.getByRole("radio", { name: "Oscuro" }).click();
+  const controles = await page.evaluate(() => {
+    const quitarReset = (hoja) => {
+      for (let i = hoja.cssRules.length - 1; i >= 0; i--)
+        if (hoja.cssRules[i].name === "lb-reset") hoja.deleteRule(i);
+    };
+    [...document.styleSheets].forEach(quitarReset);
+    document
+      .querySelectorAll("*")
+      .forEach((n) => (n.style.transition = "none"));
+    const fondo = (el) => getComputedStyle(el).backgroundColor;
+    const delNavegador = ["input", "button", "select", "textarea"].map((t) => {
+      const el = document.body.appendChild(document.createElement(t));
+      const color = fondo(el);
+      el.remove();
+      return color;
+    });
+    return [...document.querySelectorAll("input, button, select, textarea")]
+      .filter((el) => !["checkbox", "radio", "file"].includes(el.type))
+      .filter((el) => delNavegador.includes(fondo(el)))
+      .map((el) => el.outerHTML.slice(0, 140));
+  });
+  expect(controles).toEqual([]);
 });

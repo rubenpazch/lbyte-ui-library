@@ -6,6 +6,9 @@
 
 /* Button base */
 .button {
+  /* Sin esto, en las apps sin reset.css se ve el gris y el borde del navegador. */
+  border: 0;
+  background-color: transparent;
   transition: all 200ms;
   display: inline-flex;
   align-items: center;

@@ -214,6 +214,10 @@
   box-shadow: none;
 }
 
+.dayButton:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lb-color-ring) 50%, transparent);
+}
+
 .dayEmpty {
   cursor: default;
   background: transparent;
