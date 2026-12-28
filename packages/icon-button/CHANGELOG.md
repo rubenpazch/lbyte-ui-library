@@ -1,5 +1,12 @@
 # @rubenpazch/icon-button
 
+## 4.6.1
+
+### Patch Changes
+
+- Updated dependencies [be44d1d]
+  - @rubenpazch/shared@5.14.0
+
 ## 4.6.0
 
 ### Minor Changes

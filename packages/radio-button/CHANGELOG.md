@@ -1,5 +1,12 @@
 # @rubenpazch/radio-button
 
+## 4.4.13
+
+### Patch Changes
+
+- Updated dependencies [be44d1d]
+  - @rubenpazch/shared@5.14.0
+
 ## 4.4.12
 
 ### Patch Changes

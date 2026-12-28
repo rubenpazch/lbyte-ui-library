@@ -1,5 +1,21 @@
 # @rubenpazch/drawer
 
+## 4.6.0
+
+### Minor Changes
+
+- be44d1d: Instalación más ligera, `open` en todos los diálogos y menos movimiento para quien lo pide.
+
+  - **Retirado `MaterialIcon`** y sus fuentes: ninguna app lo usaba y cada instalación descargaba 16 MB. Usa los iconos SVG.
+  - **`open`** también en `Drawer`, `ConfirmationDialog` y `OverlayLoader`, como en `Modal`. `isOpen` y `visible` siguen funcionando.
+  - **Movimiento reducido**: los componentes que se desplazan, rebotan o giran respetan `prefers-reduced-motion`.
+
+### Patch Changes
+
+- Updated dependencies [be44d1d]
+  - @rubenpazch/icons@7.0.0
+  - @rubenpazch/shared@5.14.0
+
 ## 4.5.11
 
 ### Patch Changes
