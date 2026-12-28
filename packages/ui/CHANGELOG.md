@@ -1,5 +1,94 @@
 # @rubenpazch/ui
 
+## 0.44.0
+
+### Minor Changes
+
+- 60502b4: Tema oscuro completo, alto contraste y usabilidad.
+
+  - **Temas**: `UiThemeProvider`, `useUiTheme` y `applyStoredTheme`. Modo oscuro en todos los componentes, alto contraste (WCAG AAA) y modo de contraste de Windows. Nada cambia de tema si la app no lo activa.
+  - **Marca**: nuevo token `--lb-color-brand`; en oscuro y alto contraste el color primario se deriva de él.
+  - **Montos**: `MoneyInput` y `NumericUpPicker` aceptan `clampOnBlur={false}`: un valor fuera de rango se marca con error en vez de cambiarse en silencio (#99). `MoneyInput` vuelve a seleccionar el monto al enfocar: escribir 700 sobre 70 daba 70,700.
+  - **Se ve distinto en claro**: verde, naranja y celeste son más oscuros para que el texto blanco se lea (4.5:1), y los textos secundarios también. Los colores de `Avatar` cambian por lo mismo.
+  - **Tocar y foco**: botones × de 24 px, foco visible en `IconButton`, `NumericUpPicker`, casillas y opciones.
+  - **Empaquetado**: ningún paquete lleva ya copias de otros (iconos, `Button`, `Select`…).
+  - **IconButton**: `labelPosition` ahora funciona.
+  - **Retirados**: `PrescriptionCard`, `PrescriptionEyeCard`, `PatientDetails` y `PatientSearch`, obsoletos desde 0.16.0.
+
+### Patch Changes
+
+- Updated dependencies [60502b4]
+  - @rubenpazch/numeric-picker@5.2.11
+  - @rubenpazch/numeric-up-picker@6.4.0
+  - @rubenpazch/alert@0.3.11
+  - @rubenpazch/app-shell@0.12.3
+  - @rubenpazch/auth-gate@0.3.12
+  - @rubenpazch/autocomplete@5.6.7
+  - @rubenpazch/avatar@3.1.8
+  - @rubenpazch/badge@0.1.14
+  - @rubenpazch/bottom-navigation@0.2.11
+  - @rubenpazch/breadcrumbs@0.1.12
+  - @rubenpazch/button@6.2.19
+  - @rubenpazch/card@0.2.7
+  - @rubenpazch/checkbox-input@3.5.13
+  - @rubenpazch/chip@4.1.14
+  - @rubenpazch/code-parts@1.1.5
+  - @rubenpazch/collapsible@0.1.12
+  - @rubenpazch/confirmation-dialog@3.2.13
+  - @rubenpazch/data-table@0.3.8
+  - @rubenpazch/date-input@3.5.6
+  - @rubenpazch/date-picker@3.4.7
+  - @rubenpazch/date-range-picker@0.2.17
+  - @rubenpazch/density-toggle@1.1.7
+  - @rubenpazch/description-list@0.2.12
+  - @rubenpazch/draggable-list@3.1.7
+  - @rubenpazch/drawer@4.5.11
+  - @rubenpazch/empty-state@0.1.14
+  - @rubenpazch/file-upload@0.3.10
+  - @rubenpazch/filters@0.2.10
+  - @rubenpazch/form-field@0.1.14
+  - @rubenpazch/icon-button@4.6.0
+  - @rubenpazch/icons@6.10.2
+  - @rubenpazch/identification-input@2.2.12
+  - @rubenpazch/image-upload@3.3.12
+  - @rubenpazch/image-viewer@1.2.13
+  - @rubenpazch/info-row@3.1.5
+  - @rubenpazch/info-tip@1.1.7
+  - @rubenpazch/layout@0.2.3
+  - @rubenpazch/list@0.2.8
+  - @rubenpazch/loading-spinner@4.1.5
+  - @rubenpazch/menu@0.3.11
+  - @rubenpazch/modal@0.2.11
+  - @rubenpazch/money-input@0.4.0
+  - @rubenpazch/month-navigator@0.2.11
+  - @rubenpazch/overlay-loader@1.2.11
+  - @rubenpazch/page-header@0.2.11
+  - @rubenpazch/pagination@3.4.14
+  - @rubenpazch/phone-input@1.4.7
+  - @rubenpazch/pin-input@0.2.11
+  - @rubenpazch/progress-bar@0.1.14
+  - @rubenpazch/radio-button@4.4.12
+  - @rubenpazch/segmented-control@0.1.14
+  - @rubenpazch/select@1.7.5
+  - @rubenpazch/shared@5.13.0
+  - @rubenpazch/sidebar@0.7.2
+  - @rubenpazch/sidebar-user@0.4.2
+  - @rubenpazch/skeleton@0.1.14
+  - @rubenpazch/stepper@4.2.12
+  - @rubenpazch/switch@0.1.14
+  - @rubenpazch/tabs@3.3.13
+  - @rubenpazch/text@1.1.3
+  - @rubenpazch/text-input@6.9.9
+  - @rubenpazch/textarea@0.3.3
+  - @rubenpazch/time-input@0.1.7
+  - @rubenpazch/timeline@0.2.12
+  - @rubenpazch/toast@4.2.14
+  - @rubenpazch/tokens@0.8.0
+  - @rubenpazch/tooltip@0.3.4
+  - @rubenpazch/tree-view@1.1.5
+  - @rubenpazch/turnstile@0.2.12
+  - @rubenpazch/user-card@0.2.13
+
 ## 0.43.1
 
 ### Patch Changes
