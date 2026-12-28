@@ -15,8 +15,10 @@ export type DrawerSize = "sm" | "md" | "lg" | "xl" | "full";
 export type DrawerAlign = "left" | "center" | "right" | "space-between";
 
 export interface DrawerProps {
-  /** Whether the drawer is open */
-  isOpen: boolean;
+  /** Si está abierto (el mismo nombre que en `Modal`). */
+  open?: boolean;
+  /** Nombre anterior de `open`; sigue funcionando. @deprecated Usa `open`. */
+  isOpen?: boolean;
   /** Function to close the drawer */
   onClose: () => void;
   /** Position from which the drawer slides in */
@@ -69,7 +71,8 @@ export interface DrawerProps {
  * se cierra con Escape o el fondo, según `closeOnEscape` y `closeOnOverlayClick`.
  */
 const Drawer: React.FC<DrawerProps> = ({
-  isOpen,
+  open,
+  isOpen: isOpenProp,
   onClose,
   position = "right",
   size = "md",
@@ -88,6 +91,7 @@ const Drawer: React.FC<DrawerProps> = ({
   keepMounted = false,
   labels,
 }) => {
+  const isOpen = open ?? isOpenProp ?? false;
   const t = useUiMessages("drawer", labels, { close: closeLabel });
   const drawerRef = useRef<HTMLDivElement>(null);
   const [isAnimating, setIsAnimating] = useState(false);

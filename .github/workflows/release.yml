@@ -19,6 +19,7 @@ jobs:
       contents: write
       pull-requests: write
       id-token: write
+      actions: write # lanzar el CI del PR de versión
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
@@ -59,6 +60,12 @@ jobs:
       - name: Run tests
         run: pnpm test
 
+      # Solo avisa: así se sabe antes de integrar el PR de versión. `pnpm release` lo exige.
+      - name: Permisos de publicación en npm
+        run: node scripts/permisos-publicacion.mjs --aviso
+        env:
+          NPM_TOKEN: ${{ vars.NPM_TRUSTED_PUBLISHING != 'true' && secrets.NPM_TOKEN_UI_LIBRARY || '' }}
+
       - name: Create Release Pull Request or Publish to npm
         id: changesets
         uses: changesets/action@v1
@@ -73,6 +80,12 @@ jobs:
           # Sin ella (o para volver atrás) se usa el token. Ver docs/PUBLICAR.md.
           NPM_TOKEN: ${{ vars.NPM_TRUSTED_PUBLISHING != 'true' && secrets.NPM_TOKEN_UI_LIBRARY || '' }}
           NPM_CONFIG_PROVENANCE: true
+
+      - name: CI del PR de versión
+        if: steps.changesets.outputs.pullRequestNumber
+        run: gh workflow run ci.yml --ref changeset-release/main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   # Actualiza https://ui.lbyte.pe cada vez que el release corre en modo publicar (al integrar
   # "chore: version packages"). No se usa `published`: changeset v3 cambió su salida y

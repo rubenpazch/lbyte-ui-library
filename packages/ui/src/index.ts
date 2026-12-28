@@ -225,7 +225,6 @@ export {
   ZoomOutIcon,
   RobotIcon,
   TargetIcon,
-  MaterialIcon,
   ReceiptIcon,
   LockIcon,
   LockOpenIcon,

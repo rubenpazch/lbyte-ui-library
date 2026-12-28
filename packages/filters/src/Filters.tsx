@@ -117,7 +117,7 @@ export default function Filters({
         </div>
       )}
       <Drawer
-        isOpen={open}
+        open={open}
         onClose={() => setOpen(false)}
         position="right"
         size="md"

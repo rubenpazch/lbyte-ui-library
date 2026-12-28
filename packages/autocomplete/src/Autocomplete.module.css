@@ -65,7 +65,8 @@
 
 .input:focus {
   border-color: var(--lb-color-primary-accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lb-color-primary) 10%, transparent);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--lb-color-primary) 10%, transparent);
 }
 
 .inputWithIcon {
@@ -91,7 +92,8 @@
 
 .inputError:focus {
   border-color: var(--lb-color-red-accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lb-color-danger) 10%, transparent);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--lb-color-danger) 10%, transparent);
 }
 
 .inputWarning {
@@ -100,12 +102,14 @@
 
 .inputWarning:focus {
   border-color: var(--lb-color-warning);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lb-color-warning) 10%, transparent);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--lb-color-warning) 10%, transparent);
 }
 
 .inputFocused {
   border-color: var(--lb-color-primary-accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lb-color-primary) 10%, transparent);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--lb-color-primary) 10%, transparent);
 }
 
 /* Tamaños: sm y lg (md es el de arriba). La altura es la de todo campo del mismo tamaño. */
@@ -410,4 +414,10 @@
   display: inline-flex;
   align-items: center;
   flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggleIcon {
+    transition: none;
+  }
 }

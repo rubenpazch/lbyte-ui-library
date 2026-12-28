@@ -85,4 +85,17 @@ describe("ConfirmationDialog", () => {
     );
     expect(screen.getByLabelText("Motivo")).toBeInTheDocument();
   });
+
+  it("open es el nombre actual y manda sobre isOpen", () => {
+    const props = {
+      title: "¿Eliminar?",
+      message: "x",
+      onConfirm: () => {},
+      onCancel: () => {},
+    };
+    const { rerender } = render(<ConfirmationDialog {...props} open />);
+    expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+    rerender(<ConfirmationDialog {...props} open={false} isOpen />);
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+  });
 });

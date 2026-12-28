@@ -193,3 +193,9 @@
     forced-color-adjust: none;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .circleActive {
+    transform: none;
+  }
+}

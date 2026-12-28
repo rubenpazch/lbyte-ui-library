@@ -100,12 +100,20 @@
 }
 
 .actionButton {
-  background-color: color-mix(in srgb, var(--lb-color-background) 60%, transparent);
+  background-color: color-mix(
+    in srgb,
+    var(--lb-color-background) 60%,
+    transparent
+  );
 }
 
 .actionButton:hover {
   transform: scale(1.02);
-  background-color: color-mix(in srgb, var(--lb-color-background) 80%, transparent);
+  background-color: color-mix(
+    in srgb,
+    var(--lb-color-background) 80%,
+    transparent
+  );
 }
 
 .closeButton {
@@ -167,4 +175,16 @@
 
 .inline .toast {
   box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+  .actionButtonBase {
+    transition: none;
+  }
+  .actionButton:hover {
+    transform: none;
+  }
 }

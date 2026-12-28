@@ -503,21 +503,3 @@
     --ds-primary-opacity-lighter: #7367f038;*/
   }
 }
-
-/* Material Symbols: self-hosted fonts for MaterialIcon */
-/* Note: Fonts are imported via styles.ts entry point */
-
-.material-symbols-outlined,
-.material-symbols-rounded,
-.material-symbols-sharp {
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
-  white-space: nowrap;
-  direction: ltr;
-  -webkit-font-feature-settings: "liga";
-  -webkit-font-smoothing: antialiased;
-}

@@ -6,10 +6,7 @@ import * as Icons from "./index";
 // traer un tamaño propio (atributo SVG), que cualquier clase CSS puede sobrescribir.
 describe("iconos: tamaño sin depender de Tailwind", () => {
   const componentes = Object.entries(Icons).filter(
-    ([nombre, valor]) =>
-      /Icon$/.test(nombre) &&
-      typeof valor === "function" &&
-      nombre !== "MaterialIcon",
+    ([nombre, valor]) => /Icon$/.test(nombre) && typeof valor === "function",
   ) as Array<[string, React.ComponentType<Record<string, unknown>>]>;
 
   it("hay iconos para probar", () => {

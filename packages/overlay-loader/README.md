@@ -16,25 +16,26 @@ npm install @rubenpazch/overlay-loader
 **Ejemplo** (se importa todo de `@rubenpazch/ui`):
 
 ```tsx
-<OverlayLoader visible title="Guardando la venta" />
+<OverlayLoader open title="Guardando la venta" />
 ```
 
 ## OverlayLoader
 
 Presentational full-screen loading overlay. It is fully controlled: the
-consumer decides when it is `visible` and which `message` it shows, so the
+consumer decides when it is `open` and which `message` it shows, so the
 same component can express every loading state (boot, sign-in, sign-out,…).
 It keeps no state and performs no side effects — the fade in/out is CSS only.
 
 | Prop           | Tipo                                 | Req. | Por defecto | Descripción                                                                                                                                 |
 | -------------- | ------------------------------------ | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `visible`      | `boolean`                            | sí   |             | Whether the overlay is shown. When false it fades out and stops capturing pointer events.                                                   |
 | `className`    | `string`                             |      |             | Extra class applied to the root overlay element.                                                                                            |
 | `labels`       | `Partial<{ loading: string; }>`      |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
 | `message`      | `string`                             |      |             | Primary line describing what is happening (e.g. "Estamos cargando la aplicación").                                                          |
+| `open`         | `boolean`                            |      |             | Si se muestra. Al pasar a `false` se desvanece y deja de tapar la pantalla.                                                                 |
 | `spinnerLabel` | `string`                             |      |             | Accessible label for the spinner (screen readers). Defaults to the message or "Cargando".                                                   |
 | `title`        | `string`                             |      |             | Optional emphasized heading rendered above the message.                                                                                     |
 | `variant`      | `"default" \| "success" \| "danger"` |      | `default`   | Tone for the spinner accent.                                                                                                                |
+| `visible`      | `boolean`                            |      |             | Nombre anterior de `open`; sigue funcionando. @deprecated Usa `open`.                                                                       |
 
 ## InlineLoader
 

@@ -21,7 +21,7 @@ npm install @rubenpazch/confirmation-dialog
 const [abierto, setAbierto] = useState(false);
 return (
   <ConfirmationDialog
-    isOpen={abierto}
+    open={abierto}
     title="Eliminar cliente"
     message="Se borrarán también sus recetas."
     onConfirm={guardar}
@@ -37,7 +37,6 @@ el foco inicial en "Cancelar", la opción segura.
 
 | Prop          | Tipo                                            | Req. | Por defecto | Descripción                                                                                                                                 |
 | ------------- | ----------------------------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `isOpen`      | `boolean`                                       | sí   |             | Si el diálogo está abierto.                                                                                                                 |
 | `message`     | `ReactNode`                                     | sí   |             | Explicación de la consecuencia.                                                                                                             |
 | `onCancel`    | `() => void`                                    | sí   |             | Al cancelar, pulsar Escape o hacer clic fuera (si no está cargando).                                                                        |
 | `onConfirm`   | `() => void`                                    | sí   |             | Al confirmar.                                                                                                                               |
@@ -47,6 +46,8 @@ el foco inicial en "Cancelar", la opción segura.
 | `confirmText` | `string`                                        |      |             | Texto del botón de confirmar (por defecto "Confirmar").                                                                                     |
 | `isDangerous` | `boolean`                                       |      | `false`     | Acción destructiva: botón rojo.                                                                                                             |
 | `isLoading`   | `boolean`                                       |      | `false`     | Muestra el botón de confirmar cargando y bloquea los botones.                                                                               |
+| `isOpen`      | `boolean`                                       |      |             | Nombre anterior de `open`; sigue funcionando. @deprecated Usa `open`.                                                                       |
 | `labels`      | `Partial<{ confirm: string; cancel: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
+| `open`        | `boolean`                                       |      |             | Si está abierto (el mismo nombre que en `Modal`).                                                                                           |
 
 <!-- catalogo:fin -->

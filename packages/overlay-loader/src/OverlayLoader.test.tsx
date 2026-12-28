@@ -41,4 +41,11 @@ describe("OverlayLoader", () => {
       "Cerrando tu sesión…",
     );
   });
+
+  it("open es el nombre actual y manda sobre visible", () => {
+    const { container, rerender } = render(<OverlayLoader open />);
+    expect(container.firstChild).toHaveAttribute("data-visible", "true");
+    rerender(<OverlayLoader open={false} visible />);
+    expect(container.firstChild).toHaveAttribute("data-visible", "false");
+  });
 });

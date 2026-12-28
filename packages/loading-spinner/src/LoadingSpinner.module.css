@@ -208,3 +208,14 @@
     opacity: 0.5;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Sigue indicando que trabaja: gira más lento y nada rebota. */
+  .spinner,
+  .ringSpinner {
+    animation-duration: 1.6s;
+  }
+  .dot {
+    animation: none;
+  }
+}

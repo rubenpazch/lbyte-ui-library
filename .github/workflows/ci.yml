@@ -5,6 +5,8 @@ on:
   pull_request:
     branches:
       - main
+  # El PR "chore: version packages" lo abre un bot y GitHub no ejecuta su CI: lo lanza release.yml.
+  workflow_dispatch:
 
 # Un push nuevo al mismo PR cancela la ejecución anterior.
 concurrency:
