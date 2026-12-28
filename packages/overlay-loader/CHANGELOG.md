@@ -1,5 +1,24 @@
 # @rubenpazch/overlay-loader
 
+## 1.2.11
+
+### Patch Changes
+
+- 60502b4: Tema oscuro completo, alto contraste y usabilidad.
+
+  - **Temas**: `UiThemeProvider`, `useUiTheme` y `applyStoredTheme`. Modo oscuro en todos los componentes, alto contraste (WCAG AAA) y modo de contraste de Windows. Nada cambia de tema si la app no lo activa.
+  - **Marca**: nuevo token `--lb-color-brand`; en oscuro y alto contraste el color primario se deriva de él.
+  - **Montos**: `MoneyInput` y `NumericUpPicker` aceptan `clampOnBlur={false}`: un valor fuera de rango se marca con error en vez de cambiarse en silencio (#99). `MoneyInput` vuelve a seleccionar el monto al enfocar: escribir 700 sobre 70 daba 70,700.
+  - **Se ve distinto en claro**: verde, naranja y celeste son más oscuros para que el texto blanco se lea (4.5:1), y los textos secundarios también. Los colores de `Avatar` cambian por lo mismo.
+  - **Tocar y foco**: botones × de 24 px, foco visible en `IconButton`, `NumericUpPicker`, casillas y opciones.
+  - **Empaquetado**: ningún paquete lleva ya copias de otros (iconos, `Button`, `Select`…).
+  - **IconButton**: `labelPosition` ahora funciona.
+  - **Retirados**: `PrescriptionCard`, `PrescriptionEyeCard`, `PatientDetails` y `PatientSearch`, obsoletos desde 0.16.0.
+
+- Updated dependencies [60502b4]
+  - @rubenpazch/shared@5.13.0
+  - @rubenpazch/tokens@0.8.0
+
 ## 1.2.10
 
 ### Patch Changes

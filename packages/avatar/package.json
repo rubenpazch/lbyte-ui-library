@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/avatar",
-  "version": "3.1.7",
+  "version": "3.1.8",
   "description": "Avatar component",
   "private": false,
   "main": "dist/index.cjs.js",
