@@ -7,7 +7,7 @@ Generated component package.
 Campo de fecha con formato local, mínimo/máximo, ayuda y error.
 
 - **Usar cuando:** Ingresar una fecha escribiéndola (fecha de nacimiento, fecha de documento).
-- **Evitar cuando:** Elegir en un calendario visual: usa DatePicker.
+- **Evitar cuando:** Un periodo desde/hasta: usa DateRangePicker.
 
 Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por separado:
 
@@ -25,7 +25,9 @@ return <DateInput label="Fecha de entrega" value={fecha} onChange={setFecha} />;
 ## DateInput
 
 Campo de fecha con calendario desplegable. Se escribe en el formato del idioma
-(DD/MM/AAAA en español) y devuelve siempre ISO `AAAA-MM-DD`, en hora local.
+(DD/MM/AAAA en español) y devuelve siempre ISO `AAAA-MM-DD`, en hora local. El título del mes
+abre la lista de años y meses, para llegar rápido a una fecha lejana. Si lo escrito no es una
+fecha o está fuera de `minDate`/`maxDate`, vuelve la anterior y el campo lo dice.
 
 | Prop               | Tipo                                                     | Req. | Por defecto | Descripción                                                                                                                        |
 | ------------------ | -------------------------------------------------------- | ---- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -44,11 +46,12 @@ Campo de fecha con calendario desplegable. Se escribe en el formato del idioma
 | `mobileFullScreen` | `boolean`                                                |      | `true`      | En pantallas pequeñas (< 640 px) el calendario se abre a pantalla completa y vuelve al campo al elegir la fecha. Por defecto true. |
 | `name`             | `string`                                                 |      |             | name del input (formularios nativos, react-hook-form…).                                                                            |
 | `placeholder`      | `string`                                                 |      |             | Por defecto el formato del idioma: "DD/MM/AAAA" en español.                                                                        |
+| `readOnly`         | `boolean`                                                |      | `false`     | Se ve la fecha, pero no se puede cambiar ni abrir el calendario.                                                                   |
 | `required`         | `boolean`                                                |      | `false`     | Campo obligatorio.                                                                                                                 |
 | `size`             | `"sm" \| "md" \| "lg" \| "small" \| "medium" \| "large"` |      |             | Tamaño: `sm` (filas compactas, tablas), `md` (por defecto) o `lg`. Mide lo mismo que TextInput y Select del mismo tamaño.          |
 
 **Tipos de `@rubenpazch/date-input`**
 
-- `DateInputLabels`: Textos del calendario (accesibilidad y botones). Claves: `openCalendar`, `previousMonth`, `nextMonth`, `today`, `clear`, `calendar`, `close`.
+- `DateInputLabels`: Textos del calendario (accesibilidad y botones). Claves: `openCalendar`, `previousMonth`, `nextMonth`, `today`, `clear`, `calendar`, `close`, `chooseMonth`, `previousYear`, `nextYear`, `previousYears`, `nextYears`, `invalid`, `outOfRange`, `belowMin`, `aboveMax`.
 
 <!-- catalogo:fin -->

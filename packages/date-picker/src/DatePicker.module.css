@@ -33,12 +33,14 @@
 
 .inputFocused {
   border-color: var(--lb-color-primary-accent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--lb-color-primary) 20%, transparent);
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--lb-color-primary) 20%, transparent);
 }
 
 .inputError {
   border-color: var(--lb-color-red-accent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--lb-color-danger) 20%, transparent);
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--lb-color-danger) 20%, transparent);
 }
 
 .inputRequired {
@@ -65,7 +67,8 @@
 }
 
 .input::placeholder {
-  color: var(--lb-color-muted-foreground);
+  color: var(--lb-color-placeholder);
+  font-style: var(--lb-font-style-placeholder);
 }
 
 .inputPointer {
@@ -246,7 +249,8 @@
 .dayGrid .daySelected {
   background: var(--lb-color-primary);
   color: var(--lb-color-background);
-  box-shadow: 0 4px 6px -1px color-mix(in srgb, var(--lb-color-primary) 40%, transparent);
+  box-shadow: 0 4px 6px -1px
+    color-mix(in srgb, var(--lb-color-primary) 40%, transparent);
 }
 
 .dayGrid .daySelected:hover {
@@ -302,7 +306,8 @@
 .yearGrid .yearSelected {
   background: var(--lb-color-primary);
   color: var(--lb-color-background);
-  box-shadow: 0 4px 6px -1px color-mix(in srgb, var(--lb-color-primary) 40%, transparent);
+  box-shadow: 0 4px 6px -1px
+    color-mix(in srgb, var(--lb-color-primary) 40%, transparent);
 }
 
 .monthGrid .monthCurrent,

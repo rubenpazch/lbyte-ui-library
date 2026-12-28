@@ -2316,12 +2316,12 @@
       "categoria": "formularios",
       "resumen": "Campo de fecha con formato local, mínimo/máximo, ayuda y error.",
       "usarCuando": "Ingresar una fecha escribiéndola (fecha de nacimiento, fecha de documento).",
-      "evitarCuando": "Elegir en un calendario visual: usa DatePicker.",
+      "evitarCuando": "Un periodo desde/hasta: usa DateRangePicker.",
       "componentes": [
         {
           "nombre": "DateInput",
           "importar": "import { DateInput } from \"@rubenpazch/ui\";",
-          "descripcion": "Campo de fecha con calendario desplegable. Se escribe en el formato del idioma\n(DD/MM/AAAA en español) y devuelve siempre ISO `AAAA-MM-DD`, en hora local.",
+          "descripcion": "Campo de fecha con calendario desplegable. Se escribe en el formato del idioma\n(DD/MM/AAAA en español) y devuelve siempre ISO `AAAA-MM-DD`, en hora local. El título del mes\nabre la lista de años y meses, para llegar rápido a una fecha lejana. Si lo escrito no es una\nfecha o está fuera de `minDate`/`maxDate`, vuelve la anterior y el campo lo dice.",
           "props": [
             {
               "nombre": "onChange",
@@ -2429,6 +2429,13 @@
               "descripcion": "Por defecto el formato del idioma: \"DD/MM/AAAA\" en español."
             },
             {
+              "nombre": "readOnly",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "false",
+              "descripcion": "Se ve la fecha, pero no se puede cambiar ni abrir el calendario."
+            },
+            {
               "nombre": "required",
               "tipo": "boolean",
               "requerido": false,
@@ -2494,6 +2501,60 @@
               "tipo": "string",
               "requerido": true,
               "descripcion": "Cerrar el calendario a pantalla completa (móvil)."
+            },
+            {
+              "nombre": "chooseMonth",
+              "tipo": "string",
+              "requerido": true,
+              "descripcion": "Lo que hace el título del mes: se lee después de \"marzo de 2026\"."
+            },
+            {
+              "nombre": "previousYear",
+              "tipo": "string",
+              "requerido": true,
+              "descripcion": ""
+            },
+            {
+              "nombre": "nextYear",
+              "tipo": "string",
+              "requerido": true,
+              "descripcion": ""
+            },
+            {
+              "nombre": "previousYears",
+              "tipo": "string",
+              "requerido": true,
+              "descripcion": "Flechas de la lista de años."
+            },
+            {
+              "nombre": "nextYears",
+              "tipo": "string",
+              "requerido": true,
+              "descripcion": ""
+            },
+            {
+              "nombre": "invalid",
+              "tipo": "string",
+              "requerido": true,
+              "descripcion": "Aviso cuando lo escrito no es una fecha. Marcador: `{typed}`."
+            },
+            {
+              "nombre": "outOfRange",
+              "tipo": "string",
+              "requerido": true,
+              "descripcion": "Avisos cuando la fecha escrita no se puede elegir. Marcadores: `{typed}`, `{min}`, `{max}`."
+            },
+            {
+              "nombre": "belowMin",
+              "tipo": "string",
+              "requerido": true,
+              "descripcion": ""
+            },
+            {
+              "nombre": "aboveMax",
+              "tipo": "string",
+              "requerido": true,
+              "descripcion": ""
             }
           ]
         }
@@ -2511,6 +2572,7 @@
           "nombre": "DatePicker",
           "importar": "import { DatePicker } from \"@rubenpazch/ui\";",
           "descripcion": "Selector de fecha con calendario (días, meses y años). Devuelve ISO `AAAA-MM-DD` en hora local.",
+          "obsoleto": true,
           "props": [
             {
               "nombre": "onChange",
@@ -9395,7 +9457,7 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "true",
-              "descripcion": "Al salir del campo, ajustar a `min`/`max` lo que se escribió (por defecto true). Con false el\nmonto se queda como se escribió y el campo se marca con error y dice el límite: úsalo cuando\nel monto se cobra o se registra, para no guardar uno que nadie escribió."
+              "descripcion": "Al salir del campo, ajustar a `min`/`max` lo que se escribió (por defecto true); el campo\navisa qué se escribió y a cuánto se cambió. Con false el\nmonto se queda como se escribió y el campo se marca con error y dice el límite: úsalo cuando\nel monto se cobra o se registra, para no guardar uno que nadie escribió."
             },
             {
               "nombre": "className",
@@ -9455,7 +9517,7 @@
             },
             {
               "nombre": "labels",
-              "tipo": "Partial<{ amountPEN: string; amountUSD: string; outOfRange: string; belowMin: string; aboveMax: string; }>",
+              "tipo": "Partial<{ amountPEN: string; amountUSD: string; outOfRange: string; belowMin: string; aboveMax: string; adjusted: string; }>",
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
@@ -9629,6 +9691,7 @@
           "nombre": "NumericPicker",
           "importar": "import { NumericPicker } from \"@rubenpazch/ui\";",
           "descripcion": "Campo numérico para montos, cantidades y precios. Mientras se escribe no se reformatea\n(se puede escribir 12, 1250.5…); al salir del campo se aplican mínimo, máximo y decimales.",
+          "obsoleto": true,
           "props": [
             {
               "nombre": "onChange",
@@ -9763,7 +9826,7 @@
       "categoria": "formularios",
       "resumen": "Campo numérico con botones +/-, signo opcional, solo enteros, ayuda, advertencia y error.",
       "usarCuando": "Ajustar un valor por pasos (cantidades, graduaciones con signo).",
-      "evitarCuando": "Montos de dinero: usa NumericPicker.",
+      "evitarCuando": "Montos de dinero: usa MoneyInput.",
       "componentes": [
         {
           "nombre": "NumericUpPicker",
@@ -9796,7 +9859,7 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "true",
-              "descripcion": "Al salir del campo, ajustar a `min`/`max` lo que se escribió (por defecto true). Con false el\nnúmero se queda como se escribió y, si está fuera del rango, el campo se marca con error y\ndice el límite: úsalo en montos y cantidades, donde cambiar el número en silencio es peor que\navisar."
+              "descripcion": "Al salir del campo, ajustar a `min`/`max` lo que se escribió (por defecto true); el campo\navisa qué se escribió y a cuánto se cambió. Con false el\nnúmero se queda como se escribió y, si está fuera del rango, el campo se marca con error y\ndice el límite: úsalo en montos y cantidades, donde cambiar el número en silencio es peor que\navisar."
             },
             {
               "nombre": "className",
@@ -9863,7 +9926,7 @@
             },
             {
               "nombre": "labels",
-              "tipo": "Partial<{ increase: string; decrease: string; clear: string; outOfRange: string; belowMin: string; aboveMax: string; }>",
+              "tipo": "Partial<{ increase: string; decrease: string; clear: string; outOfRange: string; belowMin: string; aboveMax: string; adjusted: string; }>",
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Textos (por defecto, los del idioma activo): `decrease`, `increase`, `clear`."

@@ -63,7 +63,10 @@ export interface DatePickerProps {
 
 type ViewMode = "days" | "months" | "years";
 
-/** Selector de fecha con calendario (días, meses y años). Devuelve ISO `AAAA-MM-DD` en hora local. */
+/**
+ * Selector de fecha con calendario (días, meses y años). Devuelve ISO `AAAA-MM-DD` en hora local.
+ * @deprecated Usa `DateInput`: tiene lo mismo (también saltar de año y `readOnly`), tamaños y avisos.
+ */
 const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
   function DatePicker(
     {
@@ -219,15 +222,21 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
 
     // Navigation handlers
     const handlePreviousMonth = () => {
-      setCurrentMonth(
-        new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1),
+      const previous = new Date(
+        currentMonth.getFullYear(),
+        currentMonth.getMonth() - 1,
       );
+      setCurrentMonth(previous);
+      setCurrentYear(previous.getFullYear());
     };
 
     const handleNextMonth = () => {
-      setCurrentMonth(
-        new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1),
+      const next = new Date(
+        currentMonth.getFullYear(),
+        currentMonth.getMonth() + 1,
       );
+      setCurrentMonth(next);
+      setCurrentYear(next.getFullYear());
     };
 
     const handlePreviousYear = () => {
@@ -252,6 +261,11 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       const val = e.target.value;
       setInputValue(val);
+      if (!val.trim()) {
+        // Borrar el texto borra la fecha: si no, el campo se ve vacío y la app guarda la anterior.
+        if (value) onChange("");
+        return;
+      }
 
       const parsed = parseIsoDate(val) || parseInputValue(val);
       if (parsed) {

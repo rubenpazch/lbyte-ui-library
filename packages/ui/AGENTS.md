@@ -180,7 +180,7 @@ Todos aceptan `as` (`section`, `ul`, `nav`, `main`…) para usar la etiqueta HTM
 | Elegir una opción entre pocas                                      | `RadioGroup` (con etiqueta, en un formulario; `RadioButton` suelto solo para armar uno propio), `SegmentedControl` (cambiar vista o filtro)                                                         |
 | Teléfono / documento de identidad peruano                          | `PhoneInput` (valida con `isValidPhone`) / `IdentificationInput`                                                                                                                                    |
 | Una hora del día                                                   | `TimeInput`                                                                                                                                                                                         |
-| Cantidades y números                                               | `NumericPicker`; con signo o por pasos (graduaciones): `NumericUpPicker`                                                                                                                            |
+| Cantidades y números                                               | `NumericUpPicker` (`integerOnly` para unidades, `showSign` para graduaciones). `NumericPicker` es obsoleto                                                                                          |
 | Un control propio o de terceros con etiqueta y error               | `FormField` (los campos de la librería ya lo traen)                                                                                                                                                 |
 | Campos opcionales que no todos necesitan ver                       | `Collapsible`                                                                                                                                                                                       |
 | Explicar un campo o un título                                      | `hint` del campo; en filas compactas, `InfoTip` (ⓘ, o ⚠ con `tone="warning"`)                                                                                                                       |
@@ -191,7 +191,7 @@ Todos aceptan `as` (`section`, `ul`, `nav`, `main`…) para usar la etiqueta HTM
 | Datos por niveles (ciudad → provincia → distrito)                  | `TreeView`                                                                                                                                                                                          |
 | Que el usuario ordene elementos                                    | `DraggableList` (con `handle` si las filas llevan campos)                                                                                                                                           |
 | Elegir el mes de trabajo                                           | `MonthNavigator`                                                                                                                                                                                    |
-| Filtrar por un periodo (desde/hasta)                               | `DateRangePicker` (con atajos); una sola fecha: `DateInput`                                                                                                                                         |
+| Filtrar por un periodo (desde/hasta)                               | `DateRangePicker` (con atajos); una sola fecha: `DateInput` (`DatePicker` es obsoleto)                                                                                                              |
 | Anti-robots en un formulario público                               | `Turnstile` (cambia `resetKey` tras cada envío)                                                                                                                                                     |
 | Título, texto secundario, rótulo, monto                            | `Heading` (el tamaño sale de `level`) y `Text` (`size`, `tone`, `weight`, `truncate`, `numeric`), sin márgenes ni clases                                                                            |
 | Texto solo para lectores de pantalla                               | `VisuallyHidden`                                                                                                                                                                                    |
@@ -287,6 +287,13 @@ function GuardarUsuario() {
 - `DateInput` y `DatePicker` abren el calendario **a pantalla completa en celulares** (< 640 px):
   sin teclado virtual, con botón "Cerrar", y al elegir la fecha vuelven al campo. En escritorio
   siguen siendo un desplegable. Para desactivarlo: `mobileFullScreen={false}`.
+- En `DateInput`, el título del mes abre la lista de años y meses. Si lo escrito no es una fecha o no
+  cumple `minDate`/`maxDate`, vuelve la fecha anterior y el campo dice por qué: no repitas esa
+  validación en la app.
+- `NumericUpPicker` y `MoneyInput` ajustan a `min`/`max` al salir y avisan debajo del campo ("300 está
+  fuera del límite: se cambió a 20.00."). Con `clampOnBlur={false}` no cambian nada: marcan error.
+- El `placeholder` sale en cursiva y más claro (`--lb-color-placeholder`,
+  `--lb-font-style-placeholder`) para que no parezca un dato escrito.
 - `Button` es `variant="text"` (sin fondo) por defecto: el botón principal de una acción lleva
   `variant="contained"`, el secundario `variant="outlined"`. Su `type` por defecto es `"button"`:
   para enviar un formulario usa `type="submit"`.

@@ -116,3 +116,29 @@ describe("clampOnBlur={false}", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 });
+
+describe("al ajustar al límite", () => {
+  const Campo = (props: { min?: number; max?: number }) => {
+    const [v, setV] = React.useState<number | null>(null);
+    return <MoneyInput label="Monto" value={v} onChange={setV} {...props} />;
+  };
+  const escribir = (value: string) => {
+    const input = screen.getByLabelText("Monto");
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value } });
+    fireEvent.blur(input);
+    return input;
+  };
+
+  it("dice qué se escribió y a cuánto se cambió, hasta que se corrige", () => {
+    render(<Campo max={100} />);
+    const input = escribir("5000");
+    expect(input).toHaveValue("100.00");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "5,000.00 está fuera del límite: se cambió a 100.00.",
+    );
+    expect(input).toHaveAccessibleDescription(/fuera del límite/);
+    escribir("80");
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  });
+});

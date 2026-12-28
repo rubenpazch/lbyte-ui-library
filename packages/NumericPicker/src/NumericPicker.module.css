@@ -45,6 +45,11 @@
   transition: all 150ms ease;
 }
 
+.input::placeholder {
+  color: var(--lb-color-placeholder);
+  font-style: var(--lb-font-style-placeholder);
+}
+
 .input:focus {
   border-color: var(--lb-color-primary-accent);
   box-shadow: 0 0 0 1px var(--lb-color-primary-accent);

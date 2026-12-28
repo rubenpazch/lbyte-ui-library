@@ -201,6 +201,14 @@
   --lb-color-foreground: var(--lb-color-neutral-900);
   --lb-color-muted: var(--lb-color-neutral-100);
   --lb-color-muted-foreground: var(--lb-color-neutral-500);
+  /* Texto de ejemplo de un campo vacío: más claro y en cursiva, para que no parezca un dato
+     escrito, pero legible (4.5:1). */
+  --lb-color-placeholder: color-mix(
+    in srgb,
+    var(--lb-color-neutral-500) 92%,
+    var(--lb-color-background)
+  );
+  --lb-font-style-placeholder: italic;
   --lb-color-border: var(--lb-color-neutral-200);
   --lb-color-ring: var(--lb-color-primary);
   --lb-color-link: var(--lb-color-primary);
@@ -225,7 +233,11 @@
   --lb-color-background: #0f172a;
   --lb-color-overlay: rgb(2 6 23 / 0.7);
   --lb-color-primary: color-mix(in srgb, var(--lb-color-brand) 55%, white);
-  --lb-color-primary-hover: color-mix(in srgb, var(--lb-color-brand) 40%, white);
+  --lb-color-primary-hover: color-mix(
+    in srgb,
+    var(--lb-color-brand) 40%,
+    white
+  );
   --lb-color-primary-foreground: #0b1220;
   --lb-color-success: #4ade80;
   --lb-color-success-foreground: #052e16;
@@ -286,7 +298,11 @@
   --lb-color-neutral-800: #0f172a;
   --lb-color-neutral-900: #000000;
   --lb-color-primary: color-mix(in srgb, var(--lb-color-brand) 55%, black);
-  --lb-color-primary-hover: color-mix(in srgb, var(--lb-color-brand) 35%, black);
+  --lb-color-primary-hover: color-mix(
+    in srgb,
+    var(--lb-color-brand) 35%,
+    black
+  );
   --lb-color-success: #14532d;
   --lb-color-warning: #713f12;
   --lb-color-danger: #8b1212;
@@ -331,7 +347,11 @@
   --lb-color-neutral-900: #ffffff;
   --lb-color-background: #000000;
   --lb-color-primary: color-mix(in srgb, var(--lb-color-brand) 35%, white);
-  --lb-color-primary-hover: color-mix(in srgb, var(--lb-color-brand) 20%, white);
+  --lb-color-primary-hover: color-mix(
+    in srgb,
+    var(--lb-color-brand) 20%,
+    white
+  );
   --lb-color-primary-foreground: #000000;
   --lb-color-success: #86efac;
   --lb-color-warning: #fde047;
