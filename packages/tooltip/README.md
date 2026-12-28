@@ -13,6 +13,14 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/tooltip
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<Tooltip content="Incluye el IGV">
+  <span>S/ 118.00</span>
+</Tooltip>
+```
+
 ## Tooltip
 
 Texto de ayuda al pasar el mouse o enfocar con el teclado; se cierra con Escape. Se asocia al

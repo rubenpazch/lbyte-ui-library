@@ -15,6 +15,21 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/drawer
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [abierto, setAbierto] = useState(false);
+return (
+  <Drawer
+    isOpen={abierto}
+    onClose={() => setAbierto(false)}
+    title="Nuevo cliente"
+  >
+    {contenido}
+  </Drawer>
+);
+```
+
 ## Drawer
 
 Panel lateral (o superior/inferior) que se desliza sobre la página: un formulario, un

@@ -15,6 +15,15 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/date-picker
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [fecha, setFecha] = useState(""); // "2026-12-31"
+return (
+  <DatePicker label="Fecha de nacimiento" value={fecha} onChange={setFecha} />
+);
+```
+
 ## DatePicker
 
 Selector de fecha con calendario (días, meses y años). Devuelve ISO `AAAA-MM-DD` en hora local.

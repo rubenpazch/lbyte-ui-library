@@ -12,14 +12,19 @@ const packageJson = JSON.parse(
 const deps = Object.keys(packageJson.dependencies ?? {});
 // React y las dependencias declaradas no se empaquetan.
 const external = (id) =>
-  /^react(-dom)?(\/|$)/.test(id) || deps.some((d) => id === d || id.startsWith(d + "/"));
+  /^react(-dom)?(\/|$)/.test(id) ||
+  deps.some((d) => id === d || id.startsWith(d + "/"));
 
 export default [
   {
     input: "src/index.ts",
     external,
     output: [
-      { file: packageJson.main || "dist/index.cjs.js", format: "cjs" },
+      {
+        file: packageJson.main || "dist/index.cjs.js",
+        format: "cjs",
+        interop: "auto",
+      },
       { file: packageJson.module || "dist/index.esm.js", format: "esm" },
     ],
     // rollup plugins array, not ESLint

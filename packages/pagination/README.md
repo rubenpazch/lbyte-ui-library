@@ -15,6 +15,21 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/pagination
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [pagina, setPagina] = useState(1);
+return (
+  <Pagination
+    page={pagina}
+    count={8}
+    onPageChange={setPagina}
+    totalCount={230}
+    pageSize={30}
+  />
+);
+```
+
 ## Pagination
 
 Navegación entre páginas de una lista o tabla: anterior/siguiente, números con "…" y,

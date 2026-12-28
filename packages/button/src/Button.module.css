@@ -21,7 +21,7 @@
 }
 
 .root:focus-visible {
-  outline: none;
+  outline: 2px solid transparent;
   box-shadow: 0 0 0 3px
     color-mix(in srgb, var(--lb-color-ring) 50%, transparent);
 }
@@ -112,7 +112,7 @@
 }
 
 .text:hover {
-  background-color: rgba(0, 0, 0, 0.04);
+  background-color: color-mix(in srgb, var(--lb-color-foreground) 4%, transparent);
 }
 
 /* ============================================
@@ -209,7 +209,7 @@
 /* Secondary */
 .containedSecondary {
   background-color: var(--lb-color-neutral-600);
-  color: var(--lb-color-primary-foreground);
+  color: var(--lb-color-background);
 }
 .containedSecondary:hover {
   background-color: var(--lb-color-neutral-700);
@@ -221,7 +221,7 @@
   color: var(--lb-color-success-foreground);
 }
 .containedSuccess:hover {
-  background-color: color-mix(in srgb, var(--lb-color-success), black 12%);
+  background-color: color-mix(in srgb, var(--lb-color-success) 88%, var(--lb-color-foreground));
 }
 
 /* Error */
@@ -230,7 +230,7 @@
   color: var(--lb-color-danger-foreground);
 }
 .containedError:hover {
-  background-color: color-mix(in srgb, var(--lb-color-danger), black 12%);
+  background-color: color-mix(in srgb, var(--lb-color-danger) 88%, var(--lb-color-foreground));
 }
 
 /* Warning */
@@ -239,7 +239,7 @@
   color: var(--lb-color-warning-foreground);
 }
 .containedWarning:hover {
-  background-color: color-mix(in srgb, var(--lb-color-warning), black 12%);
+  background-color: color-mix(in srgb, var(--lb-color-warning) 88%, var(--lb-color-foreground));
 }
 
 /* Info */
@@ -248,7 +248,7 @@
   color: var(--lb-color-info-foreground);
 }
 .containedInfo:hover {
-  background-color: color-mix(in srgb, var(--lb-color-info), black 12%);
+  background-color: color-mix(in srgb, var(--lb-color-info) 88%, var(--lb-color-foreground));
 }
 
 /* ============================================

@@ -13,6 +13,13 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/density-toggle
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [densidad, setDensidad] = useState<Density>("comfortable");
+return <DensityToggle value={densidad} onChange={setDensidad} />;
+```
+
 ## DensityToggle
 
 Elige la densidad de una tabla o lista: cómoda o compacta. Dos botones unidos con icono y

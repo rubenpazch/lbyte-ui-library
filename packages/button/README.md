@@ -13,6 +13,17 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/button
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<Inline gap={2}>
+  <Button variant="contained" onClick={guardar}>
+    Guardar
+  </Button>
+  <Button variant="outlined">Cancelar</Button>
+</Inline>
+```
+
 ## Button
 
 Botón de acción con variantes (contained, outlined, text), colores y tamaños.

@@ -218,7 +218,7 @@ export const EmailValidation: Story = {
           placeholder="john@example.com"
         />
 
-        <div className="p-4 bg-gray-100 rounded-lg">
+        <div className="p-4 bg-lb-muted rounded-lg">
           <h3 className="font-semibold mb-2">Try these examples:</h3>
           <ul className="text-sm space-y-1">
             <li>• Valid: test@gmail.com</li>
@@ -338,7 +338,7 @@ export const PasswordStrength: Story = {
           placeholder="Enter a strong password"
         />
 
-        <div className="p-4 bg-gray-100 rounded-lg">
+        <div className="p-4 bg-lb-muted rounded-lg">
           <h3 className="font-semibold mb-2">Try these passwords:</h3>
           <ul className="text-sm space-y-1">
             <li>• Weak: abc</li>
@@ -510,8 +510,8 @@ export const CompleteForm: Story = {
 
     return (
       <div className="max-w-2xl mx-auto">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">
+        <div className="bg-lb-background rounded-xl shadow-sm border border-lb-border p-8">
+          <h2 className="text-2xl font-bold text-lb-foreground mb-6">
             User Registration
           </h2>
 
@@ -596,7 +596,7 @@ export const CompleteForm: Story = {
 
             <button
               type="submit"
-              className="w-full px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium"
+              className="w-full px-6 py-3 bg-lb-primary text-lb-primary-foreground rounded-lg hover:bg-lb-primary-hover font-medium"
             >
               Register
             </button>
@@ -624,9 +624,9 @@ export const Interactive: Story = {
       <div className="space-y-4">
         <TextInput {...args} value={value} onChange={setValue} />
 
-        <div className="p-4 bg-gray-100 rounded-lg">
+        <div className="p-4 bg-lb-muted rounded-lg">
           <h3 className="font-semibold mb-2">Current Value:</h3>
-          <code className="bg-white px-3 py-1 rounded">
+          <code className="bg-lb-background px-3 py-1 rounded">
             {value || "(empty)"}
           </code>
         </div>

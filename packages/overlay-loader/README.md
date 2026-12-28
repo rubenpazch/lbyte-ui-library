@@ -13,6 +13,12 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/overlay-loader
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<OverlayLoader visible title="Guardando la venta" />
+```
+
 ## OverlayLoader
 
 Presentational full-screen loading overlay. It is fully controlled: the

@@ -565,6 +565,36 @@ const tablaProps = (lista) =>
     : "_Sin props documentadas._";
 
 // Funciones y tipos como listas (más cortas que una tabla). En los `…Labels`, solo las claves.
+/** Ejemplos por paquete: regiones de packages/ui/ejemplos/ejemplos.tsx, compiladas en el CI. */
+const ejemplos = new Map(
+  [
+    ...norm(
+      fs.readFileSync(path.join(UI, "ejemplos", "ejemplos.tsx"), "utf8"),
+    ).matchAll(/^( *)\/\/ #region (\S+)\n([\s\S]*?)\n *\/\/ #endregion/gm),
+  ].map(([, sangria, carpeta, codigo]) => [
+    carpeta,
+    codigo
+      .split("\n")
+      .map((l) => (l.startsWith(sangria) ? l.slice(sangria.length) : l))
+      .join("\n"),
+  ]),
+);
+const mdEjemplo = (p) => {
+  const codigo = ejemplos.get(path.basename(p.dir));
+  return codigo
+    ? `**Ejemplo** (se importa todo de \`@rubenpazch/ui\`):\n\n\`\`\`tsx\n${codigo}\n\`\`\`\n`
+    : "";
+};
+for (const p of paquetes)
+  if (
+    p.pkg.lbyte?.categoria !== "iconos" &&
+    !SIN_COMPONENTES.has(path.basename(p.dir)) &&
+    !ejemplos.has(path.basename(p.dir))
+  )
+    errores.push(
+      `${p.pkg.name}: falta su ejemplo en packages/ui/ejemplos/ejemplos.tsx (// #region ${path.basename(p.dir)})`,
+    );
+
 function mdExtras(c) {
   const nota = (x) =>
     `${x.obsoleto ? " (obsoleto)" : ""}${x.descripcion ? `: ${x.descripcion}` : ""}`;
@@ -648,7 +678,8 @@ for (const p of paquetes) {
     `Se recomienda instalar el paquete completo \`@rubenpazch/ui\` (incluye este). Por separado:\n\n` +
     "```bash\nnpm install " +
     p.pkg.name +
-    "\n```\n" +
+    "\n```\n\n" +
+    mdEjemplo(p) +
     (c.categoria === "iconos"
       ? `\nIconos: ${c.componentes.map((x) => `\`${x.nombre}\``).join(", ")}.\n`
       : c.componentes
@@ -676,7 +707,10 @@ for (const p of paquetes) {
 const tokensCss = norm(
   fs.readFileSync(path.join(PKGS, "tokens", "src", "tokens.css"), "utf8"),
 );
-const raizTokens = tokensCss.slice(0, tokensCss.indexOf("[data-theme")); // solo :root
+const raizTokens = tokensCss.slice(
+  0,
+  tokensCss.indexOf('[data-theme="dark"] {'),
+); // :root y los derivados; el modo oscuro solo cambia valores
 const nombres = [
   ...new Set(
     [...raizTokens.matchAll(/(--lb-[a-z0-9-]+)\s*:/g)].map((m) => m[1]),

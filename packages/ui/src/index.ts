@@ -396,8 +396,6 @@ export type {
   PaginationLabels,
   PaginationItemProps,
 } from "@rubenpazch/pagination";
-export { default as PatientDetails } from "@rubenpazch/patient-details";
-export { default as PatientSearch } from "@rubenpazch/patient-search";
 export {
   default as PhoneInput,
   DEFAULT_PHONE_INPUT_LABELS,
@@ -414,13 +412,6 @@ export type {
 } from "@rubenpazch/phone-input";
 export { default as PinInput } from "@rubenpazch/pin-input";
 export type { PinInputProps } from "@rubenpazch/pin-input";
-export { default as PrescriptionCard } from "@rubenpazch/prescription-card";
-export { default as PrescriptionEyeCard } from "@rubenpazch/prescription-eye-card";
-export type {
-  PrescriptionEyeInfo,
-  PrescriptionEyeCardLabels,
-  PrescriptionEyeCardProps,
-} from "@rubenpazch/prescription-eye-card";
 export { default as ProgressBar } from "@rubenpazch/progress-bar";
 export type { ProgressBarProps } from "@rubenpazch/progress-bar";
 export { default as RadioButton, RadioGroup } from "@rubenpazch/radio-button";
@@ -472,6 +463,10 @@ export {
   formatMessage,
   DEFAULT_INTL_LOCALE,
   uiLocaleOf,
+  UiThemeProvider,
+  useUiTheme,
+  applyStoredTheme,
+  DEFAULT_THEME_STORAGE_KEY,
 } from "@rubenpazch/shared";
 export type {
   Size,
@@ -489,6 +484,11 @@ export type {
   UiLocale,
   UiLocaleProviderProps,
   UiMessagesOverrides,
+  UiTheme,
+  UiContrast,
+  UiThemeValue,
+  UiThemeProviderProps,
+  ApplyStoredThemeOptions,
 } from "@rubenpazch/shared";
 export { default as Sidebar } from "@rubenpazch/sidebar";
 export type {

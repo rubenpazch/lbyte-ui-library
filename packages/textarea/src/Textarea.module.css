@@ -35,7 +35,7 @@
 }
 
 .textarea:focus {
-  outline: none;
+  outline: 2px solid transparent;
   border-color: var(--lb-color-primary);
   box-shadow: 0 0 0 3px var(--lb-color-primary-subtle);
 }

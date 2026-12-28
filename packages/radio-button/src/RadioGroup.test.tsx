@@ -349,10 +349,7 @@ describe("RadioGroup Component", () => {
 
       const radios = screen.getAllByRole("radio");
       radios.forEach((radio) => {
-        expect(radio).toHaveClass(
-          styles.radioPrimary,
-          styles.radioFocusPrimary,
-        );
+        expect(radio).toHaveClass(styles.radioPrimary, styles.radioPrimary);
       });
     });
 

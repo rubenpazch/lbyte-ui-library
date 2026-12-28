@@ -91,7 +91,13 @@ function GaleriaIconos({ tamano, color }: { tamano: Tamano; color: string }) {
           ))}
         </select>
       </div>
-      <p style={{ margin: "0 0 12px", fontSize: 13, color: "#71717a" }}>
+      <p
+        style={{
+          margin: "0 0 12px",
+          fontSize: 13,
+          color: "var(--lb-color-muted-foreground)",
+        }}
+      >
         {visibles.length} de {ICONOS.length} iconos · clic para copiar el import
       </p>
       <div
@@ -135,7 +141,11 @@ function GaleriaIconos({ tamano, color }: { tamano: Tamano; color: string }) {
                 {copiado === ic.nombre ? "¡Copiado!" : ic.nombre}
               </span>
               <span
-                style={{ fontSize: 11, color: "#71717a", textAlign: "center" }}
+                style={{
+                  fontSize: 11,
+                  color: "var(--lb-color-muted-foreground)",
+                  textAlign: "center",
+                }}
               >
                 {ic.usarPara}
               </span>

@@ -13,6 +13,19 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/switch
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const { contrast, setContrast } = useUiTheme();
+return (
+  <Switch
+    label="Alto contraste"
+    checked={contrast === "more"}
+    onChange={(activo) => setContrast(activo ? "more" : "normal")}
+  />
+);
+```
+
 ## Switch
 
 Interruptor encendido/apagado (role="switch") para opciones que se aplican al instante.

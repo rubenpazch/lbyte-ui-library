@@ -15,6 +15,24 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/radio-button
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [turno, setTurno] = useState("am");
+return (
+  <RadioGroup
+    label="Turno"
+    name="turno"
+    value={turno}
+    onChange={setTurno}
+    options={[
+      { value: "am", label: "Mañana" },
+      { value: "pm", label: "Tarde" },
+    ]}
+  />
+);
+```
+
 ## RadioButton
 
 Una opción de radio con etiqueta y descripción. Para un grupo de opciones usa RadioGroup,

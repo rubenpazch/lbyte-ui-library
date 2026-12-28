@@ -13,6 +13,13 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/month-navigator
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [mes, setMes] = useState("2026-12");
+return <MonthNavigator value={mes} onChange={setMes} />;
+```
+
 ## MonthNavigator
 
 Navegador de periodos: ‹ noviembre de 2026 › para finanzas, contabilidad y cronogramas.

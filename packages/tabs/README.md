@@ -15,6 +15,17 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/tabs
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<Tabs
+  tabs={[
+    { id: "datos", label: "Datos", content: contenido },
+    { id: "historial", label: "Historial", content: contenido },
+  ]}
+/>
+```
+
 ## Tabs
 
 Pestañas accesibles (tablist, flechas del teclado) para dividir una vista en secciones.

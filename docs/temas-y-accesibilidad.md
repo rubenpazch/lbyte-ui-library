@@ -1,0 +1,31 @@
+# Temas y accesibilidad
+
+## Los cuatro temas
+
+| En `<html>`            | Qué cambia                                                                                           |
+| ---------------------- | ---------------------------------------------------------------------------------------------------- |
+| nada, o `light`        | Tema claro, WCAG AA (4.5:1)                                                                          |
+| `data-theme="dark"`    | La escala `neutral` se invierte y los colores de estado pasan a tonos claros con texto oscuro encima |
+| `data-contrast="more"` | AAA (7:1): colores más profundos y bordes marcados. Se combina con los dos anteriores                |
+
+Las apps usan `UiThemeProvider`, `applyStoredTheme` y `useUiTheme` (`packages/shared/src/theme`). Además, el
+modo de contraste de Windows (`forced-colors`) borra fondos y sombras: los componentes que marcan su estado con
+un fondo (`Switch`, `Tabs`, `SegmentedControl`, `Pagination`, `ProgressBar`, `Stepper`) lo repiten con los
+colores del sistema, y el foco usa `outline`, que ese modo sí respeta.
+
+## Qué se mide y dónde
+
+jsdom no calcula colores ni medidas, así que `jest-axe` no ve estos fallos. Se miden en Chromium:
+
+| Comando          | Qué revisa                                                                                                                                |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm auditoria` | Todas las historias en los cuatro temas: contraste y 24 px para tocar. Detalle en `apps/storybook/auditoria.json`                         |
+| `pnpm e2e`       | `apps/consumidor`, una app **sin Tailwind** con la librería **compilada**: temas, foco, montos, listas en modales y contraste del sistema |
+
+La segunda existe porque Storybook usa el código fuente y genera clases de Tailwind que las apps no tienen: ahí
+se veían bien flechas y copias de estilos que en las apps salían mal.
+
+## Excepción aceptada
+
+`Sidebar` con `tone="solid"` pinta la barra del color exacto de la marca y usa texto blanco desde 3:1. Está en
+`esExcepcion` de `apps/storybook/pruebas/auditoria.mjs`.

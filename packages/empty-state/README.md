@@ -13,6 +13,16 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/empty-state
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<EmptyState
+  title="Aún no hay clientes"
+  description="Registra el primero para empezar."
+  action={<Button variant="contained">Nuevo cliente</Button>}
+/>
+```
+
 ## EmptyState
 
 Estado vacío: lo que se muestra cuando una lista o búsqueda no tiene resultados.

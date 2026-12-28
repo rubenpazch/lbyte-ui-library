@@ -195,6 +195,9 @@ export const es = {
   moneyInput: {
     amountPEN: "Monto en soles",
     amountUSD: "Monto en dólares",
+    outOfRange: "El valor debe estar entre {min} y {max}.",
+    belowMin: "El mínimo es {min}.",
+    aboveMax: "El máximo es {max}.",
   },
   monthNavigator: {
     period: "Periodo",
@@ -210,6 +213,9 @@ export const es = {
     increase: "Aumentar",
     decrease: "Disminuir",
     clear: "Limpiar",
+    outOfRange: "El valor debe estar entre {min} y {max}.",
+    belowMin: "El mínimo es {min}.",
+    aboveMax: "El máximo es {max}.",
   },
   overlayLoader: {
     loading: "Cargando",

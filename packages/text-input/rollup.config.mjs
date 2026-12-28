@@ -3,6 +3,7 @@ import commonjs from "@rollup/plugin-commonjs";
 import typescript from "rollup-plugin-typescript2";
 import postcss from "rollup-plugin-postcss";
 import dts from "rollup-plugin-dts";
+import { externas } from "../../tooling/rollup-externas.mjs";
 import terser from "@rollup/plugin-terser";
 import autoprefixer from "autoprefixer";
 import { readFileSync } from "fs";
@@ -14,11 +15,12 @@ const packageJson = JSON.parse(
 export default [
   {
     input: "src/index.ts",
-    external: ["react", "react-dom", "@rubenpazch/shared", "classnames"],
+    external: externas,
     output: [
       {
         file: packageJson.main,
         format: "cjs",
+        interop: "auto",
         sourcemap: true,
       },
       {
@@ -45,6 +47,6 @@ export default [
     input: "dist/index.d.ts",
     output: [{ file: "dist/index.d.ts", format: "esm" }],
     plugins: [dts()],
-    external: [/\.css$/],
+    external: [/\.css$/, externas],
   },
 ];

@@ -378,7 +378,8 @@ export const BannerUpload: Story = {
 export const CustomStyling: Story = {
   args: {
     label: "Styled Upload",
-    className: "bg-blue-50 p-4 rounded-lg border-2 border-blue-200",
+    className:
+      "bg-lb-blue-subtle p-4 rounded-lg border-2 border-lb-blue-border",
     labels: defaultLabels,
     onUpload: mockUpload,
     onRemove: mockRemove,
@@ -497,9 +498,11 @@ export const MultipleUploads = {
 export const DragAndDropDemo = {
   render: () => (
     <div className="space-y-4 w-full max-w-md">
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <h3 className="font-semibold text-blue-900 mb-2">Try Drag & Drop!</h3>
-        <p className="text-sm text-blue-800">
+      <div className="bg-lb-blue-subtle border border-lb-blue-border rounded-lg p-4">
+        <h3 className="font-semibold text-lb-blue-strong mb-2">
+          Try Drag & Drop!
+        </h3>
+        <p className="text-sm text-lb-blue-strong">
           Drag an image file from your computer and drop it on the upload area
           below to see the drag highlight effect.
         </p>
@@ -527,11 +530,11 @@ export const ErrorState = {
 
     return (
       <div className="w-full max-w-md space-y-4">
-        <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
-          <h3 className="font-semibold text-amber-900 mb-2">
+        <div className="bg-lb-amber-subtle border border-lb-amber-border rounded-lg p-4">
+          <h3 className="font-semibold text-lb-amber-strong mb-2">
             Error Simulation
           </h3>
-          <p className="text-sm text-amber-800">
+          <p className="text-sm text-lb-amber-strong">
             Try uploading a file to see error handling. Also try uploading a
             file larger than 1MB or an invalid file type.
           </p>
@@ -561,11 +564,11 @@ export const LoadingState = {
 
     return (
       <div className="w-full max-w-md space-y-4">
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-          <h3 className="font-semibold text-blue-900 mb-2">
+        <div className="bg-lb-blue-subtle border border-lb-blue-border rounded-lg p-4">
+          <h3 className="font-semibold text-lb-blue-strong mb-2">
             Loading State Demo
           </h3>
-          <p className="text-sm text-blue-800">
+          <p className="text-sm text-lb-blue-strong">
             Upload a file to see the loading spinner for 5 seconds.
           </p>
         </div>

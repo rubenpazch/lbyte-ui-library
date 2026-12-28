@@ -100,12 +100,12 @@
 }
 
 .actionButton {
-  background-color: rgba(255, 255, 255, 0.6);
+  background-color: color-mix(in srgb, var(--lb-color-background) 60%, transparent);
 }
 
 .actionButton:hover {
   transform: scale(1.02);
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: color-mix(in srgb, var(--lb-color-background) 80%, transparent);
 }
 
 .closeButton {
@@ -113,7 +113,7 @@
   margin-left: var(--lb-space-2);
   display: inline-flex;
   padding: var(--lb-space-1);
-  color: var(--lb-color-neutral-400);
+  color: var(--lb-color-muted-foreground);
   transition: color 0.2s ease;
   background: transparent;
   border: none;

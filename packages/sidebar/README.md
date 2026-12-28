@@ -13,6 +13,20 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/sidebar
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<Sidebar
+  currentPath="/clientes"
+  sections={[
+    {
+      title: "Ventas",
+      items: [{ label: "Clientes", href: "/clientes", icon: <UserIcon /> }],
+    },
+  ]}
+/>
+```
+
 ## Sidebar
 
 Barra de navegación vertical: secciones, subniveles, insignias y estado activo. En escritorio

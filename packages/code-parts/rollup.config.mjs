@@ -3,29 +3,36 @@ import commonjs from "@rollup/plugin-commonjs";
 import typescript from "rollup-plugin-typescript2";
 import postcss from "rollup-plugin-postcss";
 import dts from "rollup-plugin-dts";
-import fs from 'fs';
-import path from 'path';
+import { externas } from "../../tooling/rollup-externas.mjs";
+import fs from "fs";
+import path from "path";
 
-const packageJson = JSON.parse(fs.readFileSync(path.resolve('./package.json'), 'utf8'));
+const packageJson = JSON.parse(
+  fs.readFileSync(path.resolve("./package.json"), "utf8"),
+);
 
 export default [
   {
     input: "src/index.ts",
-    external: ["react", "react-dom", "@rubenpazch/shared"],
+    external: externas,
     output: [
-      { file: packageJson.main || 'dist/index.cjs.js', format: "cjs" },
-      { file: packageJson.module || 'dist/index.esm.js', format: "esm" },
+      {
+        file: packageJson.main || "dist/index.cjs.js",
+        format: "cjs",
+        interop: "auto",
+      },
+      { file: packageJson.module || "dist/index.esm.js", format: "esm" },
     ],
     // rollup plugins array, not ESLint
     plugins: [
       resolve(),
       commonjs(),
-      typescript({ tsconfig: './tsconfig.json' }),
+      typescript({ tsconfig: "./tsconfig.json" }),
       postcss({
         extract: false,
         modules: true,
         // postcss plugins array, not ESLint
-        plugins: []
+        plugins: [],
       }),
     ],
   },
@@ -34,6 +41,6 @@ export default [
     output: [{ file: "dist/index.d.ts", format: "es" }],
     // rollup plugins array, not ESLint
     plugins: [dts()],
-    external: [/\.css$/],
+    external: [/\.css$/, externas],
   },
 ];

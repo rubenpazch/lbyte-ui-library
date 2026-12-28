@@ -13,6 +13,12 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/info-tip
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<InfoTip text="Se calcula con el tipo de cambio del día." />
+```
+
 ## InfoTip
 
 Icono junto a un campo o un título que dice, al pasar el mouse o al enfocarlo, qué significa

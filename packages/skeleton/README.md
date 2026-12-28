@@ -13,6 +13,12 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/skeleton
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<Skeleton variant="text" lines={3} />
+```
+
 ## Skeleton
 
 Marcador de carga con la forma del contenido. Es decorativo (aria-hidden): anuncia la carga

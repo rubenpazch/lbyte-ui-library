@@ -13,6 +13,17 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/code-parts
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<CodeParts
+  parts={[
+    { text: "PE", tone: "blue" },
+    { text: "27", tone: "muted" },
+  ]}
+/>
+```
+
 ## CodeParts
 
 Un código mostrado como etiqueta, con cada parte en su color (PE-10DAFFPEW-27): se lee y se

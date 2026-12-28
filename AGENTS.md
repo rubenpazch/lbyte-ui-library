@@ -27,11 +27,12 @@ docs/                   documentación interna (no se publica en npm)
 
 ## Documentación interna (`docs/`)
 
-| Documento                                                    | De qué trata                                                                                                                                     |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [docs/PUBLICAR.md](docs/PUBLICAR.md)                         | Cómo se publica en npm                                                                                                                           |
-| [docs/textos-e-idiomas.md](docs/textos-e-idiomas.md)         | Textos fijos e idiomas: problemas, medición con `textos:check`, propuesta del proveedor `es`/`en` y su estado                                    |
-| [docs/mejoras-desde-optica.md](docs/mejoras-desde-optica.md) | Qué se trajo de optica en 0.16.0 (ImageUpload, InfoRow, Select, Pagination, ImageViewer, PhoneInput), qué no y por qué, y los obsoletos de salud |
+| Documento                                                      | De qué trata                                                                                                                                     |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [docs/temas-y-accesibilidad.md](docs/temas-y-accesibilidad.md) | Claro, oscuro y alto contraste; qué se mide en el navegador y cómo corregirlo                                                                    |
+| [docs/PUBLICAR.md](docs/PUBLICAR.md)                           | Cómo se publica en npm                                                                                                                           |
+| [docs/textos-e-idiomas.md](docs/textos-e-idiomas.md)           | Textos fijos e idiomas: problemas, medición con `textos:check`, propuesta del proveedor `es`/`en` y su estado                                    |
+| [docs/mejoras-desde-optica.md](docs/mejoras-desde-optica.md)   | Qué se trajo de optica en 0.16.0 (ImageUpload, InfoRow, Select, Pagination, ImageViewer, PhoneInput), qué no y por qué, y los obsoletos de salud |
 
 Antes de cambiar un componente, revisa si alguno de estos documentos lo menciona.
 
@@ -78,6 +79,11 @@ Luego, en `packages/<nombre>/`:
 - `pnpm textos:check` corre en el CI y falla si queda un texto escrito en el código. Si una línea de
   verdad no es para el usuario (un error para quien programa), márcala con `// textos:permitido`.
   Detalle: [docs/textos-e-idiomas.md](docs/textos-e-idiomas.md).
+- **Colores por su papel, no por su tono**, para que sirvan en los cuatro temas: texto sobre un fondo suave
+  → `-strong`; bordes → `-accent`/`-border`; relleno → `--lb-color-<estado>` con su `-foreground`.
+  Nunca `white`, `black` ni opacidad para apagar texto. `pnpm auditoria` lo mide en el navegador.
+- Todo lo que se toca mide al menos 24 px.
+- Paquete nuevo: agrega su ejemplo en `packages/ui/ejemplos/ejemplos.tsx`; `catalogo:check` lo exige.
 - Accesibilidad: roles y `aria-*`, foco visible (`--lb-color-ring`), navegable con teclado.
 - Sin dependencias nuevas sin necesidad: cada una la instalan todas las apps.
 - No edites a mano lo generado: `packages/ui/src/index.ts`, `packages/ui/docs/*`,

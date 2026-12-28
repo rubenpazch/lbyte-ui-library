@@ -77,3 +77,26 @@
     transition: none;
   }
 }
+
+/* Contraste del sistema (Windows): quita fondos y sombras; el estado se marca con sus colores */
+@media (forced-colors: active) {
+  .track {
+    border: 1px solid ButtonText;
+  }
+
+  .thumb {
+    top: 1px;
+    left: 1px;
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+
+  .on {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .on .thumb {
+    background: HighlightText;
+  }
+}

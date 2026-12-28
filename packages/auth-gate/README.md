@@ -13,6 +13,18 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/auth-gate
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<AuthGate
+  hasSession={sesion.existe}
+  verify={sesion.verificar}
+  onUnauthenticated={sesion.login}
+>
+  {contenido}
+</AuthGate>
+```
+
 ## AuthGate
 
 Puerta de sesión para la raíz de toda app con sesión (decisión 0006 de lbyte-contexto):

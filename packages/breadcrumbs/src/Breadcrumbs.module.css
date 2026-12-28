@@ -62,7 +62,7 @@
   display: inline-flex;
   flex-shrink: 0;
   margin: 0 var(--lb-space-1);
-  color: var(--lb-color-neutral-400);
+  color: var(--lb-color-muted-foreground);
 }
 
 .separator svg {
@@ -187,7 +187,7 @@
 
 .menuLink:hover,
 .menuLink:focus {
-  outline: none;
+  outline: 2px solid transparent;
   background: var(--lb-color-muted);
 }
 
@@ -197,6 +197,6 @@
 }
 
 .menuText:focus {
-  outline: none;
+  outline: 2px solid transparent;
   background: var(--lb-color-muted);
 }

@@ -58,3 +58,16 @@
 .icon {
   display: inline-flex;
 }
+
+/* Contraste del sistema (Windows): quita fondos y sombras; el estado se marca con sus colores */
+@media (forced-colors: active) {
+  .group {
+    outline: 1px solid CanvasText;
+  }
+
+  .selected {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

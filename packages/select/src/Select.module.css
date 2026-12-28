@@ -55,9 +55,9 @@
 }
 
 .select:focus {
-  outline: none;
+  outline: 2px solid transparent;
   border-color: var(--lb-color-primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lb-color-primary) 15%, transparent);
 }
 
 .select:disabled {
@@ -71,7 +71,7 @@
 
 .selectError:focus {
   border-color: var(--lb-color-danger);
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lb-color-danger) 15%, transparent);
 }
 
 .error {

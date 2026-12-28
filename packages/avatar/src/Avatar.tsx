@@ -70,22 +70,23 @@ function stringToColor(str: string): string {
     hash = str.charCodeAt(i) + ((hash << 5) - hash);
   }
 
+  // Todos contrastan al menos 5:1 con el texto blanco.
   const colors = [
-    "#f44336",
-    "#e91e63",
-    "#9c27b0",
-    "#673ab7",
-    "#3f51b5",
-    "#2196f3",
-    "#03a9f4",
-    "#00bcd4",
-    "#009688",
-    "#4caf50",
-    "#8bc34a",
-    "#ff9800",
-    "#ff5722",
-    "#795548",
-    "#607d8b",
+    "#b91c1c",
+    "#be185d",
+    "#7b1fa2",
+    "#5e35b1",
+    "#3949ab",
+    "#1565c0",
+    "#01579b",
+    "#00606b",
+    "#00695c",
+    "#2e6b31",
+    "#48691c",
+    "#9a4a00",
+    "#b23a0e",
+    "#6d4c41",
+    "#455a64",
   ];
 
   return colors[Math.abs(hash) % colors.length];
@@ -164,7 +165,9 @@ const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
 
     const combinedStyle = {
       ...style,
-      ...(letterColor ? { backgroundColor: letterColor } : {}),
+      ...(letterColor
+        ? { backgroundColor: letterColor, color: "#ffffff" }
+        : {}),
     };
 
     return (

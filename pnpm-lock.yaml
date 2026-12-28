@@ -108,6 +108,28 @@ importers:
         specifier: ^8.68.0
         version: 8.68.0(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3)
 
+  apps/consumidor:
+    dependencies:
+      '@rubenpazch/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      react:
+        specifier: 19.2.8
+        version: 19.2.8
+      react-dom:
+        specifier: 19.2.8
+        version: 19.2.8(react@19.2.8)
+    devDependencies:
+      '@playwright/test':
+        specifier: ^1.66.1
+        version: 1.66.1
+      axe-core:
+        specifier: ^4.14.1
+        version: 4.14.1
+      vite:
+        specifier: 8.2.2
+        version: 8.2.2(@types/node@26.4.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0)
+
   apps/storybook:
     dependencies:
       '@rubenpazch/button':
@@ -135,6 +157,9 @@ importers:
         specifier: 19.2.8
         version: 19.2.8(react@19.2.8)
     devDependencies:
+      '@playwright/test':
+        specifier: ^1.66.1
+        version: 1.66.1
       '@rollup/plugin-commonjs':
         specifier: ^29.0.3
         version: 29.0.3(rollup@4.63.1)
@@ -189,6 +214,9 @@ importers:
       autoprefixer:
         specifier: ^10.5.4
         version: 10.5.4(postcss@8.5.26)
+      axe-core:
+        specifier: ^4.14.1
+        version: 4.14.1
       css-loader:
         specifier: ^7.1.5
         version: 7.1.5(webpack@5.110.1(esbuild@0.28.2)(postcss@8.5.26))
@@ -2770,53 +2798,6 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
 
-  packages/patient-details:
-    dependencies:
-      '@rubenpazch/button':
-        specifier: workspace:^
-        version: link:../button
-      '@rubenpazch/icon-button':
-        specifier: workspace:^
-        version: link:../icon-button
-      '@rubenpazch/icons':
-        specifier: workspace:^
-        version: link:../icons
-      '@rubenpazch/info-row':
-        specifier: workspace:^
-        version: link:../info-row
-      '@rubenpazch/tokens':
-        specifier: workspace:*
-        version: link:../tokens
-      react:
-        specifier: 19.2.8
-        version: 19.2.8
-      react-dom:
-        specifier: 19.2.8
-        version: 19.2.8(react@19.2.8)
-    devDependencies:
-      '@rubenpazch/typescript-config':
-        specifier: workspace:*
-        version: link:../../tooling/typescript-config
-
-  packages/patient-search:
-    dependencies:
-      '@rubenpazch/icons':
-        specifier: workspace:*
-        version: link:../icons
-      '@rubenpazch/tokens':
-        specifier: workspace:*
-        version: link:../tokens
-      react:
-        specifier: 19.2.8
-        version: 19.2.8
-      react-dom:
-        specifier: 19.2.8
-        version: 19.2.8(react@19.2.8)
-    devDependencies:
-      '@rubenpazch/typescript-config':
-        specifier: workspace:*
-        version: link:../../tooling/typescript-config
-
   packages/phone-input:
     dependencies:
       '@rubenpazch/icons':
@@ -2932,50 +2913,6 @@ importers:
       typescript:
         specifier: 6.0.3
         version: 6.0.3
-
-  packages/prescription-card:
-    dependencies:
-      '@rubenpazch/chip':
-        specifier: workspace:^
-        version: link:../chip
-      '@rubenpazch/icon-button':
-        specifier: workspace:^
-        version: link:../icon-button
-      '@rubenpazch/icons':
-        specifier: workspace:^
-        version: link:../icons
-      '@rubenpazch/tokens':
-        specifier: workspace:*
-        version: link:../tokens
-      react:
-        specifier: 19.2.8
-        version: 19.2.8
-      react-dom:
-        specifier: 19.2.8
-        version: 19.2.8(react@19.2.8)
-    devDependencies:
-      '@rubenpazch/typescript-config':
-        specifier: workspace:*
-        version: link:../../tooling/typescript-config
-
-  packages/prescription-eye-card:
-    dependencies:
-      '@rubenpazch/checkbox-input':
-        specifier: workspace:*
-        version: link:../checkbox-input
-      '@rubenpazch/tokens':
-        specifier: workspace:*
-        version: link:../tokens
-      react:
-        specifier: 19.2.8
-        version: 19.2.8
-      react-dom:
-        specifier: 19.2.8
-        version: 19.2.8(react@19.2.8)
-    devDependencies:
-      '@rubenpazch/typescript-config':
-        specifier: workspace:*
-        version: link:../../tooling/typescript-config
 
   packages/progress-bar:
     dependencies:
@@ -4433,24 +4370,12 @@ importers:
       '@rubenpazch/pagination':
         specifier: workspace:^
         version: link:../pagination
-      '@rubenpazch/patient-details':
-        specifier: workspace:^
-        version: link:../patient-details
-      '@rubenpazch/patient-search':
-        specifier: workspace:^
-        version: link:../patient-search
       '@rubenpazch/phone-input':
         specifier: workspace:^
         version: link:../phone-input
       '@rubenpazch/pin-input':
         specifier: workspace:^
         version: link:../pin-input
-      '@rubenpazch/prescription-card':
-        specifier: workspace:^
-        version: link:../prescription-card
-      '@rubenpazch/prescription-eye-card':
-        specifier: workspace:^
-        version: link:../prescription-eye-card
       '@rubenpazch/progress-bar':
         specifier: workspace:^
         version: link:../progress-bar
@@ -6184,6 +6109,11 @@ packages:
     resolution: {integrity: sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA==}
     engines: {node: ^14.18.0 || >=16.0.0}
 
+  '@playwright/test@1.66.1':
+    resolution: {integrity: sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   '@pnpm/deps.graph-sequencer@1100.0.1':
     resolution: {integrity: sha512-pOr5+q1fLYKwFN3LAJuGZEnfXDcQ73zqgDHMtGy+K+uIoUqyY+6MeDCWFwfu+4EFuq76I5EPFofoNAI+Bmmq4A==}
     engines: {node: '>=22.13'}
@@ -7221,8 +7151,8 @@ packages:
     resolution: {integrity: sha512-RE3mdQ7P3FRSe7eqCWoeQ/Z9QXrtniSjp1wUjt5nRC3WIpz5rSCve6o3fsZ2aCpJtrZjSZgjwXAoTO5k4tEI0w==}
     engines: {node: '>=4'}
 
-  axe-core@4.13.0:
-    resolution: {integrity: sha512-UzGt8zg7Ny8djbYMhxl2zuEevVa7r2gJjYY5Lwr1xM7+XU2nd6CkIWFTVcCIbAP63vSz71NaVyyuSk9lHKcy0A==}
+  axe-core@4.14.1:
+    resolution: {integrity: sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==}
     engines: {node: '>=4'}
 
   babel-jest@30.5.0:
@@ -8984,6 +8914,16 @@ packages:
   pkg-dir@4.2.0:
     resolution: {integrity: sha512-HRDzbaKjC+AOWVXxAU/x54COGeIv9eb+6CkDSQoNTt4XyWoIJvuPsXizxu/Fr23EiekbtZwmh1IcIG/l/a10GQ==}
     engines: {node: '>=8'}
+
+  playwright-core@1.66.1:
+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  playwright@1.66.1:
+    resolution: {integrity: sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   possible-typed-array-names@1.1.0:
     resolution: {integrity: sha512-/+5VFTchJDoVj3bhoqi6UeymcD00DAwb1nJwamzPvHEszJ4FpF6SNNbUbOS8yI56qHzdV8eK0qEfOSiodkTdxg==}
@@ -11641,6 +11581,10 @@ snapshots:
 
   '@pkgr/core@0.3.6': {}
 
+  '@playwright/test@1.66.1':
+    dependencies:
+      playwright: 1.66.1
+
   '@pnpm/deps.graph-sequencer@1100.0.1': {}
 
   '@rolldown/binding-android-arm-eabi@1.2.6':
@@ -11832,7 +11776,7 @@ snapshots:
   '@storybook/addon-a11y@10.5.10(storybook@10.5.10(@types/react@19.2.18)(prettier@3.9.6)(react@19.2.8))':
     dependencies:
       '@storybook/global': 5.0.0
-      axe-core: 4.13.0
+      axe-core: 4.14.1
       storybook: 10.5.10(@types/react@19.2.18)(prettier@3.9.6)(react@19.2.8)
 
   '@storybook/addon-docs@10.5.10(@types/react-dom@19.2.5(@types/react@19.2.18))(@types/react@19.2.18)(esbuild@0.28.2)(rollup@4.63.1)(storybook@10.5.10(@types/react@19.2.18)(prettier@3.9.6)(react@19.2.8))(vite@8.2.2(@types/node@26.4.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.0))(webpack@5.110.1(esbuild@0.28.2)(postcss@8.5.26))':
@@ -12583,7 +12527,7 @@ snapshots:
 
   axe-core@4.10.2: {}
 
-  axe-core@4.13.0: {}
+  axe-core@4.14.1: {}
 
   babel-jest@30.5.0(@babel/core@7.29.7):
     dependencies:
@@ -14645,6 +14589,12 @@ snapshots:
   pkg-dir@4.2.0:
     dependencies:
       find-up: 4.1.0
+
+  playwright-core@1.66.1: {}
+
+  playwright@1.66.1:
+    dependencies:
+      playwright-core: 1.66.1
 
   possible-typed-array-names@1.1.0: {}
 

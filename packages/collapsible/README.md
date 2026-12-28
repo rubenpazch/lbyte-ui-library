@@ -13,6 +13,12 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/collapsible
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<Collapsible title="Datos opcionales">{contenido}</Collapsible>
+```
+
 ## Collapsible
 
 Sección plegable (`<details>`): deja lo opcional oculto para que un formulario o una página

@@ -91,12 +91,7 @@ function Fila({ size }: { size: Size }) {
       />
       <DateInput size={size} label="Fecha" value={fecha} onChange={setFecha} />
       <MoneyInput size={size} label="Monto" value={monto} onChange={setMonto} />
-      <IconButton
-        size={size}
-        icon={<TrashIcon />}
-        aria-label="Quitar"
-        variant="ghost"
-      />
+      <IconButton size={size} icon={<TrashIcon />} aria-label="Quitar" quiet />
     </div>
   );
 }

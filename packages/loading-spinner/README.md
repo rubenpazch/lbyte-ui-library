@@ -15,6 +15,12 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/loading-spinner
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<LoadingSpinner message="Cargando clientes" />
+```
+
 ## LoadingSpinner
 
 Indicador de carga (spinner, puntos, pulso o anillo) con mensaje opcional. Centrado por

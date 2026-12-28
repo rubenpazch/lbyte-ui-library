@@ -13,6 +13,18 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/turnstile
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [token, setToken] = useState("");
+return (
+  <>
+    <Turnstile siteKey="0x4AAA…" onToken={setToken} />
+    <Button disabled={!token}>Enviar</Button>
+  </>
+);
+```
+
 ## Turnstile
 
 Verificación anti-robots de Cloudflare Turnstile para formularios públicos.

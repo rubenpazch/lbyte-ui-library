@@ -8,7 +8,7 @@ const StoryButton = ({
   ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement>) => (
   <button
-    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:bg-gray-400"
+    className="px-4 py-2 bg-lb-primary text-lb-primary-foreground rounded-lg hover:bg-lb-primary-hover transition-colors disabled:bg-lb-neutral-400"
     {...props}
   >
     {children}
@@ -20,7 +20,7 @@ const SecondaryButton = ({
   ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement>) => (
   <button
-    className="px-4 py-2 bg-gray-200 text-gray-900 rounded-lg hover:bg-gray-300 transition-colors"
+    className="px-4 py-2 bg-lb-neutral-200 text-lb-foreground rounded-lg hover:bg-lb-neutral-300 transition-colors"
     {...props}
   >
     {children}
@@ -264,10 +264,10 @@ export const Default: Story = {
   args: {
     children: (
       <div className="space-y-4">
-        <p className="text-gray-700">
+        <p className="text-lb-foreground">
           This is the drawer content. You can put any content here.
         </p>
-        <p className="text-gray-700">
+        <p className="text-lb-foreground">
           Use the controls below to change the drawer properties.
         </p>
       </div>
@@ -290,10 +290,10 @@ export const Interactive: Story = {
         <StoryButton onClick={() => setIsOpen(true)}>Open Drawer</StoryButton>
         <Drawer {...args} isOpen={isOpen} onClose={() => setIsOpen(false)}>
           <div className="space-y-4">
-            <p className="text-gray-700">
+            <p className="text-lb-foreground">
               This is the drawer content. You can put any content here.
             </p>
-            <p className="text-gray-700">
+            <p className="text-lb-foreground">
               Click the close button, press Escape, or click the overlay to
               close.
             </p>
@@ -359,8 +359,10 @@ export const RightDrawer: Story = {
           position="right"
         >
           <div className="space-y-4">
-            <h3 className="font-semibold text-gray-900">Right Side Panel</h3>
-            <p className="text-gray-700">
+            <h3 className="font-semibold text-lb-foreground">
+              Right Side Panel
+            </h3>
+            <p className="text-lb-foreground">
               This drawer slides in from the right side.
             </p>
           </div>
@@ -390,8 +392,10 @@ export const LeftDrawer: Story = {
           position="left"
         >
           <div className="space-y-4">
-            <h3 className="font-semibold text-gray-900">Left Side Panel</h3>
-            <p className="text-gray-700">
+            <h3 className="font-semibold text-lb-foreground">
+              Left Side Panel
+            </h3>
+            <p className="text-lb-foreground">
               This drawer slides in from the left side.
             </p>
           </div>
@@ -421,8 +425,10 @@ export const TopDrawer: Story = {
           position="top"
         >
           <div className="space-y-4">
-            <h3 className="font-semibold text-gray-900">Top Panel</h3>
-            <p className="text-gray-700">This drawer slides in from the top.</p>
+            <h3 className="font-semibold text-lb-foreground">Top Panel</h3>
+            <p className="text-lb-foreground">
+              This drawer slides in from the top.
+            </p>
           </div>
         </Drawer>
       </div>
@@ -450,8 +456,8 @@ export const BottomDrawer: Story = {
           position="bottom"
         >
           <div className="space-y-4">
-            <h3 className="font-semibold text-gray-900">Bottom Panel</h3>
-            <p className="text-gray-700">
+            <h3 className="font-semibold text-lb-foreground">Bottom Panel</h3>
+            <p className="text-lb-foreground">
               This drawer slides in from the bottom.
             </p>
           </div>
@@ -480,7 +486,7 @@ export const SmallSize: Story = {
           title="Small Drawer"
           size="sm"
         >
-          <p className="text-gray-700">Small drawer (256px wide)</p>
+          <p className="text-lb-foreground">Small drawer (256px wide)</p>
         </Drawer>
       </div>
     );
@@ -506,7 +512,7 @@ export const LargeSize: Story = {
           title="Large Drawer"
           size="lg"
         >
-          <p className="text-gray-700">Large drawer (384px wide)</p>
+          <p className="text-lb-foreground">Large drawer (384px wide)</p>
         </Drawer>
       </div>
     );
@@ -540,7 +546,7 @@ export const WithFooter: Story = {
           }
         >
           <div className="space-y-4">
-            <p className="text-gray-700">Content with footer actions</p>
+            <p className="text-lb-foreground">Content with footer actions</p>
           </div>
         </Drawer>
       </div>
@@ -584,13 +590,13 @@ export const FilterDrawer: Story = {
         >
           <div className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-lb-foreground mb-2">
                 Status
               </label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-lb-border rounded-lg focus:ring-2 focus:ring-blue-500"
               >
                 <option value="">All Statuses</option>
                 <option value="in_progress">In Progress</option>
@@ -599,13 +605,13 @@ export const FilterDrawer: Story = {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-lb-foreground mb-2">
                 Date Range
               </label>
               <select
                 value={dateRange}
                 onChange={(e) => setDateRange(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-lb-border rounded-lg focus:ring-2 focus:ring-blue-500"
               >
                 <option value="">All Dates</option>
                 <option value="today">Today</option>
@@ -637,7 +643,9 @@ export const NoOverlay: Story = {
           title="No Overlay"
           showOverlay={false}
         >
-          <p className="text-gray-700">This drawer has no overlay backdrop.</p>
+          <p className="text-lb-foreground">
+            This drawer has no overlay backdrop.
+          </p>
         </Drawer>
       </div>
     );
@@ -662,9 +670,11 @@ export const ScrollableContent: Story = {
         >
           <div className="space-y-4">
             {Array.from({ length: 20 }, (_, i) => (
-              <div key={i} className="p-4 bg-gray-100 rounded-lg">
-                <h4 className="font-semibold text-gray-900">Item {i + 1}</h4>
-                <p className="text-gray-600 mt-1">
+              <div key={i} className="p-4 bg-lb-muted rounded-lg">
+                <h4 className="font-semibold text-lb-foreground">
+                  Item {i + 1}
+                </h4>
+                <p className="text-lb-muted-foreground mt-1">
                   This is some content that will make the drawer scrollable.
                 </p>
               </div>

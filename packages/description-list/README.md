@@ -13,6 +13,17 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/description-list
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<DescriptionList
+  items={[
+    { label: "Documento", value: "DNI 45678912" },
+    { label: "Ciudad", value: "Cusco" },
+  ]}
+/>
+```
+
 ## DescriptionList
 
 Pares etiqueta/valor de solo lectura (`<dl>`): resumen de un registro.

@@ -15,6 +15,23 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/autocomplete
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [ciudad, setCiudad] = useState<string | number | null>(null);
+return (
+  <Autocomplete
+    label="Ciudad"
+    value={ciudad}
+    onChange={setCiudad}
+    options={[
+      { value: "cusco", label: "Cusco" },
+      { value: "lima", label: "Lima", description: "Costa" },
+    ]}
+  />
+);
+```
+
 ## Autocomplete
 
 Selector con búsqueda (combobox accesible): filtra mientras se escribe, teclado completo.

@@ -56,7 +56,7 @@
   overflow: hidden;
   border-radius: var(--lb-radius-full);
   background: var(--lb-color-primary-subtle);
-  color: var(--lb-color-primary);
+  color: var(--lb-color-primary-strong);
   font-size: var(--lb-font-size-xs);
   font-weight: var(--lb-font-weight-semibold);
   line-height: 1;

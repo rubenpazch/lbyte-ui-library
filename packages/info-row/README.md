@@ -15,6 +15,12 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/info-row
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<InfoRow icon={<UserIcon />} label="Cliente" value="Ana Quispe" />
+```
+
 ## InfoRow
 
 Fila de dato con icono, etiqueta y valor, para vistas de detalle (ficha de un paciente,

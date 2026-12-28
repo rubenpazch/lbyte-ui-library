@@ -76,7 +76,7 @@
 
 .circleCompleted {
   background: var(--lb-color-primary-subtle);
-  color: var(--lb-color-primary);
+  color: var(--lb-color-primary-strong);
 }
 
 .circleFuture {
@@ -128,7 +128,7 @@
 }
 
 .titleFuture {
-  color: var(--lb-color-neutral-500);
+  color: var(--lb-color-muted-foreground);
 }
 
 /* Link and button styles */
@@ -140,8 +140,9 @@
   text-decoration: underline;
 }
 
-.link:focus {
-  outline: none;
+.link:focus-visible {
+  outline: 2px solid var(--lb-color-ring);
+  outline-offset: 2px;
 }
 
 .button {
@@ -152,8 +153,9 @@
   cursor: pointer;
 }
 
-.button:focus {
-  outline: none;
+.button:focus-visible {
+  outline: 2px solid var(--lb-color-ring);
+  outline-offset: 2px;
 }
 
 /* Connector line */
@@ -171,4 +173,23 @@
 
 .connectorIncomplete {
   background: var(--lb-color-neutral-300);
+}
+
+/* Contraste del sistema (Windows): quita fondos y sombras; el estado se marca con sus colores */
+@media (forced-colors: active) {
+  .circle {
+    border: 1px solid CanvasText;
+  }
+
+  .circleActive,
+  .connectorCompleted {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .connectorIncomplete {
+    background: GrayText;
+    forced-color-adjust: none;
+  }
 }

@@ -30,7 +30,7 @@
   left: 0.75rem;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--lb-color-neutral-400);
+  color: var(--lb-color-muted-foreground);
   pointer-events: none;
   display: flex;
   align-items: center;
@@ -52,7 +52,7 @@
 }
 
 .input::placeholder {
-  color: var(--lb-color-neutral-400);
+  color: var(--lb-color-muted-foreground);
 }
 
 .inputWithIcon {
@@ -355,7 +355,7 @@
 }
 
 .strengthValueGood {
-  color: var(--lb-color-amber-accent);
+  color: var(--lb-color-amber-strong);
 }
 
 .strengthValueStrong {
@@ -392,7 +392,7 @@
 }
 
 .requirementIconMet {
-  color: var(--lb-color-emerald-accent);
+  color: var(--lb-color-emerald-strong);
 }
 
 .requirementIconUnmet {
@@ -400,7 +400,7 @@
 }
 
 .requirementText {
-  color: var(--lb-color-neutral-500);
+  color: var(--lb-color-muted-foreground);
 }
 
 .requirementTextMet {

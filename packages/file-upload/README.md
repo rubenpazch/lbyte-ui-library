@@ -13,6 +13,13 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/file-upload
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [archivos, setArchivos] = useState<File[]>([]);
+return <FileUpload label="Adjuntos" value={archivos} onChange={setArchivos} />;
+```
+
 ## FileUpload
 
 Zona para subir uno o varios archivos: arrastrar y soltar o "Elegir archivos" (teclado).

@@ -15,6 +15,23 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/draggable-list
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [pasos, setPasos] = useState([
+  { id: 1, nombre: "Medir" },
+  { id: 2, nombre: "Cortar" },
+]);
+return (
+  <DraggableList
+    items={pasos}
+    getItemId={(p) => p.id}
+    onReorder={setPasos}
+    renderItem={(p) => p.nombre}
+  />
+);
+```
+
 ## DraggableList
 
 Lista vertical que se reordena arrastrando (ratón, toque o teclado). Es controlada: muestra

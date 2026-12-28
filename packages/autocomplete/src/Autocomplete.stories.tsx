@@ -112,7 +112,7 @@ export const WithState: Story = {
           searchable
           highlightMatch
         />
-        <div className="mt-4 p-3 bg-gray-100 rounded text-sm">
+        <div className="mt-4 p-3 bg-lb-muted rounded text-sm">
           <strong>Selected:</strong> {value || "None"}
         </div>
       </div>

@@ -1,0 +1,22 @@
+{
+  "name": "@rubenpazch/consumidor",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "App mínima, sin Tailwind, que usa @rubenpazch/ui compilado como lo haría una app real",
+  "scripts": {
+    "dev": "vite",
+    "build:app": "vite build",
+    "e2e": "vite build && playwright test"
+  },
+  "dependencies": {
+    "@rubenpazch/ui": "workspace:*",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "axe-core": "^4.14.1",
+    "vite": "8.2.2"
+  }
+}

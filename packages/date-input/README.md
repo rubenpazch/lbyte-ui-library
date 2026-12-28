@@ -15,6 +15,13 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/date-input
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [fecha, setFecha] = useState(""); // "2026-12-31"
+return <DateInput label="Fecha de entrega" value={fecha} onChange={setFecha} />;
+```
+
 ## DateInput
 
 Campo de fecha con calendario desplegable. Se escribe en el formato del idioma

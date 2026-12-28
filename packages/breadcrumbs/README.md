@@ -13,6 +13,14 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/breadcrumbs
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<Breadcrumbs
+  items={[{ label: "Clientes", href: "/clientes" }, { label: "Ana Quispe" }]}
+/>
+```
+
 ## Breadcrumbs
 
 Migas de pan (`nav` + `ol`): Inicio › Pacientes › María › Receta #218. La página actual lleva

@@ -15,29 +15,41 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/icon-button
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<IconButton
+  icon={<TrashIcon />}
+  aria-label="Eliminar cliente"
+  tooltip="Eliminar"
+  variant="danger"
+  quiet
+/>
+```
+
 ## IconButton
 
 Botón con icono, solo o con texto. Solo con icono necesita `aria-label` (y conviene un
 `tooltip`). Para un botón de texto con icono opcional, Button suele ser mejor opción.
 
-| Prop               | Tipo                                                                                                                    | Req. | Por defecto | Descripción                                                                                                                      |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------- | ---- | ----------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `icon`             | `ReactNode`                                                                                                             | sí   |             | El icono (p. ej. `<TrashIcon />` de @rubenpazch /icons).                                                                         |
-| `children`         | `ReactNode`                                                                                                             |      |             | Texto visible junto al icono; tiene prioridad sobre `label`.                                                                     |
-| `filled`           | `boolean`                                                                                                               |      | `false`     | Fondo lleno del color de `variant`; por defecto es contorno.                                                                     |
-| `focusStyleType`   | `"filled" \| "outline" \| "underline"`                                                                                  |      | `filled`    | Cómo se marca el foco del teclado: filled (anillo, por defecto), outline o underline.                                            |
-| `focusTriggerType` | `"self" \| "sibling" \| "parent" \| "grandparent"`                                                                      |      | `self`      | Solo pone `data-focus-trigger` en el botón, para estilos de la app (p. ej. resaltar el contenedor). La librería no le da estilo. |
-| `iconPosition`     | `"start" \| "end"`                                                                                                      |      | `start`     | Con texto: el icono va antes (start, por defecto) o después (end) del texto.                                                     |
-| `inverted`         | `boolean`                                                                                                               |      | `false`     | Invierte `filled`: el contorno pasa a lleno y viceversa.                                                                         |
-| `label`            | `ReactNode`                                                                                                             |      |             | Texto visible junto al icono (igual que `children`). Sin texto, el botón es solo icono y necesita `aria-label`.                  |
-| `labelPosition`    | `"start" \| "end" \| "top" \| "bottom"`                                                                                 |      | `end`       | Sin efecto por ahora: el lado del texto lo decide `iconPosition`.                                                                |
-| `linkStyle`        | `boolean`                                                                                                               |      | `false`     | Aspecto de enlace: subraya al pasar el ratón.                                                                                    |
-| `quiet`            | `boolean`                                                                                                               |      | `false`     | Sin fondo ni borde, solo el icono en color (acciones secundarias en tablas y tarjetas).                                          |
-| `shape`            | `"rounded" \| "square"`                                                                                                 |      | `rounded`   | Forma del botón solo con icono: rounded (círculo, por defecto) o square. Con texto no aplica.                                    |
-| `size`             | `"small" \| "medium" \| "large" \| "sm" \| "md" \| "lg"`                                                                |      | `medium`    | Tamaño: sm/small, md/medium (por defecto) o lg/large.                                                                            |
-| `tooltip`          | `ReactNode`                                                                                                             |      |             | Texto que aparece al pasar el ratón o enfocar el botón. No reemplaza a `aria-label`.                                             |
-| `tooltipPosition`  | `"top" \| "bottom" \| "left" \| "right"`                                                                                |      | `top`       | Lado del tooltip: top (por defecto), bottom, left o right.                                                                       |
-| `variant`          | `"default" \| "secondary" \| "black" \| "gradient-green" \| "solid-green" \| "blue" \| "pink" \| "warning" \| "danger"` |      | `default`   | Color: default (primario), secondary, black, gradient-green, solid-green, blue, pink, warning o danger.                          |
+| Prop               | Tipo                                                                                                                    | Req. | Por defecto | Descripción                                                                                                                                  |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------- | ---- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `icon`             | `ReactNode`                                                                                                             | sí   |             | El icono (p. ej. `<TrashIcon />` de @rubenpazch /icons).                                                                                     |
+| `children`         | `ReactNode`                                                                                                             |      |             | Texto visible junto al icono; tiene prioridad sobre `label`.                                                                                 |
+| `filled`           | `boolean`                                                                                                               |      | `false`     | Fondo lleno del color de `variant`; por defecto es contorno.                                                                                 |
+| `focusStyleType`   | `"filled" \| "outline" \| "underline"`                                                                                  |      | `filled`    | Cómo se marca el foco del teclado: filled (anillo, por defecto), outline o underline.                                                        |
+| `focusTriggerType` | `"self" \| "sibling" \| "parent" \| "grandparent"`                                                                      |      | `self`      | Solo pone `data-focus-trigger` en el botón, para estilos de la app (p. ej. resaltar el contenedor). La librería no le da estilo.             |
+| `iconPosition`     | `"start" \| "end"`                                                                                                      |      | `start`     | Con texto: el icono va antes (start, por defecto) o después (end) del texto.                                                                 |
+| `inverted`         | `boolean`                                                                                                               |      | `false`     | Invierte `filled`: el contorno pasa a lleno y viceversa.                                                                                     |
+| `label`            | `ReactNode`                                                                                                             |      |             | Texto visible junto al icono (igual que `children`). Sin texto, el botón es solo icono y necesita `aria-label`.                              |
+| `labelPosition`    | `"start" \| "end" \| "top" \| "bottom"`                                                                                 |      |             | Lado del texto respecto al icono: end (derecha), start (izquierda), top (encima) o bottom (debajo). Si no se pasa, lo decide `iconPosition`. |
+| `linkStyle`        | `boolean`                                                                                                               |      | `false`     | Aspecto de enlace: subraya al pasar el ratón.                                                                                                |
+| `quiet`            | `boolean`                                                                                                               |      | `false`     | Sin fondo ni borde, solo el icono en color (acciones secundarias en tablas y tarjetas).                                                      |
+| `shape`            | `"rounded" \| "square"`                                                                                                 |      | `rounded`   | Forma del botón solo con icono: rounded (círculo, por defecto) o square. Con texto no aplica.                                                |
+| `size`             | `"small" \| "medium" \| "large" \| "sm" \| "md" \| "lg"`                                                                |      | `medium`    | Tamaño: sm/small, md/medium (por defecto) o lg/large.                                                                                        |
+| `tooltip`          | `ReactNode`                                                                                                             |      |             | Texto que aparece al pasar el ratón o enfocar el botón. No reemplaza a `aria-label`.                                                         |
+| `tooltipPosition`  | `"top" \| "bottom" \| "left" \| "right"`                                                                                |      | `top`       | Lado del tooltip: top (por defecto), bottom, left o right.                                                                                   |
+| `variant`          | `"default" \| "secondary" \| "black" \| "gradient-green" \| "solid-green" \| "blue" \| "pink" \| "warning" \| "danger"` |      | `default`   | Color: default (primario), secondary, black, gradient-green, solid-green, blue, pink, warning o danger.                                      |
 
 **Tipos de `@rubenpazch/icon-button`**
 

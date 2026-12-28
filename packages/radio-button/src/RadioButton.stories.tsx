@@ -261,7 +261,7 @@ export const RadioGroup: Story = {
 
     return (
       <div className="space-y-3">
-        <div className="font-semibold text-gray-900 mb-2">
+        <div className="font-semibold text-lb-foreground mb-2">
           Choose an option:
         </div>
         <RadioButton
@@ -288,7 +288,7 @@ export const RadioGroup: Story = {
           onChange={setSelected}
           description="Third option description"
         />
-        <div className="mt-4 p-3 bg-gray-100 rounded">
+        <div className="mt-4 p-3 bg-lb-muted rounded">
           <strong>Selected:</strong> {selected}
         </div>
       </div>
@@ -309,7 +309,7 @@ export const RadioGroupWithDisabled: Story = {
 
     return (
       <div className="space-y-3">
-        <div className="font-semibold text-gray-900 mb-2">
+        <div className="font-semibold text-lb-foreground mb-2">
           Choose an option:
         </div>
         <RadioButton
@@ -334,7 +334,7 @@ export const RadioGroupWithDisabled: Story = {
           checked={selected === "option3"}
           onChange={setSelected}
         />
-        <div className="mt-4 p-3 bg-gray-100 rounded">
+        <div className="mt-4 p-3 bg-lb-muted rounded">
           <strong>Selected:</strong> {selected}
         </div>
       </div>
@@ -355,7 +355,9 @@ export const AllSizes: Story = {
 
     return (
       <div className="space-y-4">
-        <div className="font-semibold text-gray-900 mb-2">Different Sizes:</div>
+        <div className="font-semibold text-lb-foreground mb-2">
+          Different Sizes:
+        </div>
         <RadioButton
           name="size-comparison"
           label="Small Radio"
@@ -398,7 +400,7 @@ export const AllSizes: Story = {
 export const AllVariants: Story = {
   render: () => (
     <div className="space-y-3">
-      <div className="font-semibold text-gray-900 mb-2">
+      <div className="font-semibold text-lb-foreground mb-2">
         All Color Variants:
       </div>
       <RadioButton
@@ -460,7 +462,7 @@ export const ComplexForm: Story = {
     return (
       <div className="max-w-md space-y-6">
         <div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-3">
+          <h3 className="text-lg font-semibold text-lb-foreground mb-3">
             Payment Method
           </h3>
           <div className="space-y-3">
@@ -496,14 +498,14 @@ export const ComplexForm: Story = {
             />
           </div>
           {!paymentMethod && (
-            <p className="text-sm text-red-600 mt-2">
+            <p className="text-sm text-lb-danger mt-2">
               Please select a payment method
             </p>
           )}
         </div>
 
         <div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-3">
+          <h3 className="text-lg font-semibold text-lb-foreground mb-3">
             Shipping Speed
           </h3>
           <div className="space-y-3">
@@ -537,7 +539,7 @@ export const ComplexForm: Story = {
           </div>
         </div>
 
-        <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+        <div className="p-4 bg-lb-neutral-50 rounded-lg border border-lb-border">
           <h4 className="font-semibold mb-2">Order Summary:</h4>
           <div className="text-sm space-y-1">
             <div>
@@ -567,7 +569,7 @@ export const HorizontalGroup: Story = {
 
     return (
       <div className="max-w-2xl">
-        <div className="font-semibold text-gray-900 mb-3">
+        <div className="font-semibold text-lb-foreground mb-3">
           Choose an option:
         </div>
         <div className="flex flex-row flex-wrap gap-4">
@@ -593,7 +595,7 @@ export const HorizontalGroup: Story = {
             onChange={setSelected}
           />
         </div>
-        <div className="mt-4 p-3 bg-gray-100 rounded">
+        <div className="mt-4 p-3 bg-lb-muted rounded">
           <strong>Selected:</strong> {selected}
         </div>
       </div>
@@ -614,7 +616,7 @@ export const HorizontalWithoutSelectedLabel: Story = {
 
     return (
       <div className="max-w-2xl">
-        <div className="font-semibold text-gray-900 mb-3">
+        <div className="font-semibold text-lb-foreground mb-3">
           Choose your preference:
         </div>
         <div className="flex flex-row flex-wrap gap-4">
@@ -666,7 +668,7 @@ export const RequiredWithValidation: Story = {
 
     return (
       <form onSubmit={handleSubmit} className="max-w-md space-y-4">
-        <div className="font-semibold text-gray-900 mb-2">
+        <div className="font-semibold text-lb-foreground mb-2">
           Select your plan (Required):
         </div>
         <div className="space-y-3">
@@ -703,12 +705,12 @@ export const RequiredWithValidation: Story = {
         </div>
         <button
           type="submit"
-          className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+          className="px-4 py-2 bg-lb-primary text-lb-primary-foreground rounded hover:bg-lb-primary-hover"
         >
           Submit
         </button>
         {submitted && selected && (
-          <div className="p-3 bg-green-50 border border-green-200 rounded text-green-800">
+          <div className="p-3 bg-lb-emerald-subtle border border-lb-emerald-border rounded text-lb-emerald-strong">
             ✓ Selected: {selected}
           </div>
         )}
@@ -735,7 +737,7 @@ export const RequiredGroupWithState: Story = {
     return (
       <div className="max-w-md space-y-6">
         <div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-3">
+          <h3 className="text-lg font-semibold text-lb-foreground mb-3">
             Size (Required)
           </h3>
           <div className="space-y-3">
@@ -767,7 +769,7 @@ export const RequiredGroupWithState: Story = {
         </div>
 
         <div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-3">
+          <h3 className="text-lg font-semibold text-lb-foreground mb-3">
             Color (Required)
           </h3>
           <div className="space-y-3">
@@ -801,22 +803,23 @@ export const RequiredGroupWithState: Story = {
           </div>
         </div>
 
-        <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+        <div className="p-4 bg-lb-neutral-50 rounded-lg border border-lb-border">
           <h4 className="font-semibold mb-2">Selection Status:</h4>
           <div className="text-sm space-y-1">
             <div>
-              Size: {size || <span className="text-red-600">Not selected</span>}
+              Size:{" "}
+              {size || <span className="text-lb-danger">Not selected</span>}
             </div>
             <div>
               Color:{" "}
-              {color || <span className="text-red-600">Not selected</span>}
+              {color || <span className="text-lb-danger">Not selected</span>}
             </div>
             <div className="mt-2 pt-2 border-t">
               Form Valid:{" "}
               {isFormValid ? (
-                <span className="text-green-600 font-semibold">✓ Yes</span>
+                <span className="text-lb-success font-semibold">✓ Yes</span>
               ) : (
-                <span className="text-red-600 font-semibold">✗ No</span>
+                <span className="text-lb-danger font-semibold">✗ No</span>
               )}
             </div>
           </div>

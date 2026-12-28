@@ -53,7 +53,10 @@ export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEl
    * necesita `aria-label`.
    */
   label?: React.ReactNode;
-  /** Sin efecto por ahora: el lado del texto lo decide `iconPosition`. */
+  /**
+   * Lado del texto respecto al icono: end (derecha), start (izquierda), top (encima) o bottom
+   * (debajo). Si no se pasa, lo decide `iconPosition`.
+   */
   labelPosition?: LabelPosition;
   /** Texto que aparece al pasar el ratón o enfocar el botón. No reemplaza a `aria-label`. */
   tooltip?: React.ReactNode;
@@ -82,7 +85,7 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
       focusTriggerType = "self",
       iconPosition = "start",
       label,
-      labelPosition = "end",
+      labelPosition,
       tooltip,
       tooltipPosition = "top",
       className,
@@ -215,8 +218,9 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
     const iconElement = <span className={iconSizeClass}>{icon}</span>;
     const textElement = children || label;
 
+    const place = labelPosition ?? (iconPosition === "start" ? "end" : "start");
     const content =
-      iconPosition === "start" ? (
+      place === "end" || place === "bottom" ? (
         <>
           {iconElement}
           {textElement}
@@ -227,13 +231,18 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
           {iconElement}
         </>
       );
+    const stacked = place === "top" || place === "bottom";
 
     return (
       <div className={styles.root} ref={rootRef}>
         <button
           ref={ref}
           disabled={disabled}
-          className={textButtonClasses}
+          className={
+            stacked
+              ? `${textButtonClasses} ${styles.stacked}`
+              : textButtonClasses
+          }
           data-focus-trigger={focusTriggerType}
           onMouseEnter={() => tooltip && setShowTooltip(true)}
           onMouseLeave={() => setShowTooltip(false)}

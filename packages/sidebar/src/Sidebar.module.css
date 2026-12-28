@@ -45,15 +45,17 @@
     transparent
   );
   --lb-color-primary-foreground: var(--lb-color-background);
+  --lb-color-primary-strong: var(--lb-color-primary);
   --lb-color-ring: var(--lb-color-primary);
   --sb-fill: color-mix(in srgb, var(--sb-tone) 10%, var(--lb-color-background));
 }
 
 /* --sb-on: text over the colour; --sb-against: text over --sb-on (active option, avatar) */
 .solid {
-  --sb-tone: var(--lb-color-primary-hover);
-  --sb-on: white;
-  --sb-against: var(--lb-color-neutral-900);
+  --sb-tone: color-mix(in srgb, var(--lb-color-brand) 84%, black);
+  --sb-on: var(--lb-color-on-dark);
+  --sb-against: var(--lb-color-media);
+  --lb-color-primary-strong: var(--sb-against);
   --lb-color-foreground: var(--sb-on);
   --lb-color-muted-foreground: var(--sb-on);
   --lb-color-border: color-mix(in srgb, var(--sb-on) 35%, transparent);
@@ -70,8 +72,8 @@
 }
 
 .darkText {
-  --sb-on: var(--lb-color-neutral-900);
-  --sb-against: white;
+  --sb-on: var(--lb-color-media);
+  --sb-against: var(--lb-color-on-dark);
 }
 
 .solid .link:not(.active) {
@@ -257,7 +259,7 @@
 
 .active {
   background: var(--lb-color-primary-subtle);
-  color: var(--lb-color-primary);
+  color: var(--lb-color-primary-strong);
   font-weight: var(--lb-font-weight-semibold);
 }
 
@@ -279,7 +281,7 @@
 
 .active:hover {
   background: var(--lb-color-primary-subtle);
-  color: var(--lb-color-primary);
+  color: var(--lb-color-primary-strong);
 }
 
 .activeParent {

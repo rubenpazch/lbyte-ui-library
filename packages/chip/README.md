@@ -72,6 +72,17 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/chip
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<Chip
+  label="Ciudad: Cusco"
+  color="primary"
+  variant="soft"
+  onDelete={() => abrir("ciudad")}
+/>
+```
+
 ## Chip
 
 Etiqueta compacta: un estado, un filtro o un valor elegido. Puede ser clicable (`clickable`,

@@ -29,15 +29,42 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    tema: {
+      description: "Tema claro u oscuro (data-theme)",
+      toolbar: {
+        title: "Tema",
+        icon: "circlehollow",
+        items: [
+          { value: "light", title: "Claro" },
+          { value: "dark", title: "Oscuro" },
+        ],
+        dynamicTitle: true,
+      },
+    },
+    contraste: {
+      description: "Contraste normal o alto (data-contrast)",
+      toolbar: {
+        title: "Contraste",
+        icon: "contrast",
+        items: [
+          { value: "normal", title: "Contraste normal" },
+          { value: "more", title: "Alto contraste" },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
-  initialGlobals: { locale: "es" },
+  initialGlobals: { locale: "es", tema: "light", contraste: "normal" },
   decorators: [
-    (Story, context) =>
-      createElement(
+    (Story, context) => {
+      document.documentElement.dataset.theme = context.globals.tema;
+      document.documentElement.dataset.contrast = context.globals.contraste;
+      return createElement(
         UiLocaleProvider,
         { locale: (context.globals.locale ?? "es") as UiLocale },
         createElement(Story),
-      ),
+      );
+    },
   ],
 };
 

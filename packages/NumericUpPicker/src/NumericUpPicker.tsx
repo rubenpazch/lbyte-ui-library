@@ -7,6 +7,7 @@ import React, {
 } from "react";
 import { MinusIcon, PlusIcon, ErrorIcon, CloseIcon } from "@rubenpazch/icons";
 import {
+  formatMessage,
   normalizeSize,
   useFieldIds,
   useUiMessages,
@@ -55,6 +56,13 @@ export interface NumericUpPickerProps {
   min?: number;
   /** Valor máximo: los botones no suben de aquí y al salir del campo se ajusta. */
   max?: number;
+  /**
+   * Al salir del campo, ajustar a `min`/`max` lo que se escribió (por defecto true). Con false el
+   * número se queda como se escribió y, si está fuera del rango, el campo se marca con error y
+   * dice el límite: úsalo en montos y cantidades, donde cambiar el número en silencio es peor que
+   * avisar.
+   */
+  clampOnBlur?: boolean;
   /** Cuánto suman o restan los botones y las flechas ↑ ↓ (por defecto 0.01). */
   step?: number;
   error?: string;
@@ -89,6 +97,19 @@ export interface NumericUpPickerProps {
   size?: NumericUpPickerSize;
 }
 
+/** Dice qué límite no se cumple, con los que haya. */
+const rangeMessage = (
+  text: UiMessages["numericUpPicker"],
+  min?: number,
+  max?: number,
+) => {
+  if (min !== undefined && max !== undefined)
+    return formatMessage(text.outOfRange, { min, max });
+  return min !== undefined
+    ? formatMessage(text.belowMin, { min })
+    : formatMessage(text.aboveMax, { max: max ?? "" });
+};
+
 /** Campo numérico con botones − y +, signo opcional, solo enteros, ayuda, advertencia y error. */
 const NumericUpPicker = React.forwardRef<
   HTMLInputElement,
@@ -107,7 +128,8 @@ const NumericUpPicker = React.forwardRef<
     min,
     max,
     step = 0.01,
-    error,
+    clampOnBlur = true,
+    error: errorProp,
     hint,
     warning,
     disabled = false,
@@ -129,6 +151,36 @@ const NumericUpPicker = React.forwardRef<
     normalizeSize(sizeProp)
   ];
   const text = useUiMessages("numericUpPicker", labels);
+  const [hasBeenBlurred, setHasBeenBlurred] = useState(false);
+
+  const isEmpty =
+    value === "" || value === "-" || value === null || value === undefined;
+
+  const parsedValue =
+    typeof value === "string" ? parseFloat(value.replace(/^\+/, "")) : value;
+  const isNumericValue = !Number.isNaN(parsedValue);
+
+  const isWithinRange = (() => {
+    if (!isNumericValue) return false;
+    if (alwaysNegative) {
+      const absMin = Math.abs(max ?? -0.25);
+      const absMax = Math.abs(min ?? -10.0);
+      const absValue = Math.abs(parsedValue);
+      return absValue >= absMin && absValue <= absMax;
+    }
+    if (min !== undefined && parsedValue < min) return false;
+    if (max !== undefined && parsedValue > max) return false;
+    return true;
+  })();
+
+  const outOfRange =
+    !clampOnBlur &&
+    hasBeenBlurred &&
+    !isEmpty &&
+    isNumericValue &&
+    !isWithinRange;
+  const error =
+    errorProp ?? (outOfRange ? rangeMessage(text, min, max) : undefined);
   const field = useFieldIds({
     id,
     name,
@@ -139,7 +191,6 @@ const NumericUpPicker = React.forwardRef<
   });
   // Track if the field has been touched (user has focused on it)
   const [hasBeenTouched, setHasBeenTouched] = useState(false);
-  const [hasBeenBlurred, setHasBeenBlurred] = useState(false);
   const numValue = typeof value === "string" ? parseFloat(value) || 0 : value;
 
   // Size-based styling
@@ -237,7 +288,12 @@ const NumericUpPicker = React.forwardRef<
       value === null ||
       value === undefined
     ) {
-      const startValue = defaultToZero ? 0 : max !== undefined ? max : 0;
+      // Restar en un campo vacío no debe proponer el máximo cuando es un monto (clampOnBlur false).
+      const startValue = defaultToZero
+        ? 0
+        : clampOnBlur
+          ? (max ?? 0)
+          : (min ?? 0);
       if (integerOnly) {
         onChange(Math.round(startValue).toString());
       } else {
@@ -384,6 +440,12 @@ const NumericUpPicker = React.forwardRef<
       return;
     }
 
+    if (!clampOnBlur) {
+      // Lo escrito se respeta: ni se ajusta ni se reescribe con otro formato ("70" sigue siendo "70").
+      onBlur?.();
+      return;
+    }
+
     // For alwaysNegative fields, work with absolute values for min/max comparison
     if (alwaysNegative) {
       // Clamp the absolute value within the absolute range
@@ -431,25 +493,6 @@ const NumericUpPicker = React.forwardRef<
 
   // Disable buttons only if value is not empty and at min/max
   // When value is empty, allow both buttons (they will set to min/max)
-  const isEmpty =
-    value === "" || value === "-" || value === null || value === undefined;
-
-  const parsedValue =
-    typeof value === "string" ? parseFloat(value.replace(/^\+/, "")) : value;
-  const isNumericValue = !Number.isNaN(parsedValue);
-
-  const isWithinRange = (() => {
-    if (!isNumericValue) return false;
-    if (alwaysNegative) {
-      const absMin = Math.abs(max ?? -0.25);
-      const absMax = Math.abs(min ?? -10.0);
-      const absValue = Math.abs(parsedValue);
-      return absValue >= absMin && absValue <= absMax;
-    }
-    if (min !== undefined && parsedValue < min) return false;
-    if (max !== undefined && parsedValue > max) return false;
-    return true;
-  })();
 
   const showSuccess =
     hasBeenBlurred &&

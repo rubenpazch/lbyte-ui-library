@@ -4021,8 +4021,8 @@
               "nombre": "labelPosition",
               "tipo": "\"start\" | \"end\" | \"top\" | \"bottom\"",
               "requerido": false,
-              "porDefecto": "end",
-              "descripcion": "Sin efecto por ahora: el lado del texto lo decide `iconPosition`."
+              "porDefecto": null,
+              "descripcion": "Lado del texto respecto al icono: end (derecha), start (izquierda), top (encima) o bottom\n(debajo). Si no se pasa, lo decide `iconPosition`."
             },
             {
               "nombre": "linkStyle",
@@ -9433,6 +9433,13 @@
               "descripcion": "Permite montos negativos (por defecto no)."
             },
             {
+              "nombre": "clampOnBlur",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "true",
+              "descripcion": "Al salir del campo, ajustar a `min`/`max` lo que se escribió (por defecto true). Con false el\nmonto se queda como se escribió y el campo se marca con error y dice el límite: úsalo cuando\nel monto se cobra o se registra, para no guardar uno que nadie escribió."
+            },
+            {
               "nombre": "className",
               "tipo": "string",
               "requerido": false,
@@ -9490,7 +9497,7 @@
             },
             {
               "nombre": "labels",
-              "tipo": "Partial<{ amountPEN: string; amountUSD: string; }>",
+              "tipo": "Partial<{ amountPEN: string; amountUSD: string; outOfRange: string; belowMin: string; aboveMax: string; }>",
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
@@ -9827,6 +9834,13 @@
               "descripcion": "El valor siempre es negativo: el \"-\" se pone solo y `min`/`max` se comparan por valor\nabsoluto (p. ej. el cilindro de una receta)."
             },
             {
+              "nombre": "clampOnBlur",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "true",
+              "descripcion": "Al salir del campo, ajustar a `min`/`max` lo que se escribió (por defecto true). Con false el\nnúmero se queda como se escribió y, si está fuera del rango, el campo se marca con error y\ndice el límite: úsalo en montos y cantidades, donde cambiar el número en silencio es peor que\navisar."
+            },
+            {
               "nombre": "className",
               "tipo": "string",
               "requerido": false,
@@ -9891,7 +9905,7 @@
             },
             {
               "nombre": "labels",
-              "tipo": "Partial<{ increase: string; decrease: string; clear: string; }>",
+              "tipo": "Partial<{ increase: string; decrease: string; clear: string; outOfRange: string; belowMin: string; aboveMax: string; }>",
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Textos (por defecto, los del idioma activo): `decrease`, `increase`, `clear`."
@@ -10591,176 +10605,6 @@
       ]
     },
     {
-      "paquete": "@rubenpazch/patient-details",
-      "carpeta": "packages/patient-details",
-      "categoria": "salud",
-      "resumen": "OBSOLETO. Ficha de paciente: identificación, contacto, contacto de emergencia, ubicación (departamento/provincia/distrito) e historia clínica. Textos por la prop labels.",
-      "usarCuando": "Apps clínicas u ópticas que muestran el detalle de un paciente.",
-      "evitarCuando": "Siempre en apps nuevas: está obsoleto. Arma la vista con Card, DescriptionList, Badge y Menu. Personas que no son pacientes: usa InfoRow.",
-      "componentes": [
-        {
-          "nombre": "PatientDetails",
-          "importar": "import { PatientDetails } from \"@rubenpazch/ui\";",
-          "descripcion": "Obsoleto: ficha de un paciente de óptica. En apps nuevas arma la vista con Card, DescriptionList,\nBadge y Menu.",
-          "obsoleto": true,
-          "props": [
-            {
-              "nombre": "formatDate",
-              "tipo": "(dateIso: string) => string",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "formatDateTime",
-              "tipo": "(dateIso: string) => string",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "labels",
-              "tipo": "PatientDetailsLabels",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "onClose",
-              "tipo": "() => void",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "patient",
-              "tipo": "PatientDetailsPatient",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "defaultShowMoreInfo",
-              "tipo": "boolean",
-              "requerido": false,
-              "porDefecto": "false",
-              "descripcion": ""
-            },
-            {
-              "nombre": "onEdit",
-              "tipo": "() => void",
-              "requerido": false,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "onViewProfile",
-              "tipo": "() => void",
-              "requerido": false,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "onViewSubscriptions",
-              "tipo": "() => void",
-              "requerido": false,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "showEditButton",
-              "tipo": "boolean",
-              "requerido": false,
-              "porDefecto": "false",
-              "descripcion": ""
-            },
-            {
-              "nombre": "showViewProfileButton",
-              "tipo": "boolean",
-              "requerido": false,
-              "porDefecto": "true",
-              "descripcion": ""
-            },
-            {
-              "nombre": "ubigeoResolved",
-              "tipo": "PatientDetailsUbigeo",
-              "requerido": false,
-              "porDefecto": null,
-              "descripcion": ""
-            }
-          ]
-        }
-      ],
-      "otrosValores": [],
-      "tipos": [],
-      "valoresDetalle": [],
-      "tiposDetalle": []
-    },
-    {
-      "paquete": "@rubenpazch/patient-search",
-      "carpeta": "packages/patient-search",
-      "categoria": "salud",
-      "resumen": "OBSOLETO. Buscador de pacientes con resultados y selección.",
-      "usarCuando": "Elegir un paciente existente en apps clínicas u ópticas.",
-      "evitarCuando": "Siempre en apps nuevas: está obsoleto. Arma la vista con Card, DescriptionList, Badge y Menu. Buscar otro tipo de registros: usa Autocomplete.",
-      "componentes": [
-        {
-          "nombre": "PatientSearch",
-          "importar": "import { PatientSearch } from \"@rubenpazch/ui\";",
-          "descripcion": "Obsoleto: buscador de pacientes de óptica. En apps nuevas usa Autocomplete con `onSearch`.",
-          "obsoleto": true,
-          "props": [
-            {
-              "nombre": "labels",
-              "tipo": "PatientSearchLabels",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "onSelectPatient",
-              "tipo": "(patient: PatientSearchPatient) => void",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "initialSearchTerm",
-              "tipo": "string",
-              "requerido": false,
-              "porDefecto": "",
-              "descripcion": ""
-            },
-            {
-              "nombre": "onCreateNewPatient",
-              "tipo": "(searchTerm: string) => void",
-              "requerido": false,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "onSearchPatients",
-              "tipo": "(searchTerm: string) => Promise<{ patients?: PatientSearchPatient[] | undefined; } | PatientSearchPatient[]>",
-              "requerido": false,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "size",
-              "tipo": "\"sm\" | \"md\" | \"lg\"",
-              "requerido": false,
-              "porDefecto": "md",
-              "descripcion": ""
-            }
-          ]
-        }
-      ],
-      "otrosValores": [],
-      "tipos": [],
-      "valoresDetalle": [],
-      "tiposDetalle": []
-    },
-    {
       "paquete": "@rubenpazch/phone-input",
       "carpeta": "packages/phone-input",
       "categoria": "formularios",
@@ -11176,397 +11020,6 @@
       "tipos": ["PinInputProps"],
       "valoresDetalle": [],
       "tiposDetalle": []
-    },
-    {
-      "paquete": "@rubenpazch/prescription-card",
-      "carpeta": "packages/prescription-card",
-      "categoria": "salud",
-      "resumen": "OBSOLETO. Tarjeta de receta óptica completa (OD/OI: esfera, cilindro, eje, adición, DNP, prisma, altura) con estado y observaciones.",
-      "usarCuando": "Mostrar recetas ópticas en apps de óptica.",
-      "evitarCuando": "Siempre en apps nuevas: está obsoleto. Arma la vista con Card, DescriptionList, Badge y Menu. Cualquier dato que no sea una receta óptica.",
-      "componentes": [
-        {
-          "nombre": "PrescriptionCard",
-          "importar": "import { PrescriptionCard } from \"@rubenpazch/ui\";",
-          "descripcion": "Obsoleto: tarjeta de una receta óptica. En apps nuevas arma la vista con Card,\nDescriptionList, Badge y Menu.",
-          "obsoleto": true,
-          "props": [
-            {
-              "nombre": "formatDateLong",
-              "tipo": "(dateIso: string) => string",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "labels",
-              "tipo": "PrescriptionCardLabels",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "patientId",
-              "tipo": "string | number",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "prescription",
-              "tipo": "Prescription",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "canEdit",
-              "tipo": "boolean",
-              "requerido": false,
-              "porDefecto": "false",
-              "descripcion": ""
-            },
-            {
-              "nombre": "onEdit",
-              "tipo": "() => void",
-              "requerido": false,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "onOrderFormat",
-              "tipo": "() => void",
-              "requerido": false,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "onPrintFormat",
-              "tipo": "() => void",
-              "requerido": false,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "onView",
-              "tipo": "() => void",
-              "requerido": false,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "onViewDetails",
-              "tipo": "() => void",
-              "requerido": false,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "onWorkOrder",
-              "tipo": "() => void",
-              "requerido": false,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "patientName",
-              "tipo": "string",
-              "requerido": false,
-              "porDefecto": "",
-              "descripcion": ""
-            },
-            {
-              "nombre": "statusColors",
-              "tipo": "{ color: string; badgeColor: string; }",
-              "requerido": false,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "statusLabels",
-              "tipo": "PrescriptionCardStatusLabels",
-              "requerido": false,
-              "porDefecto": null,
-              "descripcion": ""
-            }
-          ]
-        }
-      ],
-      "otrosValores": [],
-      "tipos": [],
-      "valoresDetalle": [],
-      "tiposDetalle": []
-    },
-    {
-      "paquete": "@rubenpazch/prescription-eye-card",
-      "carpeta": "packages/prescription-eye-card",
-      "categoria": "salud",
-      "resumen": "OBSOLETO. Datos de un ojo de la receta óptica (PrescriptionEyeCard) y campo individual (PrescriptionFieldCard).",
-      "usarCuando": "Mostrar o comparar los valores de un ojo en apps de óptica.",
-      "evitarCuando": "Siempre en apps nuevas: está obsoleto. Arma la vista con Card, DescriptionList, Badge y Menu. Cualquier dato que no sea una receta óptica.",
-      "componentes": [
-        {
-          "nombre": "PrescriptionEyeCard",
-          "importar": "import { PrescriptionEyeCard } from \"@rubenpazch/ui\";",
-          "descripcion": "Obsoleto: datos de un ojo de una receta óptica. En apps nuevas arma la vista con Card y\nDescriptionList.",
-          "obsoleto": true,
-          "props": [
-            {
-              "nombre": "eye",
-              "tipo": "\"OD\" | \"OI\"",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "eyeInfo",
-              "tipo": "PrescriptionEyeInfo",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "labels",
-              "tipo": "PrescriptionEyeCardLabels",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": ""
-            },
-            {
-              "nombre": "prismBaseLookup",
-              "tipo": "{ getNameByKey: (key: string) => string; }",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": ""
-            }
-          ]
-        }
-      ],
-      "otrosValores": [],
-      "tipos": [
-        "PrescriptionEyeInfo",
-        "PrescriptionEyeCardLabels",
-        "PrescriptionEyeCardProps"
-      ],
-      "valoresDetalle": [],
-      "tiposDetalle": [
-        {
-          "nombre": "PrescriptionEyeInfo",
-          "descripcion": "",
-          "campos": [
-            {
-              "nombre": "sphere",
-              "tipo": "number | string",
-              "requerido": false,
-              "descripcion": ""
-            },
-            {
-              "nombre": "cylinder",
-              "tipo": "number | string",
-              "requerido": false,
-              "descripcion": ""
-            },
-            {
-              "nombre": "axis",
-              "tipo": "number | string",
-              "requerido": false,
-              "descripcion": ""
-            },
-            {
-              "nombre": "add",
-              "tipo": "number | string",
-              "requerido": false,
-              "descripcion": ""
-            },
-            {
-              "nombre": "intermediate_add",
-              "tipo": "number | string",
-              "requerido": false,
-              "descripcion": ""
-            },
-            {
-              "nombre": "prism",
-              "tipo": "number | string",
-              "requerido": false,
-              "descripcion": ""
-            },
-            {
-              "nombre": "prism_base",
-              "tipo": "string",
-              "requerido": false,
-              "descripcion": ""
-            },
-            {
-              "nombre": "dnp",
-              "tipo": "number | string",
-              "requerido": false,
-              "descripcion": ""
-            },
-            {
-              "nombre": "height",
-              "tipo": "number | string",
-              "requerido": false,
-              "descripcion": ""
-            },
-            {
-              "nombre": "notes",
-              "tipo": "string",
-              "requerido": false,
-              "descripcion": ""
-            },
-            {
-              "nombre": "rx",
-              "tipo": "boolean",
-              "requerido": false,
-              "descripcion": ""
-            },
-            {
-              "nombre": "neutro",
-              "tipo": "boolean",
-              "requerido": false,
-              "descripcion": ""
-            },
-            {
-              "nombre": "balance",
-              "tipo": "boolean",
-              "requerido": false,
-              "descripcion": ""
-            },
-            {
-              "nombre": "compensado",
-              "tipo": "boolean",
-              "requerido": false,
-              "descripcion": ""
-            }
-          ]
-        },
-        {
-          "nombre": "PrescriptionEyeCardLabels",
-          "descripcion": "",
-          "campos": [
-            {
-              "nombre": "eyeOD",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "eyeOI",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "rx",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "neutro",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "balance",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "compensado",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "sphere",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "cylinder",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "axis",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "dnp",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "add",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "intermediateAdd",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "prism",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "prismBase",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "height",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "notes",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "prismBaseFallback",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "axisUnit",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "millimetersUnit",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            },
-            {
-              "nombre": "prismUnit",
-              "tipo": "string",
-              "requerido": true,
-              "descripcion": ""
-            }
-          ]
-        }
-      ]
     },
     {
       "paquete": "@rubenpazch/progress-bar",
@@ -12274,7 +11727,11 @@
         "getUiMessages",
         "formatMessage",
         "DEFAULT_INTL_LOCALE",
-        "uiLocaleOf"
+        "uiLocaleOf",
+        "UiThemeProvider",
+        "useUiTheme",
+        "applyStoredTheme",
+        "DEFAULT_THEME_STORAGE_KEY"
       ],
       "tipos": [
         "Size",
@@ -12291,7 +11748,12 @@
         "UiMessageSection",
         "UiLocale",
         "UiLocaleProviderProps",
-        "UiMessagesOverrides"
+        "UiMessagesOverrides",
+        "UiTheme",
+        "UiContrast",
+        "UiThemeValue",
+        "UiThemeProviderProps",
+        "ApplyStoredThemeOptions"
       ],
       "valoresDetalle": [
         {
@@ -12444,6 +11906,25 @@
           "nombre": "uiLocaleOf",
           "descripcion": "Idioma de la librería que corresponde a una etiqueta cualquiera: `uiLocaleOf(\"es-PE\")` → `\"es\"`, `uiLocaleOf(\"en-GB\")` → `\"en\"`. Otros idiomas → `\"en\"`.",
           "firma": "uiLocaleOf(tag: string): UiLocale"
+        },
+        {
+          "nombre": "UiThemeProvider",
+          "descripcion": "Modo oscuro y alto contraste para toda la app. Pone `data-theme` y `data-contrast` en `<html>`, sigue al sistema de la persona, recuerda lo que elija y lo iguala entre pestañas. ```tsx applyStoredTheme(); createRoot(raiz).render( <UiThemeProvider> <App /> </UiThemeProvider>, ); ```",
+          "firma": "UiThemeProvider({ defaultTheme, defaultContrast, storageKey, children, }: UiThemeProviderProps): React.JSX.Element"
+        },
+        {
+          "nombre": "useUiTheme",
+          "descripcion": "Tema y contraste activos, y cómo cambiarlos. Necesita `UiThemeProvider` más arriba.",
+          "firma": "useUiTheme(): UiThemeValue"
+        },
+        {
+          "nombre": "applyStoredTheme",
+          "descripcion": "Pone el tema guardado en `<html>` antes de dibujar la app, para que no se vea un destello claro al abrirla en oscuro. Llámala en `main.tsx`, antes de `createRoot`.",
+          "firma": "applyStoredTheme({ defaultTheme, defaultContrast, storageKey, }?: ApplyStoredThemeOptions): void"
+        },
+        {
+          "nombre": "DEFAULT_THEME_STORAGE_KEY",
+          "descripcion": "Clave de localStorage si no se pasa `storageKey`."
         }
       ],
       "tiposDetalle": [
@@ -12705,6 +12186,112 @@
           "nombre": "UiMessagesOverrides",
           "descripcion": "Ajustes de textos por sección, para `UiLocaleProvider` (`messages`).",
           "definicion": "{ [K in UiMessageSection]?: Partial<UiMessages[K]>; }"
+        },
+        {
+          "nombre": "UiTheme",
+          "descripcion": "Tema elegido: claro, oscuro o el del sistema de la persona.",
+          "definicion": "\"light\" | \"dark\" | \"system\""
+        },
+        {
+          "nombre": "UiContrast",
+          "descripcion": "Contraste elegido: normal, alto (WCAG AAA) o el del sistema de la persona.",
+          "definicion": "\"normal\" | \"more\" | \"system\""
+        },
+        {
+          "nombre": "UiThemeValue",
+          "descripcion": "Lo que devuelve `useUiTheme`.",
+          "campos": [
+            {
+              "nombre": "theme",
+              "tipo": "UiTheme",
+              "requerido": true,
+              "descripcion": "Lo que eligió la persona (puede ser `\"system\"`)."
+            },
+            {
+              "nombre": "contrast",
+              "tipo": "UiContrast",
+              "requerido": true,
+              "descripcion": "Lo que eligió la persona (puede ser `\"system\"`)."
+            },
+            {
+              "nombre": "resolvedTheme",
+              "tipo": "\"light\" | \"dark\"",
+              "requerido": true,
+              "descripcion": "El tema que se ve ahora."
+            },
+            {
+              "nombre": "resolvedContrast",
+              "tipo": "\"normal\" | \"more\"",
+              "requerido": true,
+              "descripcion": "El contraste que se ve ahora."
+            },
+            {
+              "nombre": "setTheme",
+              "tipo": "(theme: UiTheme) => void",
+              "requerido": true,
+              "descripcion": "Cambia el tema y lo recuerda en este navegador."
+            },
+            {
+              "nombre": "setContrast",
+              "tipo": "(contrast: UiContrast) => void",
+              "requerido": true,
+              "descripcion": "Cambia el contraste y lo recuerda en este navegador."
+            }
+          ]
+        },
+        {
+          "nombre": "UiThemeProviderProps",
+          "descripcion": "Props de `UiThemeProvider`.",
+          "campos": [
+            {
+              "nombre": "children",
+              "tipo": "React.ReactNode",
+              "requerido": true,
+              "descripcion": ""
+            },
+            {
+              "nombre": "defaultTheme",
+              "tipo": "UiTheme",
+              "requerido": false,
+              "descripcion": "Tema si la persona aún no eligió. Por defecto `\"system\"`."
+            },
+            {
+              "nombre": "defaultContrast",
+              "tipo": "UiContrast",
+              "requerido": false,
+              "descripcion": "Contraste si la persona aún no eligió. Por defecto `\"system\"`."
+            },
+            {
+              "nombre": "storageKey",
+              "tipo": "string",
+              "requerido": false,
+              "descripcion": "Clave de localStorage. Por defecto `\"lb-theme\"`."
+            }
+          ]
+        },
+        {
+          "nombre": "ApplyStoredThemeOptions",
+          "descripcion": "Opciones de `applyStoredTheme` (las mismas que se pasan al proveedor).",
+          "campos": [
+            {
+              "nombre": "defaultTheme",
+              "tipo": "UiTheme",
+              "requerido": false,
+              "descripcion": "Tema si la persona aún no eligió. Por defecto `\"system\"`."
+            },
+            {
+              "nombre": "defaultContrast",
+              "tipo": "UiContrast",
+              "requerido": false,
+              "descripcion": "Contraste si la persona aún no eligió. Por defecto `\"system\"`."
+            },
+            {
+              "nombre": "storageKey",
+              "tipo": "string",
+              "requerido": false,
+              "descripcion": "Clave de localStorage. Por defecto `\"lb-theme\"`."
+            }
+          ]
         }
       ]
     },

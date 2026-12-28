@@ -22,7 +22,12 @@ export default [
     input: "src/index.ts",
     external,
     output: [
-      { file: packageJson.main, format: "cjs", sourcemap: true },
+      {
+        file: packageJson.main,
+        format: "cjs",
+        interop: "auto",
+        sourcemap: true,
+      },
       { file: packageJson.module, format: "esm", sourcemap: true },
     ],
     plugins: [

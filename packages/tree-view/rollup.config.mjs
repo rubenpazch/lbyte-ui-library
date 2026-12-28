@@ -23,7 +23,11 @@ export default [
     input: "src/index.ts",
     external,
     output: [
-      { file: packageJson.main || "dist/index.cjs.js", format: "cjs" },
+      {
+        file: packageJson.main || "dist/index.cjs.js",
+        format: "cjs",
+        interop: "auto",
+      },
       { file: packageJson.module || "dist/index.esm.js", format: "esm" },
     ],
     // rollup plugins array, not ESLint

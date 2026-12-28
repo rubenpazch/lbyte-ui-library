@@ -13,6 +13,18 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/bottom-navigation
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<BottomNavigation
+  currentPath="/clientes"
+  items={[
+    { label: "Inicio", href: "/", icon: <UserIcon /> },
+    { label: "Clientes", href: "/clientes", icon: <UserIcon /> },
+  ]}
+/>
+```
+
 ## BottomNavigation
 
 Barra de navegación fija abajo para el celular: 3 a 5 secciones principales con icono y texto,

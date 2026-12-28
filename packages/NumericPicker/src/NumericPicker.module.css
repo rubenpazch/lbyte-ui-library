@@ -50,7 +50,7 @@
 
 .input:disabled {
   background: var(--lb-color-neutral-50);
-  color: var(--lb-color-neutral-500);
+  color: var(--lb-color-muted-foreground);
   cursor: not-allowed;
 }
 

@@ -113,35 +113,35 @@
 
 /* Icon colors */
 .iconColorDefault {
-  color: var(--lb-color-neutral-400);
+  color: var(--lb-color-muted-foreground);
 }
 
 .iconColorBlue {
-  color: var(--lb-color-primary-accent);
+  color: var(--lb-color-primary-strong);
 }
 
 .iconColorYellow {
-  color: var(--lb-color-amber-accent);
+  color: var(--lb-color-amber-strong);
 }
 
 .iconColorPurple {
-  color: var(--lb-color-violet-accent);
+  color: var(--lb-color-violet-strong);
 }
 
 .iconColorGreen {
-  color: var(--lb-color-emerald-accent);
+  color: var(--lb-color-emerald-strong);
 }
 
 .iconColorRed {
-  color: var(--lb-color-red-accent);
+  color: var(--lb-color-red-strong);
 }
 
 .iconColorIndigo {
-  color: var(--lb-color-indigo-accent);
+  color: var(--lb-color-indigo-strong);
 }
 
 .iconColorGray {
-  color: var(--lb-color-neutral-500);
+  color: var(--lb-color-muted-foreground);
 }
 
 /* Content */
@@ -272,7 +272,7 @@
 
 /* Separator (colon) */
 .separator {
-  color: var(--lb-color-neutral-400);
+  color: var(--lb-color-muted-foreground);
 }
 
 /* Action */

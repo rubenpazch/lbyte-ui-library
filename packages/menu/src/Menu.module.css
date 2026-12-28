@@ -62,7 +62,7 @@
 
 .item:hover,
 .item:focus {
-  outline: none;
+  outline: 2px solid transparent;
   background: var(--lb-color-muted);
 }
 

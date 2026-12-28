@@ -81,21 +81,43 @@ rutas internas (`dist/…`).
     `gap-lb-2`, `text-lb-sm`, `font-lb-sans`.
   - CSS: `var(--lb-color-primary)`, `var(--lb-space-4)`, `var(--lb-radius-md)`…
   - La lista completa está en `@rubenpazch/ui/tokens.css`.
-- Tema oscuro: `data-theme="dark"` en `<html>` (o en un contenedor). Los tokens y las utilidades
-  `lb-*` cambian solos.
-- **Color de la marca** (p. ej. una app que se personaliza por organización): redefine solo
-  `--lb-color-primary` (y opcionalmente `--lb-color-primary-hover`) en `:root` o en un contenedor.
-  Los tonos `--lb-color-primary-subtle`, `-border`, `-accent` y `-strong` se derivan solos y todos
-  los componentes los usan (menú activo, foco, badges, chips, pestañas…). Para estados de
-  "información" usa `info`, que es azul siempre.
+- **Tema oscuro y alto contraste**: ver la sección siguiente.
+- **Color de la marca** (p. ej. una app que se personaliza por organización): redefine
+  `--lb-color-brand` en `:root`. El resto se deriva solo (hover, `-subtle`, `-border`, `-accent`,
+  `-strong`), y en oscuro y en alto contraste se aclara u oscurece para que se siga leyendo. Las
+  apps que redefinen `--lb-color-primary` siguen igual en claro, pero en oscuro su color no se
+  ajusta: cámbialo por `--lb-color-brand`.
   ```ts
-  document.documentElement.style.setProperty("--lb-color-primary", "#0f766e");
+  document.documentElement.style.setProperty("--lb-color-brand", "#0f766e");
   ```
 - Para ajustar un componente usa sus props (`variant`, `color`, `size`, `fullWidth`…) y, si hace
   falta, `className` para márgenes o posición. No sobrescribas sus clases internas.
 - Para **ubicar y alinear** bloques usa los componentes de maquetación (ver **Maquetación**) en
   vez de escribir `display: flex` o clases `flex`/`grid` de Tailwind; para color, tipografía,
   radios, sombras y espacios del sistema, las `lb-*`.
+
+## Tema oscuro y alto contraste
+
+```tsx
+import { applyStoredTheme, UiThemeProvider } from "@rubenpazch/ui";
+
+applyStoredTheme(); // antes de dibujar: sin destello claro al abrir en oscuro
+createRoot(raiz).render(
+  <UiThemeProvider>
+    <App />
+  </UiThemeProvider>,
+);
+```
+
+- Por defecto sigue al sistema de la persona. Si la app aún no está lista para oscuro:
+  `defaultTheme="light"` en los dos. Sin proveedor ni atributos, todo queda en claro como siempre.
+- `useUiTheme()` da `theme`, `setTheme`, `contrast`, `setContrast` para el selector de la app
+  (`SegmentedControl` para el tema, `Switch` para el contraste). Lo elegido se recuerda.
+- Pone `data-theme="dark"` y `data-contrast="more"` en `<html>`; también se pueden escribir a mano
+  en un contenedor, los dos en el mismo elemento.
+- **La app también tiene que usar tokens**: un `#fff` o un `bg-white` propio no cambia. Texto sobre
+  un relleno de color: `--lb-color-primary-foreground`, `--lb-color-success-foreground`… nunca
+  blanco fijo. Sobre fotos: `--lb-color-media` y `--lb-color-on-dark`.
 
 ## Maquetación (sin escribir CSS)
 
@@ -162,7 +184,7 @@ Todos aceptan `as` (`section`, `ul`, `nav`, `main`…) para usar la etiqueta HTM
 | Un control propio o de terceros con etiqueta y error               | `FormField` (los campos de la librería ya lo traen)                                                                                                                                                 |
 | Campos opcionales que no todos necesitan ver                       | `Collapsible`                                                                                                                                                                                       |
 | Explicar un campo o un título                                      | `hint` del campo; en filas compactas, `InfoTip` (ⓘ, o ⚠ con `tone="warning"`)                                                                                                                       |
-| Montos de dinero                                                   | `MoneyInput` para editar, `formatMoney()` para mostrar                                                                                                                                              |
+| Montos de dinero                                                   | `MoneyInput` (con `max`, usa `clampOnBlur={false}`: avisa en vez de cambiar el monto), `formatMoney()` para mostrar                                                                                 |
 | Filtros de una lista                                               | `Filters` (los campos en un cajón, los aplicados como chips; búsqueda en `leading`, densidad en `trailing`)                                                                                         |
 | Filas holgadas o compactas en una tabla                            | `DensityToggle` + `DataTable` con `dense` y `nowrap`                                                                                                                                                |
 | Listado corto o en el celular                                      | `List` + `ListItem`                                                                                                                                                                                 |
@@ -312,11 +334,6 @@ Se importan por nombre (`BusIcon`, `HandshakeIcon`…) y solo los usados entran 
 en `docs/ICONOS.md` por palabra en español. Toman el color del texto y miden `sm` (16 px), `md` (20 px) o
 `lg` (24 px). Son decorativos: si el icono informa algo por sí solo, agrega el texto con `VisuallyHidden` (solo los más nuevos aceptan `title`). Si falta uno, se
 agrega a la librería (`pnpm icono:nuevo`), no se dibuja en la app.
-
-## Obsoletos (no los uses en código nuevo)
-
-`PatientDetails`, `PatientSearch`, `PrescriptionCard` y `PrescriptionEyeCard`: son de una sola app
-(optica), que los mantiene en su código.
 
 ## Si falta un componente
 

@@ -13,6 +13,15 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/textarea
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+const [nota, setNota] = useState("");
+return (
+  <Textarea label="Observaciones" value={nota} onChange={setNota} maxRows={6} />
+);
+```
+
 ## Textarea
 
 Área de texto con etiqueta, ayuda, error, contador y crecimiento automático.

@@ -13,6 +13,17 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/menu
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<Menu
+  items={[
+    { label: "Editar", onSelect: () => abrir("editar") },
+    { label: "Eliminar", onSelect: () => abrir("eliminar"), danger: true },
+  ]}
+/>
+```
+
 ## Menu
 
 Menú de acciones (role="menu"): ⋮ con Editar, Duplicar, Eliminar… Flechas, Inicio, Fin,

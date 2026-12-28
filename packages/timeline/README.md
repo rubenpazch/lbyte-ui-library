@@ -13,6 +13,17 @@ Se recomienda instalar el paquete completo `@rubenpazch/ui` (incluye este). Por 
 npm install @rubenpazch/timeline
 ```
 
+**Ejemplo** (se importa todo de `@rubenpazch/ui`):
+
+```tsx
+<Timeline
+  items={[
+    { id: 1, title: "Pedido recibido", date: "3 mar" },
+    { id: 2, title: "En taller", date: "4 mar" },
+  ]}
+/>
+```
+
 ## Timeline
 
 Línea de tiempo vertical: historial de un trámite, pedido o expediente, en orden.

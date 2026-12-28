@@ -70,29 +70,13 @@ const sizeClasses: Record<
   },
 };
 
-const variantClasses: Record<RadioVariant, { checked: string; focus: string }> =
-  {
-    default: {
-      checked: styles.radioDefault,
-      focus: styles.radioFocusDefault,
-    },
-    primary: {
-      checked: styles.radioPrimary,
-      focus: styles.radioFocusPrimary,
-    },
-    success: {
-      checked: styles.radioSuccess,
-      focus: styles.radioFocusSuccess,
-    },
-    warning: {
-      checked: styles.radioWarning,
-      focus: styles.radioFocusWarning,
-    },
-    danger: {
-      checked: styles.radioDanger,
-      focus: styles.radioFocusDanger,
-    },
-  };
+const variantClasses: Record<RadioVariant, string> = {
+  default: styles.radioDefault,
+  primary: styles.radioPrimary,
+  success: styles.radioSuccess,
+  warning: styles.radioWarning,
+  danger: styles.radioDanger,
+};
 
 /**
  * Una opción de radio con etiqueta y descripción. Para un grupo de opciones usa RadioGroup,
@@ -124,7 +108,6 @@ const RadioButton = React.forwardRef<HTMLInputElement, RadioButtonProps>(
         .filter(Boolean)
         .join(" ") || undefined;
     const sizes = sizeClasses[size];
-    const variants = variantClasses[variant];
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
       if (onChange && !disabled) {
@@ -136,8 +119,7 @@ const RadioButton = React.forwardRef<HTMLInputElement, RadioButtonProps>(
       styles.radio,
       sizes.radio,
       sizes.container,
-      variants.checked,
-      variants.focus,
+      variantClasses[variant],
       required && !checked
         ? styles.radioBorderRequired
         : styles.radioBorderDefault,

@@ -12,8 +12,8 @@
   line-height: 1;
   overflow: hidden;
   user-select: none;
-  background-color: var(--lb-color-neutral-300);
-  color: var(--lb-color-primary-foreground);
+  background-color: var(--lb-color-neutral-200);
+  color: var(--lb-color-neutral-700);
 }
 
 /* Sizes */
@@ -80,4 +80,10 @@
 /* Colorful letter avatars */
 .colorful {
   /* Background color is set inline via style prop */
+}
+
+/* En alto contraste el color por persona no llega a 7:1: gana el texto. El color va en style. */
+:global([data-contrast="more"]) .colorful {
+  background-color: var(--lb-color-neutral-700) !important;
+  color: var(--lb-color-background) !important;
 }

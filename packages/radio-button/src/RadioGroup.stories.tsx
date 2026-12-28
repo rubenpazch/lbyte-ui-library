@@ -635,7 +635,7 @@ export const MultipleGroupsExample: Story = {
           groupLabel="Crust Type"
           showSelectedLabel={true}
         />
-        <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+        <div className="p-4 bg-lb-neutral-50 rounded-lg border border-lb-border">
           <h4 className="font-semibold mb-2">Order Summary:</h4>
           <div className="text-sm space-y-1">
             <div>
