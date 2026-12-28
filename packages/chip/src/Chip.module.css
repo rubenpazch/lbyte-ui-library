@@ -10,7 +10,11 @@
   --chip-soft-text: var(--lb-color-neutral-800);
   --chip-selected-bg: var(--lb-color-primary-subtle);
   --chip-selected-border: var(--lb-color-primary-accent);
-  --chip-delete-hover: color-mix(in srgb, var(--lb-color-foreground) 8%, transparent);
+  --chip-delete-hover: color-mix(
+    in srgb,
+    var(--lb-color-foreground) 8%,
+    transparent
+  );
 
   display: inline-flex;
   align-items: center;
@@ -165,7 +169,11 @@
   --chip-soft-text: var(--lb-color-neutral-800);
   --chip-selected-bg: var(--lb-color-primary-subtle);
   --chip-selected-border: var(--lb-color-primary-accent);
-  --chip-delete-hover: color-mix(in srgb, var(--lb-color-foreground) 8%, transparent);
+  --chip-delete-hover: color-mix(
+    in srgb,
+    var(--lb-color-foreground) 8%,
+    transparent
+  );
 }
 
 .colorPrimary {
@@ -180,7 +188,11 @@
   --chip-soft-text: var(--lb-color-primary-strong);
   --chip-selected-bg: var(--lb-color-primary-subtle);
   --chip-selected-border: var(--lb-color-primary);
-  --chip-delete-hover: color-mix(in srgb, var(--lb-color-primary) 12%, transparent);
+  --chip-delete-hover: color-mix(
+    in srgb,
+    var(--lb-color-primary) 12%,
+    transparent
+  );
 }
 
 .colorSuccess {
@@ -188,14 +200,22 @@
   --chip-border: var(--lb-color-success);
   --chip-text: var(--lb-color-success-foreground);
   --chip-strong-text: var(--lb-color-emerald-strong);
-  --chip-hover-bg: color-mix(in srgb, var(--lb-color-success) 88%, var(--lb-color-foreground));
+  --chip-hover-bg: color-mix(
+    in srgb,
+    var(--lb-color-success) 88%,
+    var(--lb-color-foreground)
+  );
   --chip-hover-border: var(--lb-color-emerald-strong);
   --chip-soft-bg: var(--lb-color-emerald-subtle);
   --chip-soft-border: var(--lb-color-emerald-border);
   --chip-soft-text: var(--lb-color-emerald-strong);
   --chip-selected-bg: var(--lb-color-emerald-subtle);
   --chip-selected-border: var(--lb-color-emerald-accent);
-  --chip-delete-hover: color-mix(in srgb, var(--lb-color-success) 12%, transparent);
+  --chip-delete-hover: color-mix(
+    in srgb,
+    var(--lb-color-success) 12%,
+    transparent
+  );
 }
 
 .colorWarning {
@@ -210,7 +230,11 @@
   --chip-soft-text: var(--lb-color-amber-strong);
   --chip-selected-bg: var(--lb-color-amber-subtle);
   --chip-selected-border: var(--lb-color-warning);
-  --chip-delete-hover: color-mix(in srgb, var(--lb-color-warning) 12%, transparent);
+  --chip-delete-hover: color-mix(
+    in srgb,
+    var(--lb-color-warning) 12%,
+    transparent
+  );
 }
 
 .colorError {
@@ -218,14 +242,22 @@
   --chip-border: var(--lb-color-danger);
   --chip-text: var(--lb-color-danger-foreground);
   --chip-strong-text: var(--lb-color-red-strong);
-  --chip-hover-bg: color-mix(in srgb, var(--lb-color-danger) 88%, var(--lb-color-foreground));
+  --chip-hover-bg: color-mix(
+    in srgb,
+    var(--lb-color-danger) 88%,
+    var(--lb-color-foreground)
+  );
   --chip-hover-border: var(--lb-color-danger);
   --chip-soft-bg: var(--lb-color-red-subtle);
   --chip-soft-border: var(--lb-color-red-border);
   --chip-soft-text: var(--lb-color-red-strong);
   --chip-selected-bg: var(--lb-color-red-subtle);
   --chip-selected-border: var(--lb-color-red-accent);
-  --chip-delete-hover: color-mix(in srgb, var(--lb-color-danger) 12%, transparent);
+  --chip-delete-hover: color-mix(
+    in srgb,
+    var(--lb-color-danger) 12%,
+    transparent
+  );
 }
 
 .colorInfo {
@@ -240,5 +272,18 @@
   --chip-soft-text: var(--lb-color-blue-strong);
   --chip-selected-bg: var(--lb-color-blue-subtle);
   --chip-selected-border: var(--lb-color-info);
-  --chip-delete-hover: color-mix(in srgb, var(--lb-color-info) 12%, transparent);
+  --chip-delete-hover: color-mix(
+    in srgb,
+    var(--lb-color-info) 12%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive {
+    transition: none;
+  }
+  .clickable:active {
+    transform: none;
+  }
 }

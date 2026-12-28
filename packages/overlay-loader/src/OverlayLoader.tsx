@@ -5,8 +5,10 @@ import styles from "./OverlayLoader.module.css";
 export type OverlayLoaderVariant = "default" | "success" | "danger";
 
 export interface OverlayLoaderProps {
-  /** Whether the overlay is shown. When false it fades out and stops capturing pointer events. */
-  visible: boolean;
+  /** Si se muestra. Al pasar a `false` se desvanece y deja de tapar la pantalla. */
+  open?: boolean;
+  /** Nombre anterior de `open`; sigue funcionando. @deprecated Usa `open`. */
+  visible?: boolean;
   /** Primary line describing what is happening (e.g. "Estamos cargando la aplicación"). */
   message?: string;
   /** Optional emphasized heading rendered above the message. */
@@ -29,12 +31,13 @@ const classNames = (...classes: Array<string | undefined | false>) =>
 
 /**
  * Presentational full-screen loading overlay. It is fully controlled: the
- * consumer decides when it is `visible` and which `message` it shows, so the
+ * consumer decides when it is `open` and which `message` it shows, so the
  * same component can express every loading state (boot, sign-in, sign-out,…).
  * It keeps no state and performs no side effects — the fade in/out is CSS only.
  */
 const OverlayLoader: React.FC<OverlayLoaderProps> = ({
-  visible,
+  open,
+  visible: visibleProp,
   message,
   title,
   variant = "default",
@@ -42,6 +45,7 @@ const OverlayLoader: React.FC<OverlayLoaderProps> = ({
   className,
   labels,
 }) => {
+  const visible = open ?? visibleProp ?? false;
   const t = useUiMessages("overlayLoader", labels);
   return (
     <div

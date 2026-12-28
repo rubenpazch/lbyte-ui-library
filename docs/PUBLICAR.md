@@ -4,7 +4,11 @@
 
 1. Cada PR con cambios en un paquete lleva un **changeset** (`pnpm changeset`).
 2. Al integrar en `main`, `release.yml` abre (o actualiza) el PR **"chore: version packages"**.
-3. Al integrar ese PR, `release.yml` publica en npm las versiones nuevas y, si publicó algo,
+   También lanza el CI de ese PR (GitHub no lo ejecuta solo cuando el PR lo abre un bot) y revisa
+   los permisos en npm: si el Release muestra avisos de «sin Trusted Publisher», **no integres** el
+   PR hasta ejecutar `pnpm trusted-publishing`.
+3. Al integrar ese PR, `release.yml` comprueba los permisos de todos los paquetes (si falta alguno,
+   no publica ninguno), publica en npm las versiones nuevas y, si publicó algo,
    despliega Storybook en https://ui.lbyte.pe.
 
 La autenticación con npm puede ser de dos formas; `release.yml` elige según la variable

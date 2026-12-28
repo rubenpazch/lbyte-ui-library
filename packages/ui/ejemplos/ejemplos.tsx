@@ -267,7 +267,7 @@ export function ConfirmationDialogEjemplo() {
   const [abierto, setAbierto] = useState(false);
   return (
     <ConfirmationDialog
-      isOpen={abierto}
+      open={abierto}
       title="Eliminar cliente"
       message="Se borrarán también sus recetas."
       onConfirm={guardar}
@@ -358,7 +358,7 @@ export function DrawerEjemplo() {
   const [abierto, setAbierto] = useState(false);
   return (
     <Drawer
-      isOpen={abierto}
+      open={abierto}
       onClose={() => setAbierto(false)}
       title="Nuevo cliente"
     >
@@ -598,7 +598,7 @@ export function NumericUpPickerEjemplo() {
 
 export const overlayLoader = () => (
   // #region overlay-loader
-  <OverlayLoader visible title="Guardando la venta" />
+  <OverlayLoader open title="Guardando la venta" />
   // #endregion
 );
 

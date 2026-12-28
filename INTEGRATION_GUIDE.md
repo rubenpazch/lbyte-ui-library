@@ -1,3 +1,6 @@
+> **Guía antigua.** `MaterialIcon` y sus fuentes se retiraron en `@rubenpazch/ui` 0.45.0. Para usar la
+> librería hoy, ver [packages/ui/AGENTS.md](packages/ui/AGENTS.md).
+
 # Integration Guide: Lbyte UI Library Setup
 
 This guide covers how to integrate `@rubenpazch/lbyte-ui-library` components into external projects using different build systems.

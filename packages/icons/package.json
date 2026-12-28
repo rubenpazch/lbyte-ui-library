@@ -65,7 +65,7 @@
   },
   "lbyte": {
     "categoria": "iconos",
-    "resumen": "Iconos SVG como componentes React, con su uso y palabras clave en docs/ICONOS.md (y MaterialIcon para Material Icons).",
+    "resumen": "Iconos SVG como componentes React, con su uso y palabras clave en docs/ICONOS.md.",
     "usarCuando": "Cualquier icono de la interfaz; combínalos con Button, IconButton, Chip o InfoRow.",
     "evitarCuando": "Ilustraciones grandes o logos de marca."
   }

@@ -2,7 +2,7 @@
 
 # Iconos de @rubenpazch/ui
 
-142 iconos SVG. Se importan por nombre y solo los que uses entran en el bundle:
+141 iconos SVG. Se importan por nombre y solo los que uses entran en el bundle:
 
 ```tsx
 import { TrashIcon, PlusIcon } from "@rubenpazch/ui";
@@ -100,7 +100,6 @@ Reglas: usa el color del texto (`currentColor`); un botón solo con icono necesi
 | `ArchiveIcon`           | Archivar registros o ver el histórico.                   | archivar, caja, histórico                      |
 | `GalleryPhotoIcon`      | Imágenes o galería de fotos.                             | imagen, foto, galería                          |
 | `PresentationChartIcon` | Reportes y estadísticas.                                 | reporte, gráfico, estadísticas, presentación   |
-| `MaterialIcon`          | Materiales o recursos.                                   | material, recurso, insumo                      |
 | `ChartBarIcon`          | Reportes con gráfico de barras.                          | gráfico de barras, estadísticas, reporte       |
 | `ChartPieIcon`          | Distribución o porcentajes.                              | gráfico circular, distribución, porcentaje     |
 | `ClipboardListIcon`     | Listas de tareas o pendientes.                           | tareas, pendientes, checklist                  |

@@ -1989,13 +1989,6 @@
           "descripcion": "Diálogo de confirmación (alertdialog) sobre Modal: foco retenido, Escape para cancelar y\nel foco inicial en \"Cancelar\", la opción segura.",
           "props": [
             {
-              "nombre": "isOpen",
-              "tipo": "boolean",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": "Si el diálogo está abierto."
-            },
-            {
               "nombre": "message",
               "tipo": "ReactNode",
               "requerido": true,
@@ -2059,11 +2052,25 @@
               "descripcion": "Muestra el botón de confirmar cargando y bloquea los botones."
             },
             {
+              "nombre": "isOpen",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Nombre anterior de `open`; sigue funcionando.\n@deprecated Usa `open`."
+            },
+            {
               "nombre": "labels",
               "tipo": "Partial<{ confirm: string; cancel: string; }>",
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
+            },
+            {
+              "nombre": "open",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Si está abierto (el mismo nombre que en `Modal`)."
             }
           ]
         }
@@ -3192,13 +3199,6 @@
               "descripcion": "Content to render in the drawer"
             },
             {
-              "nombre": "isOpen",
-              "tipo": "boolean",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": "Whether the drawer is open"
-            },
-            {
               "nombre": "onClose",
               "tipo": "() => void",
               "requerido": true,
@@ -3269,6 +3269,13 @@
               "descripcion": "Header alignment (how to position title and close button)"
             },
             {
+              "nombre": "isOpen",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Nombre anterior de `open`; sigue funcionando.\n@deprecated Usa `open`."
+            },
+            {
               "nombre": "keepMounted",
               "tipo": "boolean",
               "requerido": false,
@@ -3281,6 +3288,13 @@
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);\ntambién se cambian para toda la app con su prop `messages`."
+            },
+            {
+              "nombre": "open",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Si está abierto (el mismo nombre que en `Modal`)."
             },
             {
               "nombre": "position",
@@ -4136,7 +4150,7 @@
       "paquete": "@rubenpazch/icons",
       "carpeta": "packages/icons",
       "categoria": "iconos",
-      "resumen": "Iconos SVG como componentes React, con su uso y palabras clave en docs/ICONOS.md (y MaterialIcon para Material Icons).",
+      "resumen": "Iconos SVG como componentes React, con su uso y palabras clave en docs/ICONOS.md.",
       "usarCuando": "Cualquier icono de la interfaz; combínalos con Button, IconButton, Chip o InfoRow.",
       "evitarCuando": "Ilustraciones grandes o logos de marca.",
       "componentes": [
@@ -5894,62 +5908,6 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
-            }
-          ]
-        },
-        {
-          "nombre": "MaterialIcon",
-          "importar": "import { MaterialIcon } from \"@rubenpazch/ui\";",
-          "descripcion": "",
-          "props": [
-            {
-              "nombre": "name",
-              "tipo": "string",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": "Icon name, e.g. \"search\", \"home\", \"close\""
-            },
-            {
-              "nombre": "fill",
-              "tipo": "0 | 1",
-              "requerido": false,
-              "porDefecto": "0",
-              "descripcion": "Fill glyphs: 0 outline, 1 filled"
-            },
-            {
-              "nombre": "grade",
-              "tipo": "0 | 200 | -25",
-              "requerido": false,
-              "porDefecto": "0",
-              "descripcion": "Grade -25 to 200 (commonly -25, 0, 200)"
-            },
-            {
-              "nombre": "opticalSize",
-              "tipo": "number",
-              "requerido": false,
-              "porDefecto": "24",
-              "descripcion": "Optical size in px (20-48 typical)"
-            },
-            {
-              "nombre": "size",
-              "tipo": "number | \"sm\" | \"md\" | \"lg\"",
-              "requerido": false,
-              "porDefecto": "md",
-              "descripcion": "Icon size preset or pixel size"
-            },
-            {
-              "nombre": "variant",
-              "tipo": "\"outlined\" | \"rounded\" | \"sharp\"",
-              "requerido": false,
-              "porDefecto": "outlined",
-              "descripcion": "Style family"
-            },
-            {
-              "nombre": "weight",
-              "tipo": "100 | 200 | 300 | 400 | 500 | 600 | 700",
-              "requerido": false,
-              "porDefecto": "400",
-              "descripcion": "Weight 100-700"
             }
           ]
         },
@@ -10026,15 +9984,8 @@
         {
           "nombre": "OverlayLoader",
           "importar": "import { OverlayLoader } from \"@rubenpazch/ui\";",
-          "descripcion": "Presentational full-screen loading overlay. It is fully controlled: the\nconsumer decides when it is `visible` and which `message` it shows, so the\nsame component can express every loading state (boot, sign-in, sign-out,…).\nIt keeps no state and performs no side effects — the fade in/out is CSS only.",
+          "descripcion": "Presentational full-screen loading overlay. It is fully controlled: the\nconsumer decides when it is `open` and which `message` it shows, so the\nsame component can express every loading state (boot, sign-in, sign-out,…).\nIt keeps no state and performs no side effects — the fade in/out is CSS only.",
           "props": [
-            {
-              "nombre": "visible",
-              "tipo": "boolean",
-              "requerido": true,
-              "porDefecto": null,
-              "descripcion": "Whether the overlay is shown. When false it fades out and stops capturing pointer events."
-            },
             {
               "nombre": "className",
               "tipo": "string",
@@ -10057,6 +10008,13 @@
               "descripcion": "Primary line describing what is happening (e.g. \"Estamos cargando la aplicación\")."
             },
             {
+              "nombre": "open",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Si se muestra. Al pasar a `false` se desvanece y deja de tapar la pantalla."
+            },
+            {
               "nombre": "spinnerLabel",
               "tipo": "string",
               "requerido": false,
@@ -10076,6 +10034,13 @@
               "requerido": false,
               "porDefecto": "default",
               "descripcion": "Tone for the spinner accent."
+            },
+            {
+              "nombre": "visible",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Nombre anterior de `open`; sigue funcionando.\n@deprecated Usa `open`."
             }
           ]
         },
@@ -15264,12 +15229,6 @@
       "categoria": "archivos",
       "palabras": ["reporte", "gráfico", "estadísticas", "presentación"],
       "usarPara": "Reportes y estadísticas."
-    },
-    {
-      "nombre": "MaterialIcon",
-      "categoria": "archivos",
-      "palabras": ["material", "recurso", "insumo"],
-      "usarPara": "Materiales o recursos."
     },
     {
       "nombre": "EmailIcon",

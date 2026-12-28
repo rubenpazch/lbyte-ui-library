@@ -486,4 +486,25 @@ describe("Drawer: foco al abrirse", () => {
     await nextFrames();
     expect(field).toHaveFocus();
   });
+
+  it("open es el nombre actual y manda sobre isOpen", () => {
+    const { rerender } = render(
+      <Drawer open onClose={() => {}} title="Filtros">
+        x
+      </Drawer>,
+    );
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    rerender(
+      <Drawer
+        open={false}
+        isOpen
+        onClose={() => {}}
+        title="Filtros"
+        keepMounted
+      >
+        x
+      </Drawer>,
+    );
+    expect(document.body.style.overflow).toBe("");
+  });
 });

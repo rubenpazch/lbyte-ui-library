@@ -70,7 +70,6 @@ export { default as ZoomInIcon } from "./ZoomInIcon";
 export { default as ZoomOutIcon } from "./ZoomOutIcon";
 export { RobotIcon } from "./RobotIcon";
 export { default as TargetIcon } from "./TargetIcon";
-export { default as MaterialIcon } from "./MaterialIcon";
 export { default as ReceiptIcon } from "./ReceiptIcon";
 
 export { default as LockIcon } from "./LockIcon";

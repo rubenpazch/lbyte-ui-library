@@ -102,3 +102,9 @@
   flex: 1;
   min-width: 0;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}

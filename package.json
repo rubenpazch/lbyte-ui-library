@@ -20,7 +20,7 @@
     "storybook": "turbo storybook",
     "build-storybook": "pnpm --filter @rubenpazch/storybook run build-storybook",
     "clean": "turbo clean && rm -rf node_modules",
-    "release": "changeset publish",
+    "release": "node scripts/permisos-publicacion.mjs && changeset publish",
     "generate-package": "node ./scripts/generate-package.js",
     "upgrade:deps": "pnpm -w up --latest",
     "upgrade:interactive": "pnpm -w up",

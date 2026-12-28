@@ -4,8 +4,10 @@ import Button from "@rubenpazch/button";
 import Modal from "@rubenpazch/modal";
 
 export interface ConfirmationDialogProps {
-  /** Si el diálogo está abierto. */
-  isOpen: boolean;
+  /** Si está abierto (el mismo nombre que en `Modal`). */
+  open?: boolean;
+  /** Nombre anterior de `open`; sigue funcionando. @deprecated Usa `open`. */
+  isOpen?: boolean;
   /** Pregunta o título: "¿Eliminar la convocatoria?". */
   title: string;
   /** Explicación de la consecuencia. */
@@ -36,6 +38,7 @@ export interface ConfirmationDialogProps {
  * el foco inicial en "Cancelar", la opción segura.
  */
 export default function ConfirmationDialog({
+  open,
   isOpen,
   title,
   message,
@@ -57,7 +60,7 @@ export default function ConfirmationDialog({
   };
   return (
     <Modal
-      open={isOpen}
+      open={open ?? isOpen ?? false}
       onClose={cancel}
       role="alertdialog"
       size="sm"

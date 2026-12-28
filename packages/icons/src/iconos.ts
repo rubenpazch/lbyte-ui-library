@@ -319,12 +319,6 @@ export const ICONOS: IconoInfo[] = [
     "reporte, gráfico, estadísticas, presentación",
     "Reportes y estadísticas.",
   ),
-  i(
-    "MaterialIcon",
-    "archivos",
-    "material, recurso, insumo",
-    "Materiales o recursos.",
-  ),
   // Comunicación
   i(
     "EmailIcon",
