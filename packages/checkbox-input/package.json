@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/checkbox-input",
-  "version": "3.5.14",
+  "version": "3.5.15",
   "description": "CheckboxInput component",
   "private": false,
   "main": "dist/index.cjs.js",

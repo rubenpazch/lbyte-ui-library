@@ -1,5 +1,14 @@
 # @rubenpazch/date-input
 
+## 3.5.8
+
+### Patch Changes
+
+- 88f75a6: En las apps que no cargan `reset.css`, `TextInput`, `Autocomplete`, `NumericPicker` e `IconButton` mostraban el fondo del navegador: un gris fuera del tema en oscuro, y un círculo gris con borde en los botones de icono. `Button` con `disableElevation` muestra el foco del teclado, también en los días del calendario de `DateInput`.
+- Updated dependencies [88f75a6]
+  - @rubenpazch/icon-button@4.6.2
+  - @rubenpazch/button@6.2.21
+
 ## 3.5.7
 
 ### Patch Changes

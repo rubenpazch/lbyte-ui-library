@@ -1,5 +1,12 @@
 # @rubenpazch/filters
 
+## 0.2.12
+
+### Patch Changes
+
+- Updated dependencies [88f75a6]
+  - @rubenpazch/button@6.2.21
+
 ## 0.2.11
 
 ### Patch Changes
