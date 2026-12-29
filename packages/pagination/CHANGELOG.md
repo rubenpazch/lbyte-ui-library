@@ -1,5 +1,14 @@
 # @rubenpazch/pagination
 
+## 3.4.16
+
+### Patch Changes
+
+- Updated dependencies [5dc03a7]
+  - @rubenpazch/tokens@0.9.0
+  - @rubenpazch/shared@5.15.0
+  - @rubenpazch/icons@7.0.1
+
 ## 3.4.15
 
 ### Patch Changes

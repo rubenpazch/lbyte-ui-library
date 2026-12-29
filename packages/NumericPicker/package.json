@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/numeric-picker",
-  "version": "5.2.13",
+  "version": "5.2.14",
   "repository": "https://github.com/rubenpazch/lbyte-ui-library.git",
   "publishConfig": {
     "access": "public"

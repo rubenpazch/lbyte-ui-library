@@ -1,5 +1,13 @@
 # @rubenpazch/stepper
 
+## 4.2.14
+
+### Patch Changes
+
+- Updated dependencies [5dc03a7]
+  - @rubenpazch/tokens@0.9.0
+  - @rubenpazch/shared@5.15.0
+
 ## 4.2.13
 
 ### Patch Changes
