@@ -122,3 +122,70 @@ jobs:
             apps/consumidor/playwright-report
             apps/storybook/auditoria.json
           retention-days: 7
+
+  # Cómo se ve cada historia antes y después del PR. Informa, no bloquea: un cambio puede ser a propósito.
+  capturas:
+    name: Capturas
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+        with:
+          path: despues
+
+      - name: Checkout de la rama base
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: antes
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.20.0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.2
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - name: Setup pnpm cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('despues/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Construir los dos Storybook
+        run: |
+          for lado in antes despues; do
+            (cd $lado && pnpm install --frozen-lockfile && pnpm build)
+          done
+
+      - name: Instalar Chromium
+        working-directory: despues
+        run: pnpm --filter @rubenpazch/storybook exec playwright install --with-deps chromium
+
+      - name: Comparar
+        working-directory: despues
+        run: >-
+          pnpm capturas
+          "$GITHUB_WORKSPACE/antes/apps/storybook/storybook-static"
+          "$GITHUB_WORKSPACE/despues/apps/storybook/storybook-static"
+
+      - name: Guardar las capturas
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: despues/apps/storybook/capturas
+          if-no-files-found: ignore
+          retention-days: 7

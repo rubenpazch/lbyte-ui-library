@@ -57,7 +57,8 @@ export interface NumericUpPickerProps {
   /** Valor máximo: los botones no suben de aquí y al salir del campo se ajusta. */
   max?: number;
   /**
-   * Al salir del campo, ajustar a `min`/`max` lo que se escribió (por defecto true). Con false el
+   * Al salir del campo, ajustar a `min`/`max` lo que se escribió (por defecto true); el campo
+   * avisa qué se escribió y a cuánto se cambió. Con false el
    * número se queda como se escribió y, si está fuera del rango, el campo se marca con error y
    * dice el límite: úsalo en montos y cantidades, donde cambiar el número en silencio es peor que
    * avisar.
@@ -131,7 +132,7 @@ const NumericUpPicker = React.forwardRef<
     clampOnBlur = true,
     error: errorProp,
     hint,
-    warning,
+    warning: warningProp,
     disabled = false,
     className = "",
     required = false,
@@ -152,6 +153,11 @@ const NumericUpPicker = React.forwardRef<
   ];
   const text = useUiMessages("numericUpPicker", labels);
   const [hasBeenBlurred, setHasBeenBlurred] = useState(false);
+  /** Lo que se escribió y el valor por el que se cambió al salir del campo. */
+  const [adjusted, setAdjusted] = useState<{
+    typed: string;
+    value: string;
+  } | null>(null);
 
   const isEmpty =
     value === "" || value === "-" || value === null || value === undefined;
@@ -181,6 +187,12 @@ const NumericUpPicker = React.forwardRef<
     !isWithinRange;
   const error =
     errorProp ?? (outOfRange ? rangeMessage(text, min, max) : undefined);
+  // Solo mientras el campo siga con el valor ajustado (la app puede haber puesto otro).
+  const wasAdjusted =
+    adjusted !== null && parsedValue === parseFloat(adjusted.value);
+  const warning = wasAdjusted
+    ? formatMessage(text.adjusted, adjusted)
+    : warningProp;
   const field = useFieldIds({
     id,
     name,
@@ -247,6 +259,12 @@ const NumericUpPicker = React.forwardRef<
     return value;
   }, [value, showSign]);
 
+  /** Todo cambio que hace la persona pasa por aquí: el aviso de ajuste ya no aplica. */
+  const change = (next: string) => {
+    setAdjusted(null);
+    onChange(next);
+  };
+
   const handleIncrement = () => {
     // If value is empty or invalid, start from 0 if defaultToZero, otherwise from min (or 0 if no min)
     if (
@@ -257,9 +275,9 @@ const NumericUpPicker = React.forwardRef<
     ) {
       const startValue = defaultToZero ? 0 : min !== undefined ? min : 0;
       if (integerOnly) {
-        onChange(Math.round(startValue).toString());
+        change(Math.round(startValue).toString());
       } else {
-        onChange(startValue.toFixed(2));
+        change(startValue.toFixed(2));
       }
       return;
     }
@@ -267,11 +285,11 @@ const NumericUpPicker = React.forwardRef<
     const newValue = numValue + step;
     if (max === undefined || newValue <= max) {
       if (integerOnly) {
-        onChange(Math.round(newValue).toString());
+        change(Math.round(newValue).toString());
       } else {
         const formattedValue = newValue.toFixed(2);
         // If alwaysNegative, ensure the value has a negative sign
-        onChange(
+        change(
           alwaysNegative && newValue > 0
             ? `-${formattedValue}`
             : formattedValue,
@@ -295,9 +313,9 @@ const NumericUpPicker = React.forwardRef<
           ? (max ?? 0)
           : (min ?? 0);
       if (integerOnly) {
-        onChange(Math.round(startValue).toString());
+        change(Math.round(startValue).toString());
       } else {
-        onChange(startValue.toFixed(2));
+        change(startValue.toFixed(2));
       }
       return;
     }
@@ -305,13 +323,13 @@ const NumericUpPicker = React.forwardRef<
     const newValue = numValue - step;
     if (min === undefined || newValue >= min) {
       if (integerOnly) {
-        onChange(Math.round(newValue).toString());
+        change(Math.round(newValue).toString());
       } else if (alwaysNegative) {
         // For alwaysNegative fields, work with absolute value
         const formattedValue = Math.abs(newValue).toFixed(2);
-        onChange(`-${formattedValue}`);
+        change(`-${formattedValue}`);
       } else {
-        onChange(newValue.toFixed(2));
+        change(newValue.toFixed(2));
       }
     }
   };
@@ -350,7 +368,7 @@ const NumericUpPicker = React.forwardRef<
 
       // Allow empty input
       if (inputValue === "") {
-        onChange("-");
+        change("-");
         return;
       }
 
@@ -360,17 +378,24 @@ const NumericUpPicker = React.forwardRef<
 
     // Allow empty input (user deleted content)
     if (inputValue === "" || inputValue === "-") {
-      onChange(inputValue);
+      change(inputValue);
       return;
     }
 
     // Allow typing decimals and negative signs
-    onChange(inputValue);
+    change(inputValue);
   };
 
   const handleClear = () => {
-    onChange("");
+    change("");
     onClear?.();
+  };
+
+  /** Pone el límite en lugar de lo escrito y lo dice. */
+  const adjust = (next: string) => {
+    change(next);
+    const sign = showSign && parseFloat(next) > 0 ? "+" : "";
+    setAdjusted({ typed: displayValue.toString(), value: `${sign}${next}` });
   };
 
   const handleBlurWithValidation = () => {
@@ -381,7 +406,7 @@ const NumericUpPicker = React.forwardRef<
     if (inputValue === "" || inputValue === "-") {
       // For optional fields (!required), allow empty values
       if (!required) {
-        onChange("");
+        change("");
         onBlur?.();
         return;
       }
@@ -389,24 +414,24 @@ const NumericUpPicker = React.forwardRef<
       // For required fields, only apply useMinAsDefault if the field has been touched
       if (useMinAsDefault && hasBeenTouched && min !== undefined) {
         if (integerOnly) {
-          onChange(Math.round(min).toString());
+          change(Math.round(min).toString());
         } else {
           const formattedValue = Math.abs(min).toFixed(2);
-          onChange(alwaysNegative ? `-${formattedValue}` : min.toFixed(2));
+          change(alwaysNegative ? `-${formattedValue}` : min.toFixed(2));
         }
       } else if (!useMinAsDefault && min !== undefined) {
         // For required fields without useMinAsDefault, set to min
         if (integerOnly) {
-          onChange(Math.round(min).toString());
+          change(Math.round(min).toString());
         } else {
           const formattedValue = Math.abs(min).toFixed(2);
-          onChange(alwaysNegative ? `-${formattedValue}` : min.toFixed(2));
+          change(alwaysNegative ? `-${formattedValue}` : min.toFixed(2));
         }
       } else if (!hasBeenTouched) {
         // If never touched, keep it empty
-        onChange("");
+        change("");
       } else {
-        onChange(integerOnly ? "0" : alwaysNegative ? "-0.00" : "0.00");
+        change(integerOnly ? "0" : alwaysNegative ? "-0.00" : "0.00");
       }
       onBlur?.();
       return;
@@ -421,20 +446,20 @@ const NumericUpPicker = React.forwardRef<
     if (isNaN(numericValue)) {
       if (useMinAsDefault && min !== undefined) {
         if (integerOnly) {
-          onChange(Math.round(min).toString());
+          change(Math.round(min).toString());
         } else {
           const formattedValue = Math.abs(min).toFixed(2);
-          onChange(alwaysNegative ? `-${formattedValue}` : min.toFixed(2));
+          change(alwaysNegative ? `-${formattedValue}` : min.toFixed(2));
         }
       } else if (min !== undefined) {
         if (integerOnly) {
-          onChange(Math.round(min).toString());
+          change(Math.round(min).toString());
         } else {
           const formattedValue = Math.abs(min).toFixed(2);
-          onChange(alwaysNegative ? `-${formattedValue}` : min.toFixed(2));
+          change(alwaysNegative ? `-${formattedValue}` : min.toFixed(2));
         }
       } else {
-        onChange(integerOnly ? "0" : alwaysNegative ? "-0.00" : "0.00");
+        change(integerOnly ? "0" : alwaysNegative ? "-0.00" : "0.00");
       }
       onBlur?.();
       return;
@@ -452,21 +477,17 @@ const NumericUpPicker = React.forwardRef<
       const absMin = Math.abs(max ?? -0.25); // max is the least negative (closest to 0)
       const absMax = Math.abs(min ?? -10.0); // min is the most negative (farthest from 0)
 
-      if (numericValue < absMin) {
-        numericValue = absMin;
-      }
-      if (numericValue > absMax) {
-        numericValue = absMax;
-      }
+      const outside = numericValue < absMin || numericValue > absMax;
+      numericValue = Math.min(Math.max(numericValue, absMin), absMax);
 
-      onChange(`-${numericValue.toFixed(2)}`);
+      (outside ? adjust : change)(`-${numericValue.toFixed(2)}`);
       onBlur?.();
       return;
     }
 
     // Apply useMinAsDefault logic: if value is below min, set to min
     if (useMinAsDefault && min !== undefined && numericValue < min) {
-      onChange(integerOnly ? Math.round(min).toString() : min.toFixed(2));
+      adjust(integerOnly ? Math.round(min).toString() : min.toFixed(2));
       onBlur?.();
       return;
     }
@@ -483,10 +504,11 @@ const NumericUpPicker = React.forwardRef<
     }
 
     // Format and send the constrained value
+    const emit = constrainedValue === numericValue ? change : adjust;
     if (integerOnly) {
-      onChange(Math.round(constrainedValue).toString());
+      emit(Math.round(constrainedValue).toString());
     } else {
-      onChange(constrainedValue.toFixed(2));
+      emit(constrainedValue.toFixed(2));
     }
     onBlur?.();
   };
@@ -659,6 +681,7 @@ const NumericUpPicker = React.forwardRef<
       {warning && !error && (
         <div
           id={field.warningId}
+          role={wasAdjusted ? "status" : undefined}
           className={classNames(styles.message, styles.warningMessage)}
         >
           <div className={styles.messageIcon} aria-hidden="true">

@@ -129,6 +129,7 @@
   --color-lb-foreground: var(--lb-color-foreground);
   --color-lb-muted: var(--lb-color-muted);
   --color-lb-muted-foreground: var(--lb-color-muted-foreground);
+  --color-lb-placeholder: var(--lb-color-placeholder);
   --color-lb-border: var(--lb-color-border);
   --color-lb-ring: var(--lb-color-ring);
   --color-lb-link: var(--lb-color-link);

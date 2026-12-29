@@ -34,6 +34,7 @@
     "trusted-publishing": "node scripts/trusted-publishing.mjs",
     "textos:check": "node ./scripts/textos-check.mjs",
     "auditoria": "pnpm --filter @rubenpazch/storybook run build-storybook && pnpm --filter @rubenpazch/storybook run auditoria",
+    "capturas": "pnpm --filter @rubenpazch/storybook run capturas",
     "e2e": "pnpm --filter @rubenpazch/consumidor run e2e"
   },
   "lint-staged": {

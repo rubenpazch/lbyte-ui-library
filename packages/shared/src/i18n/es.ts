@@ -59,6 +59,15 @@ export const es = {
     clear: "Limpiar",
     calendar: "Calendario",
     close: "Cerrar",
+    chooseMonth: "elegir año y mes",
+    previousYear: "Año anterior",
+    nextYear: "Año siguiente",
+    previousYears: "Años anteriores",
+    nextYears: "Años siguientes",
+    invalid: "«{typed}» no es una fecha válida.",
+    outOfRange: "{typed} no se puede elegir: debe estar entre {min} y {max}.",
+    belowMin: "{typed} no se puede elegir: la primera fecha es {min}.",
+    aboveMax: "{typed} no se puede elegir: la última fecha es {max}.",
   },
   datePicker: {
     title: "Elegir fecha",
@@ -198,6 +207,7 @@ export const es = {
     outOfRange: "El valor debe estar entre {min} y {max}.",
     belowMin: "El mínimo es {min}.",
     aboveMax: "El máximo es {max}.",
+    adjusted: "{typed} está fuera del límite: se cambió a {value}.",
   },
   monthNavigator: {
     period: "Periodo",
@@ -216,6 +226,7 @@ export const es = {
     outOfRange: "El valor debe estar entre {min} y {max}.",
     belowMin: "El mínimo es {min}.",
     aboveMax: "El máximo es {max}.",
+    adjusted: "{typed} está fuera del límite: se cambió a {value}.",
   },
   overlayLoader: {
     loading: "Cargando",

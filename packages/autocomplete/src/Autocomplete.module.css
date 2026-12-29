@@ -51,7 +51,8 @@
 }
 
 .input::placeholder {
-  color: var(--lb-color-muted-foreground);
+  color: var(--lb-color-placeholder);
+  font-style: var(--lb-font-style-placeholder);
 }
 
 .input:disabled {

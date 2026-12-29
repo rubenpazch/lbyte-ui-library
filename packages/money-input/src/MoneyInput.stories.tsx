@@ -20,3 +20,29 @@ const Demo = () => {
 };
 
 export const Ejemplo: StoryObj<typeof MoneyInput> = { render: () => <Demo /> };
+
+const ConTope = ({ clampOnBlur }: { clampOnBlur: boolean }) => {
+  const [v, setV] = useState<number | null>(null);
+  return (
+    <div style={{ maxWidth: 280 }}>
+      <MoneyInput
+        label="Adelanto"
+        value={v}
+        onChange={setV}
+        max={100}
+        clampOnBlur={clampOnBlur}
+        hint="Hasta S/ 100.00"
+      />
+    </div>
+  );
+};
+
+/** Escribe 5000 y sal del campo: se ajusta al máximo y el campo lo dice. */
+export const AjustaYAvisa: StoryObj<typeof MoneyInput> = {
+  render: () => <ConTope clampOnBlur />,
+};
+
+/** Con `clampOnBlur={false}` el monto se queda como se escribió y el campo marca error. */
+export const SinAjustar: StoryObj<typeof MoneyInput> = {
+  render: () => <ConTope clampOnBlur={false} />,
+};

@@ -81,7 +81,8 @@ export interface MoneyInputProps extends FieldProps {
   /** Máximo. */
   max?: number;
   /**
-   * Al salir del campo, ajustar a `min`/`max` lo que se escribió (por defecto true). Con false el
+   * Al salir del campo, ajustar a `min`/`max` lo que se escribió (por defecto true); el campo
+   * avisa qué se escribió y a cuánto se cambió. Con false el
    * monto se queda como se escribió y el campo se marca con error y dice el límite: úsalo cuando
    * el monto se cobra o se registra, para no guardar uno que nadie escribió.
    */
@@ -124,7 +125,7 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
       label,
       hint,
       error: errorProp,
-      warning,
+      warning: warningProp,
       required = false,
       disabled = false,
       id,
@@ -138,6 +139,11 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
     const t = useUiMessages("moneyInput", labels);
     const { intlLocale } = useUiLocale();
     const [left, setLeft] = useState(false);
+    /** El monto que se escribió y el límite por el que se cambió al salir del campo. */
+    const [adjusted, setAdjusted] = useState<{
+      typed: number;
+      value: number;
+    } | null>(null);
     // Con montos negativos permitidos, el min 0 por defecto no cuenta como límite.
     const floor = allowNegative && min === 0 ? undefined : min;
     const low = value !== null && floor !== undefined && value < floor;
@@ -155,6 +161,14 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
           : t.aboveMax;
     const error =
       errorProp ?? (outOfRange ? formatMessage(rangeText, limits) : undefined);
+    // Solo mientras siga el monto ajustado (la app puede haber puesto otro).
+    const wasAdjusted = adjusted !== null && value === adjusted.value;
+    const warning = wasAdjusted
+      ? formatMessage(t.adjusted, {
+          typed: toText(adjusted.typed, decimals, intlLocale),
+          value: toText(adjusted.value, decimals, intlLocale),
+        })
+      : warningProp;
     const field = useFieldIds({
       id,
       name,
@@ -246,6 +260,7 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
                 ? e.target.value
                 : e.target.value.replace(/-/g, "");
               setText(raw);
+              setAdjusted(null);
               const n = parseAmount(raw);
               onChange(n === null ? null : n);
             }}
@@ -260,6 +275,12 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
                 return;
               }
               const v = clamp(n);
+              // Redondear a los decimales del campo no es un ajuste.
+              const outside =
+                clampOnBlur &&
+                ((floor !== undefined && n < floor) ||
+                  (max !== undefined && n > max));
+              setAdjusted(outside ? { typed: n, value: v } : null);
               setText(toText(v, decimals, intlLocale));
               if (v !== value) onChange(v);
             }}
@@ -274,7 +295,11 @@ const MoneyInput = React.forwardRef<HTMLInputElement, MoneyInputProps>(
           </p>
         )}
         {!error && warning && (
-          <p id={field.warningId} className={styles.warning}>
+          <p
+            id={field.warningId}
+            className={styles.warning}
+            role={wasAdjusted ? "status" : undefined}
+          >
             {warning}
           </p>
         )}

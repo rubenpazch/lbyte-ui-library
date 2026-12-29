@@ -1064,3 +1064,21 @@ describe("DatePicker en español (idioma por defecto)", () => {
     expect(ref.current).toBe(screen.getByLabelText("Fecha"));
   });
 });
+
+describe("DatePicker: el texto y el valor coinciden", () => {
+  const mockOnChange = jest.fn();
+
+  it("borrar el texto borra la fecha", () => {
+    render(<DatePicker value="2026-11-10" onChange={mockOnChange} />);
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "" } });
+    expect(mockOnChange).toHaveBeenLastCalledWith("");
+  });
+
+  it("al pasar de diciembre a enero, la vista de meses muestra el año nuevo", () => {
+    render(<DatePicker value="2026-12-10" onChange={mockOnChange} />);
+    fireEvent.click(screen.getByRole("button", { name: "Abrir calendario" }));
+    fireEvent.click(screen.getByRole("button", { name: "Mes siguiente" }));
+    fireEvent.click(screen.getByRole("button", { name: "Enero" }));
+    expect(screen.getByRole("button", { name: "2027" })).toBeInTheDocument();
+  });
+});

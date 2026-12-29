@@ -55,6 +55,15 @@ export const en: UiMessages = {
     clear: "Clear",
     calendar: "Calendar",
     close: "Close",
+    chooseMonth: "choose year and month",
+    previousYear: "Previous year",
+    nextYear: "Next year",
+    previousYears: "Earlier years",
+    nextYears: "Later years",
+    invalid: "“{typed}” is not a valid date.",
+    outOfRange: "{typed} is not available: choose between {min} and {max}.",
+    belowMin: "{typed} is not available: the first date is {min}.",
+    aboveMax: "{typed} is not available: the last date is {max}.",
   },
   datePicker: {
     title: "Select date",
@@ -193,6 +202,7 @@ export const en: UiMessages = {
     outOfRange: "Enter a value between {min} and {max}.",
     belowMin: "The minimum is {min}.",
     aboveMax: "The maximum is {max}.",
+    adjusted: "{typed} is out of range: changed to {value}.",
   },
   monthNavigator: {
     period: "Period",
@@ -211,6 +221,7 @@ export const en: UiMessages = {
     outOfRange: "Enter a value between {min} and {max}.",
     belowMin: "The minimum is {min}.",
     aboveMax: "The maximum is {max}.",
+    adjusted: "{typed} is out of range: changed to {value}.",
   },
   overlayLoader: {
     loading: "Loading",

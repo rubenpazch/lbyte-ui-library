@@ -60,6 +60,7 @@ function cleanTyped(text: string, allowNegative: boolean): string {
 /**
  * Campo numérico para montos, cantidades y precios. Mientras se escribe no se reformatea
  * (se puede escribir 12, 1250.5…); al salir del campo se aplican mínimo, máximo y decimales.
+ * @deprecated Usa `MoneyInput` para montos y `NumericUpPicker` para cantidades.
  */
 const NumericPicker = React.forwardRef<HTMLInputElement, NumericPickerProps>(
   function NumericPicker(

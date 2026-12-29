@@ -25,6 +25,13 @@ jsdom no calcula colores ni medidas, así que `jest-axe` no ve estos fallos. Se 
 La segunda existe porque Storybook usa el código fuente y genera clases de Tailwind que las apps no tienen: ahí
 se veían bien flechas y copias de estilos que en las apps salían mal.
 
+## Antes y después de un cambio
+
+`pnpm capturas <storybook-antes> <storybook-después> [filtro]` captura cada historia de dos Storybook ya
+construidos, en claro y en oscuro, y deja en `apps/storybook/capturas/index.html` las que cambiaron. En cada PR
+lo hace el trabajo **Capturas** del CI contra la rama base (artefacto `capturas`). No falla porque algo cambie:
+sirve para ver, antes de integrar, si cambió algo que no se quería. No se guardan imágenes en el repo.
+
 ## Excepción aceptada
 
 `Sidebar` con `tone="solid"` pinta la barra del color exacto de la marca y usa texto blanco desde 3:1. Está en

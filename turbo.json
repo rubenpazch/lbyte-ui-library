@@ -28,7 +28,12 @@
       "cache": false,
       "persistent": true
     },
+    "@rubenpazch/storybook#build": {
+      "dependsOn": ["^build"],
+      "cache": false
+    },
     "build-storybook": {
+      "cache": false,
       "dependsOn": ["^build"],
       "outputs": ["storybook-static/**"]
     }

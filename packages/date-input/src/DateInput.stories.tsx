@@ -165,3 +165,27 @@ export const EnUnFormulario: Story = {
     </div>
   ),
 };
+
+/** Fecha de nacimiento: el título del mes abre los años; de ahí al mes y al día. */
+export const FechaDeNacimiento: Story = {
+  render: () => (
+    <DateInputWithState
+      label="Fecha de nacimiento"
+      value="1985-03-20"
+      onChange={() => {}}
+      maxDate="2026-12-31"
+    />
+  ),
+};
+
+/** Solo lectura: se ve la fecha, sin calendario. */
+export const SoloLectura: Story = {
+  render: () => (
+    <DateInputWithState
+      label="Fecha de registro"
+      value="2026-03-20"
+      onChange={() => {}}
+      readOnly
+    />
+  ),
+};

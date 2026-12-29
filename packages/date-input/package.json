@@ -53,6 +53,6 @@
     "categoria": "formularios",
     "resumen": "Campo de fecha con formato local, mínimo/máximo, ayuda y error.",
     "usarCuando": "Ingresar una fecha escribiéndola (fecha de nacimiento, fecha de documento).",
-    "evitarCuando": "Elegir en un calendario visual: usa DatePicker."
+    "evitarCuando": "Un periodo desde/hasta: usa DateRangePicker."
   }
 }

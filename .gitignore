@@ -68,3 +68,6 @@ tooling/eslint-config/node_modules
 
 # auditoría de contraste (apps/storybook)
 auditoria.json
+
+# capturas antes/después (pnpm capturas)
+apps/storybook/capturas
