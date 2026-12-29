@@ -1,5 +1,17 @@
 # @rubenpazch/filters
 
+## 0.2.13
+
+### Patch Changes
+
+- Updated dependencies [5dc03a7]
+  - @rubenpazch/tokens@0.9.0
+  - @rubenpazch/shared@5.15.0
+  - @rubenpazch/button@6.2.22
+  - @rubenpazch/chip@4.1.16
+  - @rubenpazch/drawer@4.6.1
+  - @rubenpazch/icons@7.0.1
+
 ## 0.2.12
 
 ### Patch Changes

@@ -1,5 +1,94 @@
 # @rubenpazch/ui
 
+## 0.46.0
+
+### Minor Changes
+
+- 5dc03a7: Los campos dicen cuándo cambian lo que se escribió:
+
+  - `NumericUpPicker` y `MoneyInput`: al ajustar a `min`/`max` avisan qué se escribió y a cuánto se cambió.
+  - `DateInput`: si lo escrito no es una fecha o no cumple `minDate`/`maxDate`, vuelve la anterior y lo dice.
+  - `DateInput` y `DatePicker`: borrar el texto borra la fecha; antes el campo quedaba vacío y la app conservaba la anterior.
+  - `DateInput`: en escritorio, un clic en el campo abría el calendario y lo cerraba al instante; ahora queda abierto.
+  - `DateInput`: el título del mes abre la lista de años y meses; nueva prop `readOnly`.
+  - `DatePicker`: la vista de meses mostraba el año anterior al pasar de diciembre a enero.
+  - Textos de ejemplo en cursiva y más claros (`--lb-color-placeholder`, `--lb-font-style-placeholder`) para que no parezcan un dato escrito.
+  - Obsoletos, siguen funcionando: `DatePicker` (usa `DateInput`) y `NumericPicker` (usa `MoneyInput` o `NumericUpPicker`).
+
+### Patch Changes
+
+- Updated dependencies [5dc03a7]
+  - @rubenpazch/tokens@0.9.0
+  - @rubenpazch/shared@5.15.0
+  - @rubenpazch/date-input@3.6.0
+  - @rubenpazch/numeric-up-picker@6.5.0
+  - @rubenpazch/money-input@0.5.0
+  - @rubenpazch/date-picker@3.4.10
+  - @rubenpazch/numeric-picker@5.2.14
+  - @rubenpazch/text-input@6.9.12
+  - @rubenpazch/textarea@0.3.5
+  - @rubenpazch/autocomplete@5.6.10
+  - @rubenpazch/alert@0.3.13
+  - @rubenpazch/app-shell@0.12.5
+  - @rubenpazch/auth-gate@0.3.14
+  - @rubenpazch/avatar@3.1.9
+  - @rubenpazch/badge@0.1.16
+  - @rubenpazch/bottom-navigation@0.2.13
+  - @rubenpazch/breadcrumbs@0.1.14
+  - @rubenpazch/button@6.2.22
+  - @rubenpazch/card@0.2.9
+  - @rubenpazch/checkbox-input@3.5.16
+  - @rubenpazch/chip@4.1.16
+  - @rubenpazch/code-parts@1.1.7
+  - @rubenpazch/collapsible@0.1.14
+  - @rubenpazch/confirmation-dialog@3.3.2
+  - @rubenpazch/data-table@0.3.10
+  - @rubenpazch/date-range-picker@0.2.20
+  - @rubenpazch/density-toggle@1.1.9
+  - @rubenpazch/description-list@0.2.14
+  - @rubenpazch/draggable-list@3.1.9
+  - @rubenpazch/drawer@4.6.1
+  - @rubenpazch/empty-state@0.1.16
+  - @rubenpazch/file-upload@0.3.12
+  - @rubenpazch/filters@0.2.13
+  - @rubenpazch/form-field@0.1.16
+  - @rubenpazch/icon-button@4.6.3
+  - @rubenpazch/image-upload@3.3.14
+  - @rubenpazch/image-viewer@1.2.15
+  - @rubenpazch/info-row@3.1.6
+  - @rubenpazch/info-tip@1.1.9
+  - @rubenpazch/layout@0.2.5
+  - @rubenpazch/list@0.2.10
+  - @rubenpazch/loading-spinner@4.1.7
+  - @rubenpazch/menu@0.3.13
+  - @rubenpazch/modal@0.2.13
+  - @rubenpazch/month-navigator@0.2.13
+  - @rubenpazch/overlay-loader@1.3.1
+  - @rubenpazch/page-header@0.2.13
+  - @rubenpazch/pagination@3.4.16
+  - @rubenpazch/phone-input@1.4.9
+  - @rubenpazch/pin-input@0.2.13
+  - @rubenpazch/progress-bar@0.1.16
+  - @rubenpazch/radio-button@4.4.14
+  - @rubenpazch/segmented-control@0.1.16
+  - @rubenpazch/select@1.7.7
+  - @rubenpazch/sidebar@0.7.4
+  - @rubenpazch/sidebar-user@0.4.4
+  - @rubenpazch/skeleton@0.1.16
+  - @rubenpazch/stepper@4.2.14
+  - @rubenpazch/switch@0.1.16
+  - @rubenpazch/tabs@3.3.15
+  - @rubenpazch/text@1.1.5
+  - @rubenpazch/time-input@0.1.9
+  - @rubenpazch/timeline@0.2.14
+  - @rubenpazch/toast@4.2.16
+  - @rubenpazch/tooltip@0.3.6
+  - @rubenpazch/tree-view@1.1.8
+  - @rubenpazch/turnstile@0.2.14
+  - @rubenpazch/user-card@0.2.15
+  - @rubenpazch/icons@7.0.1
+  - @rubenpazch/identification-input@2.2.14
+
 ## 0.45.1
 
 ### Patch Changes

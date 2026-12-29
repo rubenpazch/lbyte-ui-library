@@ -1,5 +1,13 @@
 # @rubenpazch/code-parts
 
+## 1.1.7
+
+### Patch Changes
+
+- Updated dependencies [5dc03a7]
+  - @rubenpazch/tokens@0.9.0
+  - @rubenpazch/shared@5.15.0
+
 ## 1.1.6
 
 ### Patch Changes

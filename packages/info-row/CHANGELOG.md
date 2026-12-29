@@ -1,5 +1,12 @@
 # @rubenpazch/info-row
 
+## 3.1.6
+
+### Patch Changes
+
+- Updated dependencies [5dc03a7]
+  - @rubenpazch/tokens@0.9.0
+
 ## 3.1.5
 
 ### Patch Changes
