@@ -11,13 +11,13 @@ export interface OverlayLoaderProps {
   visible?: boolean;
   /** Primary line describing what is happening (e.g. "Estamos cargando la aplicación"). */
   message?: string;
-  /** Optional emphasized heading rendered above the message. */
+  /** Título destacado encima del mensaje. */
   title?: string;
-  /** Tone for the spinner accent. */
+  /** Color del indicador. */
   variant?: OverlayLoaderVariant;
-  /** Accessible label for the spinner (screen readers). Defaults to the message or "Cargando". */
+  /** Texto accesible del indicador. Por defecto, el mensaje o "Cargando". */
   spinnerLabel?: string;
-  /** Extra class applied to the root overlay element. */
+  /** Clase extra para el elemento raíz. */
   className?: string;
   /**
    * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
@@ -30,10 +30,9 @@ const classNames = (...classes: Array<string | undefined | false>) =>
   classes.filter(Boolean).join(" ");
 
 /**
- * Presentational full-screen loading overlay. It is fully controlled: the
- * consumer decides when it is `open` and which `message` it shows, so the
- * same component can express every loading state (boot, sign-in, sign-out,…).
- * It keeps no state and performs no side effects — the fade in/out is CSS only.
+ * Carga a pantalla completa. La app decide cuándo está abierta (`open`) y qué dice
+ * (`message`), así sirve para arrancar, entrar o salir. No guarda estado: aparece y desaparece
+ * solo con CSS.
  */
 const OverlayLoader: React.FC<OverlayLoaderProps> = ({
   open,

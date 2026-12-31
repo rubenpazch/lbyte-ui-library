@@ -4,15 +4,15 @@ import styles from "./AvatarGroup.module.css";
 export type AvatarGroupSpacing = "small" | "medium" | number;
 
 export interface AvatarGroupProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Avatar children to display */
+  /** Los avatares del grupo. */
   children: React.ReactNode;
-  /** Maximum number of avatars to show before showing +X */
+  /** Cuántos avatares se ven antes de mostrar +X. */
   max?: number;
-  /** Total number of avatars (for showing +X count) */
+  /** Total de avatares, si hay más de los que se pasan (para el +X). */
   total?: number;
   /** Spacing between avatars */
   spacing?: AvatarGroupSpacing;
-  /** Custom render function for surplus count */
+  /** Dibuja a tu manera el contador de los que no se ven. */
   renderSurplus?: (surplus: number) => React.ReactNode;
 }
 

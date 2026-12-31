@@ -1,6 +1,8 @@
 import React from "react";
 
 interface EditIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
   color?: string;
@@ -17,6 +19,7 @@ interface EditIconProps {
  * <EditIcon className="w-6 h-6 text-blue-600" />
  */
 const EditIcon: React.FC<EditIconProps> = ({
+  title,
   className = "",
   size = "md",
   color = "currentColor",
@@ -33,6 +36,9 @@ const EditIcon: React.FC<EditIconProps> = ({
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       xmlns="http://www.w3.org/2000/svg"
@@ -43,8 +49,8 @@ const EditIcon: React.FC<EditIconProps> = ({
       strokeLinecap="round"
       strokeLinejoin="round"
       className={defaultClasses}
-      aria-hidden="true"
     >
+      {title && <title>{title}</title>}
       <path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
     </svg>
   );

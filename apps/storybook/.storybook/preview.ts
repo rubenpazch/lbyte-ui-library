@@ -7,6 +7,8 @@ import "./tailwind.css";
 
 const preview: Preview = {
   parameters: {
+    // Un fallo de accesibilidad hace fallar la prueba de la historia (pnpm historias).
+    a11y: { test: "error" },
     controls: {
       matchers: {
         color: /(background|color)$/i,

@@ -1,6 +1,8 @@
 import React from "react";
 
 interface ArrowDetailsIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
   color?: string;
@@ -17,6 +19,7 @@ interface ArrowDetailsIconProps {
  * <ArrowDetailsIcon className="w-6 h-6 text-blue-600" />
  */
 const ArrowDetailsIcon: React.FC<ArrowDetailsIconProps> = ({
+  title,
   className = "",
   size = "md",
   color = "currentColor",
@@ -33,6 +36,9 @@ const ArrowDetailsIcon: React.FC<ArrowDetailsIconProps> = ({
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       xmlns="http://www.w3.org/2000/svg"
@@ -43,8 +49,8 @@ const ArrowDetailsIcon: React.FC<ArrowDetailsIconProps> = ({
       strokeLinecap="round"
       strokeLinejoin="round"
       className={defaultClasses}
-      aria-hidden="true"
     >
+      {title && <title>{title}</title>}
       <path d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z" />
     </svg>
   );

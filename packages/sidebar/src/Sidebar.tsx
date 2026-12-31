@@ -140,6 +140,7 @@ const isActive = (item: SidebarItem, path?: string): boolean =>
     item.href &&
     (path === item.href ||
       (item.href !== "/" &&
+        item.href !== "#/" &&
         path.startsWith(
           item.href.endsWith("/") ? item.href : `${item.href}/`,
         ))),

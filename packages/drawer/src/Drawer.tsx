@@ -19,25 +19,25 @@ export interface DrawerProps {
   open?: boolean;
   /** Nombre anterior de `open`; sigue funcionando. @deprecated Usa `open`. */
   isOpen?: boolean;
-  /** Function to close the drawer */
+  /** Se llama al cerrar (×, Escape o clic fuera). */
   onClose: () => void;
-  /** Position from which the drawer slides in */
+  /** Lado desde el que entra el panel. */
   position?: DrawerPosition;
-  /** Size of the drawer */
+  /** Ancho del panel (o alto, si entra por arriba o por abajo). */
   size?: DrawerSize;
-  /** Title displayed in the drawer header */
+  /** Título de la cabecera. */
   title?: string;
-  /** Content to render in the drawer */
+  /** Contenido del panel. */
   children: React.ReactNode;
-  /** Whether to show overlay backdrop */
+  /** Oscurece el fondo mientras está abierto. */
   showOverlay?: boolean;
-  /** Whether clicking overlay closes the drawer */
+  /** Un clic fuera cierra el panel. */
   closeOnOverlayClick?: boolean;
-  /** Whether pressing Escape closes the drawer */
+  /** Escape cierra el panel. */
   closeOnEscape?: boolean;
   /** Texto accesible del botón de cerrar. @deprecated Usa `labels.close`. */
   closeLabel?: string;
-  /** Custom className for the drawer content */
+  /** Clase extra para el contenido del panel. */
   className?: string;
   /** Footer content (typically action buttons) */
   footer?: React.ReactNode;
@@ -46,11 +46,11 @@ export interface DrawerProps {
    * (p. ej. «Guardar» de un formulario largo: siempre a la vista, sin bajar hasta el final).
    */
   headerActions?: React.ReactNode;
-  /** Header alignment (how to position title and close button) */
+  /** Cómo se ubican el título y el botón de cerrar. */
   headerAlign?: DrawerAlign;
   /** Footer alignment */
   footerAlign?: DrawerAlign;
-  /** Whether the content (header, body, footer) should be contained in a max-width container */
+  /** Limita el ancho de la cabecera, el cuerpo y el pie. */
   contentContained?: boolean;
   /**
    * Mantiene el contenido en la página mientras está cerrado (oculto, fuera del

@@ -791,21 +791,21 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": "",
-              "descripcion": "Alt text for image"
+              "descripcion": "Texto alternativo de la imagen."
             },
             {
               "nombre": "children",
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Children - can be text, icon, or fallback content"
+              "descripcion": "Texto, icono o contenido que se ve si no hay imagen."
             },
             {
               "nombre": "component",
               "tipo": "ElementType<any, keyof IntrinsicElements>",
               "requerido": false,
               "porDefecto": "div",
-              "descripcion": "Custom component to use instead of default div"
+              "descripcion": "Elemento o componente raíz, en vez de `div`."
             },
             {
               "nombre": "loading",
@@ -819,28 +819,28 @@
               "tipo": "ReactEventHandler<HTMLImageElement>",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Callback fired when image fails to load"
+              "descripcion": "Se llama si la imagen no carga."
             },
             {
               "nombre": "onLoad",
               "tipo": "ReactEventHandler<HTMLImageElement>",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Callback fired when image loads successfully"
+              "descripcion": "Se llama cuando la imagen termina de cargar."
             },
             {
               "nombre": "size",
               "tipo": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
               "requerido": false,
               "porDefecto": "md",
-              "descripcion": "Size of the avatar"
+              "descripcion": "Tamaño del avatar."
             },
             {
               "nombre": "sizes",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Custom sizes object for more control"
+              "descripcion": "Atributo `sizes` de la imagen (qué ancho ocupa en cada pantalla)."
             },
             {
               "nombre": "src",
@@ -854,14 +854,14 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Image srcset for responsive images"
+              "descripcion": "Atributo `srcset` de la imagen, para pantallas distintas."
             },
             {
               "nombre": "variant",
               "tipo": "\"circular\" | \"rounded\" | \"square\"",
               "requerido": false,
               "porDefecto": "circular",
-              "descripcion": "Shape variant of the avatar"
+              "descripcion": "Forma del avatar."
             }
           ]
         },
@@ -875,21 +875,21 @@
               "tipo": "ReactNode",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": "Avatar children to display"
+              "descripcion": "Los avatares del grupo."
             },
             {
               "nombre": "max",
               "tipo": "number",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Maximum number of avatars to show before showing +X"
+              "descripcion": "Cuántos avatares se ven antes de mostrar +X."
             },
             {
               "nombre": "renderSurplus",
               "tipo": "(surplus: number) => ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Custom render function for surplus count"
+              "descripcion": "Dibuja a tu manera el contador de los que no se ven."
             },
             {
               "nombre": "spacing",
@@ -903,7 +903,7 @@
               "tipo": "number",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Total number of avatars (for showing +X count)"
+              "descripcion": "Total de avatares, si hay más de los que se pasan (para el +X)."
             }
           ]
         }
@@ -1257,14 +1257,14 @@
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Icon to display after text"
+              "descripcion": "Icono después del texto."
             },
             {
               "nombre": "fullWidth",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Whether the button should take full width"
+              "descripcion": "Ocupa todo el ancho disponible."
             },
             {
               "nombre": "href",
@@ -1278,7 +1278,7 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Loading state with spinner"
+              "descripcion": "Muestra un indicador de carga y bloquea el botón."
             },
             {
               "nombre": "size",
@@ -1292,7 +1292,7 @@
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Icon to display before text"
+              "descripcion": "Icono antes del texto."
             },
             {
               "nombre": "variant",
@@ -1750,35 +1750,35 @@
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Avatar or custom element shown at the start"
+              "descripcion": "Avatar u otro elemento al inicio."
             },
             {
               "nombre": "clickable",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": "Whether the chip behaves like a button"
+              "descripcion": "El chip se puede pulsar, como un botón."
             },
             {
               "nombre": "color",
               "tipo": "\"default\" | \"primary\" | \"success\" | \"warning\" | \"error\" | \"info\"",
               "requerido": false,
               "porDefecto": "default",
-              "descripcion": "Color theme for the chip"
+              "descripcion": "Color del chip."
             },
             {
               "nombre": "component",
               "tipo": "ElementType<any, keyof IntrinsicElements>",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Override root component"
+              "descripcion": "Elemento o componente raíz."
             },
             {
               "nombre": "deleteAriaLabel",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Accessible label for the delete button\n@deprecated Usa `labels.delete`."
+              "descripcion": "Texto accesible del botón de quitar.\n@deprecated Usa `labels.delete`."
             },
             {
               "nombre": "deleteIcon",
@@ -1799,14 +1799,14 @@
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Leading icon rendered before the label"
+              "descripcion": "Icono antes del texto."
             },
             {
               "nombre": "label",
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Content shown inside the chip"
+              "descripcion": "Contenido del chip."
             },
             {
               "nombre": "labels",
@@ -1820,14 +1820,14 @@
               "tipo": "(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Callback fired when the delete icon is clicked"
+              "descripcion": "Se llama al pulsar el botón de quitar; si se pasa, el botón aparece."
             },
             {
               "nombre": "selected",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": "Selected/pressed state for toggleable chips"
+              "descripcion": "Marca el chip como elegido."
             },
             {
               "nombre": "size",
@@ -1841,7 +1841,7 @@
               "tipo": "\"filled\" | \"outlined\" | \"soft\"",
               "requerido": false,
               "porDefecto": "filled",
-              "descripcion": "Visual style for the chip"
+              "descripcion": "Aspecto: relleno, borde o tono suave."
             }
           ]
         }
@@ -3258,21 +3258,21 @@
               "tipo": "ReactNode",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": "Content to render in the drawer"
+              "descripcion": "Contenido del panel."
             },
             {
               "nombre": "onClose",
               "tipo": "() => void",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": "Function to close the drawer"
+              "descripcion": "Se llama al cerrar (×, Escape o clic fuera)."
             },
             {
               "nombre": "className",
               "tipo": "string",
               "requerido": false,
               "porDefecto": "",
-              "descripcion": "Custom className for the drawer content"
+              "descripcion": "Clase extra para el contenido del panel."
             },
             {
               "nombre": "closeLabel",
@@ -3286,21 +3286,21 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "true",
-              "descripcion": "Whether pressing Escape closes the drawer"
+              "descripcion": "Escape cierra el panel."
             },
             {
               "nombre": "closeOnOverlayClick",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "true",
-              "descripcion": "Whether clicking overlay closes the drawer"
+              "descripcion": "Un clic fuera cierra el panel."
             },
             {
               "nombre": "contentContained",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": "Whether the content (header, body, footer) should be contained in a max-width container"
+              "descripcion": "Limita el ancho de la cabecera, el cuerpo y el pie."
             },
             {
               "nombre": "footer",
@@ -3328,7 +3328,7 @@
               "tipo": "\"left\" | \"right\" | \"center\" | \"space-between\"",
               "requerido": false,
               "porDefecto": "space-between",
-              "descripcion": "Header alignment (how to position title and close button)"
+              "descripcion": "Cómo se ubican el título y el botón de cerrar."
             },
             {
               "nombre": "isOpen",
@@ -3363,28 +3363,28 @@
               "tipo": "\"left\" | \"right\" | \"top\" | \"bottom\"",
               "requerido": false,
               "porDefecto": "right",
-              "descripcion": "Position from which the drawer slides in"
+              "descripcion": "Lado desde el que entra el panel."
             },
             {
               "nombre": "showOverlay",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "true",
-              "descripcion": "Whether to show overlay backdrop"
+              "descripcion": "Oscurece el fondo mientras está abierto."
             },
             {
               "nombre": "size",
               "tipo": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"",
               "requerido": false,
               "porDefecto": "md",
-              "descripcion": "Size of the drawer"
+              "descripcion": "Ancho del panel (o alto, si entra por arriba o por abajo)."
             },
             {
               "nombre": "title",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Title displayed in the drawer header"
+              "descripcion": "Título de la cabecera."
             }
           ]
         }
@@ -4035,7 +4035,7 @@
         {
           "nombre": "IconButton",
           "importar": "import { IconButton } from \"@rubenpazch/ui\";",
-          "descripcion": "Botón con icono, solo o con texto. Solo con icono necesita `aria-label` (y conviene un\n`tooltip`). Para un botón de texto con icono opcional, Button suele ser mejor opción.",
+          "descripcion": "Botón con icono, solo o con texto. Solo con icono necesita `aria-label` o `tooltip` (y conviene un\n`tooltip`). Para un botón de texto con icono opcional, Button suele ser mejor opción.",
           "props": [
             {
               "nombre": "icon",
@@ -4133,7 +4133,7 @@
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Texto que aparece al pasar el ratón o enfocar el botón. No reemplaza a `aria-label`."
+              "descripcion": "Texto que aparece al pasar el ratón o enfocar el botón. Si es texto y el botón es solo icono,\ntambién es su nombre accesible cuando no hay `aria-label`."
             },
             {
               "nombre": "tooltipPosition",
@@ -4241,6 +4241,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4269,6 +4276,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4290,6 +4304,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4318,6 +4339,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4339,6 +4367,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4360,6 +4395,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4388,6 +4430,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4409,6 +4458,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4437,6 +4493,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4458,6 +4521,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4493,6 +4563,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4514,6 +4591,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4535,6 +4619,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4556,6 +4647,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4584,6 +4682,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4605,6 +4710,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4633,6 +4745,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4654,6 +4773,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4682,6 +4808,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4703,6 +4836,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4731,6 +4871,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4752,6 +4899,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4780,6 +4934,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4801,6 +4962,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4822,6 +4990,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4850,6 +5025,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4878,6 +5060,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4906,6 +5095,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4927,6 +5123,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4948,6 +5151,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -4976,6 +5186,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5004,6 +5221,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5032,6 +5256,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5053,6 +5284,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5081,6 +5319,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5102,6 +5347,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5123,6 +5375,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5144,6 +5403,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5172,6 +5438,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5200,6 +5473,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5221,6 +5501,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5242,6 +5529,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5270,6 +5564,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5291,6 +5592,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5319,6 +5627,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5340,6 +5655,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5361,6 +5683,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5382,6 +5711,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5410,6 +5746,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5438,6 +5781,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5466,6 +5816,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5494,6 +5851,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5515,6 +5879,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5543,6 +5914,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5564,6 +5942,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5592,6 +5977,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5613,6 +6005,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5641,6 +6040,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5655,6 +6061,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5669,6 +6082,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5697,6 +6117,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5725,6 +6152,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5753,6 +6187,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5781,6 +6222,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5809,6 +6257,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5830,6 +6285,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5858,6 +6320,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5886,6 +6355,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5914,6 +6390,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5942,6 +6425,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -5970,6 +6460,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         },
@@ -7447,6 +7944,13 @@
               "requerido": false,
               "porDefecto": "md",
               "descripcion": ""
+            },
+            {
+              "nombre": "title",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden)."
             }
           ]
         }
@@ -10047,14 +10551,14 @@
         {
           "nombre": "OverlayLoader",
           "importar": "import { OverlayLoader } from \"@rubenpazch/ui\";",
-          "descripcion": "Presentational full-screen loading overlay. It is fully controlled: the\nconsumer decides when it is `open` and which `message` it shows, so the\nsame component can express every loading state (boot, sign-in, sign-out,…).\nIt keeps no state and performs no side effects — the fade in/out is CSS only.",
+          "descripcion": "Carga a pantalla completa. La app decide cuándo está abierta (`open`) y qué dice\n(`message`), así sirve para arrancar, entrar o salir. No guarda estado: aparece y desaparece\nsolo con CSS.",
           "props": [
             {
               "nombre": "className",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Extra class applied to the root overlay element."
+              "descripcion": "Clase extra para el elemento raíz."
             },
             {
               "nombre": "labels",
@@ -10082,21 +10586,21 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Accessible label for the spinner (screen readers). Defaults to the message or \"Cargando\"."
+              "descripcion": "Texto accesible del indicador. Por defecto, el mensaje o \"Cargando\"."
             },
             {
               "nombre": "title",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Optional emphasized heading rendered above the message."
+              "descripcion": "Título destacado encima del mensaje."
             },
             {
               "nombre": "variant",
               "tipo": "\"default\" | \"success\" | \"danger\"",
               "requerido": false,
               "porDefecto": "default",
-              "descripcion": "Tone for the spinner accent."
+              "descripcion": "Color del indicador."
             },
             {
               "nombre": "visible",
@@ -10110,21 +10614,21 @@
         {
           "nombre": "InlineLoader",
           "importar": "import { InlineLoader } from \"@rubenpazch/ui\";",
-          "descripcion": "Contained, non-blocking loading indicator. Unlike `OverlayLoader` it flows\ninside its parent (no fixed positioning), so it can fill just a content\nregion — e.g. the microfrontend slot while its bundle mounts — without\ncovering the rest of the shell (the sidebar stays interactive).",
+          "descripcion": "Carga dentro de una zona, sin bloquear el resto. A diferencia de `OverlayLoader`, se queda\nen su contenedor (p. ej. donde va un microfrontend mientras carga) y el menú se puede seguir\nusando.",
           "props": [
             {
               "nombre": "className",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Extra class applied to the root element."
+              "descripcion": "Clase extra para el elemento raíz."
             },
             {
               "nombre": "fill",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": "Stretch to fill the available width and height of the parent and center\nits content, instead of rendering as a compact inline card. Use it when the\nloader owns a whole region (e.g. a route's content slot)."
+              "descripcion": "Ocupa todo el ancho y alto del contenedor y centra el contenido, en vez de una tarjeta\ncompacta. Úsalo cuando la carga ocupa una zona entera (p. ej. el contenido de una ruta)."
             },
             {
               "nombre": "labels",
@@ -10138,21 +10642,21 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Optional line describing what is loading (e.g. \"Cargando módulo…\")."
+              "descripcion": "Qué se está cargando (p. ej. \"Cargando módulo…\")."
             },
             {
               "nombre": "spinnerLabel",
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Accessible label for the spinner. Defaults to the message or \"Cargando\"."
+              "descripcion": "Texto accesible del indicador. Por defecto, el mensaje o \"Cargando\"."
             },
             {
               "nombre": "variant",
               "tipo": "\"default\" | \"success\" | \"danger\"",
               "requerido": false,
               "porDefecto": "default",
-              "descripcion": "Tone for the spinner accent."
+              "descripcion": "Color del indicador."
             }
           ]
         }
@@ -10306,7 +10810,7 @@
               "tipo": "number",
               "requerido": false,
               "porDefecto": "1",
-              "descripcion": "Number of always visible pages at the beginning and end"
+              "descripcion": "Páginas siempre visibles al inicio y al final."
             },
             {
               "nombre": "compactOnMobile",
@@ -10320,35 +10824,35 @@
               "tipo": "number",
               "requerido": false,
               "porDefecto": "1",
-              "descripcion": "Total number of pages"
+              "descripcion": "Total de páginas."
             },
             {
               "nombre": "defaultPage",
               "tipo": "number",
               "requerido": false,
               "porDefecto": "1",
-              "descripcion": "Default page if uncontrolled"
+              "descripcion": "Página inicial si no se controla con `page`."
             },
             {
               "nombre": "disabled",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": "If true, the component is disabled"
+              "descripcion": "Deshabilita la paginación."
             },
             {
               "nombre": "hideNextButton",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": "If true, hide the next-page button"
+              "descripcion": "Oculta el botón de página siguiente."
             },
             {
               "nombre": "hidePrevButton",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": "If true, hide the previous-page button"
+              "descripcion": "Oculta el botón de página anterior."
             },
             {
               "nombre": "hideWhenSinglePage",
@@ -10383,7 +10887,7 @@
               "tipo": "number",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "The current page (1-based)"
+              "descripcion": "Página actual (empieza en 1)."
             },
             {
               "nombre": "pageSize",
@@ -10397,42 +10901,42 @@
               "tipo": "(item: PaginationItemType) => ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Custom render function for items"
+              "descripcion": "Dibuja cada elemento a tu manera."
             },
             {
               "nombre": "shape",
               "tipo": "\"rounded\" | \"circular\"",
               "requerido": false,
               "porDefecto": "rounded",
-              "descripcion": "The shape of the pagination items"
+              "descripcion": "Forma de los botones."
             },
             {
               "nombre": "showFirstButton",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": "If true, show the first-page button"
+              "descripcion": "Muestra el botón de primera página."
             },
             {
               "nombre": "showLastButton",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": "If true, show the last-page button"
+              "descripcion": "Muestra el botón de última página."
             },
             {
               "nombre": "siblingCount",
               "tipo": "number",
               "requerido": false,
               "porDefecto": "1",
-              "descripcion": "Number of always visible pages before and after the current page"
+              "descripcion": "Páginas visibles a cada lado de la actual."
             },
             {
               "nombre": "size",
               "tipo": "\"small\" | \"medium\" | \"large\" | \"sm\" | \"md\" | \"lg\"",
               "requerido": false,
               "porDefecto": "medium",
-              "descripcion": "The size of the pagination component"
+              "descripcion": "Tamaño de los botones."
             },
             {
               "nombre": "totalCount",
@@ -10446,7 +10950,7 @@
               "tipo": "\"text\" | \"outlined\"",
               "requerido": false,
               "porDefecto": "text",
-              "descripcion": "The variant to use"
+              "descripcion": "Aspecto: texto, borde o relleno."
             }
           ]
         },
@@ -10460,14 +10964,14 @@
               "tipo": "number",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": "The page number"
+              "descripcion": "Número de página."
             },
             {
               "nombre": "type",
               "tipo": "\"page\" | \"next\" | \"previous\" | \"first\" | \"last\" | \"start-ellipsis\" | \"end-ellipsis\"",
               "requerido": true,
               "porDefecto": null,
-              "descripcion": "The type of pagination item"
+              "descripcion": "Qué es el elemento: página, flecha o puntos suspensivos."
             },
             {
               "nombre": "labels",
@@ -10481,28 +10985,28 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": "If true, the item is selected/active"
+              "descripcion": "Es la página actual."
             },
             {
               "nombre": "shape",
               "tipo": "\"rounded\" | \"circular\"",
               "requerido": false,
               "porDefecto": "rounded",
-              "descripcion": "The shape of the pagination items"
+              "descripcion": "Forma de los botones."
             },
             {
               "nombre": "size",
               "tipo": "\"small\" | \"medium\" | \"large\" | \"sm\" | \"md\" | \"lg\"",
               "requerido": false,
               "porDefecto": "medium",
-              "descripcion": "The size of the component"
+              "descripcion": "Tamaño del botón."
             },
             {
               "nombre": "variant",
               "tipo": "\"text\" | \"outlined\"",
               "requerido": false,
               "porDefecto": "text",
-              "descripcion": "The variant to use"
+              "descripcion": "Aspecto: texto, borde o relleno."
             }
           ]
         }
@@ -10741,14 +11245,14 @@
               "tipo": "() => void",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Al salir del campo del número (para marcarlo como \"tocado\")."
+              "descripcion": "Al salir del número o del país (para marcarlo como \"tocado\")."
             },
             {
               "nombre": "onFocus",
               "tipo": "() => void",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": ""
+              "descripcion": "Al entrar al número o al país."
             },
             {
               "nombre": "required",
@@ -12958,21 +13462,21 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": "Lazy mode - only calls onLoad when tab is first visited"
+              "descripcion": "Llama a `onLoad` solo la primera vez que se abre cada pestaña."
             },
             {
               "nombre": "loading",
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "false",
-              "descripcion": "Loading state for the active tab content"
+              "descripcion": "Muestra que el contenido de la pestaña activa está cargando."
             },
             {
               "nombre": "loadingComponent",
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Custom loading component"
+              "descripcion": "Lo que se ve mientras carga, en vez del indicador de la librería."
             },
             {
               "nombre": "onChange",
@@ -12986,21 +13490,21 @@
               "tipo": "(tabId: string) => void | Promise<void>",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Called when a tab is activated. Use for lazy loading data"
+              "descripcion": "Se llama al abrir una pestaña; sirve para cargar sus datos."
             },
             {
               "nombre": "orientation",
               "tipo": "\"horizontal\" | \"vertical\"",
               "requerido": false,
               "porDefecto": "horizontal",
-              "descripcion": "Orientation of tabs - horizontal (default) or vertical (left-aligned)"
+              "descripcion": "`horizontal` (por defecto) o `vertical` (a la izquierda)."
             },
             {
               "nombre": "renderContent",
               "tipo": "(tabId: string) => ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Render function for tab content (alternative to content prop in Tab)"
+              "descripcion": "Dibuja el contenido de la pestaña, en vez de `content` en cada una."
             },
             {
               "nombre": "value",
@@ -13668,7 +14172,7 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Inline error shown when the value is non-empty but shorter than `minLength`."
+              "descripcion": "Error que se muestra si hay texto, pero más corto que `minLength`."
             },
             {
               "nombre": "name",
@@ -13696,7 +14200,7 @@
               "tipo": "(isValid: boolean) => void",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Fires whenever the field's overall validity changes (respecting `required`,\n`validateEmail`, `minLength`, `maxLength`, `pattern` and `error`). Lets the\nparent gate a submit button on the component's own validation, without\nduplicating the rules."
+              "descripcion": "Se llama cuando el campo pasa a ser válido o deja de serlo (según `required`,\n`validateEmail`, `minLength`, `maxLength`, `pattern` y `error`). Sirve para habilitar el\nbotón de enviar sin repetir las reglas."
             },
             {
               "nombre": "passwordRules",

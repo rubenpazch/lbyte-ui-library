@@ -206,8 +206,9 @@ export interface PhoneInputProps {
    * válido. Por defecto `true`.
    */
   showInternational?: boolean;
-  /** Al salir del campo del número (para marcarlo como "tocado"). */
+  /** Al salir del número o del país (para marcarlo como "tocado"). */
   onBlur?: () => void;
+  /** Al entrar al número o al país. */
   onFocus?: () => void;
   className?: string;
   /** Textos de la interfaz; por defecto en español. */
@@ -281,6 +282,8 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
               if (value) onChange(formatPhone(value, code, countries));
             }}
             options={options}
+            onBlur={onBlur}
+            onFocus={onFocus}
             disabled={disabled}
             size={size}
           />

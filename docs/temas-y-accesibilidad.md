@@ -13,14 +13,19 @@ modo de contraste de Windows (`forced-colors`) borra fondos y sombras: los compo
 un fondo (`Switch`, `Tabs`, `SegmentedControl`, `Pagination`, `ProgressBar`, `Stepper`) lo repiten con los
 colores del sistema, y el foco usa `outline`, que ese modo sí respeta.
 
+Una zona siempre clara (la vista de una hoja que se imprime) lleva `data-theme="light"` y
+`data-contrast="normal"`, y su propio `color: var(--lb-color-foreground)`: el color de texto se hereda ya
+calculado.
+
 ## Qué se mide y dónde
 
 jsdom no calcula colores ni medidas, así que `jest-axe` no ve estos fallos. Se miden en Chromium:
 
-| Comando          | Qué revisa                                                                                                                                |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm auditoria` | Todas las historias en los cuatro temas: contraste y 24 px para tocar. Detalle en `apps/storybook/auditoria.json`                         |
-| `pnpm e2e`       | `apps/consumidor`, una app **sin Tailwind** con la librería **compilada**: temas, foco, montos, listas en modales y contraste del sistema |
+| Comando          | Qué revisa                                                                                                                                                                                           |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm auditoria` | Todas las historias en los cuatro temas: contraste y 24 px para tocar. Detalle en `apps/storybook/auditoria.json`                                                                                    |
+| `pnpm historias` | Cada historia es una prueba: se dibuja, corre su `play` y pasa por axe (todas las reglas, tema claro). Lo mismo que las pestañas Interactions y Accessibility de Storybook, sin abrirlas una por una |
+| `pnpm e2e`       | `apps/consumidor`, una app **sin Tailwind** con la librería **compilada**: temas, foco, montos, listas en modales y contraste del sistema                                                            |
 
 La segunda existe porque Storybook usa el código fuente y genera clases de Tailwind que las apps no tienen: ahí
 se veían bien flechas y copias de estilos que en las apps salían mal.

@@ -1,12 +1,15 @@
 import React from "react";
 
 interface ZoomOutIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
   color?: string;
 }
 
 const ZoomOutIcon: React.FC<ZoomOutIconProps> = ({
+  title,
   className = "",
   size = "md",
   color = "currentColor",
@@ -21,6 +24,9 @@ const ZoomOutIcon: React.FC<ZoomOutIconProps> = ({
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       className={`${sizeClasses[size]} ${className}`}
@@ -30,8 +36,8 @@ const ZoomOutIcon: React.FC<ZoomOutIconProps> = ({
       strokeWidth={2}
       strokeLinecap="round"
       strokeLinejoin="round"
-      aria-hidden="true"
     >
+      {title && <title>{title}</title>}
       <circle cx="11" cy="11" r="8" />
       <path d="M21 21l-4.35-4.35" />
       <line x1="8" y1="11" x2="14" y2="11" />

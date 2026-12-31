@@ -1,6 +1,8 @@
 import React from "react";
 
 interface RefreshIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
   color?: string;
@@ -17,6 +19,7 @@ interface RefreshIconProps {
  * <RefreshIcon className="w-6 h-6 text-green-600" />
  */
 const RefreshIcon: React.FC<RefreshIconProps> = ({
+  title,
   className = "",
   size = "md",
   color = "currentColor",
@@ -33,6 +36,9 @@ const RefreshIcon: React.FC<RefreshIconProps> = ({
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       xmlns="http://www.w3.org/2000/svg"
@@ -43,8 +49,8 @@ const RefreshIcon: React.FC<RefreshIconProps> = ({
       strokeLinecap="round"
       strokeLinejoin="round"
       className={defaultClasses}
-      aria-hidden="true"
     >
+      {title && <title>{title}</title>}
       <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
     </svg>
   );

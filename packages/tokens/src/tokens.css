@@ -52,6 +52,48 @@
   --lb-letter-spacing-normal: 0;
   --lb-letter-spacing-wide: 0.04em;
 
+  /* ----- Color: brand ----- */
+  /* La marca de la app. Personaliza ESTE token: en modo oscuro y en alto contraste
+     --lb-color-primary se deriva de él para que se siga leyendo. */
+  --lb-color-brand: #2563eb;
+
+  /* ----- Spacing scale (4px step) ----- */
+  --lb-space-0: 0;
+  --lb-space-1: 0.25rem;
+  --lb-space-2: 0.5rem;
+  --lb-space-3: 0.75rem;
+  --lb-space-4: 1rem;
+  --lb-space-5: 1.25rem;
+  --lb-space-6: 1.5rem;
+  --lb-space-8: 2rem;
+  --lb-space-10: 2.5rem;
+  --lb-space-12: 3rem;
+  --lb-space-16: 4rem;
+
+  /* ----- Form controls (borde incluido) -----
+   * Todo campo del mismo tamaño mide lo mismo: en una fila, las cajas de
+   * TextInput, Select, Autocomplete, NumericUpPicker, DateInput, MoneyInput y
+   * PhoneInput quedan alineadas. La etiqueta no cambia con el tamaño. */
+  --lb-control-height-sm: 2.125rem;
+  --lb-control-height-md: 2.75rem;
+  --lb-control-height-lg: 3.5rem;
+  --lb-control-label-gap: var(--lb-space-2);
+
+  /* ----- Radii ----- */
+  --lb-radius-sm: 0.25rem;
+  --lb-radius-md: 0.5rem;
+  --lb-radius-lg: 0.75rem;
+  --lb-radius-xl: 1rem;
+  --lb-radius-2xl: 1.5rem;
+  --lb-radius-full: 9999px;
+}
+
+/* ----- Colores del tema claro -----
+ * También en [data-theme="light"]: así una zona siempre clara (una hoja que se imprime) lo sigue
+ * siendo dentro de una app en oscuro. La marca no se repite aquí: se hereda la de la app. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
   /* ----- Color: neutral scale ----- */
   --lb-color-neutral-50: #f8fafc;
   --lb-color-neutral-100: #f1f5f9;
@@ -65,9 +107,6 @@
   --lb-color-neutral-900: #0f172a;
 
   /* ----- Color: brand & status ----- */
-  /* La marca de la app. Personaliza ESTE token: en modo oscuro y en alto contraste
-     --lb-color-primary se deriva de él para que se siga leyendo. */
-  --lb-color-brand: #2563eb;
   --lb-color-primary: var(--lb-color-brand);
   /* Lo que va siempre sobre fondo oscuro o de color, en cualquier tema (fotos, marca). */
   --lb-color-on-dark: #ffffff;
@@ -130,36 +169,6 @@
   --lb-color-background: #ffffff;
   /* Fondo semitransparente detrás de modales y drawers. */
   --lb-color-overlay: rgb(15 23 42 / 0.45);
-
-  /* ----- Spacing scale (4px step) ----- */
-  --lb-space-0: 0;
-  --lb-space-1: 0.25rem;
-  --lb-space-2: 0.5rem;
-  --lb-space-3: 0.75rem;
-  --lb-space-4: 1rem;
-  --lb-space-5: 1.25rem;
-  --lb-space-6: 1.5rem;
-  --lb-space-8: 2rem;
-  --lb-space-10: 2.5rem;
-  --lb-space-12: 3rem;
-  --lb-space-16: 4rem;
-
-  /* ----- Form controls (borde incluido) -----
-   * Todo campo del mismo tamaño mide lo mismo: en una fila, las cajas de
-   * TextInput, Select, Autocomplete, NumericUpPicker, DateInput, MoneyInput y
-   * PhoneInput quedan alineadas. La etiqueta no cambia con el tamaño. */
-  --lb-control-height-sm: 2.125rem;
-  --lb-control-height-md: 2.75rem;
-  --lb-control-height-lg: 3.5rem;
-  --lb-control-label-gap: var(--lb-space-2);
-
-  /* ----- Radii ----- */
-  --lb-radius-sm: 0.25rem;
-  --lb-radius-md: 0.5rem;
-  --lb-radius-lg: 0.75rem;
-  --lb-radius-xl: 1rem;
-  --lb-radius-2xl: 1.5rem;
-  --lb-radius-full: 9999px;
 
   /* ----- Elevation ----- */
   --lb-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);

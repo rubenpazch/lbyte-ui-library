@@ -63,3 +63,49 @@ Es la base de todas las pantallas de administración.
 | `toasts`            | `boolean`                                                                                                 |      | `true`      | Incluye `ToastProvider`: dentro del panel, `useToast()` muestra los mensajes del servidor como toast bajo la cabecera. Pon `false` solo si la app ya tiene su propio proveedor más arriba.                                                                          |
 
 <!-- catalogo:fin -->
+
+## Recetas
+
+**Next.js** (`app/(panel)/layout.tsx`): la ruta sale de `usePathname()` y los enlaces, de `Link`.
+
+```tsx
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AppShell } from "@rubenpazch/ui";
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <AppShell
+      sections={secciones}
+      currentPath={usePathname()}
+      linkComponent={Link}
+      storageKey="mi-app.menu"
+    >
+      {children}
+    </AppShell>
+  );
+}
+```
+
+**React Router**: `useLocation().pathname`, `<Outlet />` como contenido y un enlace que pase `href` a `to`.
+
+```tsx
+const Enlace = ({ href = "", ...props }: React.ComponentProps<"a">) => (
+  <Link to={href} {...props} />
+);
+
+<AppShell
+  sections={secciones}
+  currentPath={useLocation().pathname}
+  linkComponent={Enlace}
+>
+  <Outlet />
+</AppShell>;
+```
+
+**Avisos**: dentro del panel, `useToast().exito("Guardado")` sale bajo la cabecera. No pongas otro
+`ToastProvider`, salvo que la app ya tenga uno más arriba: entonces `toasts={false}`.
+
+**Tema oscuro**: envuelve la app en `UiThemeProvider` y pon el selector en `sidebarFooter` (historia
+«Tema y alto contraste»).

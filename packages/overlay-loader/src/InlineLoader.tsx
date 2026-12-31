@@ -5,19 +5,18 @@ import styles from "./InlineLoader.module.css";
 export type InlineLoaderVariant = "default" | "success" | "danger";
 
 export interface InlineLoaderProps {
-  /** Optional line describing what is loading (e.g. "Cargando módulo…"). */
+  /** Qué se está cargando (p. ej. "Cargando módulo…"). */
   message?: string;
-  /** Tone for the spinner accent. */
+  /** Color del indicador. */
   variant?: InlineLoaderVariant;
   /**
-   * Stretch to fill the available width and height of the parent and center
-   * its content, instead of rendering as a compact inline card. Use it when the
-   * loader owns a whole region (e.g. a route's content slot).
+   * Ocupa todo el ancho y alto del contenedor y centra el contenido, en vez de una tarjeta
+   * compacta. Úsalo cuando la carga ocupa una zona entera (p. ej. el contenido de una ruta).
    */
   fill?: boolean;
-  /** Accessible label for the spinner. Defaults to the message or "Cargando". */
+  /** Texto accesible del indicador. Por defecto, el mensaje o "Cargando". */
   spinnerLabel?: string;
-  /** Extra class applied to the root element. */
+  /** Clase extra para el elemento raíz. */
   className?: string;
   /**
    * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
@@ -30,10 +29,9 @@ const classNames = (...classes: Array<string | undefined | false>) =>
   classes.filter(Boolean).join(" ");
 
 /**
- * Contained, non-blocking loading indicator. Unlike `OverlayLoader` it flows
- * inside its parent (no fixed positioning), so it can fill just a content
- * region — e.g. the microfrontend slot while its bundle mounts — without
- * covering the rest of the shell (the sidebar stays interactive).
+ * Carga dentro de una zona, sin bloquear el resto. A diferencia de `OverlayLoader`, se queda
+ * en su contenedor (p. ej. donde va un microfrontend mientras carga) y el menú se puede seguir
+ * usando.
  */
 const InlineLoader: React.FC<InlineLoaderProps> = ({
   message,

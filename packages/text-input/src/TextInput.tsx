@@ -71,7 +71,7 @@ export interface TextInputProps extends TextInputNativeProps {
   maxLength?: number;
   /** Largo mínimo: con `minLengthMessage`, avisa si lo escrito es más corto. */
   minLength?: number;
-  /** Inline error shown when the value is non-empty but shorter than `minLength`. */
+  /** Error que se muestra si hay texto, pero más corto que `minLength`. */
   minLengthMessage?: string;
   /** Expresión regular que debe cumplir el valor (atributo `pattern` del HTML); cuenta para `onValidityChange`. */
   pattern?: string;
@@ -80,10 +80,9 @@ export interface TextInputProps extends TextInputNativeProps {
   onBlur?: () => void;
   onFocus?: () => void;
   /**
-   * Fires whenever the field's overall validity changes (respecting `required`,
-   * `validateEmail`, `minLength`, `maxLength`, `pattern` and `error`). Lets the
-   * parent gate a submit button on the component's own validation, without
-   * duplicating the rules.
+   * Se llama cuando el campo pasa a ser válido o deja de serlo (según `required`,
+   * `validateEmail`, `minLength`, `maxLength`, `pattern` y `error`). Sirve para habilitar el
+   * botón de enviar sin repetir las reglas.
    */
   onValidityChange?: (isValid: boolean) => void;
   /** Atributo `autoComplete` del HTML ("email", "current-password", "off"…). */

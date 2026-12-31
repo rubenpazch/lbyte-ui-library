@@ -1,12 +1,15 @@
 import React from "react";
 
 interface PresentationChartIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
   color?: string;
 }
 
 const PresentationChartIcon: React.FC<PresentationChartIconProps> = ({
+  title,
   className = "",
   size = "md",
   color = "currentColor",
@@ -20,6 +23,9 @@ const PresentationChartIcon: React.FC<PresentationChartIconProps> = ({
   const sizePx: Record<string, number> = { sm: 16, md: 20, lg: 24 };
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       className={`${sizeClasses[size]} ${className}`}
@@ -30,8 +36,8 @@ const PresentationChartIcon: React.FC<PresentationChartIconProps> = ({
       strokeLinecap="round"
       strokeLinejoin="round"
       xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
     >
+      {title && <title>{title}</title>}
       <path d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6" />
     </svg>
   );

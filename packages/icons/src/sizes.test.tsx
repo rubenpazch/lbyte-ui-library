@@ -13,6 +13,19 @@ describe("iconos: tamaño sin depender de Tailwind", () => {
     expect(componentes.length).toBeGreaterThan(40);
   });
 
+  it.each(componentes)(
+    "%s es decorativo, y con title tiene nombre",
+    (_nombre, Icono) => {
+      const { container, rerender } = render(<Icono />);
+      const svg = () => container.querySelector("svg")!;
+      expect(svg()).toHaveAttribute("aria-hidden", "true");
+      rerender(<Icono title="Hecho" />);
+      expect(svg()).not.toHaveAttribute("aria-hidden");
+      expect(svg()).toHaveAttribute("role", "img");
+      expect(svg().querySelector("title")).toHaveTextContent("Hecho");
+    },
+  );
+
   it.each(componentes)("%s tiene width y height", (_nombre, Icono) => {
     const { container } = render(<Icono />);
     const svg = container.querySelector("svg");

@@ -1,6 +1,8 @@
 import React from "react";
 
 interface NotificationIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
 }
@@ -16,6 +18,7 @@ interface NotificationIconProps {
  * <NotificationIcon className="text-blue-600" />
  */
 const NotificationIcon: React.FC<NotificationIconProps> = ({
+  title,
   className = "",
   size = "md",
 }) => {
@@ -31,6 +34,9 @@ const NotificationIcon: React.FC<NotificationIconProps> = ({
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       xmlns="http://www.w3.org/2000/svg"
@@ -39,8 +45,8 @@ const NotificationIcon: React.FC<NotificationIconProps> = ({
       strokeWidth={1.5}
       stroke="currentColor"
       className={defaultClasses}
-      aria-hidden="true"
     >
+      {title && <title>{title}</title>}
       <path
         strokeLinecap="round"
         strokeLinejoin="round"

@@ -10,6 +10,10 @@ import {
   SettingsIcon,
   PresentationChartIcon,
 } from "@rubenpazch/icons";
+/**
+ * El menú lateral, solo. En un panel usa `AppShell`, que lo lleva dentro y suma la cabecera con ☰,
+ * los avisos y el contenido; sus props del menú son estas mismas.
+ */
 const meta: Meta<typeof Sidebar> = {
   title: "Navegación/Sidebar",
   component: Sidebar,
@@ -130,6 +134,18 @@ export const OpcionesAbajo: StoryObj<typeof Sidebar> = {
 
 /** `tone` con el color de la marca: tinte suave, color entero y un color claro (texto oscuro). */
 export const Fondos: StoryObj<typeof Sidebar> = {
+  parameters: {
+    a11y: {
+      config: {
+        rules: [
+          // "solid" usa el color exacto de la marca, con texto blanco desde 3:1
+          // (docs/temas-y-accesibilidad.md). Cuatro menús juntos solo ocurren aquí.
+          { id: "color-contrast", enabled: false },
+          { id: "landmark-unique", enabled: false },
+        ],
+      },
+    },
+  },
   render: () => (
     <div style={{ display: "flex", gap: 24, height: 480 }}>
       {(

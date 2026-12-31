@@ -1,4 +1,6 @@
 interface PlusIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
 }
@@ -14,6 +16,7 @@ interface PlusIconProps {
  * <PlusIcon className="w-6 h-6 text-green-600" />
  */
 export default function PlusIcon({
+  title,
   className = "",
   size = "md",
 }: PlusIconProps) {
@@ -29,6 +32,9 @@ export default function PlusIcon({
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       xmlns="http://www.w3.org/2000/svg"
@@ -39,8 +45,8 @@ export default function PlusIcon({
       strokeLinecap="round"
       strokeLinejoin="round"
       className={defaultClasses}
-      aria-hidden="true"
     >
+      {title && <title>{title}</title>}
       <path d="M12 4v16m8-8H4" />
     </svg>
   );

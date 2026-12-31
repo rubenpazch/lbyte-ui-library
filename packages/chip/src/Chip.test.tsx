@@ -12,6 +12,23 @@ describe("Chip", () => {
     expect(screen.getByTestId("chip")).toHaveTextContent("Active");
   });
 
+  it("con pulsar y quitar son dos botones, uno al lado del otro", () => {
+    const onClick = jest.fn();
+    const onDelete = jest.fn();
+    render(
+      <Chip label="Marca" clickable onClick={onClick} onDelete={onDelete} />,
+    );
+    const chip = screen.getByRole("button", { name: "Marca" });
+    const quitar = screen.getByTestId("chip-delete");
+    expect(chip).not.toContainElement(quitar);
+    fireEvent.keyDown(chip, { key: "Enter" });
+    fireEvent.click(chip);
+    expect(onClick).toHaveBeenCalledTimes(2);
+    fireEvent.click(quitar);
+    expect(onDelete).toHaveBeenCalledTimes(1);
+    expect(onClick).toHaveBeenCalledTimes(2);
+  });
+
   it("applies size, variant, and color classes", () => {
     render(
       <Chip

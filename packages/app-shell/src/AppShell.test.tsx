@@ -192,6 +192,22 @@ it('"Más" queda activo cuando la página actual no está en la barra inferior',
   );
 });
 
+it('"Más" también queda activo si la barra inferior incluye el inicio', () => {
+  render(
+    <AppShell
+      sections={sections}
+      currentPath="/reportes"
+      bottomNav={{ items: [{ label: "Inicio", href: "/", icon: <svg /> }] }}
+    >
+      <p>contenido</p>
+    </AppShell>,
+  );
+  expect(screen.getByRole("button", { name: "Más" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+});
+
 describe("AppShell: subheader", () => {
   function Guardar() {
     const toast = useToast();

@@ -1,12 +1,15 @@
 import React from "react";
 
 interface EyeIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
   color?: string;
 }
 
 const EyeIcon: React.FC<EyeIconProps> = ({
+  title,
   className = "",
   size = "md",
   color = "currentColor",
@@ -21,6 +24,9 @@ const EyeIcon: React.FC<EyeIconProps> = ({
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       className={`${sizeClasses[size]} ${className}`}
@@ -31,6 +37,7 @@ const EyeIcon: React.FC<EyeIconProps> = ({
       strokeLinecap="round"
       strokeLinejoin="round"
     >
+      {title && <title>{title}</title>}
       <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
       <circle cx="12" cy="12" r="3" />
     </svg>

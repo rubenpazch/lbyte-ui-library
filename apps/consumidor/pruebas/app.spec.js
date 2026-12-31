@@ -214,3 +214,30 @@ test("sin reset.css ningún control se queda con el fondo del navegador", async 
   });
   expect(controles).toEqual([]);
 });
+
+test("una zona clara sigue clara dentro de una app en oscuro, con la marca de la app", async ({
+  page,
+}) => {
+  const claros = await page.evaluate(() => {
+    const colores = (tema) => {
+      const caja = document.body.appendChild(document.createElement("div"));
+      Object.assign(caja.dataset, { theme: tema, contrast: "normal" });
+      const estilo = getComputedStyle(caja);
+      const nombres = ["background", "foreground", "primary", "emerald-strong"];
+      const valores = nombres.map((n) =>
+        estilo.getPropertyValue(`--lb-color-${n}`),
+      );
+      caja.remove();
+      return valores.join("|");
+    };
+    const { dataset, style } = document.documentElement;
+    style.setProperty("--lb-color-brand", "#0f766e");
+    dataset.theme = "light";
+    const enClaro = colores("light");
+    dataset.theme = "dark";
+    return { enClaro, enOscuro: colores("light"), oscuro: colores("dark") };
+  });
+  expect(claros.enOscuro).toBe(claros.enClaro);
+  expect(claros.enOscuro).toContain("#0f766e");
+  expect(claros.enOscuro).not.toBe(claros.oscuro);
+});

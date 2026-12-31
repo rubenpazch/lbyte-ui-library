@@ -5,6 +5,16 @@ on:
   pull_request:
     branches:
       - main
+    # El PR de versión solo cambia esto. Sin este filtro, GitHub le crea además una ejecución que
+    # nadie aprueba, sin trabajos, y la da por fallida. Un PR con dependencias trae pnpm-lock.yaml.
+    paths-ignore:
+      - ".changeset/**"
+      - "packages/*/CHANGELOG.md"
+      - "packages/*/package.json"
+      - "apps/*/CHANGELOG.md"
+      - "apps/*/package.json"
+      - "tooling/*/CHANGELOG.md"
+      - "tooling/*/package.json"
   # El PR "chore: version packages" lo abre un bot y GitHub no ejecuta su CI: lo lanza release.yml.
   workflow_dispatch:
 
@@ -108,6 +118,10 @@ jobs:
 
       - name: App consumidora
         run: pnpm e2e
+
+      - name: Historias (play y accesibilidad)
+        if: ${{ !cancelled() }}
+        run: pnpm historias
 
       - name: Auditoría de contraste
         if: ${{ !cancelled() }}

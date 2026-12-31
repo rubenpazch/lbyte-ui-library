@@ -1,6 +1,8 @@
 import React from "react";
 
 interface SystemIdentifierIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
 }
@@ -16,6 +18,7 @@ interface SystemIdentifierIconProps {
  * <SystemIdentifierIcon className="w-6 h-6 text-blue-600" />
  */
 const SystemIdentifierIcon: React.FC<SystemIdentifierIconProps> = ({
+  title,
   className = "",
   size = "md",
 }) => {
@@ -31,14 +34,17 @@ const SystemIdentifierIcon: React.FC<SystemIdentifierIconProps> = ({
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       fill="currentColor"
       className={defaultClasses}
-      aria-hidden="true"
     >
+      {title && <title>{title}</title>}
       <rect
         x="3"
         y="3"

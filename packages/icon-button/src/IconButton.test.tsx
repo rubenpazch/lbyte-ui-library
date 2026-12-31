@@ -21,6 +21,25 @@ describe("IconButton Component", () => {
       expect(container.querySelector("button")).toBeInTheDocument();
     });
 
+    it("solo con icono, el tooltip de texto es su nombre; aria-label manda", () => {
+      const { rerender } = render(
+        <IconButton icon={<MockIcon />} tooltip="Editar" />,
+      );
+      expect(
+        screen.getByRole("button", { name: "Editar" }),
+      ).toBeInTheDocument();
+      rerender(
+        <IconButton
+          icon={<MockIcon />}
+          tooltip="Editar"
+          aria-label="Editar OT"
+        />,
+      );
+      expect(
+        screen.getByRole("button", { name: "Editar OT" }),
+      ).toBeInTheDocument();
+    });
+
     it("renders icon button with text", () => {
       render(<IconButton icon={<MockIcon />}>Edit</IconButton>);
       expect(screen.getByText("Edit")).toBeInTheDocument();

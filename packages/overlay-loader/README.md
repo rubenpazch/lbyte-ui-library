@@ -21,37 +21,35 @@ npm install @rubenpazch/overlay-loader
 
 ## OverlayLoader
 
-Presentational full-screen loading overlay. It is fully controlled: the
-consumer decides when it is `open` and which `message` it shows, so the
-same component can express every loading state (boot, sign-in, sign-out,…).
-It keeps no state and performs no side effects — the fade in/out is CSS only.
+Carga a pantalla completa. La app decide cuándo está abierta (`open`) y qué dice
+(`message`), así sirve para arrancar, entrar o salir. No guarda estado: aparece y desaparece
+solo con CSS.
 
 | Prop           | Tipo                                 | Req. | Por defecto | Descripción                                                                                                                                 |
 | -------------- | ------------------------------------ | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `className`    | `string`                             |      |             | Extra class applied to the root overlay element.                                                                                            |
+| `className`    | `string`                             |      |             | Clase extra para el elemento raíz.                                                                                                          |
 | `labels`       | `Partial<{ loading: string; }>`      |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
 | `message`      | `string`                             |      |             | Primary line describing what is happening (e.g. "Estamos cargando la aplicación").                                                          |
 | `open`         | `boolean`                            |      |             | Si se muestra. Al pasar a `false` se desvanece y deja de tapar la pantalla.                                                                 |
-| `spinnerLabel` | `string`                             |      |             | Accessible label for the spinner (screen readers). Defaults to the message or "Cargando".                                                   |
-| `title`        | `string`                             |      |             | Optional emphasized heading rendered above the message.                                                                                     |
-| `variant`      | `"default" \| "success" \| "danger"` |      | `default`   | Tone for the spinner accent.                                                                                                                |
+| `spinnerLabel` | `string`                             |      |             | Texto accesible del indicador. Por defecto, el mensaje o "Cargando".                                                                        |
+| `title`        | `string`                             |      |             | Título destacado encima del mensaje.                                                                                                        |
+| `variant`      | `"default" \| "success" \| "danger"` |      | `default`   | Color del indicador.                                                                                                                        |
 | `visible`      | `boolean`                            |      |             | Nombre anterior de `open`; sigue funcionando. @deprecated Usa `open`.                                                                       |
 
 ## InlineLoader
 
-Contained, non-blocking loading indicator. Unlike `OverlayLoader` it flows
-inside its parent (no fixed positioning), so it can fill just a content
-region — e.g. the microfrontend slot while its bundle mounts — without
-covering the rest of the shell (the sidebar stays interactive).
+Carga dentro de una zona, sin bloquear el resto. A diferencia de `OverlayLoader`, se queda
+en su contenedor (p. ej. donde va un microfrontend mientras carga) y el menú se puede seguir
+usando.
 
-| Prop           | Tipo                                 | Req. | Por defecto | Descripción                                                                                                                                                                                                   |
-| -------------- | ------------------------------------ | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `className`    | `string`                             |      |             | Extra class applied to the root element.                                                                                                                                                                      |
-| `fill`         | `boolean`                            |      | `false`     | Stretch to fill the available width and height of the parent and center its content, instead of rendering as a compact inline card. Use it when the loader owns a whole region (e.g. a route's content slot). |
-| `labels`       | `Partial<{ loading: string; }>`      |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`.                                                                   |
-| `message`      | `string`                             |      |             | Optional line describing what is loading (e.g. "Cargando módulo…").                                                                                                                                           |
-| `spinnerLabel` | `string`                             |      |             | Accessible label for the spinner. Defaults to the message or "Cargando".                                                                                                                                      |
-| `variant`      | `"default" \| "success" \| "danger"` |      | `default`   | Tone for the spinner accent.                                                                                                                                                                                  |
+| Prop           | Tipo                                 | Req. | Por defecto | Descripción                                                                                                                                                                     |
+| -------------- | ------------------------------------ | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `className`    | `string`                             |      |             | Clase extra para el elemento raíz.                                                                                                                                              |
+| `fill`         | `boolean`                            |      | `false`     | Ocupa todo el ancho y alto del contenedor y centra el contenido, en vez de una tarjeta compacta. Úsalo cuando la carga ocupa una zona entera (p. ej. el contenido de una ruta). |
+| `labels`       | `Partial<{ loading: string; }>`      |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`.                                     |
+| `message`      | `string`                             |      |             | Qué se está cargando (p. ej. "Cargando módulo…").                                                                                                                               |
+| `spinnerLabel` | `string`                             |      |             | Texto accesible del indicador. Por defecto, el mensaje o "Cargando".                                                                                                            |
+| `variant`      | `"default" \| "success" \| "danger"` |      | `default`   | Color del indicador.                                                                                                                                                            |
 
 **Tipos de `@rubenpazch/overlay-loader`**
 

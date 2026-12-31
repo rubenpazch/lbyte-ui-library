@@ -18,13 +18,13 @@ type ButtonBaseProps = {
   size?: ButtonSizeProp;
   /** Disabled state */
   disabled?: boolean;
-  /** Loading state with spinner */
+  /** Muestra un indicador de carga y bloquea el botón. */
   loading?: boolean;
-  /** Icon to display before text */
+  /** Icono antes del texto. */
   startIcon?: React.ReactNode;
-  /** Icon to display after text */
+  /** Icono después del texto. */
   endIcon?: React.ReactNode;
-  /** Whether the button should take full width */
+  /** Ocupa todo el ancho disponible. */
   fullWidth?: boolean;
   /** Disable elevation/shadow effects */
   disableElevation?: boolean;

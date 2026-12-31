@@ -180,3 +180,13 @@ describe("PHONE_COUNTRIES examples", () => {
     },
   );
 });
+
+it("avisa al entrar y salir también del selector de país", async () => {
+  const onFocus = jest.fn();
+  const onBlur = jest.fn();
+  render(<Campo onFocus={onFocus} onBlur={onBlur} />);
+  await userEvent.click(screen.getByRole("combobox"));
+  expect(onFocus).toHaveBeenCalledTimes(1);
+  await userEvent.tab();
+  expect(onBlur).toHaveBeenCalledTimes(1);
+});

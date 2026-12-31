@@ -1,12 +1,15 @@
 import React from "react";
 
 interface SadFaceIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
   color?: string;
 }
 
 const SadFaceIcon: React.FC<SadFaceIconProps> = ({
+  title,
   className = "",
   size = "md",
   color = "currentColor",
@@ -21,7 +24,9 @@ const SadFaceIcon: React.FC<SadFaceIconProps> = ({
 
   return (
     <svg
-      aria-hidden="true"
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       className={`${sizeClasses[size]} ${className}`}
@@ -32,6 +37,7 @@ const SadFaceIcon: React.FC<SadFaceIconProps> = ({
       strokeLinecap="round"
       strokeLinejoin="round"
     >
+      {title && <title>{title}</title>}
       <path d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
     </svg>
   );
