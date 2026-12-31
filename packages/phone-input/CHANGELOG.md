@@ -1,5 +1,25 @@
 # @rubenpazch/phone-input
 
+## 1.4.10
+
+### Patch Changes
+
+- c90b109: - Todos los iconos aceptan `title`; sin él son decorativos (`aria-hidden`).
+  - `IconButton` solo con icono usa el texto de `tooltip` como nombre accesible si no hay `aria-label`.
+  - `Chip` que se pulsa y se quita: dos botones hermanos, no uno dentro de otro.
+  - `PhoneInput`: `onBlur` y `onFocus` también en el selector de país.
+  - Descripciones de props e iconos en castellano.
+  - `data-theme="light"` en un contenedor lo deja claro también dentro de una app en oscuro.
+  - `Sidebar` y `AppShell`: con rutas `#/`, "Inicio" ya no queda marcado en todas las pantallas; en `AppShell`, "Más" se marca cuando la pantalla no está en la barra inferior.
+  - `AppShell`: recetas para Next.js y React Router en su README, y una historia por caso.
+- Updated dependencies [c90b109]
+- Updated dependencies [4f1b36c]
+  - @rubenpazch/icons@7.1.0
+  - @rubenpazch/text-input@6.9.13
+  - @rubenpazch/tokens@0.10.0
+  - @rubenpazch/shared@5.16.0
+  - @rubenpazch/select@1.7.8
+
 ## 1.4.9
 
 ### Patch Changes

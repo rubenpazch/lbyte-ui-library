@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/date-range-picker",
-  "version": "0.2.20",
+  "version": "0.2.21",
   "description": "Rango de fechas (desde/hasta) con atajos",
   "repository": {
     "type": "git",
