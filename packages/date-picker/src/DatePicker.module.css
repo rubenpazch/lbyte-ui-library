@@ -1,19 +1,19 @@
 .wrapper {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--lb-space-2);
 }
 
 .label {
   display: block;
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: var(--lb-font-size-sm);
+  font-weight: var(--lb-font-weight-medium);
   color: var(--lb-color-neutral-700);
 }
 
 .required {
   color: var(--lb-color-red-strong);
-  margin-left: 0.25rem;
+  margin-left: var(--lb-space-1);
 }
 
 .inputWrapper {
@@ -24,23 +24,21 @@
   display: flex;
   align-items: center;
   border: 2px solid var(--lb-color-neutral-300);
-  border-radius: 0.75rem;
+  border-radius: var(--lb-radius-lg);
   background: var(--lb-color-background);
   transition:
-    border-color 150ms ease,
-    box-shadow 150ms ease;
+    border-color var(--lb-duration-base) var(--lb-ease),
+    box-shadow var(--lb-duration-base) var(--lb-ease);
 }
 
 .inputFocused {
   border-color: var(--lb-color-primary-accent);
-  box-shadow: 0 0 0 2px
-    color-mix(in srgb, var(--lb-color-primary) 20%, transparent);
+  box-shadow: var(--lb-focus-ring);
 }
 
 .inputError {
   border-color: var(--lb-color-red-accent);
-  box-shadow: 0 0 0 2px
-    color-mix(in srgb, var(--lb-color-danger) 20%, transparent);
+  box-shadow: var(--lb-focus-ring-danger);
 }
 
 .inputRequired {
@@ -57,9 +55,9 @@
 
 .input {
   flex: 1;
-  padding: 0.5rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 500;
+  padding: var(--lb-space-2) var(--lb-space-4);
+  font-size: var(--lb-font-size-sm);
+  font-weight: var(--lb-font-weight-medium);
   color: var(--lb-color-foreground);
   border: none;
   outline: none;
@@ -85,14 +83,14 @@
 }
 
 .iconButton {
-  padding: 0.5rem 0.75rem;
+  padding: var(--lb-space-2) var(--lb-space-3);
   border: none;
   background: transparent;
   color: var(--lb-color-muted-foreground);
   cursor: pointer;
   transition:
-    color 150ms ease,
-    opacity 150ms ease;
+    color var(--lb-duration-base) var(--lb-ease),
+    opacity var(--lb-duration-base) var(--lb-ease);
 }
 
 .iconButton:hover {
@@ -113,7 +111,7 @@
 .floatingCalendar {
   position: fixed;
   inset: auto;
-  z-index: 50;
+  z-index: var(--lb-z-panel);
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -122,25 +120,25 @@
   color: inherit;
   background: var(--lb-color-background);
   border: 2px solid var(--lb-color-neutral-200);
-  border-radius: 0.75rem;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  border-radius: var(--lb-radius-lg);
+  box-shadow: var(--lb-shadow-lg);
 }
 
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1rem;
+  padding: var(--lb-space-3) var(--lb-space-4);
   border-bottom: 2px solid var(--lb-color-neutral-100);
 }
 
 .navButton {
-  padding: 0.5rem;
+  padding: var(--lb-space-2);
   border: none;
   background: transparent;
-  border-radius: 0.5rem;
+  border-radius: var(--lb-radius-md);
   cursor: pointer;
-  transition: background-color 150ms ease;
+  transition: background-color var(--lb-duration-base) var(--lb-ease);
 }
 
 .navButton:hover {
@@ -166,20 +164,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--lb-space-2);
   flex: 1;
 }
 
 .headerButton {
-  padding: 0.25rem 0.75rem;
+  padding: var(--lb-space-1) var(--lb-space-3);
   border: none;
   background: transparent;
-  border-radius: 0.5rem;
-  font-size: 1rem;
-  font-weight: 600;
+  border-radius: var(--lb-radius-md);
+  font-size: var(--lb-font-size-md);
+  font-weight: var(--lb-font-weight-semibold);
   color: var(--lb-color-foreground);
   cursor: pointer;
-  transition: background-color 150ms ease;
+  transition: background-color var(--lb-duration-base) var(--lb-ease);
   box-shadow: none;
 }
 
@@ -188,43 +186,43 @@
 }
 
 .headerTitle {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: var(--lb-font-size-md);
+  font-weight: var(--lb-font-weight-semibold);
   color: var(--lb-color-foreground);
 }
 
 .dayNames {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 0.25rem;
-  padding: 0.75rem 1rem 0.5rem;
+  gap: var(--lb-space-1);
+  padding: var(--lb-space-3) var(--lb-space-4) var(--lb-space-2);
 }
 
 .dayName {
   text-align: center;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: var(--lb-font-size-xs);
+  font-weight: var(--lb-font-weight-semibold);
   color: var(--lb-color-muted-foreground);
 }
 
 .dayGrid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 0.25rem;
-  padding: 0 1rem 0.75rem;
+  gap: var(--lb-space-1);
+  padding: 0 var(--lb-space-4) var(--lb-space-3);
 }
 
 .dayButton {
   height: 2.5rem;
   padding: 0;
   border: none;
-  border-radius: 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
+  border-radius: var(--lb-radius-md);
+  font-size: var(--lb-font-size-sm);
+  font-weight: var(--lb-font-weight-semibold);
   transition:
-    background-color 150ms ease,
-    color 150ms ease,
-    box-shadow 150ms ease;
+    background-color var(--lb-duration-base) var(--lb-ease),
+    color var(--lb-duration-base) var(--lb-ease),
+    box-shadow var(--lb-duration-base) var(--lb-ease);
   background: transparent;
   box-shadow: none;
 }
@@ -249,8 +247,7 @@
 .dayGrid .daySelected {
   background: var(--lb-color-primary);
   color: var(--lb-color-background);
-  box-shadow: 0 4px 6px -1px
-    color-mix(in srgb, var(--lb-color-primary) 40%, transparent);
+  box-shadow: var(--lb-shadow-sm);
 }
 
 .dayGrid .daySelected:hover {
@@ -276,24 +273,24 @@
 .yearGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
+  gap: var(--lb-space-2);
+  padding: var(--lb-space-3) var(--lb-space-4);
 }
 
 .monthButton,
 .yearButton {
-  padding: 0.75rem 0.5rem;
+  padding: var(--lb-space-3) var(--lb-space-2);
   border: none;
-  border-radius: 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
+  border-radius: var(--lb-radius-md);
+  font-size: var(--lb-font-size-sm);
+  font-weight: var(--lb-font-weight-semibold);
   background: transparent;
   color: var(--lb-color-foreground);
   cursor: pointer;
   transition:
-    background-color 150ms ease,
-    color 150ms ease,
-    box-shadow 150ms ease;
+    background-color var(--lb-duration-base) var(--lb-ease),
+    color var(--lb-duration-base) var(--lb-ease),
+    box-shadow var(--lb-duration-base) var(--lb-ease);
   box-shadow: none;
 }
 
@@ -306,8 +303,7 @@
 .yearGrid .yearSelected {
   background: var(--lb-color-primary);
   color: var(--lb-color-background);
-  box-shadow: 0 4px 6px -1px
-    color-mix(in srgb, var(--lb-color-primary) 40%, transparent);
+  box-shadow: var(--lb-shadow-sm);
 }
 
 .monthGrid .monthCurrent,
@@ -319,8 +315,8 @@
 
 .quickActions {
   display: flex;
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
+  gap: var(--lb-space-2);
+  padding: var(--lb-space-3) var(--lb-space-4);
   border-top: 2px solid var(--lb-color-neutral-100);
 }
 
@@ -329,14 +325,14 @@
 }
 
 .hint {
-  font-size: 0.75rem;
+  font-size: var(--lb-font-size-xs);
   color: var(--lb-color-muted-foreground);
 }
 
 .errorRow {
   display: flex;
   align-items: flex-start;
-  gap: 0.5rem;
+  gap: var(--lb-space-2);
 }
 
 .errorIcon {
@@ -344,18 +340,18 @@
   height: 1rem;
   color: var(--lb-color-red-strong);
   flex-shrink: 0;
-  margin-top: 0.125rem;
+  margin-top: var(--lb-space-0-5);
 }
 
 .errorText {
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: var(--lb-font-size-sm);
+  font-weight: var(--lb-font-weight-semibold);
   color: var(--lb-color-danger);
 }
 
 .requiredHint {
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: var(--lb-font-size-xs);
+  font-weight: var(--lb-font-weight-semibold);
   color: var(--lb-color-red-strong);
 }
 
@@ -364,7 +360,7 @@
 .fullScreen {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--lb-z-modal);
   display: flex;
   flex-direction: column;
   width: auto;
@@ -397,7 +393,7 @@
 .sheetTitle {
   min-width: 0;
   overflow: hidden;
-  font-size: var(--lb-font-size-base);
+  font-size: var(--lb-font-size-md);
   font-weight: var(--lb-font-weight-semibold);
   color: var(--lb-color-foreground);
   text-overflow: ellipsis;
@@ -414,7 +410,7 @@
   height: auto;
   min-height: 2.75rem;
   aspect-ratio: 1;
-  font-size: var(--lb-font-size-base);
+  font-size: var(--lb-font-size-md);
 }
 
 .fullScreen .header,

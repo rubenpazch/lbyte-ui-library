@@ -4,6 +4,8 @@
  *   - packages/ui/src/index.ts        reexporta todos los componentes y tipos (paquete @rubenpazch/ui)
  *   - packages/ui/package.json        dependencias del paquete ui (una por paquete de componente)
  *   - packages/ui/docs/catalogo.json  catálogo para agentes y herramientas
+ *   - packages/ui/docs/componentes/*.md y llms.txt  una ficha por componente y su índice
+ *   - packages/ui/docs/indice.json   lo que Storybook muestra arriba de cada componente
  *   - packages/ui/docs/COMPONENTES.md catálogo legible (personas y agentes)
  *   - packages/<pkg>/README.md        sección "API" entre marcadores (lo demás se respeta)
  *   - packages/tokens/src/tailwind.css puente de los tokens --lb-* hacia Tailwind 4 (@theme)
@@ -225,6 +227,10 @@ function props(componentes) {
       props: lista,
       // @deprecated en el comentario del componente: se marca en el catálogo.
       obsoleto: d.tags?.deprecated !== undefined,
+      // El texto de @deprecated: qué usar en su lugar.
+      reemplazo: norm(d.tags?.deprecated ?? "")
+        .replace(/\s+/g, " ")
+        .trim(),
     });
   }
   return porNombre;
@@ -367,7 +373,7 @@ for (const p of paquetes) {
         nombre: c.como,
         importar: `import { ${c.como} } from "@rubenpazch/ui";`,
         descripcion: doc?.descripcion || "",
-        ...(doc?.obsoleto ? { obsoleto: true } : {}),
+        ...(doc?.obsoleto ? { obsoleto: true, reemplazo: doc.reemplazo } : {}),
         props: doc?.props || [],
       };
     }),
@@ -670,6 +676,116 @@ for (const [cat, titulo] of Object.entries(CATEGORIAS)) {
 }
 salidas.set(path.join(UI, "docs", "COMPONENTES.md"), md);
 
+// ---------------------------------------------------------------- fichas, llms.txt e índice
+// Una ficha por componente: se lee solo la que hace falta. Viajan en el paquete npm y se publican
+// en ui.lbyte.pe con el Storybook (staticDirs en apps/storybook/.storybook/main.ts).
+const SITIO = "https://ui.lbyte.pe";
+/** Título de Storybook de un componente: su propio archivo de historias o el primero del paquete. */
+function tituloHistoria(p, nombre) {
+  const src = path.join(p.dir, "src");
+  const archivos = fs
+    .readdirSync(src)
+    .filter((f) => /\.stories\.tsx$/.test(f))
+    .sort();
+  const f = archivos.find((x) => x === `${nombre}.stories.tsx`) ?? archivos[0];
+  if (!f) return null;
+  const texto = norm(fs.readFileSync(path.join(src, f), "utf8"));
+  return /^ {2}title: "([^"]+\/[^"]+)"/m.exec(texto)?.[1] ?? null;
+}
+const urlHistoria = (titulo) =>
+  `${SITIO}/?path=/docs/${titulo.toLowerCase().replace(/[\s/]+/g, "-")}--docs`;
+
+const indice = [];
+for (const c of catalogo) {
+  if (c.categoria === "iconos") continue;
+  const p = paquetes.find((x) => x.pkg.name === c.paquete);
+  for (const comp of c.componentes) {
+    const historia = tituloHistoria(p, comp.nombre);
+    indice.push({
+      nombre: comp.nombre,
+      categoria: c.categoria,
+      resumen: comp.descripcion.replace(/\s+/g, " ") || c.resumen,
+      usarCuando: c.usarCuando,
+      evitarCuando: c.evitarCuando,
+      ...(comp.obsoleto ? { obsoleto: true, reemplazo: comp.reemplazo } : {}),
+      historia,
+    });
+    const hermanos = c.componentes
+      .filter((x) => x !== comp && !x.obsoleto)
+      .map((x) => `[${x.nombre}](${x.nombre}.md)`);
+    salidas.set(
+      path.join(UI, "docs", "componentes", `${comp.nombre}.md`),
+      [
+        `<!-- GENERADO por scripts/catalogo.mjs (pnpm catalogo). No editar a mano. -->\n# ${comp.nombre}`,
+        comp.obsoleto &&
+          `> **Obsoleto.** ${comp.reemplazo} No lo uses en código nuevo.`,
+        comp.descripcion || c.resumen,
+        "```tsx\n" + comp.importar + "\n```",
+        [
+          !comp.obsoleto && `- **Usar cuando:** ${c.usarCuando}`,
+          !comp.obsoleto && `- **Evitar cuando:** ${c.evitarCuando}`,
+          historia && `- **Verlo en vivo:** <${urlHistoria(historia)}>`,
+        ]
+          .filter(Boolean)
+          .join("\n"),
+        hermanos.length && `Del mismo paquete: ${hermanos.join(", ")}.`,
+        mdEjemplo(p),
+        `## Props\n\n${tablaProps(comp.props)}`,
+        mdExtras(c),
+      ]
+        .filter(Boolean)
+        .join("\n\n") + "\n",
+    );
+  }
+}
+salidas.set(
+  path.join(UI, "docs", "indice.json"),
+  JSON.stringify(indice, null, 2) + "\n",
+);
+
+// Primera frase; el punto de «p. ej.» no la termina.
+const frase = (s) => /^.*?(?<!\b(?:p|ej))\.(?=\s|$)/.exec(s)?.[0] ?? s;
+salidas.set(
+  path.join(UI, "docs", "llms.txt"),
+  `# Lbyte UI (@rubenpazch/ui)
+
+> Librería de componentes de React de las aplicaciones de L BYTE. Todo se importa de \`@rubenpazch/ui\`.
+> Generado por scripts/catalogo.mjs.
+
+Dentro de una app, lee estos mismos archivos en \`node_modules/@rubenpazch/ui/docs/\`: corresponden a la
+versión instalada. ${SITIO} siempre muestra la última publicada.
+
+## Guías
+
+- [Reglas para usar la librería](${SITIO}/AGENTS.md): instalación, imports, estilos, mensajes y qué componente usar.
+- [Sistema de diseño](${SITIO}/SISTEMA-DE-DISENO.md): qué color, tamaño de letra, espacio y sombra usar.
+- [Iconos](${SITIO}/ICONOS.md): todos, con palabras clave en español.
+- [Catálogo en JSON](${SITIO}/catalogo.json): props y tipos de todo, para herramientas.
+${Object.entries(CATEGORIAS)
+  .map(([cat, titulo]) => {
+    const lista = indice.filter((x) => x.categoria === cat && !x.obsoleto);
+    return lista.length
+      ? `\n## ${titulo}\n\n${lista
+          .map(
+            (x) =>
+              `- [${x.nombre}](${SITIO}/componentes/${x.nombre}.md): ${frase(x.resumen)}`,
+          )
+          .join("\n")}\n`
+      : "";
+  })
+  .join("")}
+## Obsoletos
+
+${indice
+  .filter((x) => x.obsoleto)
+  .map(
+    (x) =>
+      `- [${x.nombre}](${SITIO}/componentes/${x.nombre}.md): ${x.reemplazo}`,
+  )
+  .join("\n")}
+`,
+);
+
 // ---------------------------------------------------------------- README de cada paquete
 for (const p of paquetes) {
   const c = catalogo.find((x) => x.paquete === p.pkg.name);
@@ -789,6 +905,16 @@ for (const [f, crudo] of salidas) {
     fs.mkdirSync(path.dirname(f), { recursive: true });
     fs.writeFileSync(f, contenido);
   }
+}
+// Fichas de componentes que ya no existen.
+const carpetaFichas = path.join(UI, "docs", "componentes");
+for (const f of fs.existsSync(carpetaFichas)
+  ? fs.readdirSync(carpetaFichas)
+  : []) {
+  const ruta = path.join(carpetaFichas, f);
+  if (salidas.has(ruta)) continue;
+  if (CHECK) desactualizados.push(`${path.relative(RAIZ, ruta)} (sobra)`);
+  else fs.rmSync(ruta);
 }
 if (CHECK && desactualizados.length) {
   console.error(

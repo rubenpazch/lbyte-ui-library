@@ -4,29 +4,29 @@
 }
 
 .listGapSm {
-  gap: 0.25rem;
+  gap: var(--lb-space-1);
 }
 
 .listGapMd {
-  gap: 0.5rem;
+  gap: var(--lb-space-2);
 }
 
 .listGapLg {
-  gap: 1rem;
+  gap: var(--lb-space-4);
 }
 
 .item {
   display: flex;
   align-items: center;
-  padding: 0.75rem 1rem;
-  font-size: 0.95rem;
+  padding: var(--lb-space-3) var(--lb-space-4);
+  font-size: var(--lb-font-size-md);
   background: var(--lb-color-background);
   border: 1px solid var(--lb-color-neutral-200);
-  border-radius: 0.75rem;
+  border-radius: var(--lb-radius-lg);
   box-shadow: var(--lb-shadow-sm);
   transition:
-    box-shadow 150ms ease,
-    transform 150ms ease;
+    box-shadow var(--lb-duration-base) var(--lb-ease),
+    transform var(--lb-duration-base) var(--lb-ease);
 }
 
 .itemVariantDefault {
@@ -48,22 +48,22 @@
 }
 
 .itemSizeSm {
-  padding: 0.5rem 0.75rem;
-  font-size: 0.85rem;
+  padding: var(--lb-space-2) var(--lb-space-3);
+  font-size: var(--lb-font-size-sm);
 }
 
 .itemSizeMd {
-  padding: 0.75rem 1rem;
-  font-size: 0.95rem;
+  padding: var(--lb-space-3) var(--lb-space-4);
+  font-size: var(--lb-font-size-md);
 }
 
 .itemSizeLg {
-  padding: 1rem 1.25rem;
-  font-size: 1rem;
+  padding: var(--lb-space-4) var(--lb-space-5);
+  font-size: var(--lb-font-size-md);
 }
 
 .itemDragging {
-  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--lb-shadow-lg);
   z-index: 10;
 }
 

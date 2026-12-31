@@ -212,13 +212,17 @@ Tokens de diseño (colores, tipografía, espacios, radios, sombras) como variabl
 - `fontFamily`: Familias de letra (`sans`, `mono`).
 - `fontSize`: Tamaños de letra.
 - `fontWeight`: Pesos de letra.
-- `lineHeight`: Interlineados.
+- `lineHeight`: Interlineados: uno por tamaño (`fontSize.sm` va con `lineHeight.sm`) y cuatro para cambiarlo a propósito.
 - `letterSpacing`: Espacio entre letras.
 - `color`: Colores como valores fijos (tema claro): no cambian con el tema oscuro ni con la marca; en CSS usa `var(--lb-color-*)`.
 - `space`: Escala de espacios.
 - `radius`: Radios de borde.
 - `controlHeight`: Altura de los campos de formulario por tamaño (borde incluido): iguales entre componentes
 - `shadow`: Sombras.
+- `duration`: Duración de las transiciones: `fast` (color), `base` (campos y botones), `slow` (algo que se mueve) y `slower` (un panel que entra).
+- `ease`: Curva de todas las transiciones.
+- `zIndex`: Capas (`z-index`), de abajo hacia arriba.
+- `opacity`: Opacidad por estado.
 - `tokens`: Todos los tokens en un solo objeto.
 
 **Tipos de `@rubenpazch/tokens`**
@@ -2868,7 +2872,7 @@ import { Text } from "@rubenpazch/ui";
 | `mono`      | `boolean`                                                                                                                                            |      |             | Letra monoespaciada (códigos, montos alineados).                                                                       |
 | `numeric`   | `boolean`                                                                                                                                            |      |             | Cifras del mismo ancho, para columnas de números.                                                                      |
 | `ref`       | `null \| (instance: HTMLElement \| null) => void \| (() => VoidOrUndefinedOnly) \| RefObject<HTMLElement \| null>`                                   |      |             | Referencia al elemento del DOM.                                                                                        |
-| `size`      | `"sm" \| "md" \| "lg" \| "xl" \| "xs" \| "2xl" \| "3xl" \| "4xl" \| "5xl" \| Partial<Record<TextBreakpoint, TextSize>>`                              |      |             | Tamaño de letra; acepta valores por punto de quiebre (`{ base: "sm", md: "md" }`). Sin valor hereda el del contenedor. |
+| `size`      | `"sm" \| "md" \| "lg" \| "xl" \| "2xs" \| "xs" \| "2xl" \| "3xl" \| "4xl" \| "5xl" \| Partial<Record<TextBreakpoint, TextSize>>`                     |      |             | Tamaño de letra; acepta valores por punto de quiebre (`{ base: "sm", md: "md" }`). Sin valor hereda el del contenedor. |
 | `tone`      | `"inherit" \| "default" \| "muted" \| "primary" \| "link" \| "danger" \| "warning" \| "success" \| "info" \| "violet" \| "indigo" \| "onColor"`      |      | `inherit`   | Color según su papel: `muted` (secundario), `danger`, `link`…                                                          |
 | `truncate`  | `boolean`                                                                                                                                            |      |             | Corta con «…» lo que no entra en una línea.                                                                            |
 | `weight`    | `"regular" \| "medium" \| "semibold" \| "bold"`                                                                                                      |      |             | Peso de la letra. Sin valor hereda el del contenedor.                                                                  |
@@ -2897,7 +2901,7 @@ import { Heading } from "@rubenpazch/ui";
 | `mono`      | `boolean`                                                                                                                                       |      |                            | Letra monoespaciada (códigos, montos alineados).                                                                       |
 | `numeric`   | `boolean`                                                                                                                                       |      |                            | Cifras del mismo ancho, para columnas de números.                                                                      |
 | `ref`       | `null \| (instance: HTMLElement \| null) => void \| (() => VoidOrUndefinedOnly) \| RefObject<HTMLElement \| null>`                              |      |                            | Referencia al elemento del DOM.                                                                                        |
-| `size`      | `"sm" \| "md" \| "lg" \| "xl" \| "xs" \| "2xl" \| "3xl" \| "4xl" \| "5xl" \| Partial<Record<TextBreakpoint, TextSize>>`                         |      |                            | Tamaño de letra; acepta valores por punto de quiebre (`{ base: "sm", md: "md" }`). Sin valor hereda el del contenedor. |
+| `size`      | `"sm" \| "md" \| "lg" \| "xl" \| "2xs" \| "xs" \| "2xl" \| "3xl" \| "4xl" \| "5xl" \| Partial<Record<TextBreakpoint, TextSize>>`                |      |                            | Tamaño de letra; acepta valores por punto de quiebre (`{ base: "sm", md: "md" }`). Sin valor hereda el del contenedor. |
 | `tone`      | `"inherit" \| "default" \| "muted" \| "primary" \| "link" \| "danger" \| "warning" \| "success" \| "info" \| "violet" \| "indigo" \| "onColor"` |      | `"default" as TextTone`    | Color según su papel: `muted` (secundario), `danger`, `link`…                                                          |
 | `truncate`  | `boolean`                                                                                                                                       |      |                            | Corta con «…» lo que no entra en una línea.                                                                            |
 | `weight`    | `"regular" \| "medium" \| "semibold" \| "bold"`                                                                                                 |      | `"semibold" as TextWeight` | Peso de la letra. Sin valor hereda el del contenedor.                                                                  |
@@ -2934,7 +2938,7 @@ import { VisuallyHidden } from "@rubenpazch/ui";
   - `mono?: boolean` — Letra monoespaciada (códigos, montos alineados).
   - `numeric?: boolean` — Cifras del mismo ancho, para columnas de números.
   - `italic?: boolean` — Cursiva.
-- `TextSize` = `"xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl"`: Tamaños de la escala `--lb-font-size-*` (md = 16 px, el del cuerpo).
+- `TextSize` = `"2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl"`: Tamaños de la escala `--lb-font-size-*` (md = 16 px, el del cuerpo; 2xs, solo rótulos de una palabra).
 - `TextWeight` = `"regular" | "medium" | "semibold" | "bold"`: Pesos de la escala `--lb-font-weight-*`.
 - `TextTone` = `"inherit" | "default" | "muted" | "primary" | "link" | "danger" | "warning" | "success" | "info" | "violet" | "indigo" | "onColor"`: Color del texto según su papel. `inherit` (por defecto en Text) toma el color del contenedor, p. ej. dentro de un Alert o un botón.
 - `TextAlign` = `"start" | "center" | "end"`
@@ -3254,6 +3258,7 @@ Tipo y número de documento peruano (DNI, CE, pasaporte) con validación de long
 
 #### IdentificationInput
 
+Tipo y número de documento peruano (DNI, CE, RUC o pasaporte), con la longitud y el formato de cada uno.
 El `ref` apunta al campo del número de documento.
 
 ```tsx

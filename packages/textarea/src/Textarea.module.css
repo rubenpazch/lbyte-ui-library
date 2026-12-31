@@ -7,7 +7,7 @@
 
 .label {
   font-size: var(--lb-font-size-sm);
-  line-height: 1.25rem;
+  line-height: var(--lb-line-height-sm);
   font-weight: var(--lb-font-weight-medium);
   color: var(--lb-color-foreground);
 }
@@ -38,7 +38,7 @@
 .textarea:focus {
   outline: 2px solid transparent;
   border-color: var(--lb-color-primary);
-  box-shadow: 0 0 0 3px var(--lb-color-primary-subtle);
+  box-shadow: var(--lb-focus-ring);
 }
 
 .textarea:disabled {
@@ -73,7 +73,7 @@
 }
 
 .invalid:focus {
-  box-shadow: 0 0 0 3px var(--lb-color-red-subtle);
+  box-shadow: var(--lb-focus-ring-danger);
 }
 
 .footer {

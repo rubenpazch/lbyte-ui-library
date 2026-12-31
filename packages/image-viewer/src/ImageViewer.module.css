@@ -8,7 +8,7 @@
 
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--lb-z-modal);
   display: flex;
   flex-direction: column;
   background: var(--iv-bg);
@@ -79,7 +79,7 @@
 }
 
 .toolButton:disabled {
-  opacity: 0.4;
+  opacity: var(--lb-opacity-disabled);
   cursor: default;
 }
 
@@ -113,7 +113,7 @@
   max-height: 100%;
   object-fit: contain;
   will-change: transform;
-  transition: transform 120ms ease-out;
+  transition: transform var(--lb-duration-fast) var(--lb-ease);
 }
 
 .message {

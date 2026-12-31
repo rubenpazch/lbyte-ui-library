@@ -568,6 +568,10 @@ export {
   radius,
   controlHeight,
   shadow,
+  duration,
+  ease,
+  zIndex,
+  opacity,
   tokens,
 } from "@rubenpazch/tokens";
 export type { Tokens } from "@rubenpazch/tokens";

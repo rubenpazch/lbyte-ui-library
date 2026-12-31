@@ -1,0 +1,53 @@
+<!-- @dsCard height=304 -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lbyte UI</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--lb-color-background); color: var(--lb-color-foreground); font-family: var(--font-sans); overflow: hidden; }
+  .portada { position: relative; height: 304px; overflow: hidden; }
+  .arte { position: absolute; top: 0; left: 480px; width: 480px; height: 304px; }
+  .marca { fill: var(--lb-color-brand); }
+  .tinta { fill: var(--lb-color-foreground); }
+  .suave { fill: var(--lb-color-primary-border); }
+  .verde { fill: var(--lb-color-emerald-accent); }
+  .ambar { fill: var(--lb-color-amber-accent); }
+  .sm { rx: var(--lb-radius-sm); } .md { rx: var(--lb-radius-md); } .lg { rx: var(--lb-radius-lg); }
+  .xl { rx: var(--lb-radius-xl); } .xxl { rx: var(--lb-radius-2xl); }
+  .texto { position: absolute; left: var(--lb-space-6); bottom: var(--lb-space-6); max-width: 440px; }
+  .nombre { margin: 0; font-size: 88px; line-height: .95; font-weight: 600; letter-spacing: -.02em; }
+  .lema { margin: var(--lb-space-3) 0 0 var(--lb-space-1); font-size: 14px; line-height: 20px; color: var(--lb-color-muted-foreground); }
+</style>
+</head>
+<body>
+<div class="portada">
+<div class="arte" aria-hidden="true">
+<svg viewBox="0 0 480 304" width="480" height="304">
+<!--
+  bloques      lb-color-brand 208×136 y 280×64 (el color de cada app, el mayor) · lb-color-foreground en tres piezas · lb-color-primary-border en dos · lb-color-emerald-accent y lb-color-amber-accent, pequeños (estados)
+  disposición  rejilla modular que sale por el borde derecho, piezas de una, dos y tres celdas
+  patrón       fichas cortadas con los radios: las formas de la propia librería (tarjeta 2xl, chip full, campo md, casilla sm). «Cada app cambia un solo valor»: las mismas piezas, un solo color que manda
+  escalas      celda lb-space-16, separación lb-space-2, margen lb-space-4 y lb-space-2; esquinas lb-radius-sm…2xl; chip y disco: medio lado corto
+-->
+<rect class="marca xxl" x="16" y="8" width="208" height="136"/>
+<rect class="tinta" x="232" y="8" width="136" height="64" rx="32"/>
+<rect class="suave xl" x="376" y="8" width="136" height="136"/>
+<rect class="verde" x="232" y="80" width="64" height="64" rx="32"/>
+<rect class="ambar md" x="304" y="80" width="64" height="64"/>
+<rect class="suave lg" x="16" y="152" width="64" height="136"/>
+<rect class="tinta lg" x="88" y="152" width="136" height="64"/>
+<rect class="marca" x="232" y="152" width="280" height="64" rx="32"/>
+<rect class="verde" x="88" y="224" width="136" height="64" rx="32"/>
+<rect class="suave sm" x="232" y="224" width="64" height="64"/>
+<rect class="tinta xl" x="304" y="224" width="208" height="64"/>
+</svg>
+</div>
+<div class="texto">
+<h1 class="nombre">Lbyte UI</h1>
+<p class="lema">Las mismas piezas en cada app. Solo cambia el color.</p>
+</div>
+</div>
+</body>
+</html>

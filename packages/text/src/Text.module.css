@@ -1,7 +1,6 @@
 /*
  * Text y Heading: solo tokens. Sin márgenes (el espacio lo dan Stack, Inline o Grid).
- * El interlineado de cada tamaño es el de la escala tipográfica habitual (Tailwind),
- * para que una app que migra no cambie de altura.
+ * Cada tamaño va con su interlineado: --lb-font-size-X con --lb-line-height-X.
  */
 .text {
   margin: 0;
@@ -12,62 +11,67 @@
   letter-spacing: var(--lb-letter-spacing-normal);
 }
 
-.size-xs { font-size: var(--lb-font-size-xs); line-height: 1.3333; }
-.size-sm { font-size: var(--lb-font-size-sm); line-height: 1.4286; }
-.size-md { font-size: var(--lb-font-size-md); line-height: 1.5; }
-.size-lg { font-size: var(--lb-font-size-lg); line-height: 1.5556; }
-.size-xl { font-size: var(--lb-font-size-xl); line-height: 1.4; }
-.size-2xl { font-size: var(--lb-font-size-2xl); line-height: 1.3333; }
-.size-3xl { font-size: var(--lb-font-size-3xl); line-height: 1.2; }
-.size-4xl { font-size: var(--lb-font-size-4xl); line-height: 1.1111; }
-.size-5xl { font-size: var(--lb-font-size-5xl); line-height: 1; }
+.size-2xs { font-size: var(--lb-font-size-2xs); line-height: var(--lb-line-height-2xs); }
+.size-xs { font-size: var(--lb-font-size-xs); line-height: var(--lb-line-height-xs); }
+.size-sm { font-size: var(--lb-font-size-sm); line-height: var(--lb-line-height-sm); }
+.size-md { font-size: var(--lb-font-size-md); line-height: var(--lb-line-height-md); }
+.size-lg { font-size: var(--lb-font-size-lg); line-height: var(--lb-line-height-lg); }
+.size-xl { font-size: var(--lb-font-size-xl); line-height: var(--lb-line-height-xl); }
+.size-2xl { font-size: var(--lb-font-size-2xl); line-height: var(--lb-line-height-2xl); }
+.size-3xl { font-size: var(--lb-font-size-3xl); line-height: var(--lb-line-height-3xl); }
+.size-4xl { font-size: var(--lb-font-size-4xl); line-height: var(--lb-line-height-4xl); }
+.size-5xl { font-size: var(--lb-font-size-5xl); line-height: var(--lb-line-height-5xl); }
 
 @media (min-width: 640px) {
-  .sm-size-xs { font-size: var(--lb-font-size-xs); line-height: 1.3333; }
-  .sm-size-sm { font-size: var(--lb-font-size-sm); line-height: 1.4286; }
-  .sm-size-md { font-size: var(--lb-font-size-md); line-height: 1.5; }
-  .sm-size-lg { font-size: var(--lb-font-size-lg); line-height: 1.5556; }
-  .sm-size-xl { font-size: var(--lb-font-size-xl); line-height: 1.4; }
-  .sm-size-2xl { font-size: var(--lb-font-size-2xl); line-height: 1.3333; }
-  .sm-size-3xl { font-size: var(--lb-font-size-3xl); line-height: 1.2; }
-  .sm-size-4xl { font-size: var(--lb-font-size-4xl); line-height: 1.1111; }
-  .sm-size-5xl { font-size: var(--lb-font-size-5xl); line-height: 1; }
+  .sm-size-2xs { font-size: var(--lb-font-size-2xs); line-height: var(--lb-line-height-2xs); }
+  .sm-size-xs { font-size: var(--lb-font-size-xs); line-height: var(--lb-line-height-xs); }
+  .sm-size-sm { font-size: var(--lb-font-size-sm); line-height: var(--lb-line-height-sm); }
+  .sm-size-md { font-size: var(--lb-font-size-md); line-height: var(--lb-line-height-md); }
+  .sm-size-lg { font-size: var(--lb-font-size-lg); line-height: var(--lb-line-height-lg); }
+  .sm-size-xl { font-size: var(--lb-font-size-xl); line-height: var(--lb-line-height-xl); }
+  .sm-size-2xl { font-size: var(--lb-font-size-2xl); line-height: var(--lb-line-height-2xl); }
+  .sm-size-3xl { font-size: var(--lb-font-size-3xl); line-height: var(--lb-line-height-3xl); }
+  .sm-size-4xl { font-size: var(--lb-font-size-4xl); line-height: var(--lb-line-height-4xl); }
+  .sm-size-5xl { font-size: var(--lb-font-size-5xl); line-height: var(--lb-line-height-5xl); }
 }
 
 @media (min-width: 768px) {
-  .md-size-xs { font-size: var(--lb-font-size-xs); line-height: 1.3333; }
-  .md-size-sm { font-size: var(--lb-font-size-sm); line-height: 1.4286; }
-  .md-size-md { font-size: var(--lb-font-size-md); line-height: 1.5; }
-  .md-size-lg { font-size: var(--lb-font-size-lg); line-height: 1.5556; }
-  .md-size-xl { font-size: var(--lb-font-size-xl); line-height: 1.4; }
-  .md-size-2xl { font-size: var(--lb-font-size-2xl); line-height: 1.3333; }
-  .md-size-3xl { font-size: var(--lb-font-size-3xl); line-height: 1.2; }
-  .md-size-4xl { font-size: var(--lb-font-size-4xl); line-height: 1.1111; }
-  .md-size-5xl { font-size: var(--lb-font-size-5xl); line-height: 1; }
+  .md-size-2xs { font-size: var(--lb-font-size-2xs); line-height: var(--lb-line-height-2xs); }
+  .md-size-xs { font-size: var(--lb-font-size-xs); line-height: var(--lb-line-height-xs); }
+  .md-size-sm { font-size: var(--lb-font-size-sm); line-height: var(--lb-line-height-sm); }
+  .md-size-md { font-size: var(--lb-font-size-md); line-height: var(--lb-line-height-md); }
+  .md-size-lg { font-size: var(--lb-font-size-lg); line-height: var(--lb-line-height-lg); }
+  .md-size-xl { font-size: var(--lb-font-size-xl); line-height: var(--lb-line-height-xl); }
+  .md-size-2xl { font-size: var(--lb-font-size-2xl); line-height: var(--lb-line-height-2xl); }
+  .md-size-3xl { font-size: var(--lb-font-size-3xl); line-height: var(--lb-line-height-3xl); }
+  .md-size-4xl { font-size: var(--lb-font-size-4xl); line-height: var(--lb-line-height-4xl); }
+  .md-size-5xl { font-size: var(--lb-font-size-5xl); line-height: var(--lb-line-height-5xl); }
 }
 
 @media (min-width: 1024px) {
-  .lg-size-xs { font-size: var(--lb-font-size-xs); line-height: 1.3333; }
-  .lg-size-sm { font-size: var(--lb-font-size-sm); line-height: 1.4286; }
-  .lg-size-md { font-size: var(--lb-font-size-md); line-height: 1.5; }
-  .lg-size-lg { font-size: var(--lb-font-size-lg); line-height: 1.5556; }
-  .lg-size-xl { font-size: var(--lb-font-size-xl); line-height: 1.4; }
-  .lg-size-2xl { font-size: var(--lb-font-size-2xl); line-height: 1.3333; }
-  .lg-size-3xl { font-size: var(--lb-font-size-3xl); line-height: 1.2; }
-  .lg-size-4xl { font-size: var(--lb-font-size-4xl); line-height: 1.1111; }
-  .lg-size-5xl { font-size: var(--lb-font-size-5xl); line-height: 1; }
+  .lg-size-2xs { font-size: var(--lb-font-size-2xs); line-height: var(--lb-line-height-2xs); }
+  .lg-size-xs { font-size: var(--lb-font-size-xs); line-height: var(--lb-line-height-xs); }
+  .lg-size-sm { font-size: var(--lb-font-size-sm); line-height: var(--lb-line-height-sm); }
+  .lg-size-md { font-size: var(--lb-font-size-md); line-height: var(--lb-line-height-md); }
+  .lg-size-lg { font-size: var(--lb-font-size-lg); line-height: var(--lb-line-height-lg); }
+  .lg-size-xl { font-size: var(--lb-font-size-xl); line-height: var(--lb-line-height-xl); }
+  .lg-size-2xl { font-size: var(--lb-font-size-2xl); line-height: var(--lb-line-height-2xl); }
+  .lg-size-3xl { font-size: var(--lb-font-size-3xl); line-height: var(--lb-line-height-3xl); }
+  .lg-size-4xl { font-size: var(--lb-font-size-4xl); line-height: var(--lb-line-height-4xl); }
+  .lg-size-5xl { font-size: var(--lb-font-size-5xl); line-height: var(--lb-line-height-5xl); }
 }
 
 @media (min-width: 1280px) {
-  .xl-size-xs { font-size: var(--lb-font-size-xs); line-height: 1.3333; }
-  .xl-size-sm { font-size: var(--lb-font-size-sm); line-height: 1.4286; }
-  .xl-size-md { font-size: var(--lb-font-size-md); line-height: 1.5; }
-  .xl-size-lg { font-size: var(--lb-font-size-lg); line-height: 1.5556; }
-  .xl-size-xl { font-size: var(--lb-font-size-xl); line-height: 1.4; }
-  .xl-size-2xl { font-size: var(--lb-font-size-2xl); line-height: 1.3333; }
-  .xl-size-3xl { font-size: var(--lb-font-size-3xl); line-height: 1.2; }
-  .xl-size-4xl { font-size: var(--lb-font-size-4xl); line-height: 1.1111; }
-  .xl-size-5xl { font-size: var(--lb-font-size-5xl); line-height: 1; }
+  .xl-size-2xs { font-size: var(--lb-font-size-2xs); line-height: var(--lb-line-height-2xs); }
+  .xl-size-xs { font-size: var(--lb-font-size-xs); line-height: var(--lb-line-height-xs); }
+  .xl-size-sm { font-size: var(--lb-font-size-sm); line-height: var(--lb-line-height-sm); }
+  .xl-size-md { font-size: var(--lb-font-size-md); line-height: var(--lb-line-height-md); }
+  .xl-size-lg { font-size: var(--lb-font-size-lg); line-height: var(--lb-line-height-lg); }
+  .xl-size-xl { font-size: var(--lb-font-size-xl); line-height: var(--lb-line-height-xl); }
+  .xl-size-2xl { font-size: var(--lb-font-size-2xl); line-height: var(--lb-line-height-2xl); }
+  .xl-size-3xl { font-size: var(--lb-font-size-3xl); line-height: var(--lb-line-height-3xl); }
+  .xl-size-4xl { font-size: var(--lb-font-size-4xl); line-height: var(--lb-line-height-4xl); }
+  .xl-size-5xl { font-size: var(--lb-font-size-5xl); line-height: var(--lb-line-height-5xl); }
 }
 
 .weight-regular { font-weight: var(--lb-font-weight-regular); }

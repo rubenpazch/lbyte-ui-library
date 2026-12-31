@@ -63,6 +63,9 @@ jobs:
       - name: Textos solo en los diccionarios (textos:check)
         run: pnpm textos:check
 
+      - name: Solo tokens del sistema de diseño (diseno:check)
+        run: pnpm diseno:check
+
       - name: Lint
         run: pnpm lint
 

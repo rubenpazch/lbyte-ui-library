@@ -19,13 +19,17 @@ npm install @rubenpazch/tokens
 - `fontFamily`: Familias de letra (`sans`, `mono`).
 - `fontSize`: Tamaños de letra.
 - `fontWeight`: Pesos de letra.
-- `lineHeight`: Interlineados.
+- `lineHeight`: Interlineados: uno por tamaño (`fontSize.sm` va con `lineHeight.sm`) y cuatro para cambiarlo a propósito.
 - `letterSpacing`: Espacio entre letras.
 - `color`: Colores como valores fijos (tema claro): no cambian con el tema oscuro ni con la marca; en CSS usa `var(--lb-color-*)`.
 - `space`: Escala de espacios.
 - `radius`: Radios de borde.
 - `controlHeight`: Altura de los campos de formulario por tamaño (borde incluido): iguales entre componentes
 - `shadow`: Sombras.
+- `duration`: Duración de las transiciones: `fast` (color), `base` (campos y botones), `slow` (algo que se mueve) y `slower` (un panel que entra).
+- `ease`: Curva de todas las transiciones.
+- `zIndex`: Capas (`z-index`), de abajo hacia arriba.
+- `opacity`: Opacidad por estado.
 - `tokens`: Todos los tokens en un solo objeto.
 
 **Tipos de `@rubenpazch/tokens`**

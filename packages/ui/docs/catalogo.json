@@ -2573,6 +2573,7 @@
           "importar": "import { DatePicker } from \"@rubenpazch/ui\";",
           "descripcion": "Selector de fecha con calendario (días, meses y años). Devuelve ISO `AAAA-MM-DD` en hora local.",
           "obsoleto": true,
+          "reemplazo": "Usa `DateInput`: tiene lo mismo (también saltar de año y `readOnly`), tamaños y avisos.",
           "props": [
             {
               "nombre": "onChange",
@@ -8012,7 +8013,7 @@
         {
           "nombre": "IdentificationInput",
           "importar": "import { IdentificationInput } from \"@rubenpazch/ui\";",
-          "descripcion": "El `ref` apunta al campo del número de documento.",
+          "descripcion": "Tipo y número de documento peruano (DNI, CE, RUC o pasaporte), con la longitud y el formato de cada uno.\nEl `ref` apunta al campo del número de documento.",
           "props": [
             {
               "nombre": "documentType",
@@ -10196,6 +10197,7 @@
           "importar": "import { NumericPicker } from \"@rubenpazch/ui\";",
           "descripcion": "Campo numérico para montos, cantidades y precios. Mientras se escribe no se reformatea\n(se puede escribir 12, 1250.5…); al salir del campo se aplican mínimo, máximo y decimales.",
           "obsoleto": true,
+          "reemplazo": "Usa `MoneyInput` para montos y `NumericUpPicker` para cantidades.",
           "props": [
             {
               "nombre": "onChange",
@@ -13675,7 +13677,7 @@
             },
             {
               "nombre": "size",
-              "tipo": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | Partial<Record<TextBreakpoint, TextSize>>",
+              "tipo": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xs\" | \"xs\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | Partial<Record<TextBreakpoint, TextSize>>",
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Tamaño de letra; acepta valores por punto de quiebre (`{ base: \"sm\", md: \"md\" }`). Sin valor hereda el del contenedor."
@@ -13801,7 +13803,7 @@
             },
             {
               "nombre": "size",
-              "tipo": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | Partial<Record<TextBreakpoint, TextSize>>",
+              "tipo": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xs\" | \"xs\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | Partial<Record<TextBreakpoint, TextSize>>",
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Tamaño de letra; acepta valores por punto de quiebre (`{ base: \"sm\", md: \"md\" }`). Sin valor hereda el del contenedor."
@@ -13964,8 +13966,8 @@
         },
         {
           "nombre": "TextSize",
-          "descripcion": "Tamaños de la escala `--lb-font-size-*` (md = 16 px, el del cuerpo).",
-          "definicion": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\""
+          "descripcion": "Tamaños de la escala `--lb-font-size-*` (md = 16 px, el del cuerpo; 2xs, solo rótulos de una palabra).",
+          "definicion": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\""
         },
         {
           "nombre": "TextWeight",
@@ -15090,6 +15092,10 @@
         "radius",
         "controlHeight",
         "shadow",
+        "duration",
+        "ease",
+        "zIndex",
+        "opacity",
         "tokens"
       ],
       "tipos": ["Tokens"],
@@ -15113,7 +15119,7 @@
         },
         {
           "nombre": "lineHeight",
-          "descripcion": "Interlineados."
+          "descripcion": "Interlineados: uno por tamaño (`fontSize.sm` va con `lineHeight.sm`) y cuatro para cambiarlo a propósito."
         },
         {
           "nombre": "letterSpacing",
@@ -15138,6 +15144,22 @@
         {
           "nombre": "shadow",
           "descripcion": "Sombras."
+        },
+        {
+          "nombre": "duration",
+          "descripcion": "Duración de las transiciones: `fast` (color), `base` (campos y botones), `slow` (algo que se mueve) y `slower` (un panel que entra)."
+        },
+        {
+          "nombre": "ease",
+          "descripcion": "Curva de todas las transiciones."
+        },
+        {
+          "nombre": "zIndex",
+          "descripcion": "Capas (`z-index`), de abajo hacia arriba."
+        },
+        {
+          "nombre": "opacity",
+          "descripcion": "Opacidad por estado."
         },
         {
           "nombre": "tokens",

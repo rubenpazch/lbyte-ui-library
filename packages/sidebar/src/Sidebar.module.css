@@ -4,7 +4,7 @@
   --sb-fill: var(--lb-color-background);
   position: sticky;
   top: 0;
-  z-index: 30;
+  z-index: var(--lb-z-nav);
   display: flex;
   flex-direction: column;
   width: var(--sb-width);
@@ -14,7 +14,7 @@
   background: var(--sb-fill);
   color: var(--lb-color-foreground);
   font-family: var(--lb-font-sans);
-  transition: width 200ms ease;
+  transition: width var(--lb-duration-slow) var(--lb-ease);
 }
 
 .collapsed {
@@ -52,6 +52,7 @@
 
 /* --sb-on: text over the colour; --sb-against: text over --sb-on (active option, avatar) */
 .solid {
+  /* diseno:permitido: negro para oscurecer la marca, igual en los dos temas */
   --sb-tone: color-mix(in srgb, var(--lb-color-brand) 84%, black);
   --sb-on: var(--lb-color-on-dark);
   --sb-against: var(--lb-color-media);
@@ -183,7 +184,7 @@
 .sectionTitle {
   margin: 0 0 var(--lb-space-2);
   padding-inline: var(--lb-space-3);
-  font-size: 0.6875rem;
+  font-size: var(--lb-font-size-2xs);
   font-weight: var(--lb-font-weight-semibold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -237,8 +238,8 @@
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background 120ms ease,
-    color 120ms ease;
+    background var(--lb-duration-fast) var(--lb-ease),
+    color var(--lb-duration-fast) var(--lb-ease);
 }
 
 .link:hover {
@@ -321,11 +322,11 @@
 .badge {
   flex: none;
   min-width: 1.25rem;
-  padding: 0.125rem 0.375rem;
+  padding: var(--lb-space-0-5) var(--lb-space-1-5);
   border-radius: var(--lb-radius-full);
   background: var(--lb-color-primary);
   color: var(--lb-color-primary-foreground);
-  font-size: 0.6875rem;
+  font-size: var(--lb-font-size-2xs);
   font-weight: var(--lb-font-weight-semibold);
   text-align: center;
 }
@@ -333,7 +334,7 @@
 .chevron {
   flex: none;
   color: var(--lb-color-muted-foreground);
-  transition: transform 150ms ease;
+  transition: transform var(--lb-duration-base) var(--lb-ease);
 }
 
 .chevronOpen {
@@ -424,7 +425,7 @@
 }
 
 .collapseIcon {
-  transition: transform 200ms ease;
+  transition: transform var(--lb-duration-slow) var(--lb-ease);
 }
 
 .flip {
@@ -446,7 +447,7 @@
     width: min(18rem, 85vw);
     box-shadow: var(--lb-shadow-lg);
     transform: translateX(-105%);
-    transition: transform 220ms ease;
+    transition: transform var(--lb-duration-slow) var(--lb-ease);
   }
 
   .mobileOpen {
@@ -486,7 +487,7 @@
     position: static;
     width: auto;
     height: auto;
-    padding: 0.125rem 0.375rem;
+    padding: var(--lb-space-0-5) var(--lb-space-1-5);
     color: var(--lb-color-primary-foreground);
   }
 
@@ -502,7 +503,7 @@
     display: block;
     position: fixed;
     inset: 0;
-    z-index: 29;
+    z-index: calc(var(--lb-z-nav) - 1);
     background: var(--lb-color-overlay);
   }
 }

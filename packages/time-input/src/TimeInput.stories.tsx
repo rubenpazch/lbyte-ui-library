@@ -6,6 +6,7 @@ const meta: Meta<typeof TimeInput> = {
   title: "Formularios/TimeInput",
   component: TimeInput,
   parameters: { layout: "padded" },
+  tags: ["autodocs"],
 };
 export default meta;
 type Story = StoryObj<typeof TimeInput>;

@@ -1,0 +1,132 @@
+# Lbyte UI (@rubenpazch/ui)
+
+> Librería de componentes de React de las aplicaciones de L BYTE. Todo se importa de `@rubenpazch/ui`.
+> Generado por scripts/catalogo.mjs.
+
+Dentro de una app, lee estos mismos archivos en `node_modules/@rubenpazch/ui/docs/`: corresponden a la
+versión instalada. https://ui.lbyte.pe siempre muestra la última publicada.
+
+## Guías
+
+- [Reglas para usar la librería](https://ui.lbyte.pe/AGENTS.md): instalación, imports, estilos, mensajes y qué componente usar.
+- [Sistema de diseño](https://ui.lbyte.pe/SISTEMA-DE-DISENO.md): qué color, tamaño de letra, espacio y sombra usar.
+- [Iconos](https://ui.lbyte.pe/ICONOS.md): todos, con palabras clave en español.
+- [Catálogo en JSON](https://ui.lbyte.pe/catalogo.json): props y tipos de todo, para herramientas.
+
+## Maquetación (layout)
+
+- [Flex](https://ui.lbyte.pe/componentes/Flex.md): Contenedor flexible: alinea y distribuye a sus hijos en fila o en columna solo con props (sin escribir CSS).
+- [Stack](https://ui.lbyte.pe/componentes/Stack.md): Apila a los hijos en vertical con un espacio uniforme (columna).
+- [Inline](https://ui.lbyte.pe/componentes/Inline.md): Pone a los hijos en fila (botones, chips, etiquetas) y los pasa a la siguiente línea si no caben.
+- [Spacer](https://ui.lbyte.pe/componentes/Spacer.md): Espacio elástico dentro de un Flex/Inline: empuja a los hijos siguientes al otro extremo (p. ej. logo a la izquierda y botones a la derecha).
+- [Grid](https://ui.lbyte.pe/componentes/Grid.md): Grilla de columnas: fija (`columns`) o automática (`minItemWidth`).
+- [GridItem](https://ui.lbyte.pe/componentes/GridItem.md): Celda de un Grid que ocupa varias columnas.
+- [Center](https://ui.lbyte.pe/componentes/Center.md): Centra a sus hijos en horizontal, en vertical o en ambos ejes (p. ej. una tarjeta de login en medio de la pantalla).
+- [Container](https://ui.lbyte.pe/componentes/Container.md): Contenido de página centrado con ancho máximo y márgenes laterales que se ajustan al tamaño de la pantalla.
+- [Divider](https://ui.lbyte.pe/componentes/Divider.md): Línea separadora con el color de borde de la librería: entre secciones de una tarjeta, filas de un resumen o grupos de botones.
+
+## Acciones
+
+- [Button](https://ui.lbyte.pe/componentes/Button.md): Botón de acción con variantes (contained, outlined, text), colores y tamaños.
+- [IconButton](https://ui.lbyte.pe/componentes/IconButton.md): Botón con icono, solo o con texto.
+- [Menu](https://ui.lbyte.pe/componentes/Menu.md): Menú de acciones (role="menu"): ⋮ con Editar, Duplicar, Eliminar… Flechas, Inicio, Fin, Enter y Escape; se cierra al elegir o al hacer clic fuera.
+
+## Formularios
+
+- [Autocomplete](https://ui.lbyte.pe/componentes/Autocomplete.md): Selector con búsqueda (combobox accesible): filtra mientras se escribe, teclado completo.
+- [CheckboxInput](https://ui.lbyte.pe/componentes/CheckboxInput.md): Casilla de verificación con etiqueta, descripción y error.
+- [CheckboxGroup](https://ui.lbyte.pe/componentes/CheckboxGroup.md): Grupo de casillas con título (`fieldset`/`legend`), ayuda y error: para elegir varias opciones de una lista corta (permisos, días, especialidades).
+- [DateInput](https://ui.lbyte.pe/componentes/DateInput.md): Campo de fecha con calendario desplegable.
+- [DateRangePicker](https://ui.lbyte.pe/componentes/DateRangePicker.md): Periodo desde/hasta con dos `DateInput` y atajos.
+- [FileUpload](https://ui.lbyte.pe/componentes/FileUpload.md): Zona para subir uno o varios archivos: arrastrar y soltar o "Elegir archivos" (teclado).
+- [FormField](https://ui.lbyte.pe/componentes/FormField.md): Envoltorio de campo: etiqueta, ayuda, advertencia y error asociados a cualquier control (nativo o de terceros).
+- [FormRow](https://ui.lbyte.pe/componentes/FormRow.md): Fila de campos en columnas que se apilan en móvil.
+- [FormActions](https://ui.lbyte.pe/componentes/FormActions.md): Pie de formulario con los botones (Cancelar / Guardar).
+- [ImageUpload](https://ui.lbyte.pe/componentes/ImageUpload.md): El `ref` apunta al `<input type="file">`.
+- [MoneyInput](https://ui.lbyte.pe/componentes/MoneyInput.md): Campo de monto en soles o dólares.
+- [NumericUpPicker](https://ui.lbyte.pe/componentes/NumericUpPicker.md): Campo numérico con botones − y +, signo opcional, solo enteros, ayuda, advertencia y error.
+- [PhoneInput](https://ui.lbyte.pe/componentes/PhoneInput.md): Teléfono con país: selector de país (prefijo) y número que se formatea mientras se escribe con la máscara del país.
+- [PinInput](https://ui.lbyte.pe/componentes/PinInput.md): Código de verificación (OTP) o PIN en casillas: avanza solo al escribir, retrocede con borrar, acepta pegar el código completo y el autocompletado del SMS en móviles.
+- [RadioButton](https://ui.lbyte.pe/componentes/RadioButton.md): Una opción de radio con etiqueta y descripción.
+- [RadioGroup](https://ui.lbyte.pe/componentes/RadioGroup.md): Grupo de opciones excluyentes (radiogroup accesible) con etiqueta, ayuda y error.
+- [SegmentedControl](https://ui.lbyte.pe/componentes/SegmentedControl.md): Selector de una opción entre pocas, como botones unidos (role="radiogroup").
+- [Select](https://ui.lbyte.pe/componentes/Select.md): Lista desplegable nativa (`<select>`) con etiqueta, ayuda, advertencia y error.
+- [Switch](https://ui.lbyte.pe/componentes/Switch.md): Interruptor encendido/apagado (role="switch") para opciones que se aplican al instante.
+- [TextInput](https://ui.lbyte.pe/componentes/TextInput.md): Campo de texto de una línea con etiqueta, ayuda, advertencia y error.
+- [Textarea](https://ui.lbyte.pe/componentes/Textarea.md): Área de texto con etiqueta, ayuda, error, contador y crecimiento automático.
+- [TimeInput](https://ui.lbyte.pe/componentes/TimeInput.md): Hora con lista desplegable: se escribe ("830", "17:45") o se elige de la lista de horas cada `step` minutos, que se filtra mientras se escribe.
+- [Turnstile](https://ui.lbyte.pe/componentes/Turnstile.md): Verificación anti-robots de Cloudflare Turnstile para formularios públicos.
+
+## Navegación
+
+- [AppShell](https://ui.lbyte.pe/componentes/AppShell.md): Estructura de un panel: barra lateral (Sidebar), cabecera con ☰ en móvil y contenido.
+- [AuthGate](https://ui.lbyte.pe/componentes/AuthGate.md): Puerta de sesión para la raíz de toda app con sesión (decisión 0006 de lbyte-contexto): 1.
+- [AuthScreen](https://ui.lbyte.pe/componentes/AuthScreen.md): Pantalla completa y neutra de la sesión: espera ("Verificando sesión…") o mensaje con acción ("Cerraste sesión", un error del login único).
+- [BottomNavigation](https://ui.lbyte.pe/componentes/BottomNavigation.md): Barra de navegación fija abajo para el celular: 3 a 5 secciones principales con icono y texto, al alcance del pulgar.
+- [Breadcrumbs](https://ui.lbyte.pe/componentes/Breadcrumbs.md): Migas de pan (`nav` + `ol`): Inicio › Pacientes › María › Receta #218.
+- [Drawer](https://ui.lbyte.pe/componentes/Drawer.md): Panel lateral (o superior/inferior) que se desliza sobre la página: un formulario, un detalle o filtros sin salir de la vista.
+- [MonthNavigator](https://ui.lbyte.pe/componentes/MonthNavigator.md): Navegador de periodos: ‹ noviembre de 2026 › para finanzas, contabilidad y cronogramas.
+- [PageHeader](https://ui.lbyte.pe/componentes/PageHeader.md): Cabecera de página: migas, volver, título h1, subtítulo y acciones.
+- [Pagination](https://ui.lbyte.pe/componentes/Pagination.md): Navegación entre páginas de una lista o tabla: anterior/siguiente, números con "…" y, opcionalmente, primera/última.
+- [PaginationItem](https://ui.lbyte.pe/componentes/PaginationItem.md): Un botón de Pagination (número, "…", anterior, siguiente, primera o última).
+- [Sidebar](https://ui.lbyte.pe/componentes/Sidebar.md): Barra de navegación vertical: secciones, subniveles, insignias y estado activo.
+- [SidebarUser](https://ui.lbyte.pe/componentes/SidebarUser.md): Quién tiene la sesión y "Cerrar sesión", para el pie de Sidebar o AppShell.
+- [Stepper](https://ui.lbyte.pe/componentes/Stepper.md): Progreso de un proceso en pasos numerados (asistente, formulario largo): marca los pasos hechos, el actual y los que faltan.
+- [Tabs](https://ui.lbyte.pe/componentes/Tabs.md): Pestañas accesibles (tablist, flechas del teclado) para dividir una vista en secciones.
+
+## Retroalimentación
+
+- [Alert](https://ui.lbyte.pe/componentes/Alert.md): Aviso dentro de la página (no flotante): información, éxito, advertencia o error.
+- [ConfirmationDialog](https://ui.lbyte.pe/componentes/ConfirmationDialog.md): Diálogo de confirmación (alertdialog) sobre Modal: foco retenido, Escape para cancelar y el foco inicial en "Cancelar", la opción segura.
+- [EmptyState](https://ui.lbyte.pe/componentes/EmptyState.md): Estado vacío: lo que se muestra cuando una lista o búsqueda no tiene resultados.
+- [InfoTip](https://ui.lbyte.pe/componentes/InfoTip.md): Icono junto a un campo o un título que dice, al pasar el mouse o al enfocarlo, qué significa (ⓘ) o qué le falta (⚠): la explicación no ocupa líneas bajo cada control.
+- [LoadingSpinner](https://ui.lbyte.pe/componentes/LoadingSpinner.md): Indicador de carga (spinner, puntos, pulso o anillo) con mensaje opcional.
+- [Modal](https://ui.lbyte.pe/componentes/Modal.md): Ventana modal accesible: se monta en un portal, retiene el foco, bloquea el scroll de la página y se cierra con Escape.
+- [OverlayLoader](https://ui.lbyte.pe/componentes/OverlayLoader.md): Carga a pantalla completa.
+- [InlineLoader](https://ui.lbyte.pe/componentes/InlineLoader.md): Carga dentro de una zona, sin bloquear el resto.
+- [ProgressBar](https://ui.lbyte.pe/componentes/ProgressBar.md): Barra de progreso accesible (role="progressbar"), determinada o indeterminada.
+- [Skeleton](https://ui.lbyte.pe/componentes/Skeleton.md): Marcador de carga con la forma del contenido.
+- [ToastBanner](https://ui.lbyte.pe/componentes/ToastBanner.md): Pila de avisos pasajeros que la app controla (`toasts` + `onClose`).
+- [ToastProvider](https://ui.lbyte.pe/componentes/ToastProvider.md): Mensajes del servidor dentro de la app (usuario con sesión).
+- [ToastRegion](https://ui.lbyte.pe/componentes/ToastRegion.md): Pinta los toasts de un `ToastProvider placement="inline"` en el lugar del layout donde se ponga.
+
+## Presentación de datos
+
+- [Avatar](https://ui.lbyte.pe/componentes/Avatar.md): Foto o iniciales de una persona.
+- [AvatarGroup](https://ui.lbyte.pe/componentes/AvatarGroup.md): Fila de Avatar superpuestos.
+- [Badge](https://ui.lbyte.pe/componentes/Badge.md): Insignia de estado o categoría: "Pagado", "Vencido", "Borrador", "3 nuevos".
+- [Card](https://ui.lbyte.pe/componentes/Card.md): Contenedor con borde o sombra para agrupar información.
+- [CardHeader](https://ui.lbyte.pe/componentes/CardHeader.md): Cabecera de Card con título, subtítulo y acciones.
+- [CardBody](https://ui.lbyte.pe/componentes/CardBody.md): Cuerpo de Card.
+- [CardFooter](https://ui.lbyte.pe/componentes/CardFooter.md): Pie de Card (botones o totales).
+- [Chip](https://ui.lbyte.pe/componentes/Chip.md): Etiqueta compacta: un estado, un filtro o un valor elegido.
+- [CodeParts](https://ui.lbyte.pe/componentes/CodeParts.md): Un código mostrado como etiqueta, con cada parte en su color (PE-10DAFFPEW-27): se lee y se copia como el código mismo, y un lector de pantalla lo lee entero.
+- [Collapsible](https://ui.lbyte.pe/componentes/Collapsible.md): Sección plegable (`<details>`): deja lo opcional oculto para que un formulario o una página sean cortos en el celular.
+- [DescriptionList](https://ui.lbyte.pe/componentes/DescriptionList.md): Pares etiqueta/valor de solo lectura (`<dl>`): resumen de un registro.
+- [ImageViewer](https://ui.lbyte.pe/componentes/ImageViewer.md): Visor de imágenes a pantalla completa con zoom, para mouse y pantalla táctil: botones (+, −, 100 %), rueda del mouse, pellizco con dos dedos, doble clic o doble toque, arrastrar para moverse cuando está ampliada y deslizar para cambiar de imagen.
+- [InfoRow](https://ui.lbyte.pe/componentes/InfoRow.md): Fila de dato con icono, etiqueta y valor, para vistas de detalle (ficha de un paciente, de un pedido).
+- [List](https://ui.lbyte.pe/componentes/List.md): Lista vertical de filas con separadores (`<ul>`): partidos, socios, registros de un catálogo.
+- [ListItem](https://ui.lbyte.pe/componentes/ListItem.md): Fila de una `List`: icono, título y detalle a la izquierda; estado o acciones a la derecha.
+- [Text](https://ui.lbyte.pe/componentes/Text.md): Texto con la tipografía de la librería: tamaño, peso, color según su papel y cortes de línea, sin escribir clases.
+- [Heading](https://ui.lbyte.pe/componentes/Heading.md): Título de una página, sección o tarjeta (`h1`…`h6`) con la tipografía de la librería: el tamaño sale del nivel y se puede cambiar con `size`.
+- [VisuallyHidden](https://ui.lbyte.pe/componentes/VisuallyHidden.md): Texto que no se ve pero sí leen los lectores de pantalla: el nombre de un botón que solo tiene icono, un título de sección implícito o un dato que la pantalla muestra con color.
+- [Timeline](https://ui.lbyte.pe/componentes/Timeline.md): Línea de tiempo vertical: historial de un trámite, pedido o expediente, en orden.
+- [Tooltip](https://ui.lbyte.pe/componentes/Tooltip.md): Texto de ayuda al pasar el mouse o enfocar con el teclado; se cierra con Escape.
+- [UserCard](https://ui.lbyte.pe/componentes/UserCard.md): Tarjeta de una persona: avatar, nombre, dato secundario, etiquetas y acciones.
+
+## Datos
+
+- [DataTable](https://ui.lbyte.pe/componentes/DataTable.md): Tabla de datos accesible: orden por columnas (aria-sort), carga, estado vacío, filas clicables y scroll horizontal en móvil.
+- [DensityToggle](https://ui.lbyte.pe/componentes/DensityToggle.md): Elige la densidad de una tabla o lista: cómoda o compacta.
+- [DraggableList](https://ui.lbyte.pe/componentes/DraggableList.md): Lista vertical que se reordena arrastrando (ratón, toque o teclado).
+- [Filters](https://ui.lbyte.pe/componentes/Filters.md): Filtros de una lista: los campos van en un cajón que se abre desde la derecha y la vista solo muestra los filtros aplicados (chips que se quitan uno por uno) y "Quitar todos".
+- [TreeView](https://ui.lbyte.pe/componentes/TreeView.md): Árbol como un explorador de archivos: cada nodo abre y cierra a sus hijos, con líneas guía en la sangría.
+
+## Salud (pacientes y óptica)
+
+- [IdentificationInput](https://ui.lbyte.pe/componentes/IdentificationInput.md): Tipo y número de documento peruano (DNI, CE, RUC o pasaporte), con la longitud y el formato de cada uno.
+
+## Obsoletos
+
+- [DatePicker](https://ui.lbyte.pe/componentes/DatePicker.md): Usa `DateInput`: tiene lo mismo (también saltar de año y `readOnly`), tamaños y avisos.
+- [NumericPicker](https://ui.lbyte.pe/componentes/NumericPicker.md): Usa `MoneyInput` para montos y `NumericUpPicker` para cantidades.

@@ -14,7 +14,7 @@
 /* Radio input base styles */
 .radio {
   cursor: pointer;
-  transition: all 150ms ease;
+  transition: all var(--lb-duration-base) var(--lb-ease);
   border-width: 1px;
   border-style: solid;
 }
@@ -25,7 +25,7 @@
 }
 
 .radioDisabled {
-  opacity: 0.5;
+  opacity: var(--lb-opacity-disabled);
   cursor: not-allowed;
 }
 
@@ -90,30 +90,30 @@
 
 /* Content wrapper */
 .contentWrapper {
-  margin-left: 0.75rem;
+  margin-left: var(--lb-space-3);
   flex: 1;
 }
 
 /* Label styles */
 .label {
   display: block;
-  font-weight: 500;
+  font-weight: var(--lb-font-weight-medium);
   cursor: pointer;
 }
 
 .labelSm {
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: var(--lb-font-size-xs);
+  line-height: var(--lb-line-height-xs);
 }
 
 .labelMd {
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: var(--lb-font-size-sm);
+  line-height: var(--lb-line-height-sm);
 }
 
 .labelLg {
-  font-size: 1rem;
-  line-height: 1.5rem;
+  font-size: var(--lb-font-size-md);
+  line-height: var(--lb-line-height-md);
 }
 
 .labelDefault {
@@ -132,42 +132,42 @@
 
 /* Description styles */
 .description {
-  margin-top: 0.125rem;
+  margin-top: var(--lb-space-0-5);
   color: var(--lb-color-muted-foreground);
 }
 
 .descriptionSm {
-  font-size: 0.625rem;
-  line-height: 0.875rem;
+  font-size: var(--lb-font-size-2xs);
+  line-height: var(--lb-line-height-2xs);
 }
 
 .descriptionMd {
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: var(--lb-font-size-xs);
+  line-height: var(--lb-line-height-xs);
 }
 
 .descriptionLg {
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: var(--lb-font-size-sm);
+  line-height: var(--lb-line-height-sm);
 }
 
 /* Error message styles */
 .error {
-  margin-top: 0.125rem;
+  margin-top: var(--lb-space-0-5);
   color: var(--lb-color-danger);
 }
 
 .errorSm {
-  font-size: 0.625rem;
-  line-height: 0.875rem;
+  font-size: var(--lb-font-size-2xs);
+  line-height: var(--lb-line-height-2xs);
 }
 
 .errorMd {
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: var(--lb-font-size-xs);
+  line-height: var(--lb-line-height-xs);
 }
 
 .errorLg {
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: var(--lb-font-size-sm);
+  line-height: var(--lb-line-height-sm);
 }

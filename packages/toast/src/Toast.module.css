@@ -7,7 +7,7 @@
  */
 .banner {
   width: 100%;
-  z-index: 40;
+  z-index: var(--lb-z-banner);
   display: flex;
   flex-direction: column;
   gap: var(--lb-space-2);
@@ -91,9 +91,9 @@
   font-weight: var(--lb-font-weight-medium);
   font-size: var(--lb-font-size-sm);
   transition:
-    transform 0.2s ease,
-    background-color 0.2s ease,
-    color 0.2s ease;
+    transform var(--lb-duration-slow) var(--lb-ease),
+    background-color var(--lb-duration-slow) var(--lb-ease),
+    color var(--lb-duration-slow) var(--lb-ease);
   background: transparent;
   border: 1px solid transparent;
   color: currentColor;
@@ -122,7 +122,7 @@
   display: inline-flex;
   padding: var(--lb-space-1);
   color: var(--lb-color-muted-foreground);
-  transition: color 0.2s ease;
+  transition: color var(--lb-duration-slow) var(--lb-ease);
   background: transparent;
   border: none;
 }
@@ -158,7 +158,7 @@
   position: fixed;
   top: calc(env(safe-area-inset-top, 0px) + var(--lb-toast-offset-top, 4.5rem));
   right: var(--lb-space-4);
-  z-index: 1200;
+  z-index: var(--lb-z-toast);
   width: min(26rem, calc(100vw - 2 * var(--lb-space-4)));
   pointer-events: none;
 }

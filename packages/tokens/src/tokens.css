@@ -17,6 +17,8 @@
     ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
 
   /* ----- Typography: modular scale (base 1rem / 16px) ----- */
+  /* 2xs: solo rótulos de una palabra (contadores, menú). Nada mide menos. */
+  --lb-font-size-2xs: 0.6875rem;
   --lb-font-size-xs: 0.75rem;
   --lb-font-size-sm: 0.875rem;
   --lb-font-size-md: 1rem;
@@ -27,13 +29,15 @@
   --lb-font-size-4xl: 2.25rem;
   --lb-font-size-5xl: 3rem;
 
-  /* ----- Typography: heading scale (semantic aliases) ----- */
-  --lb-font-size-h1: var(--lb-font-size-4xl);
-  --lb-font-size-h2: var(--lb-font-size-3xl);
-  --lb-font-size-h3: var(--lb-font-size-2xl);
-  --lb-font-size-h4: var(--lb-font-size-xl);
-  --lb-font-size-h5: var(--lb-font-size-lg);
-  --lb-font-size-h6: var(--lb-font-size-md);
+  /* ----- Typography: heading scale (semantic aliases) -----
+   * La misma escala que <Heading level={1…6}>: un h1 mide igual con el componente
+   * o con la etiqueta y base.css. */
+  --lb-font-size-h1: var(--lb-font-size-3xl);
+  --lb-font-size-h2: var(--lb-font-size-2xl);
+  --lb-font-size-h3: var(--lb-font-size-xl);
+  --lb-font-size-h4: var(--lb-font-size-lg);
+  --lb-font-size-h5: var(--lb-font-size-md);
+  --lb-font-size-h6: var(--lb-font-size-sm);
   --lb-font-size-body: var(--lb-font-size-md);
   --lb-font-size-small: var(--lb-font-size-sm);
 
@@ -43,6 +47,18 @@
   --lb-font-weight-semibold: 600;
   --lb-font-weight-bold: 700;
 
+  /* Interlineado de cada tamaño: --lb-font-size-X va siempre con --lb-line-height-X. */
+  --lb-line-height-2xs: 1.4545;
+  --lb-line-height-xs: 1.3333;
+  --lb-line-height-sm: 1.4286;
+  --lb-line-height-md: 1.5;
+  --lb-line-height-lg: 1.5556;
+  --lb-line-height-xl: 1.4;
+  --lb-line-height-2xl: 1.3333;
+  --lb-line-height-3xl: 1.2;
+  --lb-line-height-4xl: 1.1111;
+  --lb-line-height-5xl: 1;
+  /* Para cambiarlo a propósito, sin depender del tamaño. */
   --lb-line-height-tight: 1.15;
   --lb-line-height-snug: 1.3;
   --lb-line-height-normal: 1.5;
@@ -57,10 +73,13 @@
      --lb-color-primary se deriva de él para que se siga leyendo. */
   --lb-color-brand: #2563eb;
 
-  /* ----- Spacing scale (4px step) ----- */
+  /* ----- Spacing scale (4px step; los medios pasos, solo dentro de un control) ----- */
   --lb-space-0: 0;
+  --lb-space-0-5: 0.125rem;
   --lb-space-1: 0.25rem;
+  --lb-space-1-5: 0.375rem;
   --lb-space-2: 0.5rem;
+  --lb-space-2-5: 0.625rem;
   --lb-space-3: 0.75rem;
   --lb-space-4: 1rem;
   --lb-space-5: 1.25rem;
@@ -86,6 +105,30 @@
   --lb-radius-xl: 1rem;
   --lb-radius-2xl: 1.5rem;
   --lb-radius-full: 9999px;
+
+  /* ----- Movimiento -----
+   * fast: color al pasar el puntero · base: campos y botones · slow: algo que se mueve o gira ·
+   * slower: un panel que entra. */
+  --lb-duration-fast: 120ms;
+  --lb-duration-base: 150ms;
+  --lb-duration-slow: 200ms;
+  --lb-duration-slower: 300ms;
+  --lb-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ----- Capas (z-index) ----- */
+  --lb-z-header: 20;
+  --lb-z-nav: 30;
+  --lb-z-banner: 40;
+  --lb-z-panel: 50;
+  --lb-z-skip-link: 100;
+  --lb-z-modal: 1000;
+  --lb-z-menu: 1050;
+  --lb-z-tooltip: 1100;
+  --lb-z-toast: 1200;
+  --lb-z-blocking: 9998;
+
+  /* ----- Estado deshabilitado ----- */
+  --lb-opacity-disabled: 0.6;
 }
 
 /* ----- Colores del tema claro -----
@@ -220,6 +263,18 @@
   --lb-font-style-placeholder: italic;
   --lb-color-border: var(--lb-color-neutral-200);
   --lb-color-ring: var(--lb-color-primary);
+  /* Foco: `outline` de 2 px con --lb-color-ring en lo que se pulsa; este halo, además del borde
+     de color, en los campos. -strong para lo que no tiene borde propio (Button, un día). */
+  --lb-focus-ring: 0 0 0 3px
+    color-mix(in srgb, var(--lb-color-ring) 25%, transparent);
+  --lb-focus-ring-strong: 0 0 0 3px
+    color-mix(in srgb, var(--lb-color-ring) 50%, transparent);
+  --lb-focus-ring-danger: 0 0 0 3px
+    color-mix(in srgb, var(--lb-color-danger) 25%, transparent);
+  --lb-focus-ring-warning: 0 0 0 3px
+    color-mix(in srgb, var(--lb-color-warning) 25%, transparent);
+  --lb-focus-ring-success: 0 0 0 3px
+    color-mix(in srgb, var(--lb-color-success) 25%, transparent);
   --lb-color-link: var(--lb-color-primary);
   --lb-color-link-hover: var(--lb-color-primary-hover);
 }

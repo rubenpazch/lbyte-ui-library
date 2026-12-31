@@ -50,7 +50,7 @@
 
 .highlight {
   font-weight: var(--lb-font-weight-semibold);
-  color: var(--lb-color-primary-strong, var(--lb-color-primary));
+  color: var(--lb-color-primary-strong);
 }
 
 .missing {

@@ -1,0 +1,5 @@
+# Las guías en Markdown se abren como texto en UTF-8, en vez de descargarse.
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+  AddCharset UTF-8 .md .txt .json
+</IfModule>

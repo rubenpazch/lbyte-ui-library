@@ -33,7 +33,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 1050;
+  z-index: var(--lb-z-menu);
   min-width: 11rem;
   padding: var(--lb-space-1);
   border: 1px solid var(--lb-color-border);
@@ -70,7 +70,7 @@
 .danger:hover, .danger:focus { background: var(--lb-color-red-subtle); }
 
 .disabled {
-  opacity: 0.5;
+  opacity: var(--lb-opacity-disabled);
   cursor: not-allowed;
 }
 

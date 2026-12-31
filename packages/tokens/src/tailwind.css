@@ -13,6 +13,7 @@
 @theme inline {
   --font-lb-sans: var(--lb-font-sans);
   --font-lb-mono: var(--lb-font-mono);
+  --text-lb-2xs: var(--lb-font-size-2xs);
   --text-lb-xs: var(--lb-font-size-xs);
   --text-lb-sm: var(--lb-font-size-sm);
   --text-lb-md: var(--lb-font-size-md);
@@ -34,6 +35,16 @@
   --font-weight-lb-medium: var(--lb-font-weight-medium);
   --font-weight-lb-semibold: var(--lb-font-weight-semibold);
   --font-weight-lb-bold: var(--lb-font-weight-bold);
+  --leading-lb-2xs: var(--lb-line-height-2xs);
+  --leading-lb-xs: var(--lb-line-height-xs);
+  --leading-lb-sm: var(--lb-line-height-sm);
+  --leading-lb-md: var(--lb-line-height-md);
+  --leading-lb-lg: var(--lb-line-height-lg);
+  --leading-lb-xl: var(--lb-line-height-xl);
+  --leading-lb-2xl: var(--lb-line-height-2xl);
+  --leading-lb-3xl: var(--lb-line-height-3xl);
+  --leading-lb-4xl: var(--lb-line-height-4xl);
+  --leading-lb-5xl: var(--lb-line-height-5xl);
   --leading-lb-tight: var(--lb-line-height-tight);
   --leading-lb-snug: var(--lb-line-height-snug);
   --leading-lb-normal: var(--lb-line-height-normal);
@@ -43,8 +54,11 @@
   --tracking-lb-wide: var(--lb-letter-spacing-wide);
   --color-lb-brand: var(--lb-color-brand);
   --spacing-lb-0: var(--lb-space-0);
+  --spacing-lb-0-5: var(--lb-space-0-5);
   --spacing-lb-1: var(--lb-space-1);
+  --spacing-lb-1-5: var(--lb-space-1-5);
   --spacing-lb-2: var(--lb-space-2);
+  --spacing-lb-2-5: var(--lb-space-2-5);
   --spacing-lb-3: var(--lb-space-3);
   --spacing-lb-4: var(--lb-space-4);
   --spacing-lb-5: var(--lb-space-5);

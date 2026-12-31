@@ -7,7 +7,17 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const config: StorybookConfig = {
-  stories: ["../../../packages/*/src/**/*.stories.@(js|jsx|ts|tsx)"],
+  stories: [
+    "../inicio/*.mdx",
+    "../../../packages/*/src/**/*.stories.@(js|jsx|ts|tsx)",
+  ],
+  // Las guías y fichas del paquete, tal cual, en la raíz del sitio: ui.lbyte.pe/llms.txt,
+  // /AGENTS.md, /componentes/Button.md… Las leen agentes y personas sin instalar nada.
+  staticDirs: [
+    "../../../packages/ui/docs",
+    { from: "../../../packages/ui/AGENTS.md", to: "/AGENTS.md" },
+    "../publico",
+  ],
   addons: [
     "@storybook/addon-links",
     "@storybook/addon-docs",

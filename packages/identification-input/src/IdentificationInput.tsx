@@ -58,7 +58,10 @@ export interface IdentificationInputProps {
   className?: string;
 }
 
-/** El `ref` apunta al campo del número de documento. */
+/**
+ * Tipo y número de documento peruano (DNI, CE, RUC o pasaporte), con la longitud y el formato de cada uno.
+ * El `ref` apunta al campo del número de documento.
+ */
 const IdentificationInput = React.forwardRef<
   HTMLInputElement,
   IdentificationInputProps

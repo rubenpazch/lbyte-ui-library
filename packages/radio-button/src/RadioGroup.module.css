@@ -62,7 +62,7 @@
 }
 
 .hint {
-  margin: 0.25rem 0 0;
+  margin: var(--lb-space-1) 0 0;
   font-size: var(--lb-font-size-xs);
   color: var(--lb-color-muted-foreground);
 }

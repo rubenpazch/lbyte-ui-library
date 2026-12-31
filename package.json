@@ -33,6 +33,8 @@
     "icono:nuevo": "node scripts/nuevo-icono.mjs",
     "trusted-publishing": "node scripts/trusted-publishing.mjs",
     "textos:check": "node ./scripts/textos-check.mjs",
+    "diseno:check": "node ./scripts/diseno-check.mjs",
+    "diseno:artefacto": "node ./scripts/artefacto-diseno/generar.mjs",
     "historias": "pnpm --filter @rubenpazch/storybook run historias",
     "auditoria": "pnpm --filter @rubenpazch/storybook run build-storybook && pnpm --filter @rubenpazch/storybook run auditoria",
     "capturas": "pnpm --filter @rubenpazch/storybook run capturas",

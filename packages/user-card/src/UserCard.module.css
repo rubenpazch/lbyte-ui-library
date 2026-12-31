@@ -8,7 +8,7 @@
   background: var(--lb-color-background);
   box-shadow: var(--lb-shadow-sm);
   font-family: var(--lb-font-sans);
-  transition: box-shadow 150ms ease;
+  transition: box-shadow var(--lb-duration-base) var(--lb-ease);
 }
 
 .card:hover {

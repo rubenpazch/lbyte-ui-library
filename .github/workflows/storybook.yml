@@ -133,6 +133,10 @@ jobs:
           sleep 5
           curl -fsS -o /dev/null -w "HTTP %{http_code}\n" https://ui.lbyte.pe/ || {
             echo "::warning::https://ui.lbyte.pe no respondió 200 (¿DNS/SSL del dominio en Hestia?)"; }
+          for f in llms.txt AGENTS.md componentes/Button.md; do
+            curl -fsS -o /dev/null -w "$f HTTP %{http_code} %{content_type}\n" "https://ui.lbyte.pe/$f" ||
+              echo "::warning::https://ui.lbyte.pe/$f no se publicó"
+          done
 
       - name: Limpiar clave SSH
         if: always()

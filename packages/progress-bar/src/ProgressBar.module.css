@@ -36,7 +36,7 @@
 .bar {
   height: 100%;
   border-radius: inherit;
-  transition: width 200ms ease;
+  transition: width var(--lb-duration-slow) var(--lb-ease);
 }
 
 .primary { background: var(--lb-color-primary); }
