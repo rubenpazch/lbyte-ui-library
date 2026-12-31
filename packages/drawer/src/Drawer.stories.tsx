@@ -8,7 +8,13 @@ const StoryButton = ({
   ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement>) => (
   <button
-    className="px-4 py-2 bg-lb-primary text-lb-primary-foreground rounded-lg hover:bg-lb-primary-hover transition-colors disabled:bg-lb-neutral-400"
+    style={{
+      paddingInline: "var(--lb-space-4)",
+      paddingBlock: "var(--lb-space-2)",
+      background: "var(--lb-color-primary)",
+      color: "var(--lb-color-primary-foreground)",
+      borderRadius: "var(--lb-radius-md)",
+    }}
     {...props}
   >
     {children}
@@ -20,7 +26,13 @@ const SecondaryButton = ({
   ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement>) => (
   <button
-    className="px-4 py-2 bg-lb-neutral-200 text-lb-foreground rounded-lg hover:bg-lb-neutral-300 transition-colors"
+    style={{
+      paddingInline: "var(--lb-space-4)",
+      paddingBlock: "var(--lb-space-2)",
+      background: "var(--lb-color-neutral-200)",
+      color: "var(--lb-color-foreground)",
+      borderRadius: "var(--lb-radius-md)",
+    }}
     {...props}
   >
     {children}
@@ -108,7 +120,7 @@ function MyComponent() {
   position="right"
   title="Filters"
   footer={
-    <div className="flex gap-2">
+    <div style={{ display: "flex", gap: "var(--lb-space-2)" }}>
       <button onClick={applyFilters}>Apply</button>
       <button onClick={clearFilters}>Clear</button>
     </div>
@@ -263,11 +275,11 @@ type Story = StoryObj<typeof Drawer>;
 export const Default: Story = {
   args: {
     children: (
-      <div className="space-y-4">
-        <p className="text-lb-foreground">
+      <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
+        <p style={{ color: "var(--lb-color-foreground)" }}>
           This is the drawer content. You can put any content here.
         </p>
-        <p className="text-lb-foreground">
+        <p style={{ color: "var(--lb-color-foreground)" }}>
           Use the controls below to change the drawer properties.
         </p>
       </div>
@@ -286,14 +298,14 @@ export const Interactive: Story = {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-      <div className="p-8">
+      <div style={{ padding: "var(--lb-space-8)" }}>
         <StoryButton onClick={() => setIsOpen(true)}>Open Drawer</StoryButton>
         <Drawer {...args} isOpen={isOpen} onClose={() => setIsOpen(false)}>
-          <div className="space-y-4">
-            <p className="text-lb-foreground">
+          <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
+            <p style={{ color: "var(--lb-color-foreground)" }}>
               This is the drawer content. You can put any content here.
             </p>
-            <p className="text-lb-foreground">
+            <p style={{ color: "var(--lb-color-foreground)" }}>
               Click the close button, press Escape, or click the overlay to
               close.
             </p>
@@ -314,7 +326,7 @@ export const HeaderActions: Story = {
   render: (args) => {
     const [isOpen, setIsOpen] = useState(false);
     return (
-      <div className="p-8">
+      <div style={{ padding: "var(--lb-space-8)" }}>
         <StoryButton onClick={() => setIsOpen(true)}>Editar</StoryButton>
         <Drawer
           {...args}
@@ -348,7 +360,7 @@ export const RightDrawer: Story = {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-      <div className="p-8">
+      <div style={{ padding: "var(--lb-space-8)" }}>
         <StoryButton onClick={() => setIsOpen(true)}>
           Open Right Drawer
         </StoryButton>
@@ -358,11 +370,16 @@ export const RightDrawer: Story = {
           title="Right Drawer"
           position="right"
         >
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lb-foreground">
+          <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
+            <h3
+              style={{
+                fontWeight: "var(--lb-font-weight-semibold)",
+                color: "var(--lb-color-foreground)",
+              }}
+            >
               Right Side Panel
             </h3>
-            <p className="text-lb-foreground">
+            <p style={{ color: "var(--lb-color-foreground)" }}>
               This drawer slides in from the right side.
             </p>
           </div>
@@ -381,7 +398,7 @@ export const LeftDrawer: Story = {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-      <div className="p-8">
+      <div style={{ padding: "var(--lb-space-8)" }}>
         <StoryButton onClick={() => setIsOpen(true)}>
           Open Left Drawer
         </StoryButton>
@@ -391,11 +408,16 @@ export const LeftDrawer: Story = {
           title="Left Drawer"
           position="left"
         >
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lb-foreground">
+          <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
+            <h3
+              style={{
+                fontWeight: "var(--lb-font-weight-semibold)",
+                color: "var(--lb-color-foreground)",
+              }}
+            >
               Left Side Panel
             </h3>
-            <p className="text-lb-foreground">
+            <p style={{ color: "var(--lb-color-foreground)" }}>
               This drawer slides in from the left side.
             </p>
           </div>
@@ -414,7 +436,7 @@ export const TopDrawer: Story = {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-      <div className="p-8">
+      <div style={{ padding: "var(--lb-space-8)" }}>
         <StoryButton onClick={() => setIsOpen(true)}>
           Open Top Drawer
         </StoryButton>
@@ -424,9 +446,16 @@ export const TopDrawer: Story = {
           title="Top Drawer"
           position="top"
         >
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lb-foreground">Top Panel</h3>
-            <p className="text-lb-foreground">
+          <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
+            <h3
+              style={{
+                fontWeight: "var(--lb-font-weight-semibold)",
+                color: "var(--lb-color-foreground)",
+              }}
+            >
+              Top Panel
+            </h3>
+            <p style={{ color: "var(--lb-color-foreground)" }}>
               This drawer slides in from the top.
             </p>
           </div>
@@ -445,7 +474,7 @@ export const BottomDrawer: Story = {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-      <div className="p-8">
+      <div style={{ padding: "var(--lb-space-8)" }}>
         <StoryButton onClick={() => setIsOpen(true)}>
           Open Bottom Drawer
         </StoryButton>
@@ -455,9 +484,16 @@ export const BottomDrawer: Story = {
           title="Bottom Drawer"
           position="bottom"
         >
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lb-foreground">Bottom Panel</h3>
-            <p className="text-lb-foreground">
+          <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
+            <h3
+              style={{
+                fontWeight: "var(--lb-font-weight-semibold)",
+                color: "var(--lb-color-foreground)",
+              }}
+            >
+              Bottom Panel
+            </h3>
+            <p style={{ color: "var(--lb-color-foreground)" }}>
               This drawer slides in from the bottom.
             </p>
           </div>
@@ -476,7 +512,7 @@ export const SmallSize: Story = {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-      <div className="p-8">
+      <div style={{ padding: "var(--lb-space-8)" }}>
         <StoryButton onClick={() => setIsOpen(true)}>
           Open Small Drawer
         </StoryButton>
@@ -486,7 +522,9 @@ export const SmallSize: Story = {
           title="Small Drawer"
           size="sm"
         >
-          <p className="text-lb-foreground">Small drawer (256px wide)</p>
+          <p style={{ color: "var(--lb-color-foreground)" }}>
+            Small drawer (256px wide)
+          </p>
         </Drawer>
       </div>
     );
@@ -502,7 +540,7 @@ export const LargeSize: Story = {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-      <div className="p-8">
+      <div style={{ padding: "var(--lb-space-8)" }}>
         <StoryButton onClick={() => setIsOpen(true)}>
           Open Large Drawer
         </StoryButton>
@@ -512,7 +550,9 @@ export const LargeSize: Story = {
           title="Large Drawer"
           size="lg"
         >
-          <p className="text-lb-foreground">Large drawer (384px wide)</p>
+          <p style={{ color: "var(--lb-color-foreground)" }}>
+            Large drawer (384px wide)
+          </p>
         </Drawer>
       </div>
     );
@@ -528,7 +568,7 @@ export const WithFooter: Story = {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-      <div className="p-8">
+      <div style={{ padding: "var(--lb-space-8)" }}>
         <StoryButton onClick={() => setIsOpen(true)}>
           Open Drawer with Footer
         </StoryButton>
@@ -537,7 +577,13 @@ export const WithFooter: Story = {
           onClose={() => setIsOpen(false)}
           title="Drawer with Footer"
           footer={
-            <div className="flex gap-3 justify-end">
+            <div
+              style={{
+                display: "flex",
+                gap: "var(--lb-space-3)",
+                justifyContent: "flex-end",
+              }}
+            >
               <SecondaryButton onClick={() => setIsOpen(false)}>
                 Cancel
               </SecondaryButton>
@@ -545,8 +591,10 @@ export const WithFooter: Story = {
             </div>
           }
         >
-          <div className="space-y-4">
-            <p className="text-lb-foreground">Content with footer actions</p>
+          <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
+            <p style={{ color: "var(--lb-color-foreground)" }}>
+              Content with footer actions
+            </p>
           </div>
         </Drawer>
       </div>
@@ -575,28 +623,48 @@ export const FilterDrawer: Story = {
     };
 
     return (
-      <div className="p-8">
+      <div style={{ padding: "var(--lb-space-8)" }}>
         <StoryButton onClick={() => setIsOpen(true)}>Open Filters</StoryButton>
         <Drawer
           isOpen={isOpen}
           onClose={() => setIsOpen(false)}
           title="Filter Prescriptions"
           footer={
-            <div className="flex gap-3 justify-end">
+            <div
+              style={{
+                display: "flex",
+                gap: "var(--lb-space-3)",
+                justifyContent: "flex-end",
+              }}
+            >
               <SecondaryButton onClick={handleReset}>Reset</SecondaryButton>
               <StoryButton onClick={handleApply}>Apply Filters</StoryButton>
             </div>
           }
         >
-          <div className="space-y-6">
+          <div style={{ display: "grid", gap: "var(--lb-space-6)" }}>
             <div>
-              <label className="block text-sm font-medium text-lb-foreground mb-2">
+              <label
+                style={{
+                  display: "block",
+                  fontSize: "var(--lb-font-size-sm)",
+                  fontWeight: "var(--lb-font-weight-medium)",
+                  color: "var(--lb-color-foreground)",
+                  marginBottom: "var(--lb-space-2)",
+                }}
+              >
                 Status
               </label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="w-full px-3 py-2 border border-lb-border rounded-lg focus:ring-2 focus:ring-blue-500"
+                style={{
+                  width: "100%",
+                  paddingInline: "var(--lb-space-3)",
+                  paddingBlock: "var(--lb-space-2)",
+                  border: "1px solid var(--lb-color-border)",
+                  borderRadius: "var(--lb-radius-md)",
+                }}
               >
                 <option value="">All Statuses</option>
                 <option value="in_progress">In Progress</option>
@@ -605,13 +673,27 @@ export const FilterDrawer: Story = {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-lb-foreground mb-2">
+              <label
+                style={{
+                  display: "block",
+                  fontSize: "var(--lb-font-size-sm)",
+                  fontWeight: "var(--lb-font-weight-medium)",
+                  color: "var(--lb-color-foreground)",
+                  marginBottom: "var(--lb-space-2)",
+                }}
+              >
                 Date Range
               </label>
               <select
                 value={dateRange}
                 onChange={(e) => setDateRange(e.target.value)}
-                className="w-full px-3 py-2 border border-lb-border rounded-lg focus:ring-2 focus:ring-blue-500"
+                style={{
+                  width: "100%",
+                  paddingInline: "var(--lb-space-3)",
+                  paddingBlock: "var(--lb-space-2)",
+                  border: "1px solid var(--lb-color-border)",
+                  borderRadius: "var(--lb-radius-md)",
+                }}
               >
                 <option value="">All Dates</option>
                 <option value="today">Today</option>
@@ -635,7 +717,7 @@ export const NoOverlay: Story = {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-      <div className="p-8">
+      <div style={{ padding: "var(--lb-space-8)" }}>
         <StoryButton onClick={() => setIsOpen(true)}>Open Drawer</StoryButton>
         <Drawer
           isOpen={isOpen}
@@ -643,7 +725,7 @@ export const NoOverlay: Story = {
           title="No Overlay"
           showOverlay={false}
         >
-          <p className="text-lb-foreground">
+          <p style={{ color: "var(--lb-color-foreground)" }}>
             This drawer has no overlay backdrop.
           </p>
         </Drawer>
@@ -661,20 +743,37 @@ export const ScrollableContent: Story = {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-      <div className="p-8">
+      <div style={{ padding: "var(--lb-space-8)" }}>
         <StoryButton onClick={() => setIsOpen(true)}>Open Drawer</StoryButton>
         <Drawer
           isOpen={isOpen}
           onClose={() => setIsOpen(false)}
           title="Scrollable Content"
         >
-          <div className="space-y-4">
+          <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
             {Array.from({ length: 20 }, (_, i) => (
-              <div key={i} className="p-4 bg-lb-muted rounded-lg">
-                <h4 className="font-semibold text-lb-foreground">
+              <div
+                key={i}
+                style={{
+                  padding: "var(--lb-space-4)",
+                  background: "var(--lb-color-muted)",
+                  borderRadius: "var(--lb-radius-md)",
+                }}
+              >
+                <h4
+                  style={{
+                    fontWeight: "var(--lb-font-weight-semibold)",
+                    color: "var(--lb-color-foreground)",
+                  }}
+                >
                   Item {i + 1}
                 </h4>
-                <p className="text-lb-muted-foreground mt-1">
+                <p
+                  style={{
+                    color: "var(--lb-color-muted-foreground)",
+                    marginTop: "var(--lb-space-1)",
+                  }}
+                >
                   This is some content that will make the drawer scrollable.
                 </p>
               </div>
@@ -695,7 +794,7 @@ export const KeepMounted: Story = {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-      <div className="p-8">
+      <div style={{ padding: "var(--lb-space-8)" }}>
         <StoryButton onClick={() => setIsOpen(true)}>Abrir filtros</StoryButton>
         <Drawer
           isOpen={isOpen}

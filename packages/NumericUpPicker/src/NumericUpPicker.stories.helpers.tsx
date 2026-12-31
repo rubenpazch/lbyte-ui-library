@@ -130,10 +130,18 @@ export const NumericUpPickerInteractive = ({
   };
 
   return (
-    <div className="space-y-4">
+    <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
       <NumericUpPicker {...props} value={value} onChange={handleChange} />
       {showFeedback && showMessage && (
-        <div className="p-3 bg-lb-emerald-subtle border border-lb-emerald-border rounded text-lb-emerald-strong">
+        <div
+          style={{
+            padding: "var(--lb-space-3)",
+            background: "var(--lb-color-emerald-subtle)",
+            border: "1px solid var(--lb-color-emerald-border)",
+            borderRadius: "var(--lb-radius-sm)",
+            color: "var(--lb-color-emerald-strong)",
+          }}
+        >
           Value updated: {value}
         </div>
       )}
@@ -158,12 +166,20 @@ export const PrescriptionForm = () => {
   const [osAdd, setOsAdd] = useState("1.50");
 
   return (
-    <div className="space-y-6 max-w-md">
+    <div
+      style={{ display: "grid", gap: "var(--lb-space-6)", maxWidth: "28rem" }}
+    >
       <div>
-        <h3 className="text-lg font-semibold mb-4">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-lg)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
           OD (Right Eye / Ojo Derecho)
         </h3>
-        <div className="space-y-4">
+        <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
           <NumericUpPicker
             label="Sphere"
             value={odSphere}
@@ -200,10 +216,16 @@ export const PrescriptionForm = () => {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold mb-4">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-lg)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
           OS (Left Eye / Ojo Izquierdo)
         </h3>
-        <div className="space-y-4">
+        <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
           <NumericUpPicker
             label="Sphere"
             value={osSphere}
@@ -260,7 +282,7 @@ export const NumericUpPickerWithErrorRecovery = ({
   const hasError = parseFloat(value) > max;
 
   return (
-    <div className="space-y-4">
+    <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
       <NumericUpPicker
         label="Value with Range Limit"
         value={value}
@@ -271,7 +293,15 @@ export const NumericUpPickerWithErrorRecovery = ({
         error={hasError ? `Maximum value is ${max}` : ""}
         hint={!hasError ? `Range: ${min} to ${max}` : ""}
       />
-      <div className="p-3 bg-lb-blue-subtle border border-lb-blue-border rounded text-lb-blue-strong">
+      <div
+        style={{
+          padding: "var(--lb-space-3)",
+          background: "var(--lb-color-blue-subtle)",
+          border: "1px solid var(--lb-color-blue-border)",
+          borderRadius: "var(--lb-radius-sm)",
+          color: "var(--lb-color-blue-strong)",
+        }}
+      >
         Current value: {value} {hasError && "(OUT OF RANGE)"}
       </div>
     </div>

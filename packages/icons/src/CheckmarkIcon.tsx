@@ -15,22 +15,15 @@ interface CheckmarkIconProps {
  *
  * @example
  * <CheckmarkIcon size="md" />
- * <CheckmarkIcon className="w-5 h-5 text-white" />
+ * <CheckmarkIcon />
  */
 const CheckmarkIcon: React.FC<CheckmarkIconProps> = ({
   title,
   className = "",
   size = "md",
 }) => {
-  const sizeClasses = {
-    sm: "w-4 h-4",
-    md: "w-5 h-5",
-    lg: "w-6 h-6",
-  };
-  // Tamaño en px como atributo SVG: funciona sin Tailwind y cualquier clase CSS lo sobrescribe.
+  // Tamaño en px como atributo SVG: cualquier clase CSS lo sobrescribe.
   const sizePx: Record<string, number> = { sm: 16, md: 20, lg: 24 };
-
-  const combinedClasses = `${sizeClasses[size]} ${className}`.trim();
 
   return (
     <svg
@@ -44,7 +37,7 @@ const CheckmarkIcon: React.FC<CheckmarkIconProps> = ({
       viewBox="0 0 24 24"
       strokeWidth={3}
       stroke="currentColor"
-      className={combinedClasses}
+      className={className}
     >
       {title && <title>{title}</title>}
       <path

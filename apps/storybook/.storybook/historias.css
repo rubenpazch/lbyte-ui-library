@@ -1,0 +1,11 @@
+/* Clases de ejemplo para las historias que muestran `className`: hacen de CSS de la app. */
+.ejemplo-marco {
+  padding: var(--lb-space-4);
+  border: 1px solid var(--lb-color-blue-border);
+  border-radius: var(--lb-radius-lg);
+  background: var(--lb-color-blue-subtle);
+}
+
+.ejemplo-alto-completo {
+  height: 100%;
+}

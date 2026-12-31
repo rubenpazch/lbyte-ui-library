@@ -16,7 +16,7 @@ interface EditIconProps {
  *
  * @example
  * <EditIcon size="md" />
- * <EditIcon className="w-6 h-6 text-blue-600" />
+ * <EditIcon size="lg" />
  */
 const EditIcon: React.FC<EditIconProps> = ({
   title,
@@ -24,15 +24,8 @@ const EditIcon: React.FC<EditIconProps> = ({
   size = "md",
   color = "currentColor",
 }) => {
-  const sizeClasses = {
-    sm: "w-4 h-4",
-    md: "w-5 h-5",
-    lg: "w-6 h-6",
-  };
-  // Tamaño en px como atributo SVG: funciona sin Tailwind y cualquier clase CSS lo sobrescribe.
+  // Tamaño en px como atributo SVG: cualquier clase CSS lo sobrescribe.
   const sizePx: Record<string, number> = { sm: 16, md: 20, lg: 24 };
-
-  const defaultClasses = `${sizeClasses[size]} ${className}`;
 
   return (
     <svg
@@ -48,7 +41,7 @@ const EditIcon: React.FC<EditIconProps> = ({
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={defaultClasses}
+      className={className}
     >
       {title && <title>{title}</title>}
       <path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />

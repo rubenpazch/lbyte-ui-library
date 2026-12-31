@@ -303,7 +303,7 @@ export const Interactive = {
     };
 
     return (
-      <div className="w-full max-w-md">
+      <div style={{ width: "100%", maxWidth: "28rem" }}>
         <ImageUpload
           label="Interactive Upload Example"
           currentImageUrl={imageUrl}
@@ -459,7 +459,14 @@ export const MixedFormats: Story = {
  */
 export const MultipleUploads = {
   render: () => (
-    <div className="space-y-6 w-full max-w-2xl">
+    <div
+      style={{
+        display: "grid",
+        gap: "var(--lb-space-6)",
+        width: "100%",
+        maxWidth: "42rem",
+      }}
+    >
       <ImageUpload
         label="Logo"
         currentImageUrl={createImageDataUrl("Logo", "#4F46E5", 300, 150)}
@@ -497,12 +504,37 @@ export const MultipleUploads = {
  */
 export const DragAndDropDemo = {
   render: () => (
-    <div className="space-y-4 w-full max-w-md">
-      <div className="bg-lb-blue-subtle border border-lb-blue-border rounded-lg p-4">
-        <h3 className="font-semibold text-lb-blue-strong mb-2">
+    <div
+      style={{
+        display: "grid",
+        gap: "var(--lb-space-4)",
+        width: "100%",
+        maxWidth: "28rem",
+      }}
+    >
+      <div
+        style={{
+          background: "var(--lb-color-blue-subtle)",
+          border: "1px solid var(--lb-color-blue-border)",
+          borderRadius: "var(--lb-radius-md)",
+          padding: "var(--lb-space-4)",
+        }}
+      >
+        <h3
+          style={{
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-blue-strong)",
+            marginBottom: "var(--lb-space-2)",
+          }}
+        >
           Try Drag & Drop!
         </h3>
-        <p className="text-sm text-lb-blue-strong">
+        <p
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            color: "var(--lb-color-blue-strong)",
+          }}
+        >
           Drag an image file from your computer and drop it on the upload area
           below to see the drag highlight effect.
         </p>
@@ -529,12 +561,37 @@ export const ErrorState = {
     };
 
     return (
-      <div className="w-full max-w-md space-y-4">
-        <div className="bg-lb-amber-subtle border border-lb-amber-border rounded-lg p-4">
-          <h3 className="font-semibold text-lb-amber-strong mb-2">
+      <div
+        style={{
+          width: "100%",
+          maxWidth: "28rem",
+          display: "grid",
+          gap: "var(--lb-space-4)",
+        }}
+      >
+        <div
+          style={{
+            background: "var(--lb-color-amber-subtle)",
+            border: "1px solid var(--lb-color-amber-border)",
+            borderRadius: "var(--lb-radius-md)",
+            padding: "var(--lb-space-4)",
+          }}
+        >
+          <h3
+            style={{
+              fontWeight: "var(--lb-font-weight-semibold)",
+              color: "var(--lb-color-amber-strong)",
+              marginBottom: "var(--lb-space-2)",
+            }}
+          >
             Error Simulation
           </h3>
-          <p className="text-sm text-lb-amber-strong">
+          <p
+            style={{
+              fontSize: "var(--lb-font-size-sm)",
+              color: "var(--lb-color-amber-strong)",
+            }}
+          >
             Try uploading a file to see error handling. Also try uploading a
             file larger than 1MB or an invalid file type.
           </p>
@@ -563,12 +620,37 @@ export const LoadingState = {
     };
 
     return (
-      <div className="w-full max-w-md space-y-4">
-        <div className="bg-lb-blue-subtle border border-lb-blue-border rounded-lg p-4">
-          <h3 className="font-semibold text-lb-blue-strong mb-2">
+      <div
+        style={{
+          width: "100%",
+          maxWidth: "28rem",
+          display: "grid",
+          gap: "var(--lb-space-4)",
+        }}
+      >
+        <div
+          style={{
+            background: "var(--lb-color-blue-subtle)",
+            border: "1px solid var(--lb-color-blue-border)",
+            borderRadius: "var(--lb-radius-md)",
+            padding: "var(--lb-space-4)",
+          }}
+        >
+          <h3
+            style={{
+              fontWeight: "var(--lb-font-weight-semibold)",
+              color: "var(--lb-color-blue-strong)",
+              marginBottom: "var(--lb-space-2)",
+            }}
+          >
             Loading State Demo
           </h3>
-          <p className="text-sm text-lb-blue-strong">
+          <p
+            style={{
+              fontSize: "var(--lb-font-size-sm)",
+              color: "var(--lb-color-blue-strong)",
+            }}
+          >
             Upload a file to see the loading spinner for 5 seconds.
           </p>
         </div>

@@ -79,9 +79,7 @@ Generated with:
 
 - Exported TypeScript interface (`<ComponentName>Props`)
 - Functional component with React
-- **Tailwind CSS** ready (no CSS imports needed)
 - Basic props: `children`, `className`
-- Example Tailwind classes applied
 
 ```tsx
 export interface ComponentProps {
@@ -90,7 +88,7 @@ export interface ComponentProps {
 }
 
 export default function Component({ children, className }: ComponentProps) {
-  return <div className={`p-4 ${className || ""}`}>{children}</div>;
+  return <div className={className}>{children}</div>;
 }
 ```
 
@@ -122,7 +120,7 @@ Configured with:
   - `@rollup/plugin-node-resolve`: Resolves node_modules
   - `@rollup/plugin-commonjs`: Converts CommonJS to ES6
   - `rollup-plugin-typescript2`: TypeScript support
-  - `rollup-plugin-postcss`: CSS/PostCSS processing (Tailwind ready)
+  - `rollup-plugin-postcss`: CSS/PostCSS processing
   - `rollup-plugin-dts`: TypeScript declaration bundling
 - **Externals:** React, ReactDOM, `@rubenpazch/shared`
 - Uses `fs.readFileSync` to avoid JSON import assertion issues
@@ -155,21 +153,15 @@ Presets configured for Jest:
 
 ## 🎨 Styling Approach
 
-**Tailwind CSS v4** is used for styling:
+**CSS Modules with design tokens**: each component has its `<ComponentName>.module.css` and uses only
+`var(--lb-*)` values from `packages/tokens/src/tokens.css`. Which token goes where: `AGENTS.md`.
 
-- ✅ **No separate CSS files** generated
-- ✅ Use Tailwind utility classes directly in components
-- ✅ Tailwind is configured at the **monorepo root**
-- ✅ All packages share the same Tailwind configuration
-- ✅ PostCSS pipeline processes Tailwind automatically
-
-### Example:
-
-```tsx
-// Use Tailwind classes directly
-<button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
-  Click me
-</button>
+```css
+.root {
+  padding: var(--lb-space-4);
+  color: var(--lb-color-foreground);
+  border-radius: var(--lb-radius-md);
+}
 ```
 
 ## 🔄 Workflow After Generation
@@ -188,7 +180,7 @@ Presets configured for Jest:
 
 3. **Develop your component:**
    - Edit `packages/my-component/src/MyComponent.tsx`
-   - Add Tailwind CSS classes for styling
+   - Style it in `MyComponent.module.css` with the `var(--lb-*)` tokens
    - Update props interface as needed
 
 4. **Add stories:**
@@ -266,7 +258,7 @@ Generated stories are automatically discovered by Storybook:
 
 ### Build errors with CSS
 
-**Solution:** Tailwind is configured at the root. No need to import CSS files. Use Tailwind classes directly.
+**Solution:** Styles live in a `<Component>.module.css` next to the component, imported from its `.tsx`.
 
 ### TypeScript errors in generated code
 
@@ -282,13 +274,12 @@ Generated stories are automatically discovered by Storybook:
 2. **Export the interface** from your component for better TypeScript support
 3. **Write comprehensive stories** covering all component variants
 4. **Add tests** for important component behaviors
-5. **Use Tailwind utilities** instead of custom CSS when possible
+5. **Use the design tokens** (`var(--lb-*)`), never raw colours or sizes
 6. **Document your component** in the README.md
 7. **Keep components small and focused** on a single responsibility
 
 ## 🔗 Related Documentation
 
-- [Tailwind CSS v4 Documentation](https://tailwindcss.com/docs)
 - [Storybook Documentation](https://storybook.js.org/docs)
 - [Jest Documentation](https://jestjs.io/docs/getting-started)
 - [Rollup Documentation](https://rollupjs.org/)

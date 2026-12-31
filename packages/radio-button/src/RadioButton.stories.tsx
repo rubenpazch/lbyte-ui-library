@@ -260,8 +260,14 @@ export const RadioGroup: Story = {
     const [selected, setSelected] = useState("option1");
 
     return (
-      <div className="space-y-3">
-        <div className="font-semibold text-lb-foreground mb-2">
+      <div style={{ display: "grid", gap: "var(--lb-space-3)" }}>
+        <div
+          style={{
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-foreground)",
+            marginBottom: "var(--lb-space-2)",
+          }}
+        >
           Choose an option:
         </div>
         <RadioButton
@@ -288,7 +294,14 @@ export const RadioGroup: Story = {
           onChange={setSelected}
           description="Third option description"
         />
-        <div className="mt-4 p-3 bg-lb-muted rounded">
+        <div
+          style={{
+            marginTop: "var(--lb-space-4)",
+            padding: "var(--lb-space-3)",
+            background: "var(--lb-color-muted)",
+            borderRadius: "var(--lb-radius-sm)",
+          }}
+        >
           <strong>Selected:</strong> {selected}
         </div>
       </div>
@@ -308,8 +321,14 @@ export const RadioGroupWithDisabled: Story = {
     const [selected, setSelected] = useState("option1");
 
     return (
-      <div className="space-y-3">
-        <div className="font-semibold text-lb-foreground mb-2">
+      <div style={{ display: "grid", gap: "var(--lb-space-3)" }}>
+        <div
+          style={{
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-foreground)",
+            marginBottom: "var(--lb-space-2)",
+          }}
+        >
           Choose an option:
         </div>
         <RadioButton
@@ -334,7 +353,14 @@ export const RadioGroupWithDisabled: Story = {
           checked={selected === "option3"}
           onChange={setSelected}
         />
-        <div className="mt-4 p-3 bg-lb-muted rounded">
+        <div
+          style={{
+            marginTop: "var(--lb-space-4)",
+            padding: "var(--lb-space-3)",
+            background: "var(--lb-color-muted)",
+            borderRadius: "var(--lb-radius-sm)",
+          }}
+        >
           <strong>Selected:</strong> {selected}
         </div>
       </div>
@@ -354,8 +380,14 @@ export const AllSizes: Story = {
     const [selected, setSelected] = useState("medium");
 
     return (
-      <div className="space-y-4">
-        <div className="font-semibold text-lb-foreground mb-2">
+      <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
+        <div
+          style={{
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-foreground)",
+            marginBottom: "var(--lb-space-2)",
+          }}
+        >
           Different Sizes:
         </div>
         <RadioButton
@@ -399,8 +431,14 @@ export const AllSizes: Story = {
 
 export const AllVariants: Story = {
   render: () => (
-    <div className="space-y-3">
-      <div className="font-semibold text-lb-foreground mb-2">
+    <div style={{ display: "grid", gap: "var(--lb-space-3)" }}>
+      <div
+        style={{
+          fontWeight: "var(--lb-font-weight-semibold)",
+          color: "var(--lb-color-foreground)",
+          marginBottom: "var(--lb-space-2)",
+        }}
+      >
         All Color Variants:
       </div>
       <RadioButton
@@ -460,12 +498,21 @@ export const ComplexForm: Story = {
     const [shippingSpeed, setShippingSpeed] = useState("standard");
 
     return (
-      <div className="max-w-md space-y-6">
+      <div
+        style={{ maxWidth: "28rem", display: "grid", gap: "var(--lb-space-6)" }}
+      >
         <div>
-          <h3 className="text-lg font-semibold text-lb-foreground mb-3">
+          <h3
+            style={{
+              fontSize: "var(--lb-font-size-lg)",
+              fontWeight: "var(--lb-font-weight-semibold)",
+              color: "var(--lb-color-foreground)",
+              marginBottom: "var(--lb-space-3)",
+            }}
+          >
             Payment Method
           </h3>
-          <div className="space-y-3">
+          <div style={{ display: "grid", gap: "var(--lb-space-3)" }}>
             <RadioButton
               name="payment"
               label="Credit Card"
@@ -498,17 +545,30 @@ export const ComplexForm: Story = {
             />
           </div>
           {!paymentMethod && (
-            <p className="text-sm text-lb-danger mt-2">
+            <p
+              style={{
+                fontSize: "var(--lb-font-size-sm)",
+                color: "var(--lb-color-danger)",
+                marginTop: "var(--lb-space-2)",
+              }}
+            >
               Please select a payment method
             </p>
           )}
         </div>
 
         <div>
-          <h3 className="text-lg font-semibold text-lb-foreground mb-3">
+          <h3
+            style={{
+              fontSize: "var(--lb-font-size-lg)",
+              fontWeight: "var(--lb-font-weight-semibold)",
+              color: "var(--lb-color-foreground)",
+              marginBottom: "var(--lb-space-3)",
+            }}
+          >
             Shipping Speed
           </h3>
-          <div className="space-y-3">
+          <div style={{ display: "grid", gap: "var(--lb-space-3)" }}>
             <RadioButton
               name="shipping"
               label="Standard Shipping"
@@ -539,9 +599,29 @@ export const ComplexForm: Story = {
           </div>
         </div>
 
-        <div className="p-4 bg-lb-neutral-50 rounded-lg border border-lb-border">
-          <h4 className="font-semibold mb-2">Order Summary:</h4>
-          <div className="text-sm space-y-1">
+        <div
+          style={{
+            padding: "var(--lb-space-4)",
+            background: "var(--lb-color-neutral-50)",
+            borderRadius: "var(--lb-radius-md)",
+            border: "1px solid var(--lb-color-border)",
+          }}
+        >
+          <h4
+            style={{
+              fontWeight: "var(--lb-font-weight-semibold)",
+              marginBottom: "var(--lb-space-2)",
+            }}
+          >
+            Order Summary:
+          </h4>
+          <div
+            style={{
+              fontSize: "var(--lb-font-size-sm)",
+              display: "grid",
+              gap: "var(--lb-space-1)",
+            }}
+          >
             <div>
               <strong>Payment:</strong> {paymentMethod || "Not selected"}
             </div>
@@ -568,11 +648,23 @@ export const HorizontalGroup: Story = {
     const [selected, setSelected] = useState("option1");
 
     return (
-      <div className="max-w-2xl">
-        <div className="font-semibold text-lb-foreground mb-3">
+      <div style={{ maxWidth: "42rem" }}>
+        <div
+          style={{
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-foreground)",
+            marginBottom: "var(--lb-space-3)",
+          }}
+        >
           Choose an option:
         </div>
-        <div className="flex flex-row flex-wrap gap-4">
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "var(--lb-space-4)",
+          }}
+        >
           <RadioButton
             name="horizontal-group"
             label="Option 1"
@@ -595,7 +687,14 @@ export const HorizontalGroup: Story = {
             onChange={setSelected}
           />
         </div>
-        <div className="mt-4 p-3 bg-lb-muted rounded">
+        <div
+          style={{
+            marginTop: "var(--lb-space-4)",
+            padding: "var(--lb-space-3)",
+            background: "var(--lb-color-muted)",
+            borderRadius: "var(--lb-radius-sm)",
+          }}
+        >
           <strong>Selected:</strong> {selected}
         </div>
       </div>
@@ -615,11 +714,23 @@ export const HorizontalWithoutSelectedLabel: Story = {
     const [selected, setSelected] = useState("option2");
 
     return (
-      <div className="max-w-2xl">
-        <div className="font-semibold text-lb-foreground mb-3">
+      <div style={{ maxWidth: "42rem" }}>
+        <div
+          style={{
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-foreground)",
+            marginBottom: "var(--lb-space-3)",
+          }}
+        >
           Choose your preference:
         </div>
-        <div className="flex flex-row flex-wrap gap-4">
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "var(--lb-space-4)",
+          }}
+        >
           <RadioButton
             name="horizontal-no-label"
             label="Option 1"
@@ -667,11 +778,20 @@ export const RequiredWithValidation: Story = {
     const showError = submitted && !selected;
 
     return (
-      <form onSubmit={handleSubmit} className="max-w-md space-y-4">
-        <div className="font-semibold text-lb-foreground mb-2">
+      <form
+        onSubmit={handleSubmit}
+        style={{ maxWidth: "28rem", display: "grid", gap: "var(--lb-space-4)" }}
+      >
+        <div
+          style={{
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-foreground)",
+            marginBottom: "var(--lb-space-2)",
+          }}
+        >
           Select your plan (Required):
         </div>
-        <div className="space-y-3">
+        <div style={{ display: "grid", gap: "var(--lb-space-3)" }}>
           <RadioButton
             name="plan"
             label="Basic Plan"
@@ -705,12 +825,26 @@ export const RequiredWithValidation: Story = {
         </div>
         <button
           type="submit"
-          className="px-4 py-2 bg-lb-primary text-lb-primary-foreground rounded hover:bg-lb-primary-hover"
+          style={{
+            paddingInline: "var(--lb-space-4)",
+            paddingBlock: "var(--lb-space-2)",
+            background: "var(--lb-color-primary)",
+            color: "var(--lb-color-primary-foreground)",
+            borderRadius: "var(--lb-radius-sm)",
+          }}
         >
           Submit
         </button>
         {submitted && selected && (
-          <div className="p-3 bg-lb-emerald-subtle border border-lb-emerald-border rounded text-lb-emerald-strong">
+          <div
+            style={{
+              padding: "var(--lb-space-3)",
+              background: "var(--lb-color-emerald-subtle)",
+              border: "1px solid var(--lb-color-emerald-border)",
+              borderRadius: "var(--lb-radius-sm)",
+              color: "var(--lb-color-emerald-strong)",
+            }}
+          >
             ✓ Selected: {selected}
           </div>
         )}
@@ -735,12 +869,21 @@ export const RequiredGroupWithState: Story = {
     const isFormValid = size && color;
 
     return (
-      <div className="max-w-md space-y-6">
+      <div
+        style={{ maxWidth: "28rem", display: "grid", gap: "var(--lb-space-6)" }}
+      >
         <div>
-          <h3 className="text-lg font-semibold text-lb-foreground mb-3">
+          <h3
+            style={{
+              fontSize: "var(--lb-font-size-lg)",
+              fontWeight: "var(--lb-font-weight-semibold)",
+              color: "var(--lb-color-foreground)",
+              marginBottom: "var(--lb-space-3)",
+            }}
+          >
             Size (Required)
           </h3>
-          <div className="space-y-3">
+          <div style={{ display: "grid", gap: "var(--lb-space-3)" }}>
             <RadioButton
               name="size"
               label="Small"
@@ -769,10 +912,17 @@ export const RequiredGroupWithState: Story = {
         </div>
 
         <div>
-          <h3 className="text-lg font-semibold text-lb-foreground mb-3">
+          <h3
+            style={{
+              fontSize: "var(--lb-font-size-lg)",
+              fontWeight: "var(--lb-font-weight-semibold)",
+              color: "var(--lb-color-foreground)",
+              marginBottom: "var(--lb-space-3)",
+            }}
+          >
             Color (Required)
           </h3>
-          <div className="space-y-3">
+          <div style={{ display: "grid", gap: "var(--lb-space-3)" }}>
             <RadioButton
               name="color"
               label="Red"
@@ -803,23 +953,71 @@ export const RequiredGroupWithState: Story = {
           </div>
         </div>
 
-        <div className="p-4 bg-lb-neutral-50 rounded-lg border border-lb-border">
-          <h4 className="font-semibold mb-2">Selection Status:</h4>
-          <div className="text-sm space-y-1">
+        <div
+          style={{
+            padding: "var(--lb-space-4)",
+            background: "var(--lb-color-neutral-50)",
+            borderRadius: "var(--lb-radius-md)",
+            border: "1px solid var(--lb-color-border)",
+          }}
+        >
+          <h4
+            style={{
+              fontWeight: "var(--lb-font-weight-semibold)",
+              marginBottom: "var(--lb-space-2)",
+            }}
+          >
+            Selection Status:
+          </h4>
+          <div
+            style={{
+              fontSize: "var(--lb-font-size-sm)",
+              display: "grid",
+              gap: "var(--lb-space-1)",
+            }}
+          >
             <div>
               Size:{" "}
-              {size || <span className="text-lb-danger">Not selected</span>}
+              {size || (
+                <span style={{ color: "var(--lb-color-danger)" }}>
+                  Not selected
+                </span>
+              )}
             </div>
             <div>
               Color:{" "}
-              {color || <span className="text-lb-danger">Not selected</span>}
+              {color || (
+                <span style={{ color: "var(--lb-color-danger)" }}>
+                  Not selected
+                </span>
+              )}
             </div>
-            <div className="mt-2 pt-2 border-t">
+            <div
+              style={{
+                marginTop: "var(--lb-space-2)",
+                paddingTop: "var(--lb-space-2)",
+                borderTop: "1px solid var(--lb-color-border)",
+              }}
+            >
               Form Valid:{" "}
               {isFormValid ? (
-                <span className="text-lb-success font-semibold">✓ Yes</span>
+                <span
+                  style={{
+                    color: "var(--lb-color-success)",
+                    fontWeight: "var(--lb-font-weight-semibold)",
+                  }}
+                >
+                  ✓ Yes
+                </span>
               ) : (
-                <span className="text-lb-danger font-semibold">✗ No</span>
+                <span
+                  style={{
+                    color: "var(--lb-color-danger)",
+                    fontWeight: "var(--lb-font-weight-semibold)",
+                  }}
+                >
+                  ✗ No
+                </span>
               )}
             </div>
           </div>

@@ -15,11 +15,11 @@ packages/<nombre>/      un paquete npm por componente (@rubenpazch/<nombre>)
   src/<Comp>.stories.tsx historias de Storybook
   src/<Comp>.test.tsx   pruebas (Jest + Testing Library)
   package.json          incluye el bloque "lbyte" (categoría y uso) para el catálogo
-packages/tokens/        tokens de diseño (tokens.css, base.css, tailwind.css generado)
+packages/tokens/        tokens de diseño (tokens.css, reset.css, base.css)
 packages/shared/        utilidades internas (classList, tipos)
 packages/ui/            paquete paraguas @rubenpazch/ui (index y docs GENERADOS)
 apps/storybook/         Storybook de toda la librería
-scripts/catalogo.mjs    genera el índice de ui, el catálogo, los README y el puente Tailwind
+scripts/catalogo.mjs    genera el índice de ui, el catálogo, los README y `tailwind.css` (obsoleto)
 scripts/generate-package.js  crea un paquete nuevo con todo lo necesario
 scripts/textos-check.mjs     pnpm textos:check: falla si un componente tiene texto escrito en el código
 scripts/diseno-check.mjs     pnpm diseno:check: falla si un estilo no usa los tokens
@@ -50,7 +50,7 @@ Luego, en `packages/<nombre>/`:
    un comentario arriba: de ahí sale el catálogo que leen las apps. Exporta el componente como
    `default` (se publicará con el nombre del archivo) y exporta sus tipos (`<Comp>Props`…).
 2. `src/<Comp>.module.css`: solo tokens (`var(--lb-color-*)`, `var(--lb-space-*)`,
-   `var(--lb-radius-*)`…). Nada de hex, px sueltos ni clases de Tailwind. Qué token va en cada caso:
+   `var(--lb-radius-*)`…). Nada de hex, px sueltos ni clases de utilidades. Qué token va en cada caso:
    [SISTEMA-DE-DISENO.md](packages/ui/docs/SISTEMA-DE-DISENO.md); lo comprueba `pnpm diseno:check`.
 3. Historias de cada variante y estado; pruebas de comportamiento y accesibilidad.
 4. `package.json` → bloque `lbyte`:

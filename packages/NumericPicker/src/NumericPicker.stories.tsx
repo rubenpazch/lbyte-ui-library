@@ -191,7 +191,9 @@ export const Interactive: Story = {
     };
 
     return (
-      <div className="space-y-4 max-w-md">
+      <div
+        style={{ display: "grid", gap: "var(--lb-space-4)", maxWidth: "28rem" }}
+      >
         <NumericPicker
           label="Amount in Soles"
           value={value}
@@ -203,7 +205,15 @@ export const Interactive: Story = {
           required={true}
         />
         {message && (
-          <div className="p-3 bg-lb-emerald-subtle border border-lb-emerald-border rounded text-lb-emerald-strong">
+          <div
+            style={{
+              padding: "var(--lb-space-3)",
+              background: "var(--lb-color-emerald-subtle)",
+              border: "1px solid var(--lb-color-emerald-border)",
+              borderRadius: "var(--lb-radius-sm)",
+              color: "var(--lb-color-emerald-strong)",
+            }}
+          >
             {message}
           </div>
         )}
@@ -225,9 +235,27 @@ export const BudgetForm: Story = {
     ).toFixed(2);
 
     return (
-      <div className="space-y-6 max-w-md p-6 bg-lb-background rounded-lg border-2 border-lb-blue-border">
+      <div
+        style={{
+          display: "grid",
+          gap: "var(--lb-space-6)",
+          maxWidth: "28rem",
+          padding: "var(--lb-space-6)",
+          background: "var(--lb-color-background)",
+          borderRadius: "var(--lb-radius-md)",
+          border: "2px solid var(--lb-color-blue-border)",
+        }}
+      >
         <div>
-          <h2 className="text-2xl font-bold mb-4">Budget</h2>
+          <h2
+            style={{
+              fontSize: "var(--lb-font-size-2xl)",
+              fontWeight: "var(--lb-font-weight-bold)",
+              marginBottom: "var(--lb-space-4)",
+            }}
+          >
+            Budget
+          </h2>
         </div>
 
         <NumericPicker
@@ -252,12 +280,29 @@ export const BudgetForm: Story = {
           required={true}
         />
 
-        <div className="relative">
-          <label className="block text-sm font-semibold text-lb-foreground mb-1">
+        <div style={{ position: "relative" }}>
+          <label
+            style={{
+              display: "block",
+              fontSize: "var(--lb-font-size-sm)",
+              fontWeight: "var(--lb-font-weight-semibold)",
+              color: "var(--lb-color-foreground)",
+              marginBottom: "var(--lb-space-1)",
+            }}
+          >
             Balance Due
           </label>
-          <div className="relative">
-            <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-lb-muted-foreground font-medium">
+          <div style={{ position: "relative" }}>
+            <span
+              style={{
+                position: "absolute",
+                left: 12,
+                top: "50%",
+                transform: "translateY(-50%)",
+                color: "var(--lb-color-muted-foreground)",
+                fontWeight: "var(--lb-font-weight-medium)",
+              }}
+            >
               S/.
             </span>
             <input
@@ -265,10 +310,26 @@ export const BudgetForm: Story = {
               aria-label="Balance Due"
               value={balanceDue}
               disabled
-              className="w-full pl-12 pr-3 py-2.5 border-2 border-lb-border rounded-lg bg-lb-neutral-50 cursor-not-allowed text-lb-muted-foreground"
+              style={{
+                width: "100%",
+                paddingLeft: 48,
+                paddingRight: "var(--lb-space-3)",
+                paddingBlock: 10,
+                border: "2px solid var(--lb-color-border)",
+                borderRadius: "var(--lb-radius-md)",
+                background: "var(--lb-color-neutral-50)",
+                cursor: "not-allowed",
+                color: "var(--lb-color-muted-foreground)",
+              }}
             />
           </div>
-          <p className="text-xs text-lb-muted-foreground mt-1.5">
+          <p
+            style={{
+              fontSize: "var(--lb-font-size-xs)",
+              color: "var(--lb-color-muted-foreground)",
+              marginTop: 6,
+            }}
+          >
             Auto-calculated
           </p>
         </div>
@@ -396,16 +457,39 @@ export const InvoiceItems: Story = {
       .toFixed(2);
 
     return (
-      <div className="space-y-4 max-w-2xl">
-        <h2 className="text-2xl font-bold">Invoice Items</h2>
+      <div
+        style={{ display: "grid", gap: "var(--lb-space-4)", maxWidth: "42rem" }}
+      >
+        <h2
+          style={{
+            fontSize: "var(--lb-font-size-2xl)",
+            fontWeight: "var(--lb-font-weight-bold)",
+          }}
+        >
+          Invoice Items
+        </h2>
 
-        <div className="space-y-3">
+        <div style={{ display: "grid", gap: "var(--lb-space-3)" }}>
           {items.map((item) => (
-            <div key={item.id} className="flex items-end gap-4">
-              <label className="flex-1 text-sm font-medium text-lb-foreground">
+            <div
+              key={item.id}
+              style={{
+                display: "flex",
+                alignItems: "flex-end",
+                gap: "var(--lb-space-4)",
+              }}
+            >
+              <label
+                style={{
+                  flex: 1,
+                  fontSize: "var(--lb-font-size-sm)",
+                  fontWeight: "var(--lb-font-weight-medium)",
+                  color: "var(--lb-color-foreground)",
+                }}
+              >
                 {item.name}
               </label>
-              <div className="w-40">
+              <div style={{ width: 160 }}>
                 <NumericPicker
                   value={item.price}
                   onChange={(price) => handlePriceChange(item.id, price)}
@@ -419,10 +503,26 @@ export const InvoiceItems: Story = {
           ))}
         </div>
 
-        <div className="border-t-2 pt-4 mt-4">
-          <div className="flex justify-between items-center text-lg font-bold">
+        <div
+          style={{
+            borderTop: "2px solid var(--lb-color-border)",
+            paddingTop: "var(--lb-space-4)",
+            marginTop: "var(--lb-space-4)",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              fontSize: "var(--lb-font-size-lg)",
+              fontWeight: "var(--lb-font-weight-bold)",
+            }}
+          >
             <span>Total:</span>
-            <span className="text-lb-success">S/. {total}</span>
+            <span style={{ color: "var(--lb-color-success)" }}>
+              S/. {total}
+            </span>
           </div>
         </div>
       </div>
@@ -435,7 +535,9 @@ export const InvoiceItems: Story = {
  */
 export const CurrencyComparison: Story = {
   render: () => (
-    <div className="space-y-6 max-w-md">
+    <div
+      style={{ display: "grid", gap: "var(--lb-space-6)", maxWidth: "28rem" }}
+    >
       <NumericPicker
         label="Peruvian Soles"
         value="350.00"

@@ -16,7 +16,7 @@ interface ArrowDetailsIconProps {
  *
  * @example
  * <ArrowDetailsIcon size="md" />
- * <ArrowDetailsIcon className="w-6 h-6 text-blue-600" />
+ * <ArrowDetailsIcon size="lg" />
  */
 const ArrowDetailsIcon: React.FC<ArrowDetailsIconProps> = ({
   title,
@@ -24,15 +24,8 @@ const ArrowDetailsIcon: React.FC<ArrowDetailsIconProps> = ({
   size = "md",
   color = "currentColor",
 }) => {
-  const sizeClasses = {
-    sm: "w-4 h-4",
-    md: "w-5 h-5",
-    lg: "w-6 h-6",
-  };
-  // Tamaño en px como atributo SVG: funciona sin Tailwind y cualquier clase CSS lo sobrescribe.
+  // Tamaño en px como atributo SVG: cualquier clase CSS lo sobrescribe.
   const sizePx: Record<string, number> = { sm: 16, md: 20, lg: 24 };
-
-  const defaultClasses = `${sizeClasses[size]} ${className}`;
 
   return (
     <svg
@@ -48,7 +41,7 @@ const ArrowDetailsIcon: React.FC<ArrowDetailsIconProps> = ({
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={defaultClasses}
+      className={className}
     >
       {title && <title>{title}</title>}
       <path d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z" />

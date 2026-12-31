@@ -22,7 +22,7 @@ it("ArrowLeftIcon apunta a la izquierda y ArrowRightIcon a la derecha", () => {
   expect(punta(der.querySelector("svg")!)[0]).toBeGreaterThan(10);
 });
 
-// ChevronIcon gira dentro del propio SVG: con clases de Tailwind (rotate-90…) solo giraba en las
+// ChevronIcon gira dentro del propio SVG: con clases de la app (rotate-90…) solo giraba en las
 // apps que las generaban, y en las demás todas las flechas quedaban hacia abajo.
 describe("ChevronIcon", () => {
   /** Hacia dónde queda la punta (12,15) respecto del centro (12,12), con el giro ya aplicado. */

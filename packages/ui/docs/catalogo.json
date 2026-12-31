@@ -15076,8 +15076,8 @@
       "paquete": "@rubenpazch/tokens",
       "carpeta": "packages/tokens",
       "categoria": "base",
-      "resumen": "Tokens de diseño (colores, tipografía, espacios, radios, sombras) como variables CSS --lb-*, estilos base y puente para Tailwind 4.",
-      "usarCuando": "Siempre: importar tokens.css una vez por app; usar var(--lb-*) o las clases de Tailwind lb-*.",
+      "resumen": "Tokens de diseño (colores, tipografía, espacios, radios, sombras) como variables CSS --lb-*, reinicio y estilos base.",
+      "usarCuando": "Siempre: importar tokens.css una vez por app; usar var(--lb-*) en el CSS.",
       "evitarCuando": "No escribir colores en hexadecimal en las apps.",
       "componentes": [],
       "otrosValores": [

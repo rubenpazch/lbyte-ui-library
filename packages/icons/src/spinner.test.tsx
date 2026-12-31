@@ -2,10 +2,10 @@ import React from "react";
 import { render } from "@testing-library/react";
 import { SpinnerIcon } from "./index";
 
-// SpinnerIcon giraba con animate-spin y se atenuaba con opacity-25/75 de Tailwind: en las apps sin
-// Tailwind quedaba quieto y sólido. Ahora el giro y la opacidad van dentro del propio SVG.
+// SpinnerIcon giraba con animate-spin y se atenuaba con opacity-25/75, clases que las apps no
+// tienen: quedaba quieto y sólido. Ahora el giro y la opacidad van dentro del propio SVG.
 describe("SpinnerIcon", () => {
-  it("gira solo, una vuelta por segundo alrededor del centro, sin clases de Tailwind", () => {
+  it("gira solo, una vuelta por segundo alrededor del centro, sin clases de la app", () => {
     const { container } = render(<SpinnerIcon />);
     const svg = container.querySelector("svg")!;
     expect(svg.getAttribute("class")).not.toMatch(/animate-spin|opacity/);

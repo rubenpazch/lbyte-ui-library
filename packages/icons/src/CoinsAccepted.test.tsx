@@ -9,15 +9,16 @@ describe("CoinsAcceptedIcon", () => {
     const { container } = render(<CoinsAcceptedIcon />);
     const svg = container.querySelector("svg");
     expect(svg).toBeInTheDocument();
-    expect(svg).toHaveClass("w-5", "h-5");
+    expect(svg).toHaveAttribute("width", "20");
   });
 
   it("applies size and className", () => {
     const { container } = render(
-      <CoinsAcceptedIcon size="xl" className="text-green-600" />,
+      <CoinsAcceptedIcon size="xl" className="propia" />,
     );
     const svg = container.querySelector("svg");
-    expect(svg).toHaveClass("w-8", "h-8", "text-green-600");
+    expect(svg).toHaveAttribute("width", "32");
+    expect(svg).toHaveClass("propia");
   });
 
   it("uses currentColor fill", () => {

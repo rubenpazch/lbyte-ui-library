@@ -15,12 +15,7 @@ export default function CloseIcon({
   size = "md",
   color = "currentColor",
 }: CloseIconProps) {
-  const sizeClasses = {
-    sm: "w-4 h-4",
-    md: "w-5 h-5",
-    lg: "w-6 h-6",
-  };
-  // Tamaño en px como atributo SVG: funciona sin Tailwind y cualquier clase CSS lo sobrescribe.
+  // Tamaño en px como atributo SVG: cualquier clase CSS lo sobrescribe.
   const sizePx: Record<string, number> = { sm: 16, md: 20, lg: 24 };
 
   return (
@@ -30,7 +25,7 @@ export default function CloseIcon({
       focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
-      className={`${sizeClasses[size]} ${className}`}
+      className={className}
       fill="none"
       stroke={color}
       viewBox="0 0 24 24"

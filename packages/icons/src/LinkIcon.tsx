@@ -14,12 +14,7 @@ const LinkIcon: React.FC<LinkIconProps> = ({
   size = "md",
   color = "currentColor",
 }) => {
-  const sizeClasses = {
-    sm: "w-4 h-4",
-    md: "w-5 h-5",
-    lg: "w-6 h-6",
-  };
-  // Tamaño en px como atributo SVG: funciona sin Tailwind y cualquier clase CSS lo sobrescribe.
+  // Tamaño en px como atributo SVG: cualquier clase CSS lo sobrescribe.
   const sizePx: Record<string, number> = { sm: 16, md: 20, lg: 24 };
 
   return (
@@ -29,7 +24,7 @@ const LinkIcon: React.FC<LinkIconProps> = ({
       focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
-      className={`${sizeClasses[size]} ${className}`}
+      className={className}
       fill={color}
       viewBox="0 0 20 20"
     >

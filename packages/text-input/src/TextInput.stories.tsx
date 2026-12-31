@@ -206,7 +206,7 @@ export const EmailValidation: Story = {
     const [email, setEmail] = useState("");
 
     return (
-      <div className="space-y-4">
+      <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
         <TextInput
           {...args}
           value={email}
@@ -218,9 +218,28 @@ export const EmailValidation: Story = {
           placeholder="john@example.com"
         />
 
-        <div className="p-4 bg-lb-muted rounded-lg">
-          <h3 className="font-semibold mb-2">Try these examples:</h3>
-          <ul className="text-sm space-y-1">
+        <div
+          style={{
+            padding: "var(--lb-space-4)",
+            background: "var(--lb-color-muted)",
+            borderRadius: "var(--lb-radius-md)",
+          }}
+        >
+          <h3
+            style={{
+              fontWeight: "var(--lb-font-weight-semibold)",
+              marginBottom: "var(--lb-space-2)",
+            }}
+          >
+            Try these examples:
+          </h3>
+          <ul
+            style={{
+              fontSize: "var(--lb-font-size-sm)",
+              display: "grid",
+              gap: "var(--lb-space-1)",
+            }}
+          >
             <li>• Valid: test@gmail.com</li>
             <li>• Typo suggestion: test@gmial.com</li>
             <li>• Invalid: notanemail</li>
@@ -272,7 +291,7 @@ export const PasswordRules: Story = {
     const [valida, setValida] = useState(false);
 
     return (
-      <div className="space-y-4">
+      <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
         <TextInput
           {...args}
           value={password}
@@ -300,7 +319,7 @@ export const PasswordRules: Story = {
             },
           ]}
         />
-        <p className="text-sm">
+        <p style={{ fontSize: "var(--lb-font-size-sm)" }}>
           {valida ? "Lista para guardar." : "Aún no cumple todas las reglas."}
         </p>
       </div>
@@ -326,7 +345,7 @@ export const PasswordStrength: Story = {
     const [password, setPassword] = useState("");
 
     return (
-      <div className="space-y-4">
+      <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
         <TextInput
           {...args}
           value={password}
@@ -338,9 +357,28 @@ export const PasswordStrength: Story = {
           placeholder="Enter a strong password"
         />
 
-        <div className="p-4 bg-lb-muted rounded-lg">
-          <h3 className="font-semibold mb-2">Try these passwords:</h3>
-          <ul className="text-sm space-y-1">
+        <div
+          style={{
+            padding: "var(--lb-space-4)",
+            background: "var(--lb-color-muted)",
+            borderRadius: "var(--lb-radius-md)",
+          }}
+        >
+          <h3
+            style={{
+              fontWeight: "var(--lb-font-weight-semibold)",
+              marginBottom: "var(--lb-space-2)",
+            }}
+          >
+            Try these passwords:
+          </h3>
+          <ul
+            style={{
+              fontSize: "var(--lb-font-size-sm)",
+              display: "grid",
+              gap: "var(--lb-space-1)",
+            }}
+          >
             <li>• Weak: abc</li>
             <li>• Fair: Test123</li>
             <li>• Strong: MyP@ssw0rd!</li>
@@ -509,13 +547,28 @@ export const CompleteForm: Story = {
     };
 
     return (
-      <div className="max-w-2xl mx-auto">
-        <div className="bg-lb-background rounded-xl shadow-sm border border-lb-border p-8">
-          <h2 className="text-2xl font-bold text-lb-foreground mb-6">
+      <div style={{ maxWidth: "42rem", marginInline: "auto" }}>
+        <div
+          style={{
+            background: "var(--lb-color-background)",
+            borderRadius: "var(--lb-radius-lg)",
+            boxShadow: "var(--lb-shadow-sm)",
+            border: "1px solid var(--lb-color-border)",
+            padding: "var(--lb-space-8)",
+          }}
+        >
+          <h2
+            style={{
+              fontSize: "var(--lb-font-size-2xl)",
+              fontWeight: "var(--lb-font-weight-bold)",
+              color: "var(--lb-color-foreground)",
+              marginBottom: "var(--lb-space-6)",
+            }}
+          >
             User Registration
           </h2>
 
-          <div className="space-y-6">
+          <div style={{ display: "grid", gap: "var(--lb-space-6)" }}>
             <TextInput
               label="Full Name"
               value={formData.name}
@@ -596,7 +649,15 @@ export const CompleteForm: Story = {
 
             <button
               type="submit"
-              className="w-full px-6 py-3 bg-lb-primary text-lb-primary-foreground rounded-lg hover:bg-lb-primary-hover font-medium"
+              style={{
+                width: "100%",
+                paddingInline: "var(--lb-space-6)",
+                paddingBlock: "var(--lb-space-3)",
+                background: "var(--lb-color-primary)",
+                color: "var(--lb-color-primary-foreground)",
+                borderRadius: "var(--lb-radius-md)",
+                fontWeight: "var(--lb-font-weight-medium)",
+              }}
             >
               Register
             </button>
@@ -621,12 +682,32 @@ export const Interactive: Story = {
     const [value, setValue] = useState("");
 
     return (
-      <div className="space-y-4">
+      <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
         <TextInput {...args} value={value} onChange={setValue} />
 
-        <div className="p-4 bg-lb-muted rounded-lg">
-          <h3 className="font-semibold mb-2">Current Value:</h3>
-          <code className="bg-lb-background px-3 py-1 rounded">
+        <div
+          style={{
+            padding: "var(--lb-space-4)",
+            background: "var(--lb-color-muted)",
+            borderRadius: "var(--lb-radius-md)",
+          }}
+        >
+          <h3
+            style={{
+              fontWeight: "var(--lb-font-weight-semibold)",
+              marginBottom: "var(--lb-space-2)",
+            }}
+          >
+            Current Value:
+          </h3>
+          <code
+            style={{
+              background: "var(--lb-color-background)",
+              paddingInline: "var(--lb-space-3)",
+              paddingBlock: "var(--lb-space-1)",
+              borderRadius: "var(--lb-radius-sm)",
+            }}
+          >
             {value || "(empty)"}
           </code>
         </div>

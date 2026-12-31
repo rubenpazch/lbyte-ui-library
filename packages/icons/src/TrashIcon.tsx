@@ -16,7 +16,7 @@ interface TrashIconProps {
  *
  * @example
  * <TrashIcon size="md" />
- * <TrashIcon className="w-6 h-6 text-red-600" />
+ * <TrashIcon size="lg" />
  */
 const TrashIcon: React.FC<TrashIconProps> = ({
   title,
@@ -24,15 +24,8 @@ const TrashIcon: React.FC<TrashIconProps> = ({
   size = "md",
   color = "currentColor",
 }) => {
-  const sizeClasses = {
-    sm: "w-4 h-4",
-    md: "w-5 h-5",
-    lg: "w-6 h-6",
-  };
-  // Tamaño en px como atributo SVG: funciona sin Tailwind y cualquier clase CSS lo sobrescribe.
+  // Tamaño en px como atributo SVG: cualquier clase CSS lo sobrescribe.
   const sizePx: Record<string, number> = { sm: 16, md: 20, lg: 24 };
-
-  const defaultClasses = `${sizeClasses[size]} ${className}`;
 
   return (
     <svg
@@ -48,7 +41,7 @@ const TrashIcon: React.FC<TrashIconProps> = ({
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={defaultClasses}
+      className={className}
     >
       {title && <title>{title}</title>}
       <path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />

@@ -167,7 +167,7 @@ export const Interactive: Story = {
   render: () => {
     const [checked, setChecked] = useState(false);
     return (
-      <div className="space-y-4">
+      <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
         <CheckboxInput
           label="Toggle me"
           checked={checked}
@@ -176,7 +176,12 @@ export const Interactive: Story = {
             checked ? "Checkbox is checked" : "Checkbox is unchecked"
           }
         />
-        <p className="text-sm text-lb-muted-foreground">
+        <p
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            color: "var(--lb-color-muted-foreground)",
+          }}
+        >
           Current state: <strong>{checked ? "Checked" : "Unchecked"}</strong>
         </p>
       </div>
@@ -193,8 +198,15 @@ export const MultipleCheckboxes: Story = {
     });
 
     return (
-      <div className="space-y-4 w-96">
-        <h3 className="text-lg font-semibold text-lb-foreground mb-4">
+      <div style={{ display: "grid", gap: "var(--lb-space-4)", width: 384 }}>
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-lg)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-foreground)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
           Notification Preferences
         </h3>
         <CheckboxInput
@@ -221,16 +233,37 @@ export const MultipleCheckboxes: Story = {
           }
           description="Receive updates in your browser"
         />
-        <div className="mt-6 p-4 bg-lb-neutral-50 rounded-lg">
-          <p className="text-sm font-medium text-lb-foreground">
+        <div
+          style={{
+            marginTop: "var(--lb-space-6)",
+            padding: "var(--lb-space-4)",
+            background: "var(--lb-color-neutral-50)",
+            borderRadius: "var(--lb-radius-md)",
+          }}
+        >
+          <p
+            style={{
+              fontSize: "var(--lb-font-size-sm)",
+              fontWeight: "var(--lb-font-weight-medium)",
+              color: "var(--lb-color-foreground)",
+            }}
+          >
             Selected preferences:
           </p>
-          <ul className="mt-2 text-sm text-lb-muted-foreground">
+          <ul
+            style={{
+              marginTop: "var(--lb-space-2)",
+              fontSize: "var(--lb-font-size-sm)",
+              color: "var(--lb-color-muted-foreground)",
+            }}
+          >
             {preferences.email && <li>✓ Email</li>}
             {preferences.sms && <li>✓ SMS</li>}
             {preferences.push && <li>✓ Push</li>}
             {!preferences.email && !preferences.sms && !preferences.push && (
-              <li className="text-lb-muted-foreground">None selected</li>
+              <li style={{ color: "var(--lb-color-muted-foreground)" }}>
+                None selected
+              </li>
             )}
           </ul>
         </div>
@@ -255,18 +288,49 @@ export const FilterExample: Story = {
     const activeCount = Object.values(filters).filter(Boolean).length;
 
     return (
-      <div className="w-96 p-6 bg-lb-background border border-lb-border rounded-lg">
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-lb-foreground">
+      <div
+        style={{
+          width: 384,
+          padding: "var(--lb-space-6)",
+          background: "var(--lb-color-background)",
+          border: "1px solid var(--lb-color-border)",
+          borderRadius: "var(--lb-radius-md)",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
+          <h3
+            style={{
+              fontSize: "var(--lb-font-size-lg)",
+              fontWeight: "var(--lb-font-weight-semibold)",
+              color: "var(--lb-color-foreground)",
+            }}
+          >
             Filter Status
           </h3>
           {activeCount > 0 && (
-            <span className="px-2 py-1 text-xs font-semibold text-lb-blue-strong bg-lb-blue-subtle rounded-full">
+            <span
+              style={{
+                paddingInline: "var(--lb-space-2)",
+                paddingBlock: "var(--lb-space-1)",
+                fontSize: "var(--lb-font-size-xs)",
+                fontWeight: "var(--lb-font-weight-semibold)",
+                color: "var(--lb-color-blue-strong)",
+                background: "var(--lb-color-blue-subtle)",
+                borderRadius: "9999px",
+              }}
+            >
               {activeCount} active
             </span>
           )}
         </div>
-        <div className="space-y-3">
+        <div style={{ display: "grid", gap: "var(--lb-space-3)" }}>
           <CheckboxInput
             label="Completed"
             checked={filters.completed}
@@ -304,9 +368,26 @@ export const FormValidation: Story = {
     };
 
     return (
-      <form onSubmit={handleSubmit} className="w-96 space-y-6">
-        <div className="p-6 bg-lb-background border border-lb-border rounded-lg">
-          <h3 className="text-lg font-semibold text-lb-foreground mb-4">
+      <form
+        onSubmit={handleSubmit}
+        style={{ width: 384, display: "grid", gap: "var(--lb-space-6)" }}
+      >
+        <div
+          style={{
+            padding: "var(--lb-space-6)",
+            background: "var(--lb-color-background)",
+            border: "1px solid var(--lb-color-border)",
+            borderRadius: "var(--lb-radius-md)",
+          }}
+        >
+          <h3
+            style={{
+              fontSize: "var(--lb-font-size-lg)",
+              fontWeight: "var(--lb-font-weight-semibold)",
+              color: "var(--lb-color-foreground)",
+              marginBottom: "var(--lb-space-4)",
+            }}
+          >
             Terms and Conditions
           </h3>
           <CheckboxInput
@@ -321,14 +402,27 @@ export const FormValidation: Story = {
             }
             description="Please read and accept our terms of service"
           />
-          <div className="mt-6">
+          <div style={{ marginTop: "var(--lb-space-6)" }}>
             <Button type="submit" variant="contained" color="primary" fullWidth>
               Submit
             </Button>
           </div>
           {submitted && accepted && (
-            <div className="mt-4 p-3 bg-lb-emerald-subtle border border-lb-emerald-border rounded-lg">
-              <p className="text-sm text-lb-emerald-strong">
+            <div
+              style={{
+                marginTop: "var(--lb-space-4)",
+                padding: "var(--lb-space-3)",
+                background: "var(--lb-color-emerald-subtle)",
+                border: "1px solid var(--lb-color-emerald-border)",
+                borderRadius: "var(--lb-radius-md)",
+              }}
+            >
+              <p
+                style={{
+                  fontSize: "var(--lb-font-size-sm)",
+                  color: "var(--lb-color-emerald-strong)",
+                }}
+              >
                 ✓ Form submitted successfully!
               </p>
             </div>
@@ -341,12 +435,19 @@ export const FormValidation: Story = {
 
 export const AllStates: Story = {
   render: () => (
-    <div className="space-y-8 w-96">
+    <div style={{ display: "grid", gap: "var(--lb-space-8)", width: 384 }}>
       <div>
-        <h4 className="text-sm font-semibold text-lb-foreground mb-3">
+        <h4
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-foreground)",
+            marginBottom: "var(--lb-space-3)",
+          }}
+        >
           Basic States
         </h4>
-        <div className="space-y-3">
+        <div style={{ display: "grid", gap: "var(--lb-space-3)" }}>
           <CheckboxInput label="Unchecked" checked={false} />
           <CheckboxInput label="Checked" checked={true} />
           <CheckboxInput
@@ -357,10 +458,17 @@ export const AllStates: Story = {
       </div>
 
       <div>
-        <h4 className="text-sm font-semibold text-lb-foreground mb-3">
+        <h4
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-foreground)",
+            marginBottom: "var(--lb-space-3)",
+          }}
+        >
           Disabled States
         </h4>
-        <div className="space-y-3">
+        <div style={{ display: "grid", gap: "var(--lb-space-3)" }}>
           <CheckboxInput
             label="Disabled unchecked"
             disabled={true}
@@ -375,10 +483,17 @@ export const AllStates: Story = {
       </div>
 
       <div>
-        <h4 className="text-sm font-semibold text-lb-foreground mb-3">
+        <h4
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-foreground)",
+            marginBottom: "var(--lb-space-3)",
+          }}
+        >
           Error States
         </h4>
-        <div className="space-y-3">
+        <div style={{ display: "grid", gap: "var(--lb-space-3)" }}>
           <CheckboxInput label="With error" error="This field is required" />
           <CheckboxInput
             label="Required field"
@@ -418,8 +533,15 @@ export const SizeLarge: Story = {
 
 export const AllSizes: Story = {
   render: () => (
-    <div className="space-y-6 w-96">
-      <h4 className="text-sm font-semibold text-lb-foreground mb-3">
+    <div style={{ display: "grid", gap: "var(--lb-space-6)", width: 384 }}>
+      <h4
+        style={{
+          fontSize: "var(--lb-font-size-sm)",
+          fontWeight: "var(--lb-font-weight-semibold)",
+          color: "var(--lb-color-foreground)",
+          marginBottom: "var(--lb-space-3)",
+        }}
+      >
         Size Variants
       </h4>
       <CheckboxInput
@@ -492,8 +614,15 @@ export const VariantDanger: Story = {
 
 export const AllVariants: Story = {
   render: () => (
-    <div className="space-y-6 w-96">
-      <h4 className="text-sm font-semibold text-lb-foreground mb-3">
+    <div style={{ display: "grid", gap: "var(--lb-space-6)", width: 384 }}>
+      <h4
+        style={{
+          fontSize: "var(--lb-font-size-sm)",
+          fontWeight: "var(--lb-font-weight-semibold)",
+          color: "var(--lb-color-foreground)",
+          marginBottom: "var(--lb-space-3)",
+        }}
+      >
         Color Variants
       </h4>
       <CheckboxInput
@@ -553,14 +682,34 @@ export const SmallWarning: Story = {
 
 export const SizeVariantCombinations: Story = {
   render: () => (
-    <div className="space-y-8 w-[600px]">
-      <h4 className="text-sm font-semibold text-lb-foreground mb-3">
+    <div style={{ display: "grid", gap: "var(--lb-space-8)", width: 600 }}>
+      <h4
+        style={{
+          fontSize: "var(--lb-font-size-sm)",
+          fontWeight: "var(--lb-font-weight-semibold)",
+          color: "var(--lb-color-foreground)",
+          marginBottom: "var(--lb-space-3)",
+        }}
+      >
         Size & Variant Combinations
       </h4>
 
-      <div className="grid grid-cols-3 gap-4">
-        <div className="space-y-3">
-          <p className="text-xs font-semibold text-lb-muted-foreground mb-2">
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+          gap: "var(--lb-space-4)",
+        }}
+      >
+        <div style={{ display: "grid", gap: "var(--lb-space-3)" }}>
+          <p
+            style={{
+              fontSize: "var(--lb-font-size-xs)",
+              fontWeight: "var(--lb-font-weight-semibold)",
+              color: "var(--lb-color-muted-foreground)",
+              marginBottom: "var(--lb-space-2)",
+            }}
+          >
             Small
           </p>
           <CheckboxInput
@@ -595,8 +744,15 @@ export const SizeVariantCombinations: Story = {
           />
         </div>
 
-        <div className="space-y-3">
-          <p className="text-xs font-semibold text-lb-muted-foreground mb-2">
+        <div style={{ display: "grid", gap: "var(--lb-space-3)" }}>
+          <p
+            style={{
+              fontSize: "var(--lb-font-size-xs)",
+              fontWeight: "var(--lb-font-weight-semibold)",
+              color: "var(--lb-color-muted-foreground)",
+              marginBottom: "var(--lb-space-2)",
+            }}
+          >
             Medium
           </p>
           <CheckboxInput
@@ -631,8 +787,15 @@ export const SizeVariantCombinations: Story = {
           />
         </div>
 
-        <div className="space-y-3">
-          <p className="text-xs font-semibold text-lb-muted-foreground mb-2">
+        <div style={{ display: "grid", gap: "var(--lb-space-3)" }}>
+          <p
+            style={{
+              fontSize: "var(--lb-font-size-xs)",
+              fontWeight: "var(--lb-font-weight-semibold)",
+              color: "var(--lb-color-muted-foreground)",
+              marginBottom: "var(--lb-space-2)",
+            }}
+          >
             Large
           </p>
           <CheckboxInput
@@ -682,11 +845,26 @@ export const StatusFilters: Story = {
     });
 
     return (
-      <div className="w-96 p-6 bg-lb-background border border-lb-border rounded-lg">
-        <h3 className="text-lg font-semibold text-lb-foreground mb-4">
+      <div
+        style={{
+          width: 384,
+          padding: "var(--lb-space-6)",
+          background: "var(--lb-color-background)",
+          border: "1px solid var(--lb-color-border)",
+          borderRadius: "var(--lb-radius-md)",
+        }}
+      >
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-lg)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-foreground)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
           Filter by Status
         </h3>
-        <div className="space-y-3">
+        <div style={{ display: "grid", gap: "var(--lb-space-3)" }}>
           <CheckboxInput
             label="Active"
             variant="primary"
@@ -730,11 +908,26 @@ export const CompactList: Story = {
     };
 
     return (
-      <div className="w-96 p-4 bg-lb-background border border-lb-border rounded-lg">
-        <h3 className="text-sm font-semibold text-lb-foreground mb-3">
+      <div
+        style={{
+          width: 384,
+          padding: "var(--lb-space-4)",
+          background: "var(--lb-color-background)",
+          border: "1px solid var(--lb-color-border)",
+          borderRadius: "var(--lb-radius-md)",
+        }}
+      >
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-foreground)",
+            marginBottom: "var(--lb-space-3)",
+          }}
+        >
           Select Items (Compact)
         </h3>
-        <div className="space-y-2">
+        <div style={{ display: "grid", gap: "var(--lb-space-2)" }}>
           <CheckboxInput
             label="Item 1"
             size="sm"
@@ -760,7 +953,13 @@ export const CompactList: Story = {
             onChange={() => toggleItem("item4")}
           />
         </div>
-        <p className="mt-3 text-xs text-lb-muted-foreground">
+        <p
+          style={{
+            marginTop: "var(--lb-space-3)",
+            fontSize: "var(--lb-font-size-xs)",
+            color: "var(--lb-color-muted-foreground)",
+          }}
+        >
           {selected.length} item{selected.length !== 1 ? "s" : ""} selected
         </p>
       </div>
