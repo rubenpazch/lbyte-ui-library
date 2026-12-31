@@ -1,5 +1,105 @@
 # @rubenpazch/ui
 
+## 0.47.0
+
+### Minor Changes
+
+- c90b109: - Todos los iconos aceptan `title`; sin él son decorativos (`aria-hidden`).
+  - `IconButton` solo con icono usa el texto de `tooltip` como nombre accesible si no hay `aria-label`.
+  - `Chip` que se pulsa y se quita: dos botones hermanos, no uno dentro de otro.
+  - `PhoneInput`: `onBlur` y `onFocus` también en el selector de país.
+  - Descripciones de props e iconos en castellano.
+  - `data-theme="light"` en un contenedor lo deja claro también dentro de una app en oscuro.
+  - `Sidebar` y `AppShell`: con rutas `#/`, "Inicio" ya no queda marcado en todas las pantallas; en `AppShell`, "Más" se marca cuando la pantalla no está en la barra inferior.
+  - `AppShell`: recetas para Next.js y React Router en su README, y una historia por caso.
+- 4f1b36c: Sistema de diseño: todos los componentes usan solo tokens, y `docs/SISTEMA-DE-DISENO.md` dice cuál va en cada caso.
+
+  - Tokens nuevos: `--lb-font-size-2xs`, un `--lb-line-height-*` por tamaño, medios pasos de espacio (`0-5`, `1-5`, `2-5`), `--lb-duration-*`, `--lb-ease`, `--lb-z-*`, `--lb-focus-ring*` y `--lb-opacity-disabled`.
+  - **Cambia cómo se ve:** `h1`…`h6` con `base.css` (y `--lb-font-size-h1`…`h6`) miden lo mismo que `<Heading level>`: un paso menos, en semibold. El título de `PageHeader` pasa a semibold.
+  - **Cambia cómo se ve:** los campos comparten un solo halo de foco, lo deshabilitado una sola opacidad, y `Button` `contained` y los paneles flotantes usan las sombras de la librería.
+  - `DateInput` y `DatePicker`: a pantalla completa en el celular, los días y el título usaban un token que no existía; ahora miden 16 px.
+  - `@rubenpazch/shared` ya no agrega a cada app sus variables antiguas (`--bs-*`, `--primary`, `--white`…). Quien las use puede importar `@rubenpazch/shared/styles`.
+
+  **Una ficha por componente.** El paquete trae `docs/llms.txt` (índice corto) y `docs/componentes/<Nombre>.md`
+  (cuándo usarlo, ejemplo, props y tipos). Se publican también en <https://ui.lbyte.pe/llms.txt>, y cada página
+  del Storybook dice cuándo usar el componente y si está obsoleto. `AGENTS.md` trae el bloque para copiar en el
+  `CLAUDE.md` de cada app.
+
+### Patch Changes
+
+- Updated dependencies [c90b109]
+- Updated dependencies [4f1b36c]
+  - @rubenpazch/icons@7.1.0
+  - @rubenpazch/icon-button@4.7.0
+  - @rubenpazch/chip@4.1.17
+  - @rubenpazch/phone-input@1.4.10
+  - @rubenpazch/avatar@3.1.10
+  - @rubenpazch/button@6.2.23
+  - @rubenpazch/drawer@4.6.2
+  - @rubenpazch/pagination@3.4.17
+  - @rubenpazch/tabs@3.3.16
+  - @rubenpazch/overlay-loader@1.3.2
+  - @rubenpazch/text-input@6.9.13
+  - @rubenpazch/tokens@0.10.0
+  - @rubenpazch/sidebar@0.7.5
+  - @rubenpazch/app-shell@0.12.6
+  - @rubenpazch/shared@5.16.0
+  - @rubenpazch/auth-gate@0.3.15
+  - @rubenpazch/autocomplete@5.6.11
+  - @rubenpazch/badge@0.1.17
+  - @rubenpazch/bottom-navigation@0.2.14
+  - @rubenpazch/breadcrumbs@0.1.15
+  - @rubenpazch/card@0.2.10
+  - @rubenpazch/checkbox-input@3.5.17
+  - @rubenpazch/collapsible@0.1.15
+  - @rubenpazch/date-input@3.6.1
+  - @rubenpazch/date-picker@3.4.11
+  - @rubenpazch/date-range-picker@0.2.21
+  - @rubenpazch/description-list@0.2.15
+  - @rubenpazch/draggable-list@3.1.10
+  - @rubenpazch/file-upload@0.3.13
+  - @rubenpazch/form-field@0.1.17
+  - @rubenpazch/identification-input@2.2.15
+  - @rubenpazch/image-upload@3.3.15
+  - @rubenpazch/image-viewer@1.2.16
+  - @rubenpazch/info-row@3.1.7
+  - @rubenpazch/list@0.2.11
+  - @rubenpazch/loading-spinner@4.1.8
+  - @rubenpazch/menu@0.3.14
+  - @rubenpazch/modal@0.2.14
+  - @rubenpazch/money-input@0.5.1
+  - @rubenpazch/month-navigator@0.2.14
+  - @rubenpazch/numeric-picker@5.2.15
+  - @rubenpazch/numeric-up-picker@6.5.1
+  - @rubenpazch/page-header@0.2.14
+  - @rubenpazch/pin-input@0.2.14
+  - @rubenpazch/progress-bar@0.1.17
+  - @rubenpazch/radio-button@4.4.15
+  - @rubenpazch/segmented-control@0.1.17
+  - @rubenpazch/select@1.7.8
+  - @rubenpazch/sidebar-user@0.4.5
+  - @rubenpazch/stepper@4.2.15
+  - @rubenpazch/switch@0.1.17
+  - @rubenpazch/text@1.1.6
+  - @rubenpazch/textarea@0.3.6
+  - @rubenpazch/toast@4.2.17
+  - @rubenpazch/tooltip@0.3.7
+  - @rubenpazch/tree-view@1.1.9
+  - @rubenpazch/user-card@0.2.16
+  - @rubenpazch/filters@0.2.14
+  - @rubenpazch/info-tip@1.1.10
+  - @rubenpazch/confirmation-dialog@3.3.3
+  - @rubenpazch/timeline@0.2.15
+  - @rubenpazch/turnstile@0.2.15
+  - @rubenpazch/alert@0.3.14
+  - @rubenpazch/code-parts@1.1.8
+  - @rubenpazch/data-table@0.3.11
+  - @rubenpazch/density-toggle@1.1.10
+  - @rubenpazch/empty-state@0.1.17
+  - @rubenpazch/layout@0.2.6
+  - @rubenpazch/skeleton@0.1.17
+  - @rubenpazch/time-input@0.1.10
+
 ## 0.46.0
 
 ### Minor Changes

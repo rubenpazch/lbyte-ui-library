@@ -1,5 +1,15 @@
 # @rubenpazch/time-input
 
+## 0.1.10
+
+### Patch Changes
+
+- Updated dependencies [c90b109]
+- Updated dependencies [4f1b36c]
+  - @rubenpazch/tokens@0.10.0
+  - @rubenpazch/shared@5.16.0
+  - @rubenpazch/autocomplete@5.6.11
+
 ## 0.1.9
 
 ### Patch Changes

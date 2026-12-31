@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/bottom-navigation",
-  "version": "0.2.13",
+  "version": "0.2.14",
   "description": "Barra de navegación inferior para el celular",
   "private": false,
   "main": "dist/index.cjs.js",

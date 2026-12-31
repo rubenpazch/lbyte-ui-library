@@ -1,5 +1,16 @@
 # @rubenpazch/info-tip
 
+## 1.1.10
+
+### Patch Changes
+
+- Updated dependencies [c90b109]
+- Updated dependencies [4f1b36c]
+  - @rubenpazch/icons@7.1.0
+  - @rubenpazch/tokens@0.10.0
+  - @rubenpazch/shared@5.16.0
+  - @rubenpazch/tooltip@0.3.7
+
 ## 1.1.9
 
 ### Patch Changes

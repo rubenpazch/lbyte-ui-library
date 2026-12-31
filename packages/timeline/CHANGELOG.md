@@ -1,5 +1,14 @@
 # @rubenpazch/timeline
 
+## 0.2.15
+
+### Patch Changes
+
+- Updated dependencies [c90b109]
+- Updated dependencies [4f1b36c]
+  - @rubenpazch/tokens@0.10.0
+  - @rubenpazch/shared@5.16.0
+
 ## 0.2.14
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/icon-button",
-  "version": "4.6.3",
+  "version": "4.7.0",
   "description": "IconButton component",
   "private": false,
   "main": "dist/index.cjs.js",
