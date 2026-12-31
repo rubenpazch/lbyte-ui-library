@@ -1,6 +1,8 @@
 import React from "react";
 
 interface FilterIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
 }
@@ -16,6 +18,7 @@ interface FilterIconProps {
  * <FilterIcon className="w-6 h-6 text-blue-600" />
  */
 const FilterIcon: React.FC<FilterIconProps> = ({
+  title,
   className = "",
   size = "md",
 }) => {
@@ -31,6 +34,9 @@ const FilterIcon: React.FC<FilterIconProps> = ({
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       xmlns="http://www.w3.org/2000/svg"
@@ -41,8 +47,8 @@ const FilterIcon: React.FC<FilterIconProps> = ({
       strokeLinecap="round"
       strokeLinejoin="round"
       className={defaultClasses}
-      aria-hidden="true"
     >
+      {title && <title>{title}</title>}
       <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
     </svg>
   );

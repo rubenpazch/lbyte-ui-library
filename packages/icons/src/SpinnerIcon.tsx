@@ -1,12 +1,15 @@
 import React from "react";
 
 interface SpinnerIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
   color?: string;
 }
 
 const SpinnerIcon: React.FC<SpinnerIconProps> = ({
+  title,
   className = "",
   size = "md",
   color = "currentColor",
@@ -21,6 +24,9 @@ const SpinnerIcon: React.FC<SpinnerIconProps> = ({
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       className={`${sizeClasses[size]} ${className}`.trim()}
@@ -28,6 +34,7 @@ const SpinnerIcon: React.FC<SpinnerIconProps> = ({
       stroke={color}
       viewBox="0 0 24 24"
     >
+      {title && <title>{title}</title>}
       {/* Turns by itself (SVG animation): needs no CSS from the app, Tailwind or not. */}
       <g>
         <animateTransform

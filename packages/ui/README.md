@@ -18,10 +18,11 @@ npm install @rubenpazch/ui
 import { Button, TextInput } from "@rubenpazch/ui";
 ```
 
-- Catálogo de componentes con props: [docs/COMPONENTES.md](docs/COMPONENTES.md)
+- Índice de componentes, con una ficha para cada uno: [docs/llms.txt](docs/llms.txt)
+- Catálogo completo con props: [docs/COMPONENTES.md](docs/COMPONENTES.md)
 - Iconos por uso y palabra clave: [docs/ICONOS.md](docs/ICONOS.md)
 - Instrucciones para agentes de IA y reglas de uso: [AGENTS.md](AGENTS.md)
-- Storybook (todas las variantes en vivo): https://ui.lbyte.pe
+- Storybook (todas las variantes en vivo): https://ui.lbyte.pe. Índice para agentes: https://ui.lbyte.pe/llms.txt
 
 Este paquete solo reexporta los paquetes `@rubenpazch/*`; se publica junto con ellos desde
 [lbyte-ui-library](https://github.com/rubenpazch/lbyte-ui-library).

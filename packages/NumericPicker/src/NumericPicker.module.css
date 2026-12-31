@@ -6,11 +6,11 @@
 /* Label */
 .label {
   display: block;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  font-weight: 600;
+  font-size: var(--lb-font-size-sm);
+  line-height: var(--lb-line-height-sm);
+  font-weight: var(--lb-font-weight-semibold);
   color: var(--lb-color-neutral-700);
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--lb-space-1);
 }
 
 .required {
@@ -29,7 +29,7 @@
   top: 50%;
   transform: translateY(-50%);
   color: var(--lb-color-neutral-600);
-  font-weight: 500;
+  font-weight: var(--lb-font-weight-medium);
   pointer-events: none;
 }
 
@@ -38,11 +38,11 @@
   width: 100%;
   background-color: var(--lb-color-background);
   color: var(--lb-color-foreground);
-  padding: 0.625rem 3rem;
+  padding: var(--lb-space-2-5) var(--lb-space-12);
   border: 2px solid var(--lb-color-neutral-300);
-  border-radius: 0.5rem;
+  border-radius: var(--lb-radius-md);
   outline: none;
-  transition: all 150ms ease;
+  transition: all var(--lb-duration-base) var(--lb-ease);
 }
 
 .input::placeholder {
@@ -52,7 +52,7 @@
 
 .input:focus {
   border-color: var(--lb-color-primary-accent);
-  box-shadow: 0 0 0 1px var(--lb-color-primary-accent);
+  box-shadow: var(--lb-focus-ring);
 }
 
 .input:disabled {
@@ -69,16 +69,16 @@
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
-  gap: 0.125rem;
+  gap: var(--lb-space-0-5);
 }
 
 /* Buttons */
 .button {
-  padding: 0.25rem 0.5rem;
+  padding: var(--lb-space-1) var(--lb-space-2);
   background: var(--lb-color-neutral-100);
   border: none;
-  border-radius: 0.125rem;
-  transition: all 150ms ease;
+  border-radius: var(--lb-radius-sm);
+  transition: all var(--lb-duration-base) var(--lb-ease);
   display: flex;
   align-items: center;
   justify-content: center;

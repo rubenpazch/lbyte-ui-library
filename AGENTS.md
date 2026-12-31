@@ -22,6 +22,7 @@ apps/storybook/         Storybook de toda la librería
 scripts/catalogo.mjs    genera el índice de ui, el catálogo, los README y el puente Tailwind
 scripts/generate-package.js  crea un paquete nuevo con todo lo necesario
 scripts/textos-check.mjs     pnpm textos:check: falla si un componente tiene texto escrito en el código
+scripts/diseno-check.mjs     pnpm diseno:check: falla si un estilo no usa los tokens
 docs/                   documentación interna (no se publica en npm)
 ```
 
@@ -49,7 +50,8 @@ Luego, en `packages/<nombre>/`:
    un comentario arriba: de ahí sale el catálogo que leen las apps. Exporta el componente como
    `default` (se publicará con el nombre del archivo) y exporta sus tipos (`<Comp>Props`…).
 2. `src/<Comp>.module.css`: solo tokens (`var(--lb-color-*)`, `var(--lb-space-*)`,
-   `var(--lb-radius-*)`…). Nada de hex, px sueltos ni clases de Tailwind.
+   `var(--lb-radius-*)`…). Nada de hex, px sueltos ni clases de Tailwind. Qué token va en cada caso:
+   [SISTEMA-DE-DISENO.md](packages/ui/docs/SISTEMA-DE-DISENO.md); lo comprueba `pnpm diseno:check`.
 3. Historias de cada variante y estado; pruebas de comportamiento y accesibilidad.
 4. `package.json` → bloque `lbyte`:
    - `categoria`: `maquetacion`, `acciones`, `formularios`, `navegacion`, `retroalimentacion`, `presentacion`,
@@ -82,11 +84,15 @@ Luego, en `packages/<nombre>/`:
 - **Colores por su papel, no por su tono**, para que sirvan en los cuatro temas: texto sobre un fondo suave
   → `-strong`; bordes → `-accent`/`-border`; relleno → `--lb-color-<estado>` con su `-foreground`.
   Nunca `white`, `black` ni opacidad para apagar texto. `pnpm auditoria` lo mide en el navegador.
+- **Solo tokens en los estilos.** `pnpm diseno:check` corre en el CI: falla con un token que no existe, un
+  tamaño, peso, radio, sombra, espacio, duración o capa escritos a mano, y si `tokens.ts` no coincide con
+  `tokens.css`. Una excepción lleva `/* diseno:permitido: motivo */`.
 - Todo lo que se toca mide al menos 24 px.
 - Paquete nuevo: agrega su ejemplo en `packages/ui/ejemplos/ejemplos.tsx`; `catalogo:check` lo exige.
 - Accesibilidad: roles y `aria-*`, foco visible (`--lb-color-ring`), navegable con teclado.
 - Sin dependencias nuevas sin necesidad: cada una la instalan todas las apps.
-- No edites a mano lo generado: `packages/ui/src/index.ts`, `packages/ui/docs/*`,
+- No edites a mano lo generado: `packages/ui/src/index.ts`, `packages/ui/docs/*` (menos
+  `SISTEMA-DE-DISENO.md`, que sí se escribe a mano),
   `packages/tokens/src/tailwind.css` ni la sección entre `<!-- catalogo:inicio -->` y
   `<!-- catalogo:fin -->` de los README.
 - `pnpm catalogo:check` corre en el CI: falla si olvidaste `pnpm catalogo` o el bloque `lbyte`,
@@ -101,3 +107,13 @@ Luego, en `packages/<nombre>/`:
 
 Changesets: al integrar en `main`, el workflow abre (o actualiza) el PR "chore: version packages";
 al integrar ese PR se publica en npm. Nunca publiques a mano.
+
+## Artefacto del sistema de diseño
+
+La referencia visual está en claude.ai (privada de la cuenta personal): <https://claude.ai/artifact/8JEY3Pq7uwdTJLXqJ5D7WQ>.
+Se genera desde el código; no se edita a mano. Si cambian los tokens, la guía o los componentes:
+
+1. `pnpm diseno:artefacto <carpeta fuera del repo>` escribe `<carpeta>/project/` y capturas de cada muestra para revisarlas.
+2. Publica `project/` sobre ese mismo artefacto, con `project/design-system.json` incluido.
+
+Cada componente nuevo lleva su muestra en `packages/ui/ejemplos/muestras.tsx`.

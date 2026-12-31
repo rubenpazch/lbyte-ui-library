@@ -92,6 +92,7 @@ export const IconOnly: Story = {
     size: "small",
     variant: "default",
     icon: viewIcon,
+    "aria-label": "Ver",
   },
 };
 
@@ -100,6 +101,7 @@ export const IconOnlyMedium: Story = {
     size: "medium",
     variant: "default",
     icon: viewIcon,
+    "aria-label": "Ver",
   },
 };
 
@@ -277,9 +279,24 @@ export const IconOnlyButtons: Story = {
   },
   render: () => (
     <div className="space-x-2">
-      <IconButton size="small" variant="default" icon={editIcon} />
-      <IconButton size="medium" variant="blue" icon={viewIcon} />
-      <IconButton size="medium" variant="black" icon={plusIcon} />
+      <IconButton
+        size="small"
+        variant="default"
+        icon={editIcon}
+        aria-label="Editar"
+      />
+      <IconButton
+        size="medium"
+        variant="blue"
+        icon={viewIcon}
+        aria-label="Ver"
+      />
+      <IconButton
+        size="medium"
+        variant="black"
+        icon={plusIcon}
+        aria-label="Agregar"
+      />
     </div>
   ),
 } as Story;
@@ -566,6 +583,7 @@ export const SquareShape: Story = {
             variant="blue"
             icon={viewIcon}
             filled
+            aria-label="Ver"
           />
           <IconButton
             shape="square"
@@ -573,6 +591,7 @@ export const SquareShape: Story = {
             variant="secondary"
             icon={editIcon}
             filled
+            aria-label="Editar"
           />
           <IconButton
             shape="square"
@@ -580,6 +599,7 @@ export const SquareShape: Story = {
             variant="pink"
             icon={plusIcon}
             filled
+            aria-label="Agregar"
           />
           <IconButton
             shape="square"
@@ -587,6 +607,7 @@ export const SquareShape: Story = {
             variant="black"
             icon={viewIcon}
             filled
+            aria-label="Ver"
           />
         </div>
       </div>
@@ -602,6 +623,7 @@ export const SquareShape: Story = {
             variant="blue"
             icon={viewIcon}
             filled
+            aria-label="Ver"
           />
           <IconButton
             shape="square"
@@ -609,6 +631,7 @@ export const SquareShape: Story = {
             variant="secondary"
             icon={editIcon}
             filled
+            aria-label="Editar"
           />
           <IconButton
             shape="square"
@@ -616,6 +639,7 @@ export const SquareShape: Story = {
             variant="pink"
             icon={plusIcon}
             filled
+            aria-label="Agregar"
           />
           <IconButton
             shape="square"
@@ -623,6 +647,7 @@ export const SquareShape: Story = {
             variant="black"
             icon={viewIcon}
             filled
+            aria-label="Ver"
           />
           <IconButton
             shape="square"
@@ -630,6 +655,7 @@ export const SquareShape: Story = {
             variant="warning"
             icon={editIcon}
             filled
+            aria-label="Editar"
           />
         </div>
       </div>
@@ -644,24 +670,28 @@ export const SquareShape: Story = {
             size="medium"
             variant="blue"
             icon={viewIcon}
+            aria-label="Ver"
           />
           <IconButton
             shape="square"
             size="medium"
             variant="secondary"
             icon={editIcon}
+            aria-label="Editar"
           />
           <IconButton
             shape="square"
             size="medium"
             variant="pink"
             icon={plusIcon}
+            aria-label="Agregar"
           />
           <IconButton
             shape="square"
             size="medium"
             variant="black"
             icon={viewIcon}
+            aria-label="Ver"
           />
         </div>
       </div>
@@ -677,6 +707,7 @@ export const SquareShape: Story = {
             variant="blue"
             icon={viewIcon}
             quiet
+            aria-label="Ver"
           />
           <IconButton
             shape="square"
@@ -684,6 +715,7 @@ export const SquareShape: Story = {
             variant="secondary"
             icon={editIcon}
             quiet
+            aria-label="Editar"
           />
           <IconButton
             shape="square"
@@ -691,6 +723,7 @@ export const SquareShape: Story = {
             variant="pink"
             icon={plusIcon}
             quiet
+            aria-label="Agregar"
           />
           <IconButton
             shape="square"
@@ -698,6 +731,7 @@ export const SquareShape: Story = {
             variant="black"
             icon={viewIcon}
             quiet
+            aria-label="Ver"
           />
         </div>
       </div>
@@ -714,6 +748,7 @@ export const SquareShape: Story = {
             icon={viewIcon}
             filled
             disabled
+            aria-label="Ver"
           />
           <IconButton
             shape="square"
@@ -722,6 +757,7 @@ export const SquareShape: Story = {
             icon={editIcon}
             filled
             disabled
+            aria-label="Editar"
           />
           <IconButton
             shape="square"
@@ -730,6 +766,7 @@ export const SquareShape: Story = {
             icon={plusIcon}
             quiet
             disabled
+            aria-label="Agregar"
           />
         </div>
       </div>
@@ -790,6 +827,7 @@ export const RoundedVsSquare: Story = {
             variant="blue"
             icon={viewIcon}
             filled
+            aria-label="Ver"
           />
           <IconButton
             shape="rounded"
@@ -797,6 +835,7 @@ export const RoundedVsSquare: Story = {
             variant="secondary"
             icon={editIcon}
             filled
+            aria-label="Editar"
           />
           <IconButton
             shape="rounded"
@@ -804,6 +843,7 @@ export const RoundedVsSquare: Story = {
             variant="pink"
             icon={plusIcon}
             filled
+            aria-label="Agregar"
           />
           <IconButton
             shape="rounded"
@@ -811,6 +851,7 @@ export const RoundedVsSquare: Story = {
             variant="black"
             icon={viewIcon}
             filled
+            aria-label="Ver"
           />
         </div>
       </div>
@@ -826,6 +867,7 @@ export const RoundedVsSquare: Story = {
             variant="blue"
             icon={viewIcon}
             filled
+            aria-label="Ver"
           />
           <IconButton
             shape="square"
@@ -833,6 +875,7 @@ export const RoundedVsSquare: Story = {
             variant="secondary"
             icon={editIcon}
             filled
+            aria-label="Editar"
           />
           <IconButton
             shape="square"
@@ -840,6 +883,7 @@ export const RoundedVsSquare: Story = {
             variant="pink"
             icon={plusIcon}
             filled
+            aria-label="Agregar"
           />
           <IconButton
             shape="square"
@@ -847,6 +891,7 @@ export const RoundedVsSquare: Story = {
             variant="black"
             icon={viewIcon}
             filled
+            aria-label="Ver"
           />
         </div>
       </div>

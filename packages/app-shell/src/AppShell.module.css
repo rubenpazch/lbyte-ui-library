@@ -10,7 +10,7 @@
   position: absolute;
   left: var(--lb-space-2);
   top: -100px;
-  z-index: 100;
+  z-index: var(--lb-z-skip-link);
   padding: var(--lb-space-2) var(--lb-space-3);
   border-radius: var(--lb-radius-md);
   background: var(--lb-color-primary);
@@ -32,7 +32,7 @@
 .top {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: var(--lb-z-header);
 }
 
 .header {
@@ -151,7 +151,7 @@
 .contentLoading {
   opacity: 0.35;
   pointer-events: none;
-  transition: opacity 150ms ease;
+  transition: opacity var(--lb-duration-base) var(--lb-ease);
 }
 
 .loading {
@@ -175,7 +175,7 @@
 .spinner {
   width: 1rem;
   height: 1rem;
-  border: 2px solid var(--lb-color-primary-subtle, var(--lb-color-border));
+  border: 2px solid var(--lb-color-primary-subtle);
   border-top-color: var(--lb-color-primary);
   border-radius: 50%;
   animation: giro 0.8s linear infinite;
@@ -202,6 +202,6 @@
     display: none;
   }
   .withBottomNav .main {
-    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--lb-space-16) + env(safe-area-inset-bottom));
   }
 }

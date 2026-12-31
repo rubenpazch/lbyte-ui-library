@@ -32,17 +32,17 @@ export interface TabsProps {
   value?: string;
   /** Recibe el `id` de la pestaña elegida. */
   onChange?: (tabId: string) => void;
-  /** Called when a tab is activated. Use for lazy loading data */
+  /** Se llama al abrir una pestaña; sirve para cargar sus datos. */
   onLoad?: (tabId: string) => void | Promise<void>;
-  /** Loading state for the active tab content */
+  /** Muestra que el contenido de la pestaña activa está cargando. */
   loading?: boolean;
-  /** Custom loading component */
+  /** Lo que se ve mientras carga, en vez del indicador de la librería. */
   loadingComponent?: React.ReactNode;
-  /** Render function for tab content (alternative to content prop in Tab) */
+  /** Dibuja el contenido de la pestaña, en vez de `content` en cada una. */
   renderContent?: (tabId: string) => React.ReactNode;
-  /** Lazy mode - only calls onLoad when tab is first visited */
+  /** Llama a `onLoad` solo la primera vez que se abre cada pestaña. */
   lazy?: boolean;
-  /** Orientation of tabs - horizontal (default) or vertical (left-aligned) */
+  /** `horizontal` (por defecto) o `vertical` (a la izquierda). */
   orientation?: TabOrientation;
   className?: string;
   /** Nombre accesible del grupo de pestañas (por defecto "Pestañas"). */

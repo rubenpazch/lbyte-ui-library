@@ -262,6 +262,7 @@ export const BudgetForm: Story = {
             </span>
             <input
               type="text"
+              aria-label="Balance Due"
               value={balanceDue}
               disabled
               className="w-full pl-12 pr-3 py-2.5 border-2 border-lb-border rounded-lg bg-lb-neutral-50 cursor-not-allowed text-lb-muted-foreground"

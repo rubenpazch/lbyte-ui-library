@@ -82,8 +82,8 @@ export const WithAvatar: Story = {
           width: 24,
           height: 24,
           borderRadius: "9999px",
-          background: "#e0f2fe",
-          color: "#0ea5e9",
+          background: "var(--lb-color-blue-subtle)",
+          color: "var(--lb-color-blue-strong)",
           fontWeight: 700,
           fontSize: 12,
         }}

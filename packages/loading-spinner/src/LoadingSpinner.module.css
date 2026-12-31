@@ -20,7 +20,7 @@
 
 /* Spinner base */
 .spinner {
-  border-radius: 9999px;
+  border-radius: var(--lb-radius-full);
   border-width: 2px;
   animation: spin 1s linear infinite;
 }
@@ -62,18 +62,18 @@
 
 /* Spacing */
 .spacingDefault {
-  margin: 0 auto 1rem auto;
+  margin: 0 auto var(--lb-space-4) auto;
 }
 
 /* Dots container */
 .dotsContainer {
   display: flex;
-  gap: 0.25rem;
+  gap: var(--lb-space-1);
 }
 
 .dotsContainerInline {
   display: flex;
-  gap: 0.25rem;
+  gap: var(--lb-space-1);
 }
 
 /* Dot sizes */
@@ -107,7 +107,7 @@
 
 /* Dot */
 .dot {
-  border-radius: 9999px;
+  border-radius: var(--lb-radius-full);
   animation: bounce 1s ease-in-out infinite;
 }
 
@@ -125,7 +125,7 @@
 
 /* Pulse */
 .pulse {
-  border-radius: 9999px;
+  border-radius: var(--lb-radius-full);
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
@@ -137,7 +137,7 @@
 .ringBackground {
   position: absolute;
   inset: 0;
-  border-radius: 9999px;
+  border-radius: var(--lb-radius-full);
   border-width: 2px;
   opacity: 0.25;
 }
@@ -145,7 +145,7 @@
 .ringSpinner {
   position: absolute;
   inset: 0;
-  border-radius: 9999px;
+  border-radius: var(--lb-radius-full);
   border-width: 2px;
   border-color: transparent;
   animation: spin 1s linear infinite;
@@ -172,9 +172,9 @@
 /* Message */
 .message {
   color: var(--lb-color-neutral-600);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  margin-top: 0.5rem;
+  font-size: var(--lb-font-size-sm);
+  line-height: var(--lb-line-height-sm);
+  margin-top: var(--lb-space-2);
 }
 
 /* Animations */

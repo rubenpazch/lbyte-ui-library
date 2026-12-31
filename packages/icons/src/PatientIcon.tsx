@@ -1,12 +1,15 @@
 import React from "react";
 
 interface PatientIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
   color?: string;
 }
 
 const PatientIcon: React.FC<PatientIconProps> = ({
+  title,
   className = "",
   size = "md",
   color = "currentColor",
@@ -21,6 +24,9 @@ const PatientIcon: React.FC<PatientIconProps> = ({
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       className={`${sizeClasses[size]} ${className}`}
@@ -31,6 +37,7 @@ const PatientIcon: React.FC<PatientIconProps> = ({
       strokeLinecap="round"
       strokeLinejoin="round"
     >
+      {title && <title>{title}</title>}
       <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
       <circle cx="12" cy="7" r="4" />
     </svg>

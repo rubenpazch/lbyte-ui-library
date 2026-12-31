@@ -1,12 +1,15 @@
 import React from "react";
 
 interface MenuIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
   color?: string;
 }
 
 const MenuIcon: React.FC<MenuIconProps> = ({
+  title,
   className = "",
   size = "md",
   color = "currentColor",
@@ -21,6 +24,9 @@ const MenuIcon: React.FC<MenuIconProps> = ({
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       className={`${sizeClasses[size]} ${className}`}
@@ -28,6 +34,7 @@ const MenuIcon: React.FC<MenuIconProps> = ({
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
     >
+      {title && <title>{title}</title>}
       <path
         d="M1 12C1 11.4477 1.44772 11 2 11H22C22.5523 11 23 11.4477 23 12C23 12.5523 22.5523 13 22 13H2C1.44772 13 1 12.5523 1 12Z"
         fill={color}

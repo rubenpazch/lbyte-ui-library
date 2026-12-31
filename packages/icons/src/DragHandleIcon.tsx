@@ -1,6 +1,8 @@
 import React from "react";
 
 interface DragHandleIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
 }
@@ -16,6 +18,7 @@ interface DragHandleIconProps {
  * <DragHandleIcon className="w-6 h-6 text-gray-400" />
  */
 const DragHandleIcon: React.FC<DragHandleIconProps> = ({
+  title,
   className = "",
   size = "md",
 }) => {
@@ -31,14 +34,17 @@ const DragHandleIcon: React.FC<DragHandleIconProps> = ({
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       fill="currentColor"
       className={defaultClasses}
-      aria-hidden="true"
     >
+      {title && <title>{title}</title>}
       <path d="M10 9a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm0 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm8-6a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm0 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0z" />
     </svg>
   );

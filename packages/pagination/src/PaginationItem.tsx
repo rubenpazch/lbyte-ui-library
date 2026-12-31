@@ -17,9 +17,9 @@ export interface PaginationItemProps extends Omit<
   React.ButtonHTMLAttributes<HTMLButtonElement>,
   "type"
 > {
-  /** The page number */
+  /** Número de página. */
   page: number;
-  /** The type of pagination item */
+  /** Qué es el elemento: página, flecha o puntos suspensivos. */
   type:
     | "page"
     | "first"
@@ -28,13 +28,13 @@ export interface PaginationItemProps extends Omit<
     | "previous"
     | "start-ellipsis"
     | "end-ellipsis";
-  /** If true, the item is selected/active */
+  /** Es la página actual. */
   selected?: boolean;
-  /** The shape of the pagination items */
+  /** Forma de los botones. */
   shape?: PaginationShape;
-  /** The size of the component */
+  /** Tamaño del botón. */
   size?: PaginationSize;
-  /** The variant to use */
+  /** Aspecto: texto, borde o relleno. */
   variant?: PaginationVariant;
   /** Textos (por defecto, los del idioma activo): `first`, `last`, `next`, `previous`, `page`. */
   labels?: Partial<UiMessages["pagination"]>;

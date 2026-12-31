@@ -4,7 +4,7 @@
 
 .rootVertical {
   display: flex;
-  gap: 1.5rem;
+  gap: var(--lb-space-6);
 }
 
 .navContainer {
@@ -20,7 +20,7 @@
   width: auto;
   flex-shrink: 0;
   border-right: 1px solid var(--lb-color-neutral-200);
-  padding-right: 1.5rem;
+  padding-right: var(--lb-space-6);
 }
 
 .nav {
@@ -29,7 +29,7 @@
 
 .navHorizontal {
   margin-bottom: -1px;
-  gap: 2rem;
+  gap: var(--lb-space-8);
   /* Si las pestañas no caben, la fila se desliza de lado en vez de ensanchar la página */
   overflow-x: auto;
   scrollbar-width: thin;
@@ -42,34 +42,34 @@
 
 .navVertical {
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--lb-space-2);
 }
 
 .tabButton {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-weight: 500;
-  font-size: 0.875rem;
+  gap: var(--lb-space-2);
+  font-weight: var(--lb-font-weight-medium);
+  font-size: var(--lb-font-size-sm);
   transition:
-    color 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease;
+    color var(--lb-duration-slow) var(--lb-ease),
+    background-color var(--lb-duration-slow) var(--lb-ease),
+    border-color var(--lb-duration-slow) var(--lb-ease);
   background: transparent;
   border: none;
 }
 
 .tabButtonHorizontal {
-  padding: 1rem 0.25rem;
+  padding: var(--lb-space-4) var(--lb-space-1);
   border-bottom: 2px solid transparent;
 }
 
 .tabButtonVertical {
-  padding: 0.5rem 0.75rem;
+  padding: var(--lb-space-2) var(--lb-space-3);
   border-left: 2px solid transparent;
   margin-left: -1px;
-  border-radius: 0.5rem;
+  border-radius: var(--lb-radius-md);
 }
 
 .tabActiveHorizontal {
@@ -104,7 +104,7 @@
 }
 
 .tabDisabled {
-  opacity: 0.5;
+  opacity: var(--lb-opacity-disabled);
   cursor: not-allowed;
 }
 
@@ -131,11 +131,11 @@
 }
 
 .badge {
-  margin-left: 0.5rem;
-  padding: 0.125rem 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  border-radius: 9999px;
+  margin-left: var(--lb-space-2);
+  padding: var(--lb-space-0-5) var(--lb-space-2);
+  font-size: var(--lb-font-size-xs);
+  font-weight: var(--lb-font-weight-semibold);
+  border-radius: var(--lb-radius-full);
   background: var(--lb-color-primary-subtle);
   color: var(--lb-color-primary-strong);
 }
@@ -145,7 +145,7 @@
 }
 
 .contentHorizontal {
-  margin-top: 1.5rem;
+  margin-top: var(--lb-space-6);
 }
 
 .contentVertical {
@@ -158,13 +158,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 3rem 0;
+  padding: var(--lb-space-12) 0;
 }
 
 .spinner {
   width: 2rem;
   height: 2rem;
-  border-radius: 9999px;
+  border-radius: var(--lb-radius-full);
   border-bottom: 2px solid var(--lb-color-primary);
   border-left: 2px solid transparent;
   border-right: 2px solid transparent;

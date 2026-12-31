@@ -12,9 +12,9 @@ const meta: Meta<typeof BottomNavigation> = {
   title: "Navegación/BottomNavigation",
   component: BottomNavigation,
   tags: ["autodocs"],
+  globals: { viewport: { value: "mobile1", isRotated: false } },
   parameters: {
     layout: "fullscreen",
-    viewport: { defaultViewport: "mobile1" },
     docs: {
       description: {
         component:

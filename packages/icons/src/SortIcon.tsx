@@ -1,6 +1,8 @@
 import React from "react";
 
 interface SortIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
 }
@@ -15,7 +17,11 @@ interface SortIconProps {
  * <SortIcon size="md" />
  * <SortIcon className="w-6 h-6 text-blue-600" />
  */
-const SortIcon: React.FC<SortIconProps> = ({ className = "", size = "md" }) => {
+const SortIcon: React.FC<SortIconProps> = ({
+  title,
+  className = "",
+  size = "md",
+}) => {
   const sizeClasses = {
     sm: "w-4 h-4",
     md: "w-5 h-5",
@@ -28,6 +34,9 @@ const SortIcon: React.FC<SortIconProps> = ({ className = "", size = "md" }) => {
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       xmlns="http://www.w3.org/2000/svg"
@@ -38,8 +47,8 @@ const SortIcon: React.FC<SortIconProps> = ({ className = "", size = "md" }) => {
       strokeLinecap="round"
       strokeLinejoin="round"
       className={defaultClasses}
-      aria-hidden="true"
     >
+      {title && <title>{title}</title>}
       <path d="M3 6h18" />
       <path d="M7 12h10" />
       <path d="M10 18h4" />

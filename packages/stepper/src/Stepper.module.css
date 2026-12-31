@@ -1,6 +1,6 @@
 /* Container */
 .container {
-  margin-bottom: 2rem;
+  margin-bottom: var(--lb-space-8);
 }
 
 /* Step container */
@@ -24,41 +24,41 @@
 
 /* Circle */
 .circle {
-  border-radius: 9999px;
+  border-radius: var(--lb-radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
-  transition: all 150ms ease;
+  font-weight: var(--lb-font-weight-semibold);
+  transition: all var(--lb-duration-base) var(--lb-ease);
 }
 
 /* Circle sizes */
 .circleSmall {
   width: 1.5rem;
   height: 1.5rem;
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: var(--lb-font-size-xs);
+  line-height: var(--lb-line-height-xs);
 }
 
 .circleMedium {
   width: 2.5rem;
   height: 2.5rem;
-  font-size: 1rem;
-  line-height: 1.5rem;
+  font-size: var(--lb-font-size-md);
+  line-height: var(--lb-line-height-md);
 }
 
 .circleLarge {
   width: 4rem;
   height: 4rem;
-  font-size: 1.25rem;
-  line-height: 1.75rem;
+  font-size: var(--lb-font-size-xl);
+  line-height: var(--lb-line-height-xl);
 }
 
 /* Circle states */
 .circleActive {
   background: var(--lb-color-primary);
   color: var(--lb-color-primary-foreground);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--lb-shadow-md);
   transform: scale(1.1);
 }
 
@@ -86,31 +86,31 @@
 
 /* Title */
 .title {
-  margin-top: 0.5rem;
-  font-weight: 500;
-  transition: all 150ms ease;
+  margin-top: var(--lb-space-2);
+  font-weight: var(--lb-font-weight-medium);
+  transition: all var(--lb-duration-base) var(--lb-ease);
 }
 
 /* Title sizes */
 .titleSmall {
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: var(--lb-font-size-xs);
+  line-height: var(--lb-line-height-xs);
 }
 
 .titleMedium {
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: var(--lb-font-size-sm);
+  line-height: var(--lb-line-height-sm);
 }
 
 .titleLarge {
-  font-size: 1.125rem;
-  line-height: 1.75rem;
+  font-size: var(--lb-font-size-lg);
+  line-height: var(--lb-line-height-lg);
 }
 
 /* Title states */
 .titleActive {
   color: var(--lb-color-primary-hover);
-  font-weight: 700;
+  font-weight: var(--lb-font-weight-bold);
 }
 
 .titleClickable {
@@ -162,9 +162,9 @@
 .connector {
   height: 0.25rem;
   flex: 1;
-  margin-left: 1rem;
-  margin-right: 1rem;
-  margin-top: -1.25rem;
+  margin-left: var(--lb-space-4);
+  margin-right: var(--lb-space-4);
+  margin-top: calc(var(--lb-space-5) * -1);
 }
 
 .connectorCompleted {

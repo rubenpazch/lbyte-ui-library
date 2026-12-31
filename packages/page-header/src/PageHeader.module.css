@@ -64,8 +64,8 @@
 .title {
   margin: 0;
   font-size: var(--lb-font-size-2xl);
-  font-weight: var(--lb-font-weight-bold);
-  line-height: var(--lb-line-height-tight);
+  font-weight: var(--lb-font-weight-semibold);
+  line-height: var(--lb-line-height-2xl);
   color: var(--lb-color-foreground);
 }
 

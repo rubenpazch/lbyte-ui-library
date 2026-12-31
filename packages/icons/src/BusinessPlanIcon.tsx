@@ -1,6 +1,8 @@
 import * as React from "react";
 
 export interface BusinessPlanIconProps extends React.SVGProps<SVGSVGElement> {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   size?: "sm" | "md" | "lg";
   color?: string;
   className?: string;
@@ -13,6 +15,7 @@ const sizeMap = {
 };
 
 export const BusinessPlanIcon: React.FC<BusinessPlanIconProps> = ({
+  title,
   size = "md",
   color = "currentColor",
   className = "",
@@ -21,6 +24,9 @@ export const BusinessPlanIcon: React.FC<BusinessPlanIconProps> = ({
   const dimension = typeof size === "string" ? sizeMap[size] || 24 : size;
   return (
     <svg
+      role={title || props["aria-label"] ? "img" : undefined}
+      aria-hidden={title || props["aria-label"] ? undefined : true}
+      focusable="false"
       xmlns="http://www.w3.org/2000/svg"
       width={dimension}
       height={dimension}
@@ -33,6 +39,7 @@ export const BusinessPlanIcon: React.FC<BusinessPlanIconProps> = ({
       className={`icon icon-tabler icons-tabler-outline icon-tabler-businessplan ${className}`.trim()}
       {...props}
     >
+      {title && <title>{title}</title>}
       <path stroke="none" d="M0 0h24v24H0z" fill="none" />
       <path d="M16 6m-5 0a5 3 0 1 0 10 0a5 3 0 1 0 -10 0" />
       <path d="M11 6v4c0 1.657 2.239 3 5 3s5 -1.343 5 -3v-4" />

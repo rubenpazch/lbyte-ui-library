@@ -4,9 +4,16 @@ import { UiLocaleProvider, type UiLocale } from "@rubenpazch/shared";
 import "@rubenpazch/tokens/tokens.css";
 import "@rubenpazch/tokens/base.css";
 import "./tailwind.css";
+import { PaginaComponente } from "./PaginaComponente";
 
 const preview: Preview = {
   parameters: {
+    docs: { page: PaginaComponente },
+    options: {
+      storySort: { order: ["Empezar", "Sistema de diseño", "*"] },
+    },
+    // Un fallo de accesibilidad hace fallar la prueba de la historia (pnpm historias).
+    a11y: { test: "error" },
     controls: {
       matchers: {
         color: /(background|color)$/i,

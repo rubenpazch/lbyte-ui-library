@@ -21,13 +21,13 @@
   background: var(--lb-color-background);
   text-align: center;
   transition:
-    border-color 150ms ease,
-    background 150ms ease;
+    border-color var(--lb-duration-base) var(--lb-ease),
+    background var(--lb-duration-base) var(--lb-ease);
 }
 
 .active {
   border-color: var(--lb-color-primary);
-  background: var(--lb-color-primary-subtle, var(--lb-color-muted));
+  background: var(--lb-color-primary-subtle);
 }
 
 .invalid {
@@ -35,7 +35,7 @@
 }
 
 .disabled {
-  opacity: 0.6;
+  opacity: var(--lb-opacity-disabled);
 }
 
 .icon {
@@ -61,7 +61,7 @@
 }
 
 .choose:hover:not(:disabled) {
-  background: var(--lb-color-primary-subtle, var(--lb-color-muted));
+  background: var(--lb-color-primary-subtle);
 }
 
 .choose:focus-visible {
@@ -71,7 +71,7 @@
 
 .choose:disabled {
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: var(--lb-opacity-disabled);
 }
 
 /* El input real queda oculto pero accesible (lo asocia la etiqueta). */

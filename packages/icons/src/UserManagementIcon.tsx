@@ -1,12 +1,15 @@
 import React from "react";
 
 interface UserManagementIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
   color?: string;
 }
 
 const UserManagementIcon: React.FC<UserManagementIconProps> = ({
+  title,
   className = "",
   size = "md",
   color = "currentColor",
@@ -21,6 +24,9 @@ const UserManagementIcon: React.FC<UserManagementIconProps> = ({
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       className={`${sizeClasses[size]} ${className}`}
@@ -28,6 +34,7 @@ const UserManagementIcon: React.FC<UserManagementIconProps> = ({
       fill="none"
       viewBox="0 0 24 24"
     >
+      {title && <title>{title}</title>}
       <path
         stroke={color}
         strokeLinecap="square"

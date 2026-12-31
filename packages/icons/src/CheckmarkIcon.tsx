@@ -1,6 +1,8 @@
 import React from "react";
 
 interface CheckmarkIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
 }
@@ -16,6 +18,7 @@ interface CheckmarkIconProps {
  * <CheckmarkIcon className="w-5 h-5 text-white" />
  */
 const CheckmarkIcon: React.FC<CheckmarkIconProps> = ({
+  title,
   className = "",
   size = "md",
 }) => {
@@ -31,6 +34,9 @@ const CheckmarkIcon: React.FC<CheckmarkIconProps> = ({
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       xmlns="http://www.w3.org/2000/svg"
@@ -40,6 +46,7 @@ const CheckmarkIcon: React.FC<CheckmarkIconProps> = ({
       stroke="currentColor"
       className={combinedClasses}
     >
+      {title && <title>{title}</title>}
       <path
         strokeLinecap="round"
         strokeLinejoin="round"

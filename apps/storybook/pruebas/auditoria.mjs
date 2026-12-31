@@ -124,7 +124,7 @@ async function trabajar() {
                 // WCAG 1.4.3 no pide contraste a lo desactivado.
                 if (
                   el.closest(
-                    '[aria-disabled="true"], [data-disabled]:not([data-disabled="false"]), :disabled, [inert]',
+                    '[aria-disabled="true"], [data-disabled]:not([data-disabled="false"]), :disabled, [inert], [aria-busy="true"]',
                   )
                 )
                   return false;

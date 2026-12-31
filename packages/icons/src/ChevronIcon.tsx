@@ -1,6 +1,8 @@
 import React from "react";
 
 interface ChevronIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
   color?: string;
@@ -8,6 +10,7 @@ interface ChevronIconProps {
 }
 
 const ChevronIcon: React.FC<ChevronIconProps> = ({
+  title,
   className = "",
   size = "md",
   color = "currentColor",
@@ -32,6 +35,9 @@ const ChevronIcon: React.FC<ChevronIconProps> = ({
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       className={`${sizeClasses[size]} ${className}`}
@@ -42,6 +48,7 @@ const ChevronIcon: React.FC<ChevronIconProps> = ({
       strokeLinecap="round"
       strokeLinejoin="round"
     >
+      {title && <title>{title}</title>}
       <path d="M6 9l6 6 6-6" transform={rotation} />
     </svg>
   );

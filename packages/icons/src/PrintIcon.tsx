@@ -1,6 +1,8 @@
 import React from "react";
 
 interface PrintIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
   color?: string;
@@ -17,6 +19,7 @@ interface PrintIconProps {
  * <PrintIcon className="w-6 h-6 text-blue-600" />
  */
 const PrintIcon: React.FC<PrintIconProps> = ({
+  title,
   className = "",
   size = "md",
   color = "currentColor",
@@ -33,6 +36,9 @@ const PrintIcon: React.FC<PrintIconProps> = ({
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       xmlns="http://www.w3.org/2000/svg"
@@ -43,8 +49,8 @@ const PrintIcon: React.FC<PrintIconProps> = ({
       strokeLinecap="round"
       strokeLinejoin="round"
       className={defaultClasses}
-      aria-hidden="true"
     >
+      {title && <title>{title}</title>}
       <polyline points="6 9 6 2 18 2 18 9"></polyline>
       <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
       <rect x="6" y="14" width="12" height="8"></rect>

@@ -8,16 +8,35 @@ Este archivo viaja dentro del paquete npm: si lo estás leyendo en
 **Toda interfaz de una app Lbyte se construye con `@rubenpazch/ui`.** Antes de escribir un
 botón, un campo, un modal, una paginación, un loader o un icono, búscalo en el catálogo:
 
-- `node_modules/@rubenpazch/ui/docs/COMPONENTES.md` — catálogo legible: qué es cada componente,
-  cuándo usarlo, cuándo no, y sus props con tipos y valores posibles.
-- `node_modules/@rubenpazch/ui/docs/catalogo.json` — lo mismo en JSON (también exportado como
-  `@rubenpazch/ui/catalogo.json`).
-- `node_modules/@rubenpazch/ui/docs/ICONOS.md` — todos los iconos con su uso y palabras clave en
+- `node_modules/@rubenpazch/ui/docs/llms.txt`: índice corto, un componente por línea. Empieza aquí.
+- `node_modules/@rubenpazch/ui/docs/componentes/<Nombre>.md`: la ficha de cada uno, con cuándo usarlo,
+  cuándo no, un ejemplo, sus props y los tipos de los objetos que recibe (`DataTableColumn`,
+  `SidebarItem`, `TreeNode`…).
+- `node_modules/@rubenpazch/ui/docs/ICONOS.md`: todos los iconos con su uso y palabras clave en
   español.
+- `docs/COMPONENTES.md` (todas las fichas juntas, muy largo: no lo leas entero) y `docs/catalogo.json`
+  (lo mismo en JSON, exportado como `@rubenpazch/ui/catalogo.json`) son para buscar y para herramientas.
 
-`COMPONENTES.md` es largo: no lo leas entero. Busca `#### NombreDelComponente` para sus props y
-`Tipos de` en el mismo paquete para los objetos que se le pasan (`DataTableColumn`, `SidebarItem`,
-`TreeNode`…), con cada campo explicado.
+Lo mismo está publicado en <https://ui.lbyte.pe>, con cada componente en vivo; el índice es
+<https://ui.lbyte.pe/llms.txt>. El sitio muestra **la última versión**: si la app tiene otra instalada,
+manda lo que hay en `node_modules`.
+
+### Que la app lo sepa
+
+Un agente no mira `node_modules` por su cuenta. Copia esto en el `CLAUDE.md` o `AGENTS.md` de la app:
+
+```md
+## Interfaz: @rubenpazch/ui
+
+Toda la interfaz se hace con `@rubenpazch/ui`. Antes de crear o modificar una pantalla:
+
+1. Lee `node_modules/@rubenpazch/ui/AGENTS.md` (reglas) y busca en
+   `node_modules/@rubenpazch/ui/docs/llms.txt` el componente que necesitas.
+2. Lee su ficha: `node_modules/@rubenpazch/ui/docs/componentes/<Nombre>.md`.
+3. Colores, letra y espacios: `node_modules/@rubenpazch/ui/docs/SISTEMA-DE-DISENO.md`.
+
+Para verlos en vivo: https://ui.lbyte.pe (siempre la última versión; manda la instalada).
+```
 
 Si un componente existe, úsalo; no lo reescribas ni lo copies con Tailwind.
 
@@ -80,7 +99,9 @@ rutas internas (`dist/…`).
     `text-lb-muted-foreground`, `border-lb-border`, `rounded-lb-md`, `shadow-lb-md`, `p-lb-4`,
     `gap-lb-2`, `text-lb-sm`, `font-lb-sans`.
   - CSS: `var(--lb-color-primary)`, `var(--lb-space-4)`, `var(--lb-radius-md)`…
-  - La lista completa está en `@rubenpazch/ui/tokens.css`.
+  - **Qué token usar en cada caso** (tamaño y peso de cada texto, color por papel, espacios, sombras):
+    `node_modules/@rubenpazch/ui/docs/SISTEMA-DE-DISENO.md`. Los valores están en
+    `@rubenpazch/ui/tokens.css`.
 - **Tema oscuro y alto contraste**: ver la sección siguiente.
 - **Color de la marca** (p. ej. una app que se personaliza por organización): redefine
   `--lb-color-brand` en `:root`. El resto se deriva solo (hover, `-subtle`, `-border`, `-accent`,

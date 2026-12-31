@@ -14,6 +14,7 @@ export const fontFamily = {
 
 /** Tamaños de letra. */
 export const fontSize = {
+  "2xs": "0.6875rem",
   xs: "0.75rem",
   sm: "0.875rem",
   md: "1rem",
@@ -23,12 +24,12 @@ export const fontSize = {
   "3xl": "1.875rem",
   "4xl": "2.25rem",
   "5xl": "3rem",
-  h1: "2.25rem",
-  h2: "1.875rem",
-  h3: "1.5rem",
-  h4: "1.25rem",
-  h5: "1.125rem",
-  h6: "1rem",
+  h1: "1.875rem",
+  h2: "1.5rem",
+  h3: "1.25rem",
+  h4: "1.125rem",
+  h5: "1rem",
+  h6: "0.875rem",
   body: "1rem",
   small: "0.875rem",
 } as const;
@@ -41,8 +42,18 @@ export const fontWeight = {
   bold: 700,
 } as const;
 
-/** Interlineados. */
+/** Interlineados: uno por tamaño (`fontSize.sm` va con `lineHeight.sm`) y cuatro para cambiarlo a propósito. */
 export const lineHeight = {
+  "2xs": 1.4545,
+  xs: 1.3333,
+  sm: 1.4286,
+  md: 1.5,
+  lg: 1.5556,
+  xl: 1.4,
+  "2xl": 1.3333,
+  "3xl": 1.2,
+  "4xl": 1.1111,
+  "5xl": 1,
   tight: 1.15,
   snug: 1.3,
   normal: 1.5,
@@ -148,8 +159,11 @@ export const color = {
 /** Escala de espacios. */
 export const space = {
   0: "0",
+  "0-5": "0.125rem",
   1: "0.25rem",
+  "1-5": "0.375rem",
   2: "0.5rem",
+  "2-5": "0.625rem",
   3: "0.75rem",
   4: "1rem",
   5: "1.25rem",
@@ -184,6 +198,34 @@ export const shadow = {
   lg: "0 12px 30px rgba(15, 23, 42, 0.12)",
 } as const;
 
+/** Duración de las transiciones: `fast` (color), `base` (campos y botones), `slow` (algo que se mueve) y `slower` (un panel que entra). */
+export const duration = {
+  fast: "120ms",
+  base: "150ms",
+  slow: "200ms",
+  slower: "300ms",
+} as const;
+
+/** Curva de todas las transiciones. */
+export const ease = "cubic-bezier(0.4, 0, 0.2, 1)";
+
+/** Capas (`z-index`), de abajo hacia arriba. */
+export const zIndex = {
+  header: 20,
+  nav: 30,
+  banner: 40,
+  panel: 50,
+  "skip-link": 100,
+  modal: 1000,
+  menu: 1050,
+  tooltip: 1100,
+  toast: 1200,
+  blocking: 9998,
+} as const;
+
+/** Opacidad por estado. */
+export const opacity = { disabled: 0.6 } as const;
+
 /** Todos los tokens en un solo objeto. */
 export const tokens = {
   fontFamily,
@@ -196,6 +238,10 @@ export const tokens = {
   radius,
   controlHeight,
   shadow,
+  duration,
+  ease,
+  zIndex,
+  opacity,
 } as const;
 
 export type Tokens = typeof tokens;

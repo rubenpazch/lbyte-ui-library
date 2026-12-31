@@ -10,25 +10,25 @@ export interface AvatarProps extends Omit<
 > {
   /** Image source URL */
   src?: string;
-  /** Image srcset for responsive images */
+  /** Atributo `srcset` de la imagen, para pantallas distintas. */
   srcSet?: string;
-  /** Alt text for image */
+  /** Texto alternativo de la imagen. */
   alt?: string;
-  /** Children - can be text, icon, or fallback content */
+  /** Texto, icono o contenido que se ve si no hay imagen. */
   children?: React.ReactNode;
-  /** Shape variant of the avatar */
+  /** Forma del avatar. */
   variant?: AvatarVariant;
-  /** Size of the avatar */
+  /** Tamaño del avatar. */
   size?: AvatarSize;
-  /** Custom sizes object for more control */
+  /** Atributo `sizes` de la imagen (qué ancho ocupa en cada pantalla). */
   sizes?: string;
   /** Image loading strategy */
   loading?: ImgHTMLAttributes<HTMLImageElement>["loading"];
-  /** Callback fired when image fails to load */
+  /** Se llama si la imagen no carga. */
   onError?: React.ReactEventHandler<HTMLImageElement>;
-  /** Callback fired when image loads successfully */
+  /** Se llama cuando la imagen termina de cargar. */
   onLoad?: React.ReactEventHandler<HTMLImageElement>;
-  /** Custom component to use instead of default div */
+  /** Elemento o componente raíz, en vez de `div`. */
   component?: React.ElementType;
 }
 

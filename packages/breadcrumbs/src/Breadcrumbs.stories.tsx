@@ -44,7 +44,7 @@ export const NivelSinEnlace: Story = {
 export const Telefono: Story = {
   name: "Teléfono (plegada)",
   args: { items: ruta },
-  parameters: { viewport: { defaultViewport: "mobile1" } },
+  globals: { viewport: { value: "mobile1", isRotated: false } },
 };
 
 export const NombresLargos: Story = {
@@ -57,13 +57,13 @@ export const NombresLargos: Story = {
       { label: "Receta #218 del 30 de noviembre de 2026" },
     ],
   },
-  parameters: { viewport: { defaultViewport: "mobile1" } },
+  globals: { viewport: { value: "mobile1", isRotated: false } },
 };
 
 export const TelefonoSinPlegar: Story = {
   name: "Teléfono sin plegar (collapse={false})",
   args: { items: ruta, collapse: false },
-  parameters: { viewport: { defaultViewport: "mobile1" } },
+  globals: { viewport: { value: "mobile1", isRotated: false } },
 };
 
 export const EnIngles: Story = {
@@ -77,5 +77,5 @@ export const EnIngles: Story = {
     ],
     labels: { navigation: "Breadcrumbs", showMore: "Show more" },
   },
-  parameters: { viewport: { defaultViewport: "mobile1" } },
+  globals: { viewport: { value: "mobile1", isRotated: false } },
 };

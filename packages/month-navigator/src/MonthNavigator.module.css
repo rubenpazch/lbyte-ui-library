@@ -24,7 +24,7 @@
 }
 
 .arrow:disabled {
-  opacity: 0.4;
+  opacity: var(--lb-opacity-disabled);
   cursor: not-allowed;
 }
 

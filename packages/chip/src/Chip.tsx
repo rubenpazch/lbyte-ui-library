@@ -9,31 +9,31 @@ export type ChipColor =
 export type ChipSize = "sm" | "md";
 
 export interface ChipProps extends React.HTMLAttributes<HTMLElement> {
-  /** Content shown inside the chip */
+  /** Contenido del chip. */
   label?: React.ReactNode;
-  /** Visual style for the chip */
+  /** Aspecto: relleno, borde o tono suave. */
   variant?: ChipVariant;
-  /** Color theme for the chip */
+  /** Color del chip. */
   color?: ChipColor;
   /** Chip size */
   size?: ChipSize;
-  /** Leading icon rendered before the label */
+  /** Icono antes del texto. */
   icon?: React.ReactNode;
-  /** Avatar or custom element shown at the start */
+  /** Avatar u otro elemento al inicio. */
   avatar?: React.ReactNode;
-  /** Callback fired when the delete icon is clicked */
+  /** Se llama al pulsar el botón de quitar; si se pasa, el botón aparece. */
   onDelete?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   /** Custom delete icon element */
   deleteIcon?: React.ReactNode;
-  /** Accessible label for the delete button @deprecated Usa `labels.delete`. */
+  /** Texto accesible del botón de quitar. @deprecated Usa `labels.delete`. */
   deleteAriaLabel?: string;
-  /** Whether the chip behaves like a button */
+  /** El chip se puede pulsar, como un botón. */
   clickable?: boolean;
   /** Disabled state */
   disabled?: boolean;
-  /** Selected/pressed state for toggleable chips */
+  /** Marca el chip como elegido. */
   selected?: boolean;
-  /** Override root component */
+  /** Elemento o componente raíz. */
   component?: React.ElementType;
   /**
    * Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`);
@@ -103,6 +103,9 @@ const Chip = React.forwardRef<HTMLElement, ChipProps>(
 
     const Component = component || (shouldUseButton ? "button" : "div");
     const isButtonElement = Component === "button";
+    // Con las dos acciones, el chip y "quitar" son dos botones hermanos: uno dentro de otro no
+    // se puede usar con lector de pantalla.
+    const splitActions = !!clickable && !!onDelete && !component && !role;
 
     const classes = classNames(
       styles.root,
@@ -139,15 +142,27 @@ const Chip = React.forwardRef<HTMLElement, ChipProps>(
       }
     };
 
+    const action = {
+      role: roleProp,
+      tabIndex: computedTabIndex,
+      "aria-pressed": clickable ? selected : undefined,
+      "aria-disabled": disabled ? ("true" as const) : undefined,
+      onKeyDown: handleKeyDown,
+    };
+    const content = (
+      <>
+        {avatar && <span className={styles.avatar}>{avatar}</span>}
+        {icon && !avatar && <span className={styles.icon}>{icon}</span>}
+        {label && <span className={styles.label}>{label}</span>}
+      </>
+    );
+
     return (
       <Component
         ref={ref as React.Ref<HTMLElement>}
         className={classes}
         type={isButtonElement ? "button" : undefined}
-        role={roleProp}
-        tabIndex={computedTabIndex}
-        aria-pressed={clickable ? selected : undefined}
-        aria-disabled={disabled ? "true" : undefined}
+        {...(splitActions ? undefined : action)}
         data-variant={variant}
         data-color={color}
         data-size={size}
@@ -155,12 +170,15 @@ const Chip = React.forwardRef<HTMLElement, ChipProps>(
         data-disabled={disabled ? "true" : "false"}
         data-selected={selected ? "true" : "false"}
         onClick={disabled ? undefined : onClick}
-        onKeyDown={handleKeyDown}
         {...rest}
       >
-        {avatar && <span className={styles.avatar}>{avatar}</span>}
-        {icon && !avatar && <span className={styles.icon}>{icon}</span>}
-        {label && <span className={styles.label}>{label}</span>}
+        {splitActions ? (
+          <span className={styles.action} {...action}>
+            {content}
+          </span>
+        ) : (
+          content
+        )}
         {onDelete && (
           <button
             type="button"

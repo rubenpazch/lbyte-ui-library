@@ -44,11 +44,11 @@ export interface PaginationProps extends Omit<
   React.HTMLAttributes<HTMLElement>,
   "onChange"
 > {
-  /** Total number of pages */
+  /** Total de páginas. */
   count?: number;
-  /** The current page (1-based) */
+  /** Página actual (empieza en 1). */
   page?: number;
-  /** Default page if uncontrolled */
+  /** Página inicial si no se controla con `page`. */
   defaultPage?: number;
   /** Al cambiar de página (recibe solo el número). Preferido sobre onChange. */
   onPageChange?: (page: number) => void;
@@ -56,27 +56,27 @@ export interface PaginationProps extends Omit<
   onChange?: (event: React.ChangeEvent<unknown>, page: number) => void;
   /** Nombre accesible de la navegación (por defecto "Paginación"). */
   "aria-label"?: string;
-  /** If true, the component is disabled */
+  /** Deshabilita la paginación. */
   disabled?: boolean;
-  /** If true, hide the next-page button */
+  /** Oculta el botón de página siguiente. */
   hideNextButton?: boolean;
-  /** If true, hide the previous-page button */
+  /** Oculta el botón de página anterior. */
   hidePrevButton?: boolean;
-  /** If true, show the first-page button */
+  /** Muestra el botón de primera página. */
   showFirstButton?: boolean;
-  /** If true, show the last-page button */
+  /** Muestra el botón de última página. */
   showLastButton?: boolean;
-  /** Number of always visible pages at the beginning and end */
+  /** Páginas siempre visibles al inicio y al final. */
   boundaryCount?: number;
-  /** Number of always visible pages before and after the current page */
+  /** Páginas visibles a cada lado de la actual. */
   siblingCount?: number;
-  /** The shape of the pagination items */
+  /** Forma de los botones. */
   shape?: PaginationShape;
-  /** The size of the pagination component */
+  /** Tamaño de los botones. */
   size?: PaginationSize;
-  /** The variant to use */
+  /** Aspecto: texto, borde o relleno. */
   variant?: PaginationVariant;
-  /** Custom render function for items */
+  /** Dibuja cada elemento a tu manera. */
   renderItem?: (item: PaginationItemType) => React.ReactNode;
   /**
    * Total de registros. Muestra un resumen junto a la paginación:

@@ -1,0 +1,734 @@
+[
+  {
+    "nombre": "Alert",
+    "categoria": "retroalimentacion",
+    "resumen": "Aviso dentro de la página (no flotante): información, éxito, advertencia o error. `warning` y `danger` se anuncian de inmediato (role=\"alert\"); el resto como estado.",
+    "usarCuando": "Mensajes que deben quedar visibles en la página: errores de carga, advertencias de un formulario, avisos de estado.",
+    "evitarCuando": "Confirmaciones pasajeras (\"Guardado\"): usa Toast. Pedir una decisión: usa ConfirmationDialog.",
+    "historia": "Retroalimentación/Alert"
+  },
+  {
+    "nombre": "AppShell",
+    "categoria": "navegacion",
+    "resumen": "Estructura de un panel: barra lateral (Sidebar), cabecera con ☰ en móvil y contenido. Es la base de todas las pantallas de administración.",
+    "usarCuando": "Layout raíz de toda app de administración (app/(panel)/layout.tsx en Next.js), con usePathname() como currentPath.",
+    "evitarCuando": "Sitios públicos: arma tu propia cabecera. Solo necesitas el menú lateral: usa Sidebar.",
+    "historia": "Navegación/AppShell"
+  },
+  {
+    "nombre": "AuthGate",
+    "categoria": "navegacion",
+    "resumen": "Puerta de sesión para la raíz de toda app con sesión (decisión 0006 de lbyte-contexto): 1. sin token → al login sin pintar nada de la app; 2. con token → pantalla neutra mientras `verify()` (/me) confirma; 3. confirmada → pinta la app; rechazada → al login. Un 401 posterior (`logoutEvent`) oculta la app y va al login. Es experiencia de usuario, no seguridad: la API sigue respondiendo 401.",
+    "usarCuando": "Raíz de toda app con sesión (paneles, módulos), envolviendo AppShell.",
+    "evitarCuando": "Pantallas públicas (login, registro, landing).",
+    "historia": "Navegación/AuthGate"
+  },
+  {
+    "nombre": "AuthScreen",
+    "categoria": "navegacion",
+    "resumen": "Pantalla completa y neutra de la sesión: espera (\"Verificando sesión…\") o mensaje con acción (\"Cerraste sesión\", un error del login único). Decisiones 0006 y 0011 de lbyte-contexto.",
+    "usarCuando": "Raíz de toda app con sesión (paneles, módulos), envolviendo AppShell.",
+    "evitarCuando": "Pantallas públicas (login, registro, landing).",
+    "historia": "Navegación/AuthGate"
+  },
+  {
+    "nombre": "Autocomplete",
+    "categoria": "formularios",
+    "resumen": "Selector con búsqueda (combobox accesible): filtra mientras se escribe, teclado completo.",
+    "usarCuando": "Elegir un valor entre muchas opciones (más de ~8) o cuando el usuario necesita filtrar escribiendo.",
+    "evitarCuando": "Pocas opciones fijas: usa Select o RadioGroup.",
+    "historia": "Formularios/Autocomplete"
+  },
+  {
+    "nombre": "Avatar",
+    "categoria": "presentacion",
+    "resumen": "Foto o iniciales de una persona. Si no hay `src` o la imagen falla, muestra `children`, luego las iniciales de `alt` y, al final, un icono genérico.",
+    "usarCuando": "Mostrar quién es un usuario, autor o responsable.",
+    "evitarCuando": "Logos o imágenes de contenido: usa <img>.",
+    "historia": "Presentación/Avatar"
+  },
+  {
+    "nombre": "AvatarGroup",
+    "categoria": "presentacion",
+    "resumen": "Fila de Avatar superpuestos. Con `max` muestra solo los primeros y un \"+N\" con el resto (o lo que devuelva `renderSurplus`).",
+    "usarCuando": "Mostrar quién es un usuario, autor o responsable.",
+    "evitarCuando": "Logos o imágenes de contenido: usa <img>.",
+    "historia": "Presentación/Avatar"
+  },
+  {
+    "nombre": "Badge",
+    "categoria": "presentacion",
+    "resumen": "Insignia de estado o categoría: \"Pagado\", \"Vencido\", \"Borrador\", \"3 nuevos\".",
+    "usarCuando": "Mostrar el estado de un registro en tablas, tarjetas o detalles; contadores pequeños.",
+    "evitarCuando": "Algo que se puede quitar o filtrar: usa Chip.",
+    "historia": "Presentación/Badge"
+  },
+  {
+    "nombre": "BottomNavigation",
+    "categoria": "navegacion",
+    "resumen": "Barra de navegación fija abajo para el celular: 3 a 5 secciones principales con icono y texto, al alcance del pulgar. En pantallas anchas se oculta (la navegación va en el menú lateral).",
+    "usarCuando": "Paneles que se usan sobre todo en el celular y con una mano: las secciones principales al alcance del pulgar. En un panel, pásala a AppShell con bottomNav.",
+    "evitarCuando": "Más de 5 secciones o apps de escritorio: usa AppShell/Sidebar. Pestañas dentro de una página: usa Tabs.",
+    "historia": "Navegación/BottomNavigation"
+  },
+  {
+    "nombre": "Breadcrumbs",
+    "categoria": "navegacion",
+    "resumen": "Migas de pan (`nav` + `ol`): Inicio › Pacientes › María › Receta #218. La página actual lleva `aria-current=\"page\"` y no es enlace. En tablet y escritorio se ve la ruta completa; en el teléfono, una sola línea: casa › «…» › padre › actual, con los niveles del medio en un menú. No se muestra si solo hay un nivel.",
+    "usarCuando": "La ruta global de la app, p. ej. en el subheader de AppShell, o cuando no hay un título h1 junto a las migas.",
+    "evitarCuando": "Arriba de una página con su título: usa PageHeader (trae sus propias migas). Para pasos de un proceso: usa Stepper.",
+    "historia": "Navegación/Breadcrumbs"
+  },
+  {
+    "nombre": "Button",
+    "categoria": "acciones",
+    "resumen": "Botón de acción con variantes (contained, outlined, text), colores y tamaños. Muestra un spinner y se desactiva con `loading`; con `component=\"a\"` y `href` es un enlace. Para un botón solo con icono usa IconButton.",
+    "usarCuando": "Cualquier acción principal o secundaria: guardar, enviar, cancelar, navegar con apariencia de botón.",
+    "evitarCuando": "Acciones de solo icono: usa IconButton.",
+    "historia": "Acciones/Button"
+  },
+  {
+    "nombre": "Card",
+    "categoria": "presentacion",
+    "resumen": "Contenedor con borde o sombra para agrupar información. Usa CardHeader, CardBody y CardFooter.",
+    "usarCuando": "Agrupar la información de un registro o una sección del panel: resúmenes, KPIs, fichas.",
+    "evitarCuando": "Listas largas de registros comparables: usa DataTable.",
+    "historia": "Presentación/Card"
+  },
+  {
+    "nombre": "CardHeader",
+    "categoria": "presentacion",
+    "resumen": "Cabecera de Card con título, subtítulo y acciones.",
+    "usarCuando": "Agrupar la información de un registro o una sección del panel: resúmenes, KPIs, fichas.",
+    "evitarCuando": "Listas largas de registros comparables: usa DataTable.",
+    "historia": "Presentación/Card"
+  },
+  {
+    "nombre": "CardBody",
+    "categoria": "presentacion",
+    "resumen": "Cuerpo de Card.",
+    "usarCuando": "Agrupar la información de un registro o una sección del panel: resúmenes, KPIs, fichas.",
+    "evitarCuando": "Listas largas de registros comparables: usa DataTable.",
+    "historia": "Presentación/Card"
+  },
+  {
+    "nombre": "CardFooter",
+    "categoria": "presentacion",
+    "resumen": "Pie de Card (botones o totales).",
+    "usarCuando": "Agrupar la información de un registro o una sección del panel: resúmenes, KPIs, fichas.",
+    "evitarCuando": "Listas largas de registros comparables: usa DataTable.",
+    "historia": "Presentación/Card"
+  },
+  {
+    "nombre": "CheckboxInput",
+    "categoria": "formularios",
+    "resumen": "Casilla de verificación con etiqueta, descripción y error.",
+    "usarCuando": "Opciones sí/no (CheckboxInput) o elegir varias opciones de una lista corta: permisos, días, especialidades (CheckboxGroup).",
+    "evitarCuando": "Elegir una sola opción entre varias: usa RadioGroup. Listas largas o con búsqueda: usa Autocomplete. Activar/desactivar algo al instante: usa Switch.",
+    "historia": "Formularios/CheckboxInput"
+  },
+  {
+    "nombre": "CheckboxGroup",
+    "categoria": "formularios",
+    "resumen": "Grupo de casillas con título (`fieldset`/`legend`), ayuda y error: para elegir varias opciones de una lista corta (permisos, días, especialidades).",
+    "usarCuando": "Opciones sí/no (CheckboxInput) o elegir varias opciones de una lista corta: permisos, días, especialidades (CheckboxGroup).",
+    "evitarCuando": "Elegir una sola opción entre varias: usa RadioGroup. Listas largas o con búsqueda: usa Autocomplete. Activar/desactivar algo al instante: usa Switch.",
+    "historia": "Formularios/CheckboxGroup"
+  },
+  {
+    "nombre": "Chip",
+    "categoria": "presentacion",
+    "resumen": "Etiqueta compacta: un estado, un filtro o un valor elegido. Puede ser clicable (`clickable`, `selected` para alternar) y eliminable (`onDelete` muestra el botón ×).",
+    "usarCuando": "Estados, etiquetas, filtros activos o valores seleccionados que se pueden quitar.",
+    "evitarCuando": "Acciones principales: usa Button.",
+    "historia": "Presentación/Chip"
+  },
+  {
+    "nombre": "CodeParts",
+    "categoria": "presentacion",
+    "resumen": "Un código mostrado como etiqueta, con cada parte en su color (PE-10DAFFPEW-27): se lee y se copia como el código mismo, y un lector de pantalla lo lee entero. Acepta ref y eventos, así que puede ir dentro de un Tooltip que explique sus partes.",
+    "usarCuando": "Códigos compuestos cuyas partes significan algo (duración, día, año) y conviene distinguirlas de un vistazo; con un Tooltip que explique las partes.",
+    "evitarCuando": "Para un estado o una categoría usa Badge o Chip; para un código sin partes, texto monoespaciado.",
+    "historia": "Components/CodeParts"
+  },
+  {
+    "nombre": "Collapsible",
+    "categoria": "presentacion",
+    "resumen": "Sección plegable (`<details>`): deja lo opcional oculto para que un formulario o una página sean cortos en el celular. Funciona sin JavaScript y con teclado.",
+    "usarCuando": "Campos opcionales o avanzados de un formulario (\"Más opciones\"), detalles que no todos necesitan ver.",
+    "evitarCuando": "Secciones del mismo nivel entre las que se elige una: usa Tabs. Información que no debe ocultarse: muéstrala directamente.",
+    "historia": "Presentación/Collapsible"
+  },
+  {
+    "nombre": "ConfirmationDialog",
+    "categoria": "retroalimentacion",
+    "resumen": "Diálogo de confirmación (alertdialog) sobre Modal: foco retenido, Escape para cancelar y el foco inicial en \"Cancelar\", la opción segura.",
+    "usarCuando": "Confirmar acciones destructivas o irreversibles (eliminar, anular, cerrar periodo).",
+    "evitarCuando": "Mostrar formularios o contenido largo: usa Drawer.",
+    "historia": "Retroalimentación/ConfirmationDialog"
+  },
+  {
+    "nombre": "DataTable",
+    "categoria": "datos",
+    "resumen": "Tabla de datos accesible: orden por columnas (aria-sort), carga, estado vacío, filas clicables y scroll horizontal en móvil. Pagina con Pagination debajo.",
+    "usarCuando": "Listados de registros comparables: obligaciones, cobros, convocatorias, usuarios. Combínala con Pagination y filtros.",
+    "evitarCuando": "Pocos datos de un solo registro: usa InfoRow o Card. Listas reordenables: usa DraggableList.",
+    "historia": "Datos/DataTable"
+  },
+  {
+    "nombre": "DateInput",
+    "categoria": "formularios",
+    "resumen": "Campo de fecha con calendario desplegable. Se escribe en el formato del idioma (DD/MM/AAAA en español) y devuelve siempre ISO `AAAA-MM-DD`, en hora local. El título del mes abre la lista de años y meses, para llegar rápido a una fecha lejana. Si lo escrito no es una fecha o está fuera de `minDate`/`maxDate`, vuelve la anterior y el campo lo dice.",
+    "usarCuando": "Ingresar una fecha escribiéndola (fecha de nacimiento, fecha de documento).",
+    "evitarCuando": "Un periodo desde/hasta: usa DateRangePicker.",
+    "historia": "Formularios/DateInput"
+  },
+  {
+    "nombre": "DatePicker",
+    "categoria": "formularios",
+    "resumen": "Selector de fecha con calendario (días, meses y años). Devuelve ISO `AAAA-MM-DD` en hora local.",
+    "usarCuando": "Elegir una fecha cercana o explorando el calendario (citas, vencimientos).",
+    "evitarCuando": "Fechas lejanas que el usuario conoce de memoria: usa DateInput.",
+    "obsoleto": true,
+    "reemplazo": "Usa `DateInput`: tiene lo mismo (también saltar de año y `readOnly`), tamaños y avisos.",
+    "historia": "Formularios/DatePicker"
+  },
+  {
+    "nombre": "DateRangePicker",
+    "categoria": "formularios",
+    "resumen": "Periodo desde/hasta con dos `DateInput` y atajos. Valida que \"hasta\" no sea anterior a \"desde\" y limita cada calendario según la otra fecha.",
+    "usarCuando": "Filtrar reportes, listados o libros por un periodo.",
+    "evitarCuando": "Una sola fecha: usa DateInput. Navegar mes a mes: usa MonthNavigator.",
+    "historia": "Formularios/DateRangePicker"
+  },
+  {
+    "nombre": "DensityToggle",
+    "categoria": "datos",
+    "resumen": "Elige la densidad de una tabla o lista: cómoda o compacta. Dos botones unidos con icono y texto; la opción activa queda resaltada (radiogroup, flechas del teclado).",
+    "usarCuando": "Tablas largas donde unos quieren ver más filas a la vez (compacta: DataTable con `dense` y `nowrap`) y otros leer con aire.",
+    "evitarCuando": "Para elegir entre vistas distintas de los datos (Hoy | Línea de tiempo) usa SegmentedControl.",
+    "historia": "Datos/DensityToggle"
+  },
+  {
+    "nombre": "DescriptionList",
+    "categoria": "presentacion",
+    "resumen": "Pares etiqueta/valor de solo lectura (`<dl>`): resumen de un registro.",
+    "usarCuando": "Mostrar varios datos de solo lectura de un registro, con etiquetas.",
+    "evitarCuando": "Datos tabulares de muchos registros: usa DataTable. Una sola fila con icono: usa InfoRow.",
+    "historia": "Presentación/DescriptionList"
+  },
+  {
+    "nombre": "DraggableList",
+    "categoria": "datos",
+    "resumen": "Lista vertical que se reordena arrastrando (ratón, toque o teclado). Es controlada: muestra `items` y entrega el nuevo orden en `onReorder`. Con `handle`, solo el asa mueve cada elemento.",
+    "usarCuando": "Que el usuario defina el orden de elementos (prioridades, orden de servicios o menús).",
+    "evitarCuando": "Listas de solo lectura: usa una lista normal.",
+    "historia": "Datos/DraggableList"
+  },
+  {
+    "nombre": "Drawer",
+    "categoria": "navegacion",
+    "resumen": "Panel lateral (o superior/inferior) que se desliza sobre la página: un formulario, un detalle o filtros sin salir de la vista. Es un diálogo modal (aria-modal): toma el foco y se cierra con Escape o el fondo, según `closeOnEscape` y `closeOnOverlayClick`.",
+    "usarCuando": "Menús laterales, filtros o formularios de edición que no requieren cambiar de página.",
+    "evitarCuando": "Confirmaciones breves: usa ConfirmationDialog.",
+    "historia": "Navegación/Drawer"
+  },
+  {
+    "nombre": "EmptyState",
+    "categoria": "retroalimentacion",
+    "resumen": "Estado vacío: lo que se muestra cuando una lista o búsqueda no tiene resultados.",
+    "usarCuando": "Listas, tablas o búsquedas sin resultados; primera vez que se usa una sección.",
+    "evitarCuando": "Errores de carga: usa Alert variant=\"danger\".",
+    "historia": "Retroalimentación/EmptyState"
+  },
+  {
+    "nombre": "FileUpload",
+    "categoria": "formularios",
+    "resumen": "Zona para subir uno o varios archivos: arrastrar y soltar o \"Elegir archivos\" (teclado). Valida tipo, tamaño, cantidad y duplicados; los rechazados se informan en la zona y por `onReject`. No sube nada: entrega los `File` a la app, que decide cuándo y cómo enviarlos.",
+    "usarCuando": "Adjuntar documentos o archivos en un formulario.",
+    "evitarCuando": "Una sola imagen con vista previa (logo, foto): usa ImageUpload.",
+    "historia": "Formularios/FileUpload"
+  },
+  {
+    "nombre": "Filters",
+    "categoria": "datos",
+    "resumen": "Filtros de una lista: los campos van en un cajón que se abre desde la derecha y la vista solo muestra los filtros aplicados (chips que se quitan uno por uno) y \"Quitar todos\".",
+    "usarCuando": "Listas o tablas con varios filtros que no deben llenar la pantalla; con la búsqueda o el agrupar a la vista en `leading`.",
+    "evitarCuando": "Uno o dos filtros que se cambian a cada rato: ponlos a la vista con Select o SegmentedControl.",
+    "historia": "Datos/Filters"
+  },
+  {
+    "nombre": "FormField",
+    "categoria": "formularios",
+    "resumen": "Envoltorio de campo: etiqueta, ayuda, advertencia y error asociados a cualquier control (nativo o de terceros). Los componentes de la librería ya lo traen; úsalo para controles propios.",
+    "usarCuando": "Armar formularios: FormRow para poner campos lado a lado, FormActions para Cancelar/Guardar, FormField para controles propios o de terceros.",
+    "evitarCuando": "Con componentes de la librería (TextInput, Select…) no hace falta FormField: ya traen etiqueta y mensajes.",
+    "historia": "Formularios/FormField"
+  },
+  {
+    "nombre": "FormRow",
+    "categoria": "formularios",
+    "resumen": "Fila de campos en columnas que se apilan en móvil.",
+    "usarCuando": "Armar formularios: FormRow para poner campos lado a lado, FormActions para Cancelar/Guardar, FormField para controles propios o de terceros.",
+    "evitarCuando": "Con componentes de la librería (TextInput, Select…) no hace falta FormField: ya traen etiqueta y mensajes.",
+    "historia": "Formularios/FormField"
+  },
+  {
+    "nombre": "FormActions",
+    "categoria": "formularios",
+    "resumen": "Pie de formulario con los botones (Cancelar / Guardar).",
+    "usarCuando": "Armar formularios: FormRow para poner campos lado a lado, FormActions para Cancelar/Guardar, FormField para controles propios o de terceros.",
+    "evitarCuando": "Con componentes de la librería (TextInput, Select…) no hace falta FormField: ya traen etiqueta y mensajes.",
+    "historia": "Formularios/FormField"
+  },
+  {
+    "nombre": "IconButton",
+    "categoria": "acciones",
+    "resumen": "Botón con icono, solo o con texto. Solo con icono necesita `aria-label` o `tooltip` (y conviene un `tooltip`). Para un botón de texto con icono opcional, Button suele ser mejor opción.",
+    "usarCuando": "Acciones compactas en tablas, barras de herramientas o tarjetas (editar, borrar, cerrar).",
+    "evitarCuando": "Acciones principales con texto: usa Button.",
+    "historia": "Acciones/IconButton"
+  },
+  {
+    "nombre": "IdentificationInput",
+    "categoria": "salud",
+    "resumen": "Tipo y número de documento peruano (DNI, CE, RUC o pasaporte), con la longitud y el formato de cada uno. El `ref` apunta al campo del número de documento.",
+    "usarCuando": "Registrar el documento de identidad de una persona en Perú.",
+    "evitarCuando": "Otros países o identificadores que no son documentos de identidad.",
+    "historia": "Salud/IdentificationInput"
+  },
+  {
+    "nombre": "ImageUpload",
+    "categoria": "formularios",
+    "resumen": "El `ref` apunta al `<input type=\"file\">`.",
+    "usarCuando": "Fotos de perfil, comprobantes, documentos adjuntos (suele enviar a archivos-api).",
+    "evitarCuando": "Muchos archivos a la vez sin vista previa.",
+    "historia": "Formularios/ImageUpload"
+  },
+  {
+    "nombre": "ImageViewer",
+    "categoria": "presentacion",
+    "resumen": "Visor de imágenes a pantalla completa con zoom, para mouse y pantalla táctil: botones (+, −, 100 %), rueda del mouse, pellizco con dos dedos, doble clic o doble toque, arrastrar para moverse cuando está ampliada y deslizar para cambiar de imagen. Teclado: ← → cambian de imagen, + − hacen zoom, 0 restablece y Escape cierra (sin llegar a lo que está debajo, como un Drawer).",
+    "usarCuando": "Ver fotos o documentos escaneados en grande: galerías de un registro, adjuntos, fotos tomadas con la cámara.",
+    "evitarCuando": "Una miniatura o vista previa dentro de la página: usa <img> o ImageUpload. PDF: ábrelo en una pestaña o con el visor del navegador.",
+    "historia": "Presentación/ImageViewer"
+  },
+  {
+    "nombre": "InfoRow",
+    "categoria": "presentacion",
+    "resumen": "Fila de dato con icono, etiqueta y valor, para vistas de detalle (ficha de un paciente, de un pedido). Con `action` muestra un enlace o botón a la derecha.",
+    "usarCuando": "Vistas de detalle de un registro (contacto, dirección, datos del documento).",
+    "evitarCuando": "Tablas con muchas filas comparables.",
+    "historia": "Presentación/InfoRow"
+  },
+  {
+    "nombre": "InfoTip",
+    "categoria": "retroalimentacion",
+    "resumen": "Icono junto a un campo o un título que dice, al pasar el mouse o al enfocarlo, qué significa (ⓘ) o qué le falta (⚠): la explicación no ocupa líneas bajo cada control. Se alcanza con Tab y su texto es su nombre accesible.",
+    "usarCuando": "Explicar qué significa un campo o qué le falta sin agregar líneas bajo cada control, sobre todo en filas compactas.",
+    "evitarCuando": "Si la ayuda debe leerse siempre usa el hint del campo; para un error que impide guardar, el error del campo o un Alert.",
+    "historia": "Components/InfoTip"
+  },
+  {
+    "nombre": "Flex",
+    "categoria": "maquetacion",
+    "resumen": "Contenedor flexible: alinea y distribuye a sus hijos en fila o en columna solo con props (sin escribir CSS). Base de Stack (vertical) e Inline (horizontal).",
+    "usarCuando": "Ubicar y alinear bloques de una pantalla: apilar secciones (Stack), barras de botones o filtros (Inline + Spacer), centrar un login (Center minHeight=\"screen\"), tableros y listas de tarjetas (Grid), el ancho de la página (Container).",
+    "evitarCuando": "Para filas de campos de formulario usa FormRow y para el pie de botones FormActions; para la estructura con menú lateral y encabezado usa AppShell.",
+    "historia": "Maquetación/Flex"
+  },
+  {
+    "nombre": "Stack",
+    "categoria": "maquetacion",
+    "resumen": "Apila a los hijos en vertical con un espacio uniforme (columna). Por defecto `gap={4}`. `align=\"center\"` los centra horizontalmente.",
+    "usarCuando": "Ubicar y alinear bloques de una pantalla: apilar secciones (Stack), barras de botones o filtros (Inline + Spacer), centrar un login (Center minHeight=\"screen\"), tableros y listas de tarjetas (Grid), el ancho de la página (Container).",
+    "evitarCuando": "Para filas de campos de formulario usa FormRow y para el pie de botones FormActions; para la estructura con menú lateral y encabezado usa AppShell.",
+    "historia": "Maquetación/Flex"
+  },
+  {
+    "nombre": "Inline",
+    "categoria": "maquetacion",
+    "resumen": "Pone a los hijos en fila (botones, chips, etiquetas) y los pasa a la siguiente línea si no caben. Por defecto `gap={2}`, `align=\"center\"` y `wrap`.",
+    "usarCuando": "Ubicar y alinear bloques de una pantalla: apilar secciones (Stack), barras de botones o filtros (Inline + Spacer), centrar un login (Center minHeight=\"screen\"), tableros y listas de tarjetas (Grid), el ancho de la página (Container).",
+    "evitarCuando": "Para filas de campos de formulario usa FormRow y para el pie de botones FormActions; para la estructura con menú lateral y encabezado usa AppShell.",
+    "historia": "Maquetación/Flex"
+  },
+  {
+    "nombre": "Spacer",
+    "categoria": "maquetacion",
+    "resumen": "Espacio elástico dentro de un Flex/Inline: empuja a los hijos siguientes al otro extremo (p. ej. logo a la izquierda y botones a la derecha).",
+    "usarCuando": "Ubicar y alinear bloques de una pantalla: apilar secciones (Stack), barras de botones o filtros (Inline + Spacer), centrar un login (Center minHeight=\"screen\"), tableros y listas de tarjetas (Grid), el ancho de la página (Container).",
+    "evitarCuando": "Para filas de campos de formulario usa FormRow y para el pie de botones FormActions; para la estructura con menú lateral y encabezado usa AppShell.",
+    "historia": "Maquetación/Flex"
+  },
+  {
+    "nombre": "Grid",
+    "categoria": "maquetacion",
+    "resumen": "Grilla de columnas: fija (`columns`) o automática (`minItemWidth`). Para tableros, listas de tarjetas y formularios de varias columnas.",
+    "usarCuando": "Ubicar y alinear bloques de una pantalla: apilar secciones (Stack), barras de botones o filtros (Inline + Spacer), centrar un login (Center minHeight=\"screen\"), tableros y listas de tarjetas (Grid), el ancho de la página (Container).",
+    "evitarCuando": "Para filas de campos de formulario usa FormRow y para el pie de botones FormActions; para la estructura con menú lateral y encabezado usa AppShell.",
+    "historia": "Maquetación/Flex"
+  },
+  {
+    "nombre": "GridItem",
+    "categoria": "maquetacion",
+    "resumen": "Celda de un Grid que ocupa varias columnas.",
+    "usarCuando": "Ubicar y alinear bloques de una pantalla: apilar secciones (Stack), barras de botones o filtros (Inline + Spacer), centrar un login (Center minHeight=\"screen\"), tableros y listas de tarjetas (Grid), el ancho de la página (Container).",
+    "evitarCuando": "Para filas de campos de formulario usa FormRow y para el pie de botones FormActions; para la estructura con menú lateral y encabezado usa AppShell.",
+    "historia": "Maquetación/Flex"
+  },
+  {
+    "nombre": "Center",
+    "categoria": "maquetacion",
+    "resumen": "Centra a sus hijos en horizontal, en vertical o en ambos ejes (p. ej. una tarjeta de login en medio de la pantalla). Los hijos se apilan en columna.",
+    "usarCuando": "Ubicar y alinear bloques de una pantalla: apilar secciones (Stack), barras de botones o filtros (Inline + Spacer), centrar un login (Center minHeight=\"screen\"), tableros y listas de tarjetas (Grid), el ancho de la página (Container).",
+    "evitarCuando": "Para filas de campos de formulario usa FormRow y para el pie de botones FormActions; para la estructura con menú lateral y encabezado usa AppShell.",
+    "historia": "Maquetación/Flex"
+  },
+  {
+    "nombre": "Container",
+    "categoria": "maquetacion",
+    "resumen": "Contenido de página centrado con ancho máximo y márgenes laterales que se ajustan al tamaño de la pantalla.",
+    "usarCuando": "Ubicar y alinear bloques de una pantalla: apilar secciones (Stack), barras de botones o filtros (Inline + Spacer), centrar un login (Center minHeight=\"screen\"), tableros y listas de tarjetas (Grid), el ancho de la página (Container).",
+    "evitarCuando": "Para filas de campos de formulario usa FormRow y para el pie de botones FormActions; para la estructura con menú lateral y encabezado usa AppShell.",
+    "historia": "Maquetación/Flex"
+  },
+  {
+    "nombre": "Divider",
+    "categoria": "maquetacion",
+    "resumen": "Línea separadora con el color de borde de la librería: entre secciones de una tarjeta, filas de un resumen o grupos de botones.",
+    "usarCuando": "Ubicar y alinear bloques de una pantalla: apilar secciones (Stack), barras de botones o filtros (Inline + Spacer), centrar un login (Center minHeight=\"screen\"), tableros y listas de tarjetas (Grid), el ancho de la página (Container).",
+    "evitarCuando": "Para filas de campos de formulario usa FormRow y para el pie de botones FormActions; para la estructura con menú lateral y encabezado usa AppShell.",
+    "historia": "Maquetación/Flex"
+  },
+  {
+    "nombre": "List",
+    "categoria": "presentacion",
+    "resumen": "Lista vertical de filas con separadores (`<ul>`): partidos, socios, registros de un catálogo. Cada fila es un `ListItem`.",
+    "usarCuando": "Listados cortos o en el celular: partidos, socios, registros de un catálogo, resultados de una búsqueda.",
+    "evitarCuando": "Datos con varias columnas para comparar u ordenar: usa DataTable. Pares etiqueta/valor de un registro: usa DescriptionList.",
+    "historia": "Presentación/List"
+  },
+  {
+    "nombre": "ListItem",
+    "categoria": "presentacion",
+    "resumen": "Fila de una `List`: icono, título y detalle a la izquierda; estado o acciones a la derecha.",
+    "usarCuando": "Listados cortos o en el celular: partidos, socios, registros de un catálogo, resultados de una búsqueda.",
+    "evitarCuando": "Datos con varias columnas para comparar u ordenar: usa DataTable. Pares etiqueta/valor de un registro: usa DescriptionList.",
+    "historia": "Presentación/List"
+  },
+  {
+    "nombre": "LoadingSpinner",
+    "categoria": "retroalimentacion",
+    "resumen": "Indicador de carga (spinner, puntos, pulso o anillo) con mensaje opcional. Centrado por defecto; con `inline` va dentro de un botón o de un texto.",
+    "usarCuando": "Esperas cortas dentro de un botón, tarjeta o sección.",
+    "evitarCuando": "Bloquear toda la pantalla: usa OverlayLoader.",
+    "historia": "Retroalimentación/LoadingSpinner"
+  },
+  {
+    "nombre": "Menu",
+    "categoria": "acciones",
+    "resumen": "Menú de acciones (role=\"menu\"): ⋮ con Editar, Duplicar, Eliminar… Flechas, Inicio, Fin, Enter y Escape; se cierra al elegir o al hacer clic fuera. El panel se abre en un portal (`document.body`, posición fija): una tarjeta con `overflow: hidden` no lo recorta, queda sobre Drawer y Modal, y se abre hacia arriba si abajo no hay lugar. Sigue al botón al desplazar la página o cambiar el tamaño de la ventana, y se cierra si el botón sale de la vista.",
+    "usarCuando": "Acciones secundarias de una fila o tarjeta: Editar, Duplicar, Anular, Eliminar.",
+    "evitarCuando": "La acción principal: usa Button. Navegación del sitio: usa AppShell o enlaces.",
+    "historia": "Acciones/Menu"
+  },
+  {
+    "nombre": "Modal",
+    "categoria": "retroalimentacion",
+    "resumen": "Ventana modal accesible: se monta en un portal, retiene el foco, bloquea el scroll de la página y se cierra con Escape. Para confirmar acciones usa ConfirmationDialog.",
+    "usarCuando": "Formularios cortos o detalles que requieren atención sin cambiar de página (editar un registro, ver un detalle).",
+    "evitarCuando": "Confirmar una acción: usa ConfirmationDialog. Formularios largos o navegación lateral: usa Drawer.",
+    "historia": "Retroalimentación/Modal"
+  },
+  {
+    "nombre": "MoneyInput",
+    "categoria": "formularios",
+    "resumen": "Campo de monto en soles o dólares. Mientras se escribe acepta \"1250.5\" o \"1250,5\"; al salir muestra \"1,250.50\". Devuelve siempre un número (no texto).",
+    "usarCuando": "Montos de dinero: cuotas, pagos, precios, presupuestos. Usa formatMoney() para mostrar montos en tablas y tarjetas.",
+    "evitarCuando": "Cantidades sin moneda: usa NumericPicker. Valores con signo por pasos: usa NumericUpPicker.",
+    "historia": "Formularios/MoneyInput"
+  },
+  {
+    "nombre": "MonthNavigator",
+    "categoria": "navegacion",
+    "resumen": "Navegador de periodos: ‹ noviembre de 2026 › para finanzas, contabilidad y cronogramas.",
+    "usarCuando": "Elegir el mes de trabajo: obligaciones, cierres contables, cronogramas, reportes mensuales.",
+    "evitarCuando": "Elegir un día: usa DateInput o DatePicker. Un rango libre de fechas: usa DateRangePicker.",
+    "historia": "Navegación/MonthNavigator"
+  },
+  {
+    "nombre": "NumericPicker",
+    "categoria": "formularios",
+    "resumen": "Campo numérico para montos, cantidades y precios. Mientras se escribe no se reformatea (se puede escribir 12, 1250.5…); al salir del campo se aplican mínimo, máximo y decimales.",
+    "usarCuando": "Montos, cantidades y precios.",
+    "evitarCuando": "Valores con signo o graduaciones ópticas: usa NumericUpPicker.",
+    "obsoleto": true,
+    "reemplazo": "Usa `MoneyInput` para montos y `NumericUpPicker` para cantidades.",
+    "historia": "Formularios/NumericPicker"
+  },
+  {
+    "nombre": "NumericUpPicker",
+    "categoria": "formularios",
+    "resumen": "Campo numérico con botones − y +, signo opcional, solo enteros, ayuda, advertencia y error.",
+    "usarCuando": "Ajustar un valor por pasos (cantidades, graduaciones con signo).",
+    "evitarCuando": "Montos de dinero: usa MoneyInput.",
+    "historia": "Formularios/NumericUpPicker"
+  },
+  {
+    "nombre": "OverlayLoader",
+    "categoria": "retroalimentacion",
+    "resumen": "Carga a pantalla completa. La app decide cuándo está abierta (`open`) y qué dice (`message`), así sirve para arrancar, entrar o salir. No guarda estado: aparece y desaparece solo con CSS.",
+    "usarCuando": "Carga inicial de la app, inicio/cierre de sesión u operaciones que bloquean la pantalla.",
+    "evitarCuando": "Esperas pequeñas dentro de un elemento: usa LoadingSpinner.",
+    "historia": "Retroalimentación/OverlayLoader"
+  },
+  {
+    "nombre": "InlineLoader",
+    "categoria": "retroalimentacion",
+    "resumen": "Carga dentro de una zona, sin bloquear el resto. A diferencia de `OverlayLoader`, se queda en su contenedor (p. ej. donde va un microfrontend mientras carga) y el menú se puede seguir usando.",
+    "usarCuando": "Carga inicial de la app, inicio/cierre de sesión u operaciones que bloquean la pantalla.",
+    "evitarCuando": "Esperas pequeñas dentro de un elemento: usa LoadingSpinner.",
+    "historia": "Retroalimentación/OverlayLoader"
+  },
+  {
+    "nombre": "PageHeader",
+    "categoria": "navegacion",
+    "resumen": "Cabecera de página: migas, volver, título h1, subtítulo y acciones.",
+    "usarCuando": "Arriba de cada página del panel, dentro de AppShell.",
+    "evitarCuando": "Títulos de secciones dentro de una página: usa un h2 o CardHeader.",
+    "historia": "Navegación/PageHeader"
+  },
+  {
+    "nombre": "Pagination",
+    "categoria": "navegacion",
+    "resumen": "Navegación entre páginas de una lista o tabla: anterior/siguiente, números con \"…\" y, opcionalmente, primera/última. Controlada (`page` + `onPageChange`) o no (`defaultPage`).",
+    "usarCuando": "Listados paginados en el servidor (tablas, resultados de búsqueda).",
+    "evitarCuando": "Pocas páginas que caben en una sola vista.",
+    "historia": "Navegación/Pagination"
+  },
+  {
+    "nombre": "PaginationItem",
+    "categoria": "navegacion",
+    "resumen": "Un botón de Pagination (número, \"…\", anterior, siguiente, primera o última). Pagination los arma sola; úsalo directo solo para armar una paginación a medida.",
+    "usarCuando": "Listados paginados en el servidor (tablas, resultados de búsqueda).",
+    "evitarCuando": "Pocas páginas que caben en una sola vista.",
+    "historia": "Navegación/Pagination"
+  },
+  {
+    "nombre": "PhoneInput",
+    "categoria": "formularios",
+    "resumen": "Teléfono con país: selector de país (prefijo) y número que se formatea mientras se escribe con la máscara del país. Valida la cantidad de dígitos y, si es válido, muestra el número internacional. En el celular el selector va arriba del número.",
+    "usarCuando": "Teléfonos de contacto de personas (pacientes, clientes, emergencias). Valida en el envío con isValidPhone.",
+    "evitarCuando": "Números que no son teléfonos (DNI, RUC, códigos): usa TextInput o IdentificationInput.",
+    "historia": "Formularios/PhoneInput"
+  },
+  {
+    "nombre": "PinInput",
+    "categoria": "formularios",
+    "resumen": "Código de verificación (OTP) o PIN en casillas: avanza solo al escribir, retrocede con borrar, acepta pegar el código completo y el autocompletado del SMS en móviles.",
+    "usarCuando": "Códigos de verificación enviados por correo o SMS, segundo factor (2FA), PIN de pocos dígitos.",
+    "evitarCuando": "Contraseñas o textos de largo variable: usa TextInput (type=\"password\").",
+    "historia": "Formularios/PinInput"
+  },
+  {
+    "nombre": "ProgressBar",
+    "categoria": "retroalimentacion",
+    "resumen": "Barra de progreso accesible (role=\"progressbar\"), determinada o indeterminada.",
+    "usarCuando": "Subidas de archivos, importaciones, avance de un proceso o de una meta (presupuesto usado).",
+    "evitarCuando": "Pasos con nombre: usa Stepper. Esperas sin avance medible y cortas: usa LoadingSpinner.",
+    "historia": "Retroalimentación/ProgressBar"
+  },
+  {
+    "nombre": "RadioButton",
+    "categoria": "formularios",
+    "resumen": "Una opción de radio con etiqueta y descripción. Para un grupo de opciones usa RadioGroup, que arma las opciones, la etiqueta, el error y el rol radiogroup.",
+    "usarCuando": "Elegir una sola opción entre pocas (2 a 6) visibles a la vez.",
+    "evitarCuando": "Muchas opciones: usa Select o Autocomplete.",
+    "historia": "Formularios/RadioButton"
+  },
+  {
+    "nombre": "RadioGroup",
+    "categoria": "formularios",
+    "resumen": "Grupo de opciones excluyentes (radiogroup accesible) con etiqueta, ayuda y error. Úsalo para 2 a 5 opciones visibles; con más, usa Select o Autocomplete.",
+    "usarCuando": "Elegir una sola opción entre pocas (2 a 6) visibles a la vez.",
+    "evitarCuando": "Muchas opciones: usa Select o Autocomplete.",
+    "historia": "Formularios/RadioGroup"
+  },
+  {
+    "nombre": "SegmentedControl",
+    "categoria": "formularios",
+    "resumen": "Selector de una opción entre pocas, como botones unidos (role=\"radiogroup\"). Se mueve con las flechas del teclado. Ej.: Personal | Empresa, Mes | Año.",
+    "usarCuando": "Cambiar la vista o un filtro con 2 a 5 opciones cortas, siempre visibles.",
+    "evitarCuando": "Opciones largas o dentro de un formulario con etiqueta: usa RadioGroup. Muchas opciones: usa Select.",
+    "historia": "Formularios/SegmentedControl"
+  },
+  {
+    "nombre": "Select",
+    "categoria": "formularios",
+    "resumen": "Lista desplegable nativa (`<select>`) con etiqueta, ayuda, advertencia y error. Para listas largas, con búsqueda o con datos del servidor, usa Autocomplete.",
+    "usarCuando": "Elegir una opción entre una lista corta y conocida.",
+    "evitarCuando": "Listas largas o con búsqueda: usa Autocomplete.",
+    "historia": "Formularios/Select"
+  },
+  {
+    "nombre": "Sidebar",
+    "categoria": "navegacion",
+    "resumen": "Barra de navegación vertical: secciones, subniveles, insignias y estado activo. En escritorio se colapsa a iconos (y lo recuerda); en móvil es un cajón con foco retenido y Escape.",
+    "usarCuando": "Menú principal de un panel de administración. Normalmente a través de AppShell; úsala sola si ya tienes tu propia cabecera. SidebarUser en el pie (sidebarFooter de AppShell) para el usuario y «Cerrar sesión».",
+    "evitarCuando": "Pestañas dentro de una página: usa Tabs. Acciones de un registro: usa Menu.",
+    "historia": "Navegación/Sidebar"
+  },
+  {
+    "nombre": "SidebarUser",
+    "categoria": "navegacion",
+    "resumen": "Quién tiene la sesión y \"Cerrar sesión\", para el pie de Sidebar o AppShell. Con la barra colapsada se reduce al avatar y un botón con icono, sin desbordar la barra. \"Cerrar sesión\" va separado por una línea, para no tocarlo por accidente al ir al perfil.",
+    "usarCuando": "Pie del menú lateral de un panel: sidebarFooter={({ collapsed }) => <SidebarUser collapsed={collapsed} … />} en AppShell (o footer en Sidebar).",
+    "evitarCuando": "Personas en una lista o cuadrícula: usa UserCard. Solo la foto o las iniciales: usa Avatar.",
+    "historia": "Navegación/SidebarUser"
+  },
+  {
+    "nombre": "Skeleton",
+    "categoria": "retroalimentacion",
+    "resumen": "Marcador de carga con la forma del contenido. Es decorativo (aria-hidden): anuncia la carga en el contenedor con aria-busy o un texto oculto.",
+    "usarCuando": "Mientras cargan tarjetas, filas o perfiles, para que la página no salte al llegar los datos.",
+    "evitarCuando": "Operaciones que bloquean la pantalla: usa OverlayLoader. Esperas dentro de un botón: usa LoadingSpinner.",
+    "historia": "Retroalimentación/Skeleton"
+  },
+  {
+    "nombre": "Stepper",
+    "categoria": "navegacion",
+    "resumen": "Progreso de un proceso en pasos numerados (asistente, formulario largo): marca los pasos hechos, el actual y los que faltan. Con `stepClickable` se puede saltar entre pasos.",
+    "usarCuando": "Asistentes y formularios de varios pasos.",
+    "evitarCuando": "Navegación entre secciones independientes: usa Tabs.",
+    "historia": "Navegación/Stepper"
+  },
+  {
+    "nombre": "Switch",
+    "categoria": "formularios",
+    "resumen": "Interruptor encendido/apagado (role=\"switch\") para opciones que se aplican al instante.",
+    "usarCuando": "Opciones que se activan al instante: notificaciones, módulo activo, mostrar en el sitio.",
+    "evitarCuando": "Opciones que se guardan con un botón Enviar o selección múltiple en una lista: usa CheckboxInput.",
+    "historia": "Formularios/Switch"
+  },
+  {
+    "nombre": "Tabs",
+    "categoria": "navegacion",
+    "resumen": "Pestañas accesibles (tablist, flechas del teclado) para dividir una vista en secciones. Horizontales o verticales, con icono y contador por pestaña. Pueden cargar el contenido al visitarlas (`onLoad`, `lazy`).",
+    "usarCuando": "Separar contenido relacionado en la misma página (datos, historial, archivos).",
+    "evitarCuando": "Procesos secuenciales: usa Stepper.",
+    "historia": "Navegación/Tabs"
+  },
+  {
+    "nombre": "Text",
+    "categoria": "presentacion",
+    "resumen": "Texto con la tipografía de la librería: tamaño, peso, color según su papel y cortes de línea, sin escribir clases. No agrega márgenes: el espacio entre bloques lo dan Stack, Inline o Grid.",
+    "usarCuando": "Todo texto de una pantalla que necesite un tamaño, peso o color distinto del heredado: títulos de página y sección, descripciones secundarias, rótulos en mayúsculas, montos con cifras alineadas, textos que se cortan con «…».",
+    "evitarCuando": "Para estados o categorías usa Badge; para un par rótulo–valor usa InfoRow o DescriptionList; para avisos usa Alert; para enlaces de navegación usa el Link del router con tono link.",
+    "historia": "Presentación/Text"
+  },
+  {
+    "nombre": "Heading",
+    "categoria": "presentacion",
+    "resumen": "Título de una página, sección o tarjeta (`h1`…`h6`) con la tipografía de la librería: el tamaño sale del nivel y se puede cambiar con `size`. Sin márgenes.",
+    "usarCuando": "Todo texto de una pantalla que necesite un tamaño, peso o color distinto del heredado: títulos de página y sección, descripciones secundarias, rótulos en mayúsculas, montos con cifras alineadas, textos que se cortan con «…».",
+    "evitarCuando": "Para estados o categorías usa Badge; para un par rótulo–valor usa InfoRow o DescriptionList; para avisos usa Alert; para enlaces de navegación usa el Link del router con tono link.",
+    "historia": "Presentación/Text"
+  },
+  {
+    "nombre": "VisuallyHidden",
+    "categoria": "presentacion",
+    "resumen": "Texto que no se ve pero sí leen los lectores de pantalla: el nombre de un botón que solo tiene icono, un título de sección implícito o un dato que la pantalla muestra con color.",
+    "usarCuando": "Todo texto de una pantalla que necesite un tamaño, peso o color distinto del heredado: títulos de página y sección, descripciones secundarias, rótulos en mayúsculas, montos con cifras alineadas, textos que se cortan con «…».",
+    "evitarCuando": "Para estados o categorías usa Badge; para un par rótulo–valor usa InfoRow o DescriptionList; para avisos usa Alert; para enlaces de navegación usa el Link del router con tono link.",
+    "historia": "Presentación/Text"
+  },
+  {
+    "nombre": "TextInput",
+    "categoria": "formularios",
+    "resumen": "Campo de texto de una línea con etiqueta, ayuda, advertencia y error. Incluye validación de correo con sugerencias, contraseña (ver/ocultar, reglas o medidor de fortaleza), icono y bloques a los lados (`startAddon`, `endAddon`).",
+    "usarCuando": "Cualquier entrada de texto (nombre, correo, búsqueda simple, contraseña).",
+    "evitarCuando": "Números o fechas: usa NumericPicker, NumericUpPicker, DateInput o DatePicker.",
+    "historia": "Formularios/TextInput"
+  },
+  {
+    "nombre": "Textarea",
+    "categoria": "formularios",
+    "resumen": "Área de texto con etiqueta, ayuda, error, contador y crecimiento automático.",
+    "usarCuando": "Textos de varias líneas: observaciones, motivos de anulación, descripciones.",
+    "evitarCuando": "Una sola línea: usa TextInput. Texto con formato (negritas, enlaces, imágenes): usa RichTextEditor.",
+    "historia": "Formularios/Textarea"
+  },
+  {
+    "nombre": "TimeInput",
+    "categoria": "formularios",
+    "resumen": "Hora con lista desplegable: se escribe (\"830\", \"17:45\") o se elige de la lista de horas cada `step` minutos, que se filtra mientras se escribe. Acepta también valores que no son una hora (`extraOptions`, como \"Several\"). Al salir del campo deja la hora como \"HH:MM\".",
+    "usarCuando": "Pedir una hora del día: la de un servicio, una cita, una salida. Acepta también valores fijos que no son hora (\"Several\").",
+    "evitarCuando": "Fecha con hora o rangos: usa DateInput o DateRangePicker; una duración: usa NumericUpPicker.",
+    "historia": "Formularios/TimeInput"
+  },
+  {
+    "nombre": "Timeline",
+    "categoria": "presentacion",
+    "resumen": "Línea de tiempo vertical: historial de un trámite, pedido o expediente, en orden. Genérica: el significado de cada estado lo decide la app (p. ej. un envoltorio local que convierte los estados del trámite en `items`).",
+    "usarCuando": "Mostrar el historial o seguimiento de algo en orden cronológico.",
+    "evitarCuando": "Pasos de un proceso que el usuario recorre ahora: usa Stepper.",
+    "historia": "Presentación/Timeline"
+  },
+  {
+    "nombre": "ToastBanner",
+    "categoria": "retroalimentacion",
+    "resumen": "Pila de avisos pasajeros que la app controla (`toasts` + `onClose`). En la mayoría de las apps es más simple `ToastProvider` con `useToast()`, que maneja la lista por ti.",
+    "usarCuando": "Confirmar que algo se guardó o avisar un error sin interrumpir.",
+    "evitarCuando": "Pedir una decisión: usa ConfirmationDialog.",
+    "historia": "Retroalimentación/Toast"
+  },
+  {
+    "nombre": "ToastProvider",
+    "categoria": "retroalimentacion",
+    "resumen": "Mensajes del servidor dentro de la app (usuario con sesión). `AppShell` ya lo incluye y los muestra bajo su cabecera; úsalo directamente solo en un layout propio. En pantallas públicas (login, registro, recuperación) NO se usa: ahí el mensaje va junto al formulario. Por eso `useToast()` falla fuera de un proveedor.",
+    "usarCuando": "Confirmar que algo se guardó o avisar un error sin interrumpir.",
+    "evitarCuando": "Pedir una decisión: usa ConfirmationDialog.",
+    "historia": "Retroalimentación/Toast"
+  },
+  {
+    "nombre": "ToastRegion",
+    "categoria": "retroalimentacion",
+    "resumen": "Pinta los toasts de un `ToastProvider placement=\"inline\"` en el lugar del layout donde se ponga.",
+    "usarCuando": "Confirmar que algo se guardó o avisar un error sin interrumpir.",
+    "evitarCuando": "Pedir una decisión: usa ConfirmationDialog.",
+    "historia": "Retroalimentación/Toast"
+  },
+  {
+    "nombre": "Tooltip",
+    "categoria": "presentacion",
+    "resumen": "Texto de ayuda al pasar el mouse o enfocar con el teclado; se cierra con Escape. Se asocia al elemento con aria-describedby. No pongas acciones dentro: usa Menu o Modal.",
+    "usarCuando": "Explicar un botón de solo icono o un dato abreviado.",
+    "evitarCuando": "Información importante o acciones: muéstrala en la página o usa Menu/Modal. En móvil no hay hover: no ocultes ahí lo esencial.",
+    "historia": "Presentación/Tooltip"
+  },
+  {
+    "nombre": "TreeView",
+    "categoria": "datos",
+    "resumen": "Árbol como un explorador de archivos: cada nodo abre y cierra a sus hijos, con líneas guía en la sangría. Listas anidadas con botones de abrir y cerrar (`aria-expanded`): Tab recorre esos botones y las acciones de cada nodo.",
+    "usarCuando": "Datos jerárquicos que se recorren y editan por niveles: ciudad → provincias → distritos, carpetas, categorías y subcategorías.",
+    "evitarCuando": "Para una lista plana usa List o DataTable; para secciones que se abren de a una, Collapsible.",
+    "historia": "Components/TreeView"
+  },
+  {
+    "nombre": "Turnstile",
+    "categoria": "formularios",
+    "resumen": "Verificación anti-robots de Cloudflare Turnstile para formularios públicos. Requiere que la CSP permita `https://challenges.cloudflare.com` en script-src y frame-src.",
+    "usarCuando": "Login, registro, recuperación o cualquier formulario público que la API protege con Turnstile.",
+    "evitarCuando": "Pantallas detrás de la sesión (el usuario ya está autenticado).",
+    "historia": "Formularios/Turnstile"
+  },
+  {
+    "nombre": "UserCard",
+    "categoria": "presentacion",
+    "resumen": "Tarjeta de una persona: avatar, nombre, dato secundario, etiquetas y acciones. Las acciones principales se ven en el pie; las secundarias van en un menú ⋮ para que la tarjeta no se llene de botones.",
+    "usarCuando": "Listas de personas en cuadrícula: usuarios de un panel, socios, clientes, pacientes.",
+    "evitarCuando": "Listas largas o con muchas columnas para comparar: usa DataTable.",
+    "historia": "Presentación/UserCard"
+  }
+]

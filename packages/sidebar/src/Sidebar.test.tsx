@@ -27,6 +27,29 @@ const sections: SidebarSection[] = [
 describe("Sidebar", () => {
   beforeEach(() => window.localStorage.clear());
 
+  it.each(["/", "#/"])(
+    "con el inicio en %s no lo marca en las demás",
+    (raiz) => {
+      render(
+        <Sidebar
+          currentPath={`${raiz}cobros`}
+          sections={[
+            {
+              items: [
+                { label: "Inicio", href: raiz },
+                { label: "Cobros", href: `${raiz}cobros` },
+              ],
+            },
+          ]}
+        />,
+      );
+      const actual = document.querySelectorAll('[aria-current="page"]');
+      expect([...actual].map((a) => a.getAttribute("href"))).toEqual([
+        `${raiz}cobros`,
+      ]);
+    },
+  );
+
   it("navegación con la página actual marcada (también en subrutas)", () => {
     render(<Sidebar sections={sections} currentPath="/obligaciones/12" />);
     expect(

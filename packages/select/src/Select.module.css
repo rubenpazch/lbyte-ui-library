@@ -7,7 +7,7 @@
 
 .label {
   font-size: var(--lb-font-size-sm);
-  line-height: 1.25rem;
+  line-height: var(--lb-line-height-sm);
   font-weight: var(--lb-font-weight-medium);
   color: var(--lb-color-neutral-700);
 }
@@ -35,8 +35,8 @@
   border-radius: var(--lb-radius-md);
   cursor: pointer;
   transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
+    border-color var(--lb-duration-base) var(--lb-ease),
+    box-shadow var(--lb-duration-base) var(--lb-ease);
 }
 
 .sizeSm {
@@ -57,12 +57,12 @@
 .select:focus {
   outline: 2px solid transparent;
   border-color: var(--lb-color-primary);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lb-color-primary) 15%, transparent);
+  box-shadow: var(--lb-focus-ring);
 }
 
 .select:disabled {
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: var(--lb-opacity-disabled);
 }
 
 .selectError {
@@ -71,7 +71,7 @@
 
 .selectError:focus {
   border-color: var(--lb-color-danger);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lb-color-danger) 15%, transparent);
+  box-shadow: var(--lb-focus-ring-danger);
 }
 
 .error {

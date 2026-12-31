@@ -1,9 +1,9 @@
 import React from "react";
 import styles from "./Text.module.css";
 
-/** Tamaños de la escala `--lb-font-size-*` (md = 16 px, el del cuerpo). */
+/** Tamaños de la escala `--lb-font-size-*` (md = 16 px, el del cuerpo; 2xs, solo rótulos de una palabra). */
 export type TextSize =
-  "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl";
+  "2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl";
 /** Pesos de la escala `--lb-font-weight-*`. */
 export type TextWeight = "regular" | "medium" | "semibold" | "bold";
 /**

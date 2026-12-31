@@ -573,7 +573,7 @@ export const DecimalPrecision: Story = {
  * Demonstrates that values are always formatted with exactly 2 decimal places
  */
 export const TwoDecimalPlaces: Story = {
-  render: () => <NumericUpPickerInteractive />,
+  render: () => <NumericUpPickerInteractive label="Two decimals" />,
   parameters: {
     docs: {
       description: {
@@ -894,6 +894,7 @@ export const SizeComparison: Story = {
               <div>
                 <p className="text-xs mb-2 text-lb-muted-foreground">Small</p>
                 <NumericUpPicker
+                  label="small deshabilitado"
                   value="5"
                   onChange={() => {}}
                   disabled
@@ -903,6 +904,7 @@ export const SizeComparison: Story = {
               <div>
                 <p className="text-xs mb-2 text-lb-muted-foreground">Medium</p>
                 <NumericUpPicker
+                  label="medium deshabilitado"
                   value="5"
                   onChange={() => {}}
                   disabled
@@ -912,6 +914,7 @@ export const SizeComparison: Story = {
               <div>
                 <p className="text-xs mb-2 text-lb-muted-foreground">Large</p>
                 <NumericUpPicker
+                  label="large deshabilitado"
                   value="5"
                   onChange={() => {}}
                   disabled
@@ -930,6 +933,7 @@ export const SizeComparison: Story = {
               <div>
                 <p className="text-xs mb-2 text-lb-muted-foreground">Small</p>
                 <NumericUpPicker
+                  label="small con error"
                   value="5"
                   onChange={() => {}}
                   error="Invalid value"
@@ -939,6 +943,7 @@ export const SizeComparison: Story = {
               <div>
                 <p className="text-xs mb-2 text-lb-muted-foreground">Medium</p>
                 <NumericUpPicker
+                  label="medium con error"
                   value="5"
                   onChange={() => {}}
                   error="Invalid value"
@@ -948,6 +953,7 @@ export const SizeComparison: Story = {
               <div>
                 <p className="text-xs mb-2 text-lb-muted-foreground">Large</p>
                 <NumericUpPicker
+                  label="large con error"
                   value="5"
                   onChange={() => {}}
                   error="Invalid value"

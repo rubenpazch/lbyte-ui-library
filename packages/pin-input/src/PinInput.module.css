@@ -37,8 +37,8 @@
   caret-color: var(--lb-color-primary);
   outline: none;
   transition:
-    border-color 150ms ease,
-    box-shadow 150ms ease;
+    border-color var(--lb-duration-base) var(--lb-ease),
+    box-shadow var(--lb-duration-base) var(--lb-ease);
 }
 
 .sm {
@@ -69,8 +69,7 @@
 
 .box:focus {
   border-color: var(--lb-color-primary);
-  box-shadow: 0 0 0 2px
-    color-mix(in srgb, var(--lb-color-ring) 25%, transparent);
+  box-shadow: var(--lb-focus-ring);
 }
 
 .boxError,
@@ -79,8 +78,7 @@
 }
 
 .boxError:focus {
-  box-shadow: 0 0 0 2px
-    color-mix(in srgb, var(--lb-color-danger) 25%, transparent);
+  box-shadow: var(--lb-focus-ring-danger);
 }
 
 .box:disabled {

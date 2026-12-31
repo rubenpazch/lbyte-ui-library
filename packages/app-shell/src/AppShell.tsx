@@ -235,9 +235,11 @@ export default function AppShell({
                         currentPath &&
                         i.href &&
                         (currentPath === i.href ||
-                          currentPath.startsWith(
-                            `${i.href.replace(/\/$/, "")}/`,
-                          )),
+                          (i.href !== "/" &&
+                            i.href !== "#/" &&
+                            currentPath.startsWith(
+                              `${i.href.replace(/\/$/, "")}/`,
+                            ))),
                       ),
                 ),
             },

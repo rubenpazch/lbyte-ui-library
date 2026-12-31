@@ -5,4 +5,3 @@ export * from "./floating";
 export * from "./dates";
 export * from "./i18n";
 export * from "./theme";
-import "./styles.css";

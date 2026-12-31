@@ -16,6 +16,7 @@ type Story = StoryObj<typeof Text>;
 export const Ejemplo: Story = {};
 
 const tamaños: TextSize[] = [
+  "2xs",
   "xs",
   "sm",
   "md",

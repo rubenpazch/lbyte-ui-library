@@ -159,7 +159,7 @@
   top: calc(100% + var(--lb-space-1));
   left: 0;
   box-sizing: border-box;
-  z-index: 1050;
+  z-index: var(--lb-z-menu);
   display: flex;
   flex-direction: column;
   min-width: 12rem;

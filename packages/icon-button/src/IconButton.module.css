@@ -9,62 +9,62 @@
   /* Sin esto, en las apps sin reset.css se ve el gris y el borde del navegador. */
   border: 0;
   background-color: transparent;
-  transition: all 200ms;
+  transition: all var(--lb-duration-slow) var(--lb-ease);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--lb-space-2);
 }
 
 /* Sizes - Icon only */
 .sizeSmall {
-  padding: 0.5rem;
+  padding: var(--lb-space-2);
   width: 2rem;
   height: 2rem;
 }
 
 .sizeMedium {
-  padding: 0.625rem;
+  padding: var(--lb-space-2-5);
   width: 2.5rem;
   height: 2.5rem;
 }
 
 .sizeLarge {
-  padding: 0.75rem;
+  padding: var(--lb-space-3);
   width: 3rem;
   height: 3rem;
 }
 
 /* Sizes - With text */
 .textSmall {
-  padding: 0.375rem 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 500;
+  padding: var(--lb-space-1-5) var(--lb-space-3);
+  font-size: var(--lb-font-size-xs);
+  font-weight: var(--lb-font-weight-medium);
 }
 
 .textMedium {
-  padding: 0.5rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 500;
+  padding: var(--lb-space-2) var(--lb-space-4);
+  font-size: var(--lb-font-size-sm);
+  font-weight: var(--lb-font-weight-medium);
 }
 
 .textLarge {
-  padding: 0.75rem 1.25rem;
-  font-size: 1rem;
-  font-weight: 500;
+  padding: var(--lb-space-3) var(--lb-space-5);
+  font-size: var(--lb-font-size-md);
+  font-weight: var(--lb-font-weight-medium);
 }
 
 /* Shapes */
 .shapeRounded {
-  border-radius: 9999px;
+  border-radius: var(--lb-radius-full);
 }
 
 .shapeSquare {
-  border-radius: 0.5rem;
+  border-radius: var(--lb-radius-md);
 }
 
 .roundedLg {
-  border-radius: 0.5rem;
+  border-radius: var(--lb-radius-md);
 }
 
 /* Icon sizes */
@@ -100,7 +100,7 @@
 
 /* Disabled state */
 .disabled {
-  opacity: 0.5;
+  opacity: var(--lb-opacity-disabled);
   cursor: not-allowed;
 }
 
@@ -360,17 +360,17 @@
 .floatingTip {
   position: fixed;
   inset: auto;
-  z-index: 1100;
+  z-index: var(--lb-z-tooltip);
   box-sizing: border-box;
   max-width: calc(100vw - 1rem);
   margin: 0;
-  padding: 0.25rem 0.5rem;
+  padding: var(--lb-space-1) var(--lb-space-2);
   border: 0;
   overflow: visible;
-  font-size: 0.75rem;
+  font-size: var(--lb-font-size-xs);
   color: var(--lb-color-background);
   background-color: var(--lb-color-neutral-900);
-  border-radius: 0.25rem;
+  border-radius: var(--lb-radius-sm);
   white-space: nowrap;
   pointer-events: none;
 }

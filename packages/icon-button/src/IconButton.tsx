@@ -58,7 +58,10 @@ export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEl
    * (debajo). Si no se pasa, lo decide `iconPosition`.
    */
   labelPosition?: LabelPosition;
-  /** Texto que aparece al pasar el ratón o enfocar el botón. No reemplaza a `aria-label`. */
+  /**
+   * Texto que aparece al pasar el ratón o enfocar el botón. Si es texto y el botón es solo icono,
+   * también es su nombre accesible cuando no hay `aria-label`.
+   */
   tooltip?: React.ReactNode;
   /** Lado del tooltip: top (por defecto), bottom, left o right. */
   tooltipPosition?: TooltipPosition;
@@ -67,7 +70,7 @@ export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEl
 }
 
 /**
- * Botón con icono, solo o con texto. Solo con icono necesita `aria-label` (y conviene un
+ * Botón con icono, solo o con texto. Solo con icono necesita `aria-label` o `tooltip` (y conviene un
  * `tooltip`). Para un botón de texto con icono opcional, Button suele ser mejor opción.
  */
 const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
@@ -182,6 +185,12 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
         <div className={styles.root} ref={rootRef}>
           <button
             ref={ref}
+            // Sin nombre propio, lo que dice el tooltip es lo que lee un lector de pantalla.
+            aria-label={
+              typeof tooltip === "string" && !props["aria-labelledby"]
+                ? tooltip
+                : undefined
+            }
             disabled={disabled}
             className={buttonClasses}
             data-focus-trigger={focusTriggerType}

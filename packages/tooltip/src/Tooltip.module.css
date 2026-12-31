@@ -6,7 +6,7 @@
 .floatingTip {
   position: fixed;
   inset: auto;
-  z-index: 1100;
+  z-index: var(--lb-z-tooltip);
   box-sizing: border-box;
   max-width: 16rem;
   margin: 0;

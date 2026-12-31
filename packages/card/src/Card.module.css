@@ -18,7 +18,7 @@
 
 .interactive {
   cursor: pointer;
-  transition: box-shadow 120ms ease, border-color 120ms ease;
+  transition: box-shadow var(--lb-duration-fast) var(--lb-ease), border-color var(--lb-duration-fast) var(--lb-ease);
 }
 
 .interactive:hover {

@@ -1,10 +1,13 @@
 interface MinusIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
   color?: string;
 }
 
 export default function MinusIcon({
+  title,
   className = "",
   size = "md",
   color = "currentColor",
@@ -19,6 +22,9 @@ export default function MinusIcon({
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       className={`${sizeClasses[size]} ${className}`}
@@ -29,6 +35,7 @@ export default function MinusIcon({
       strokeLinecap="round"
       strokeLinejoin="round"
     >
+      {title && <title>{title}</title>}
       <path d="M5 12h14" />
     </svg>
   );

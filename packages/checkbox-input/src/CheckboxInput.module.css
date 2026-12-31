@@ -3,7 +3,7 @@
   align-items: flex-start;
   /* Separa los centros de dos casillas al menos 24 px: se tocan sin error (WCAG 2.5.8) */
   min-height: 1.5rem;
-  gap: 0.75rem;
+  gap: var(--lb-space-3);
 }
 
 .checkboxContainer {
@@ -25,10 +25,10 @@
 
 .checkbox {
   border: 1px solid var(--lb-color-neutral-300);
-  border-radius: 0.25rem;
+  border-radius: var(--lb-radius-sm);
   background: var(--lb-color-background);
   cursor: pointer;
-  transition: all 150ms ease;
+  transition: all var(--lb-duration-base) var(--lb-ease);
   accent-color: var(--checkbox-color, var(--lb-color-primary));
 }
 
@@ -40,7 +40,7 @@
 .checkboxDisabled {
   background: var(--lb-color-muted);
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: var(--lb-opacity-disabled);
 }
 
 .checkboxError {
@@ -88,22 +88,22 @@
 }
 
 .label {
-  font-weight: 500;
+  font-weight: var(--lb-font-weight-medium);
 }
 
 .labelSm {
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: var(--lb-font-size-xs);
+  line-height: var(--lb-line-height-xs);
 }
 
 .labelMd {
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: var(--lb-font-size-sm);
+  line-height: var(--lb-line-height-sm);
 }
 
 .labelLg {
-  font-size: 1rem;
-  line-height: 1.5rem;
+  font-size: var(--lb-font-size-md);
+  line-height: var(--lb-line-height-md);
 }
 
 .labelNormal {
@@ -118,32 +118,32 @@
 
 .required {
   color: var(--lb-color-red-strong);
-  margin-left: 0.25rem;
+  margin-left: var(--lb-space-1);
 }
 
 .description {
   color: var(--lb-color-muted-foreground);
-  margin-top: 0.25rem;
+  margin-top: var(--lb-space-1);
 }
 
 .descriptionSm {
-  font-size: 0.625rem;
-  line-height: 0.875rem;
+  font-size: var(--lb-font-size-2xs);
+  line-height: var(--lb-line-height-2xs);
 }
 
 .descriptionMd {
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: var(--lb-font-size-xs);
+  line-height: var(--lb-line-height-xs);
 }
 
 .descriptionLg {
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: var(--lb-font-size-sm);
+  line-height: var(--lb-line-height-sm);
 }
 
 .errorText {
-  margin-top: 0.25rem;
-  font-size: 0.75rem;
-  line-height: 1rem;
+  margin-top: var(--lb-space-1);
+  font-size: var(--lb-font-size-xs);
+  line-height: var(--lb-line-height-xs);
   color: var(--lb-color-danger);
 }

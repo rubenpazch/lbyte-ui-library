@@ -1,6 +1,8 @@
 import React from "react";
 
 interface InfoIconProps {
+  /** Texto para lectores de pantalla. Sin él, el icono es decorativo (aria-hidden). */
+  title?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
 }
@@ -15,7 +17,11 @@ interface InfoIconProps {
  * <InfoIcon size="md" />
  * <InfoIcon className="w-6 h-6 text-blue-600" />
  */
-const InfoIcon: React.FC<InfoIconProps> = ({ className = "", size = "md" }) => {
+const InfoIcon: React.FC<InfoIconProps> = ({
+  title,
+  className = "",
+  size = "md",
+}) => {
   const sizeClasses = {
     sm: "w-4 h-4",
     md: "w-5 h-5",
@@ -28,6 +34,9 @@ const InfoIcon: React.FC<InfoIconProps> = ({ className = "", size = "md" }) => {
 
   return (
     <svg
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
       width={sizePx[size]}
       height={sizePx[size]}
       xmlns="http://www.w3.org/2000/svg"
@@ -38,8 +47,8 @@ const InfoIcon: React.FC<InfoIconProps> = ({ className = "", size = "md" }) => {
       strokeLinecap="round"
       strokeLinejoin="round"
       className={defaultClasses}
-      aria-hidden="true"
     >
+      {title && <title>{title}</title>}
       <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
     </svg>
   );

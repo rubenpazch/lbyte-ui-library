@@ -29,32 +29,32 @@ npm install @rubenpazch/avatar
 Foto o iniciales de una persona. Si no hay `src` o la imagen falla, muestra `children`,
 luego las iniciales de `alt` y, al final, un icono genérico.
 
-| Prop        | Tipo                                        | Req. | Por defecto | Descripción                                       |
-| ----------- | ------------------------------------------- | ---- | ----------- | ------------------------------------------------- |
-| `alt`       | `string`                                    |      | ``          | Alt text for image                                |
-| `children`  | `ReactNode`                                 |      |             | Children - can be text, icon, or fallback content |
-| `component` | `ElementType<any, keyof IntrinsicElements>` |      | `div`       | Custom component to use instead of default div    |
-| `loading`   | `"eager" \| "lazy"`                         |      |             | Image loading strategy                            |
-| `onError`   | `ReactEventHandler<HTMLImageElement>`       |      |             | Callback fired when image fails to load           |
-| `onLoad`    | `ReactEventHandler<HTMLImageElement>`       |      |             | Callback fired when image loads successfully      |
-| `size`      | `"xs" \| "sm" \| "md" \| "lg" \| "xl"`      |      | `md`        | Size of the avatar                                |
-| `sizes`     | `string`                                    |      |             | Custom sizes object for more control              |
-| `src`       | `string`                                    |      |             | Image source URL                                  |
-| `srcSet`    | `string`                                    |      |             | Image srcset for responsive images                |
-| `variant`   | `"circular" \| "rounded" \| "square"`       |      | `circular`  | Shape variant of the avatar                       |
+| Prop        | Tipo                                        | Req. | Por defecto | Descripción                                                       |
+| ----------- | ------------------------------------------- | ---- | ----------- | ----------------------------------------------------------------- |
+| `alt`       | `string`                                    |      | ``          | Texto alternativo de la imagen.                                   |
+| `children`  | `ReactNode`                                 |      |             | Texto, icono o contenido que se ve si no hay imagen.              |
+| `component` | `ElementType<any, keyof IntrinsicElements>` |      | `div`       | Elemento o componente raíz, en vez de `div`.                      |
+| `loading`   | `"eager" \| "lazy"`                         |      |             | Image loading strategy                                            |
+| `onError`   | `ReactEventHandler<HTMLImageElement>`       |      |             | Se llama si la imagen no carga.                                   |
+| `onLoad`    | `ReactEventHandler<HTMLImageElement>`       |      |             | Se llama cuando la imagen termina de cargar.                      |
+| `size`      | `"xs" \| "sm" \| "md" \| "lg" \| "xl"`      |      | `md`        | Tamaño del avatar.                                                |
+| `sizes`     | `string`                                    |      |             | Atributo `sizes` de la imagen (qué ancho ocupa en cada pantalla). |
+| `src`       | `string`                                    |      |             | Image source URL                                                  |
+| `srcSet`    | `string`                                    |      |             | Atributo `srcset` de la imagen, para pantallas distintas.         |
+| `variant`   | `"circular" \| "rounded" \| "square"`       |      | `circular`  | Forma del avatar.                                                 |
 
 ## AvatarGroup
 
 Fila de Avatar superpuestos. Con `max` muestra solo los primeros y un "+N" con el resto
 (o lo que devuelva `renderSurplus`).
 
-| Prop            | Tipo                             | Req. | Por defecto | Descripción                                         |
-| --------------- | -------------------------------- | ---- | ----------- | --------------------------------------------------- |
-| `children`      | `ReactNode`                      | sí   |             | Avatar children to display                          |
-| `max`           | `number`                         |      |             | Maximum number of avatars to show before showing +X |
-| `renderSurplus` | `(surplus: number) => ReactNode` |      |             | Custom render function for surplus count            |
-| `spacing`       | `number \| "small" \| "medium"`  |      | `medium`    | Spacing between avatars                             |
-| `total`         | `number`                         |      |             | Total number of avatars (for showing +X count)      |
+| Prop            | Tipo                             | Req. | Por defecto | Descripción                                                     |
+| --------------- | -------------------------------- | ---- | ----------- | --------------------------------------------------------------- |
+| `children`      | `ReactNode`                      | sí   |             | Los avatares del grupo.                                         |
+| `max`           | `number`                         |      |             | Cuántos avatares se ven antes de mostrar +X.                    |
+| `renderSurplus` | `(surplus: number) => ReactNode` |      |             | Dibuja a tu manera el contador de los que no se ven.            |
+| `spacing`       | `number \| "small" \| "medium"`  |      | `medium`    | Spacing between avatars                                         |
+| `total`         | `number`                         |      |             | Total de avatares, si hay más de los que se pasan (para el +X). |
 
 **Tipos de `@rubenpazch/avatar`**
 
