@@ -196,6 +196,8 @@ export function useFocusTrap<T extends HTMLElement>(
       Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
         (el) =>
           !el.hasAttribute("disabled") &&
+          // Fuera de Tab a propósito: la opción no elegida de un grupo, p. ej.
+          el.tabIndex >= 0 &&
           el.getAttribute("aria-hidden") !== "true",
       );
     const first = focusables()[0];

@@ -39,25 +39,26 @@ apps es más simple `ToastProvider` con `useToast()`, que maneja la lista por ti
 ## ToastProvider
 
 Mensajes del servidor dentro de la app (usuario con sesión). `AppShell` ya lo incluye y los
-muestra bajo su cabecera; úsalo directamente solo en un layout propio.
+muestra como una franja sobre su cabecera; úsalo directamente solo en un layout propio.
 
 En pantallas públicas (login, registro, recuperación) NO se usa: ahí el mensaje va junto al
 formulario. Por eso `useToast()` falla fuera de un proveedor.
 
-| Prop             | Tipo                          | Req. | Por defecto | Descripción                                                                                                                                                                                             |
-| ---------------- | ----------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `closeAriaLabel` | `string`                      |      |             | Texto accesible del botón ×. @deprecated Usa `labels.close`.                                                                                                                                            |
-| `labels`         | `Partial<{ close: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`.                                                             |
-| `offsetTop`      | `string`                      |      |             | Distancia desde arriba en modo `floating`.                                                                                                                                                              |
-| `placement`      | `"floating" \| "inline"`      |      | `floating`  | `floating` (por defecto): flotan arriba a la derecha. `inline`: no se pintan aquí; el layout pone `<ToastRegion />` en su sitio (AppShell lo hace bajo su cabecera, sin tapar el menú ni el contenido). |
+| Prop             | Tipo                          | Req. | Por defecto | Descripción                                                                                                                                                                                                                      |
+| ---------------- | ----------------------------- | ---- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `closeAriaLabel` | `string`                      |      |             | Texto accesible del botón ×. @deprecated Usa `labels.close`.                                                                                                                                                                     |
+| `labels`         | `Partial<{ close: string; }>` |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`.                                                                                      |
+| `offsetTop`      | `string`                      |      |             | Distancia desde arriba en modo `floating`.                                                                                                                                                                                       |
+| `placement`      | `"floating" \| "inline"`      |      | `floating`  | `floating` (por defecto): flotan arriba a la derecha. `inline`: no se pintan aquí; el layout pone `<ToastRegion />` en su sitio (AppShell lo hace como una franja sobre su cabecera, sin tapar el menú ni empujar el contenido). |
 
 ## ToastRegion
 
 Pinta los toasts de un `ToastProvider placement="inline"` en el lugar del layout donde se ponga.
 
-| Prop        | Tipo     | Req. | Por defecto | Descripción |
-| ----------- | -------- | ---- | ----------- | ----------- |
-| `className` | `string` |      |             |             |
+| Prop        | Tipo               | Req. | Por defecto | Descripción                                                                                                                                                                                                                                                                             |
+| ----------- | ------------------ | ---- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `className` | `string`           |      |             |                                                                                                                                                                                                                                                                                         |
+| `variant`   | `"flow" \| "band"` |      | `flow`      | `flow` (por defecto): en el flujo del layout, donde se ponga. `band`: una franja de borde a borde arriba de todo (cabecera, paneles y diálogos) que no empuja el contenido. Es la de AppShell. Fuera de él, `--lb-page-left` le dice dónde empieza el contenido, para no tapar el menú. |
 
 **Otras exportaciones de `@rubenpazch/toast`**
 

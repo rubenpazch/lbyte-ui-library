@@ -1,4 +1,4 @@
-export { default } from "./Sidebar";
+export { default, sidebarToneProps } from "./Sidebar";
 export type {
   SidebarProps,
   SidebarItem,

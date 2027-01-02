@@ -3,11 +3,12 @@
   right: 0;
   bottom: 0;
   left: 0;
-  z-index: var(--lb-z-nav);
+  /* Under the side menu and its backdrop (--lb-z-nav): open, its footer must not be covered */
+  z-index: var(--lb-z-header);
   padding-bottom: env(safe-area-inset-bottom);
   border-top: 1px solid var(--lb-color-border);
-  background: color-mix(in srgb, var(--lb-color-background) 95%, transparent);
-  backdrop-filter: saturate(1.4) blur(8px);
+  /* --sb-fill, --sb-on: from sidebarToneProps, the same colours as the side menu */
+  background: var(--sb-fill, var(--lb-color-background));
   font-family: var(--lb-font-sans);
 }
 
@@ -22,15 +23,20 @@
 }
 
 .item {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
+  box-sizing: border-box;
+  /* The whole column: with 5 options at 320 px, each pixel counts for the bold text */
   width: 100%;
-  height: 100%;
-  padding: 0 var(--lb-space-1);
+  height: calc(100% - 2 * var(--lb-space-1));
+  margin: var(--lb-space-1) 0;
+  padding: 0 2px;
   border: 0;
+  border-radius: var(--lb-radius-lg);
   background: transparent;
   color: var(--lb-color-muted-foreground);
   font: inherit;
@@ -47,13 +53,26 @@
 
 .item:focus-visible {
   outline: 2px solid var(--lb-color-ring);
-  outline-offset: -4px;
-  border-radius: var(--lb-radius-md);
+  outline-offset: -2px;
 }
 
 .active,
 .active:hover {
+  background: var(--lb-color-primary-subtle);
   color: var(--lb-color-primary-strong);
+  font-weight: var(--lb-font-weight-semibold);
+}
+
+/* The mark of the side menu, on the edge that touches the content */
+.active::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--lb-space-1));
+  right: 25%;
+  left: 25%;
+  height: 3px;
+  border-radius: 0 0 var(--lb-radius-full) var(--lb-radius-full);
+  background: var(--sb-on, var(--lb-color-primary));
 }
 
 .icon {
@@ -80,8 +99,8 @@
   min-width: 1.125rem;
   padding: 0 var(--lb-space-1);
   border-radius: var(--lb-radius-full);
-  background: var(--lb-color-danger);
-  color: var(--lb-color-danger-foreground);
+  background: var(--lb-color-primary);
+  color: var(--lb-color-primary-foreground);
   font-size: var(--lb-font-size-2xs);
   font-weight: var(--lb-font-weight-semibold);
   line-height: var(--lb-line-height-2xs);

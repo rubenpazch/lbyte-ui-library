@@ -141,10 +141,18 @@
   background: var(--lb-color-background);
 }
 
-/* Mensajes (useToast) bajo la cabecera: mismo ancho que el contenido. */
+/* Mensajes (useToast): pegados arriba de la columna y sin alto, así la franja sigue el ancho del
+   contenido al contraer el menú y no empuja nada. */
 .toasts {
-  border-bottom: 1px solid var(--lb-color-border);
-  background: var(--lb-color-background);
+  position: sticky;
+  top: 0;
+  z-index: var(--lb-z-toast);
+  height: 0;
+}
+
+.toasts .band {
+  position: absolute;
+  left: 0;
 }
 
 /* Carga al cambiar de pantalla: solo en el contenido. */

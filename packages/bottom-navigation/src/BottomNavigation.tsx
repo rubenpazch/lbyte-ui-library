@@ -1,5 +1,6 @@
 import React from "react";
 import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
+import { sidebarToneProps, type SidebarTone } from "@rubenpazch/sidebar";
 import styles from "./BottomNavigation.module.css";
 
 const cx = (...c: Array<string | false | undefined>) =>
@@ -32,6 +33,13 @@ export interface BottomNavigationProps {
   "aria-label"?: string;
   /** Desde qué ancho se oculta: md (768 px, por defecto), lg (1024 px) o never (siempre visible). */
   hideFrom?: "md" | "lg" | "never";
+  /**
+   * Fondo, igual que en Sidebar: `default`, el de la página; `subtle`, con un tinte de `toneColor`;
+   * `solid`, de ese color entero. AppShell le pasa el de su menú.
+   */
+  tone?: SidebarTone;
+  /** Color para `tone`, en hex de 6 dígitos (el de la marca). Por defecto, el primario oscuro. */
+  toneColor?: string;
   /** Clase extra. */
   className?: string;
   /**
@@ -56,7 +64,7 @@ const isActive = (item: BottomNavigationItem, path?: string): boolean =>
 
 /**
  * Barra de navegación fija abajo para el celular: 3 a 5 secciones principales con icono y texto,
- * al alcance del pulgar. En pantallas anchas se oculta (la navegación va en el menú lateral).
+ * al alcance del pulgar. Se ve como el menú lateral: mismo fondo, opción activa e insignia. En pantallas anchas se oculta (la navegación va en el menú lateral).
  */
 export default function BottomNavigation({
   items,
@@ -64,15 +72,20 @@ export default function BottomNavigation({
   linkComponent: LinkComponent = "a",
   "aria-label": ariaLabel,
   hideFrom = "md",
+  tone,
+  toneColor,
   className,
   labels,
 }: BottomNavigationProps) {
   const t = useUiMessages("bottomNavigation", labels, { label: ariaLabel });
+  const toneProps = sidebarToneProps(tone, toneColor);
   return (
     <nav
+      {...toneProps}
       aria-label={t.label}
       className={cx(
         styles.bar,
+        toneProps.className,
         hideFrom !== "never" && styles[`hide-${hideFrom}`],
         className,
       )}

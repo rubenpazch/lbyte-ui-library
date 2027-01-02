@@ -60,11 +60,7 @@
   --lb-color-foreground: var(--sb-on);
   --lb-color-muted-foreground: var(--sb-on);
   --lb-color-border: color-mix(in srgb, var(--sb-on) 35%, transparent);
-  --lb-color-muted: color-mix(
-    in srgb,
-    var(--lb-color-neutral-900) 14%,
-    transparent
-  );
+  --lb-color-muted: color-mix(in srgb, var(--sb-against) 14%, transparent);
   --lb-color-ring: var(--sb-on);
   --lb-color-primary: var(--sb-against);
   --lb-color-primary-subtle: var(--sb-on);
@@ -75,6 +71,42 @@
 .darkText {
   --sb-on: var(--lb-color-media);
   --sb-against: var(--lb-color-on-dark);
+}
+
+/* High contrast: the colour moves away from its text until any brand reaches 7:1. */
+:global([data-contrast="more"]) .solid {
+  /* diseno:permitido: negro y blanco para separar la marca de su texto */
+  --sb-fill: color-mix(in srgb, var(--sb-tone) 60%, black);
+}
+
+:global([data-contrast="more"]) .darkText {
+  /* diseno:permitido: negro y blanco para separar la marca de su texto */
+  --sb-fill: color-mix(in srgb, var(--sb-tone) 60%, white);
+}
+
+/* In the dark theme the colour is dimmed towards the page and the active option is a veil, not a
+   white block: the brand is still there, without shining at night. The text is always light. */
+:global([data-theme="dark"]) .solid {
+  --sb-keep: 40%;
+  --sb-veil: 14%;
+  --sb-on: var(--lb-color-on-dark);
+  --sb-against: var(--lb-color-media);
+  --sb-fill: color-mix(
+    in srgb,
+    var(--sb-tone) var(--sb-keep),
+    var(--lb-color-media)
+  );
+  --lb-color-primary-strong: var(--sb-on);
+  --lb-color-primary-subtle: color-mix(
+    in srgb,
+    var(--sb-on) var(--sb-veil),
+    transparent
+  );
+}
+
+:global([data-theme="dark"][data-contrast="more"]) .solid {
+  --sb-keep: 25%;
+  --sb-veil: 8%;
 }
 
 .solid .link:not(.active) {
@@ -88,6 +120,10 @@
 
 .solid .active:focus-visible {
   outline-color: var(--sb-against);
+}
+
+:global([data-theme="dark"]) .solid .active:focus-visible {
+  outline-color: var(--sb-on);
 }
 
 /* ---------- cabecera ---------- */

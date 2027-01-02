@@ -1,6 +1,7 @@
 export {
   UiThemeProvider,
   useUiTheme,
+  useOptionalUiTheme,
   applyStoredTheme,
   DEFAULT_THEME_STORAGE_KEY,
 } from "./UiThemeProvider";

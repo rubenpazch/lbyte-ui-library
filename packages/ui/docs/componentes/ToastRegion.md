@@ -24,9 +24,10 @@ return <Button onClick={() => toast.exito("Cliente guardado")}>Guardar</Button>;
 
 ## Props
 
-| Prop        | Tipo     | Req. | Por defecto | Descripción |
-| ----------- | -------- | ---- | ----------- | ----------- |
-| `className` | `string` |      |             |             |
+| Prop        | Tipo               | Req. | Por defecto | Descripción                                                                                                                                                                                                                                                                             |
+| ----------- | ------------------ | ---- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `className` | `string`           |      |             |                                                                                                                                                                                                                                                                                         |
+| `variant`   | `"flow" \| "band"` |      | `flow`      | `flow` (por defecto): en el flujo del layout, donde se ponga. `band`: una franja de borde a borde arriba de todo (cabecera, paneles y diálogos) que no empuja el contenido. Es la de AppShell. Fuera de él, `--lb-page-left` le dice dónde empieza el contenido, para no tapar el menú. |
 
 **Otras exportaciones de `@rubenpazch/toast`**
 

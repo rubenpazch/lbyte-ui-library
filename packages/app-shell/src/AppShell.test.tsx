@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { useToast } from "@rubenpazch/toast";
 import AppShell from "./AppShell";
 
@@ -108,7 +108,7 @@ describe("AppShell + toasts", () => {
   });
 });
 
-it("pinta los toasts bajo la cabecera, dentro de la columna del contenido (no flotan sobre el menú)", () => {
+it("pinta los toasts sobre la cabecera, en la columna del contenido (no tapan el menú ni empujan)", () => {
   function Guardar() {
     const toast = useToast();
     return (
@@ -126,8 +126,9 @@ it("pinta los toasts bajo la cabecera, dentro de la columna del contenido (no fl
   fireEvent.click(screen.getByRole("button", { name: "Guardar" }));
   const alerta = screen.getByRole("alert");
   const cabecera = container.querySelector("header")!;
-  // El toast comparte el bloque fijo de la cabecera y está fuera de <main> y del menú.
-  expect(cabecera.parentElement!.contains(alerta)).toBe(true);
+  // El toast está en la columna de la cabecera, pero fuera de ella, de <main> y del menú.
+  expect(cabecera.parentElement!.contains(alerta)).toBe(false);
+  expect(cabecera.parentElement!.parentElement!.contains(alerta)).toBe(true);
   expect(container.querySelector("main")!.contains(alerta)).toBe(false);
   expect(container.querySelector("nav")?.contains(alerta) ?? false).toBe(false);
 });
@@ -216,7 +217,7 @@ describe("AppShell: subheader", () => {
     );
   }
 
-  it("va bajo la cabecera, fuera del contenido (no se va con el scroll), y los mensajes salen debajo", () => {
+  it("va bajo la cabecera, fuera del contenido (no se va con el scroll), y los mensajes no lo desplazan", () => {
     render(
       <AppShell
         title="Receta"
@@ -239,9 +240,8 @@ describe("AppShell: subheader", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Guardar" }));
     const alerta = screen.getByRole("alert");
-    expect(
-      migas.compareDocumentPosition(alerta) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
+    // La franja va fuera del bloque de la cabecera y las migas: no les quita lugar
+    expect(header.parentElement).not.toContainElement(alerta);
   });
 
   it("sin subheader no agrega nada bajo la cabecera", () => {
@@ -259,4 +259,28 @@ describe("AppShell: subheader", () => {
     expect(bar).toHaveAttribute("data-tone", "solid");
     expect(bar.style.getPropertyValue("--sb-tone")).toBe("#EC6820");
   });
+});
+
+it("con más de 4 secciones, la barra inferior muestra 4 y «Más»; la activa que no entra marca «Más»", () => {
+  const items = ["Uno", "Dos", "Tres", "Cuatro", "Cinco", "Seis"].map(
+    (label) => ({ label, href: `/${label}`, icon: <svg /> }),
+  );
+  render(
+    <AppShell sections={[{ items }]} bottomNav={{ items }} currentPath="/Seis">
+      x
+    </AppShell>,
+  );
+  const barra = within(
+    screen.getByRole("navigation", { name: "Secciones principales" }),
+  );
+  expect(barra.getAllByRole("link").map((a) => a.textContent)).toEqual([
+    "Uno",
+    "Dos",
+    "Tres",
+    "Cuatro",
+  ]);
+  expect(barra.getByRole("button", { name: "Más" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
 });

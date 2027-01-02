@@ -464,6 +464,7 @@ export {
   uiLocaleOf,
   UiThemeProvider,
   useUiTheme,
+  useOptionalUiTheme,
   applyStoredTheme,
   DEFAULT_THEME_STORAGE_KEY,
 } from "@rubenpazch/shared";
@@ -489,7 +490,7 @@ export type {
   UiThemeProviderProps,
   ApplyStoredThemeOptions,
 } from "@rubenpazch/shared";
-export { default as Sidebar } from "@rubenpazch/sidebar";
+export { default as Sidebar, sidebarToneProps } from "@rubenpazch/sidebar";
 export type {
   SidebarProps,
   SidebarItem,
@@ -555,6 +556,7 @@ export type {
   ToastApi,
   ToastOptions,
   ToastProviderProps,
+  ToastRegionProps,
 } from "@rubenpazch/toast";
 export {
   cssVar,

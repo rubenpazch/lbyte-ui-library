@@ -716,6 +716,9 @@ importers:
       '@rubenpazch/shared':
         specifier: workspace:*
         version: link:../shared
+      '@rubenpazch/sidebar':
+        specifier: workspace:*
+        version: link:../sidebar
       '@rubenpazch/tokens':
         specifier: workspace:*
         version: link:../tokens
@@ -3366,9 +3369,15 @@ importers:
       '@rubenpazch/menu':
         specifier: workspace:*
         version: link:../menu
+      '@rubenpazch/segmented-control':
+        specifier: workspace:*
+        version: link:../segmented-control
       '@rubenpazch/shared':
         specifier: workspace:*
         version: link:../shared
+      '@rubenpazch/switch':
+        specifier: workspace:*
+        version: link:../switch
       '@rubenpazch/tokens':
         specifier: workspace:*
         version: link:../tokens

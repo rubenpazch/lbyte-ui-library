@@ -10,4 +10,5 @@ export type {
   ToastApi,
   ToastOptions,
   ToastProviderProps,
+  ToastRegionProps,
 } from "./ToastProvider";

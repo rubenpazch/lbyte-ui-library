@@ -2,9 +2,11 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import AppShell, { type AppShellProps } from "./AppShell";
+import AppInteractiva from "./demo/AppInteractiva";
 import Breadcrumbs from "@rubenpazch/breadcrumbs";
 import Button from "@rubenpazch/button";
 import DataTable from "@rubenpazch/data-table";
+import Drawer from "@rubenpazch/drawer";
 import IconButton from "@rubenpazch/icon-button";
 import {
   CoinsHandIcon,
@@ -16,10 +18,8 @@ import {
   UsersIcon,
 } from "@rubenpazch/icons";
 import PageHeader from "@rubenpazch/page-header";
-import SegmentedControl from "@rubenpazch/segmented-control";
-import { UiThemeProvider, useUiTheme, type UiTheme } from "@rubenpazch/shared";
+import { UiThemeProvider } from "@rubenpazch/shared";
 import SidebarUser from "@rubenpazch/sidebar-user";
-import Switch from "@rubenpazch/switch";
 import { useToast } from "@rubenpazch/toast";
 
 const secciones: AppShellProps["sections"] = [
@@ -283,36 +283,8 @@ export const TinteDeLaMarca: Story = {
   args: { sidebarTone: "subtle", sidebarColor: "#1E3A8A" },
 };
 
-const TEMAS: { value: UiTheme; label: string }[] = [
-  { value: "light", label: "Claro" },
-  { value: "dark", label: "Oscuro" },
-  { value: "system", label: "Auto" },
-];
-
-const SelectorTema = () => {
-  const { theme, setTheme, resolvedContrast, setContrast } = useUiTheme();
-  return (
-    <div style={{ display: "grid", gap: "var(--lb-space-3)" }}>
-      <SegmentedControl
-        aria-label="Tema"
-        size="sm"
-        fullWidth
-        options={TEMAS}
-        value={theme}
-        onChange={setTheme}
-      />
-      <Switch
-        size="sm"
-        label="Alto contraste"
-        checked={resolvedContrast === "more"}
-        onChange={(alto) => setContrast(alto ? "more" : "normal")}
-      />
-    </div>
-  );
-};
-
 /**
- * Tema oscuro y alto contraste al pie del menú, con `UiThemeProvider`. Lo elegido se recuerda en el
+ * Tema oscuro y alto contraste en el panel «Mi cuenta» (`SidebarUser` con `panel`), con `UiThemeProvider`. Lo elegido se recuerda en el
  * navegador. En esta historia manda su selector, no los botones "Tema" y "Contraste" de Storybook.
  */
 export const TemaYContraste: Story = {
@@ -321,10 +293,7 @@ export const TemaYContraste: Story = {
   tags: ["!autodocs"],
   args: {
     sidebarFooter: ({ collapsed }) => (
-      <>
-        {!collapsed && <SelectorTema />}
-        <SidebarUser name="Ana Quispe" collapsed={collapsed} />
-      </>
+      <SidebarUser panel name="Ana Quispe" collapsed={collapsed} />
     ),
   },
   render: (args) => (
@@ -338,7 +307,11 @@ export const TemaYContraste: Story = {
   ),
   play: async ({ canvasElement }) => {
     if (esCelular()) return;
-    const c = within(canvasElement);
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { name: /Ana Quispe/ }),
+    );
+    // El panel se abre en un portal: fuera del lienzo de la historia.
+    const c = within(canvasElement.ownerDocument.body);
     await userEvent.click(c.getByRole("radio", { name: "Oscuro" }));
     await expect(document.documentElement.dataset.theme).toBe("dark");
     await userEvent.click(c.getByRole("radio", { name: "Claro" }));
@@ -362,6 +335,7 @@ export const Cargando: Story = {
 
 const ConAvisos = () => {
   const toast = useToast();
+  const [abierto, setAbierto] = useState(false);
   return (
     <>
       <PageHeader title="Cobros" />
@@ -374,25 +348,117 @@ const ConAvisos = () => {
         </Button>
         <Button
           variant="outlined"
-          onClick={() => toast.error("No se pudo enviar el comprobante")}
+          onClick={() =>
+            toast.error(
+              "No se pudo enviar el comprobante: el servicio no responde. El cobro sí quedó guardado; vuelve a enviarlo en unos minutos.",
+              { title: "Comprobante sin enviar" },
+            )
+          }
         >
           Enviar comprobante
         </Button>
+        <Button
+          variant="outlined"
+          onClick={() =>
+            toast.aviso("El cobro se anuló", {
+              action: {
+                label: "Deshacer",
+                onClick: () => toast.info("El cobro sigue activo"),
+              },
+            })
+          }
+        >
+          Anular cobro
+        </Button>
+        <Button variant="outlined" onClick={() => setAbierto(true)}>
+          Abrir panel
+        </Button>
       </div>
+      <Tabla />
+      <Drawer
+        open={abierto}
+        onClose={() => setAbierto(false)}
+        title="Nuevo cobro"
+      >
+        <Button
+          variant="contained"
+          onClick={() => toast.exito("Cobro guardado")}
+        >
+          Guardar
+        </Button>
+      </Drawer>
     </>
   );
 };
 
 /**
- * AppShell ya trae el proveedor de avisos: cualquier componente de adentro llama a `useToast()` y
- * el mensaje sale bajo la cabecera, sin tapar el menú.
+ * AppShell ya trae el proveedor de avisos: cualquier componente de adentro llama a `useToast()`. El
+ * mensaje sale en una franja de borde a borde sobre la cabecera: no empuja el contenido ni tapa el
+ * menú. Prueba los cuatro botones, y contrae el menú con un aviso a la vista.
  */
 export const Mensajes: Story = {
   args: { title: "Cobros", children: <ConAvisos /> },
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
+    const tabla = c.getByRole("table");
+    const antes = tabla.getBoundingClientRect().top;
     await userEvent.click(c.getByRole("button", { name: "Registrar cobro" }));
-    await expect(await c.findByText("Cobro registrado")).toBeInTheDocument();
+    const aviso = (await c.findByText("Cobro registrado")).closest(
+      '[role="status"]',
+    )!;
+    await expect(tabla.getBoundingClientRect().top).toBe(antes);
+    const columna = canvasElement
+      .querySelector("main")!
+      .getBoundingClientRect();
+    await expect(aviso.getBoundingClientRect().left).toBe(columna.left);
+    await expect(aviso.getBoundingClientRect().width).toBe(columna.width);
+  },
+};
+
+/** Un error largo con título, que se queda más tiempo para poder leerlo. */
+export const MensajeDeError: Story = {
+  name: "Mensajes: error largo",
+  args: { ...Mensajes.args },
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await userEvent.click(
+      c.getByRole("button", { name: "Enviar comprobante" }),
+    );
+    await expect(await c.findByRole("alert")).toBeVisible();
+  },
+};
+
+/** Con un panel abierto, el aviso queda encima y se puede cerrar sin cerrar el panel. */
+export const MensajeSobreUnPanel: Story = {
+  name: "Mensajes: sobre un panel abierto",
+  args: { ...Mensajes.args },
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await userEvent.click(c.getByRole("button", { name: "Abrir panel" }));
+    await userEvent.click(await c.findByRole("button", { name: "Guardar" }));
+    const texto = await c.findByText("Cobro guardado");
+    await waitFor(() => {
+      const r = texto.getBoundingClientRect();
+      const encima = document.elementFromPoint(
+        r.left + 4,
+        r.top + r.height / 2,
+      );
+      return expect(texto.contains(encima)).toBe(true);
+    });
+  },
+};
+
+/** En el celular, el botón del aviso baja de línea y el texto usa todo el ancho. */
+export const MensajeEnCelular: Story = {
+  name: "Mensajes: celular, con acción",
+  args: { ...Mensajes.args },
+  globals: enCelular,
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await userEvent.click(c.getByRole("button", { name: "Anular cobro" }));
+    await expect(
+      await c.findByRole("button", { name: "Deshacer" }),
+    ).toBeVisible();
   },
 };
 
@@ -430,5 +496,75 @@ export const ConBarraInferior: Story = {
         { label: "Cobros", href: "#/cobros", icon: <CoinsHandIcon /> },
       ],
     },
+  },
+};
+
+/** El menú y la barra inferior comparten el color de la marca, la opción activa y las insignias. */
+export const ConBarraInferiorDeMarca: Story = {
+  name: "Con barra inferior y color de la marca (celular)",
+  globals: enCelular,
+  args: {
+    ...ConBarraInferior.args,
+    sidebarTone: "solid",
+    sidebarColor: "#1f5f4a",
+  },
+};
+
+/**
+ * Úsala como en el teléfono: la barra y el menú comparten la sección activa; si vas desde "Más" a una
+ * que no está en la barra, se marca "Más". En "Cobros" puedes lanzar avisos, y en el pie del menú está
+ * "Mi cuenta", con el tema. Con `sidebarTone` y `sidebarColor` cambias el color de los dos.
+ */
+export const BarraInteractiva: Story = {
+  name: "Barra inferior interactiva (celular)",
+  // Cambia el tema de todo el documento: fuera de la página de documentación, que junta varias.
+  tags: ["!autodocs"],
+  globals: enCelular,
+  args: {
+    bottomNav: {
+      items: [
+        { label: "Inicio", href: "#/", icon: <HomeIcon /> },
+        { label: "Clientes", href: "#/clientes", icon: <UsersIcon /> },
+        {
+          label: "Cobros",
+          href: "#/cobros",
+          icon: <CoinsHandIcon />,
+          badge: 2,
+        },
+      ],
+    },
+    sidebarColor: "#1f5f4a",
+  },
+  argTypes: {
+    sidebarTone: {
+      control: "inline-radio",
+      options: ["default", "subtle", "solid"],
+    },
+    sidebarColor: { control: "color" },
+  },
+  render: (args) => (
+    <AppInteractiva
+      {...args}
+      persona={{ name: "Ana Quispe", detail: "Administradora" }}
+      contenido={{ "#/cobros": <ConAvisos /> }}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    if (!esCelular()) return;
+    const c = within(canvasElement);
+    const barra = within(
+      c.getByRole("navigation", { name: "Secciones principales" }),
+    );
+    await userEvent.click(barra.getByRole("link", { name: /Clientes/ }));
+    await expect(barra.getByRole("link", { name: /Clientes/ })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    // Una sección que no está en la barra: se marca "Más", y el menú se cierra solo.
+    const mas = barra.getByRole("button", { name: "Más" });
+    await userEvent.click(mas);
+    await userEvent.click(c.getByRole("link", { name: "Ayuda" }));
+    await expect(mas).toHaveAttribute("aria-current", "page");
+    await userEvent.click(barra.getByRole("link", { name: /Inicio/ }));
   },
 };

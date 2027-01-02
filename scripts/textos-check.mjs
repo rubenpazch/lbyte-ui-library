@@ -65,8 +65,10 @@ const listarFuentes = () => {
     const recorrer = (dir) => {
       for (const entrada of fs.readdirSync(dir, { withFileTypes: true })) {
         const ruta = path.join(dir, entrada.name);
-        if (entrada.isDirectory()) recorrer(ruta);
-        else if (
+        if (entrada.isDirectory()) {
+          // demo/: ayudas de las historias, no se publican
+          if (entrada.name !== "demo") recorrer(ruta);
+        } else if (
           /\.tsx?$/.test(entrada.name) &&
           !/\.(test|d)\.tsx?$/.test(entrada.name) &&
           !/\.stories\./.test(entrada.name) &&

@@ -143,7 +143,7 @@
               "tipo": "{ items: BottomNavigationItem[]; moreLabel?: string | undefined; }",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Barra inferior en el celular con las secciones principales (3 o 4). AppShell agrega al final\n\"Más\", que abre el menú lateral con todas las opciones; con ella la cabecera no muestra ☰."
+              "descripcion": "Barra inferior en el celular con las secciones principales (3 o 4; si pasas más, solo entran las 4\nprimeras, y las demás se encuentran en \"Más\"). AppShell agrega al final\n\"Más\", que abre el menú lateral con todas las opciones; con ella la cabecera no muestra ☰.\nLleva el mismo fondo que el menú (`sidebarTone`, `sidebarColor`)."
             },
             {
               "nombre": "bottomSections",
@@ -283,7 +283,7 @@
               "tipo": "ReactNode",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Barra bajo la cabecera que sigue fija al bajar (migas de pan, datos del registro abierto).\nOcupa el ancho de la columna del contenido; los mensajes de `useToast()` salen debajo."
+              "descripcion": "Barra bajo la cabecera que sigue fija al bajar (migas de pan, datos del registro abierto).\nOcupa el ancho de la columna del contenido; los mensajes de `useToast()` salen encima."
             },
             {
               "nombre": "title",
@@ -297,7 +297,7 @@
               "tipo": "boolean",
               "requerido": false,
               "porDefecto": "true",
-              "descripcion": "Incluye `ToastProvider`: dentro del panel, `useToast()` muestra los mensajes del servidor como\ntoast bajo la cabecera. Pon `false` solo si la app ya tiene su propio proveedor más arriba."
+              "descripcion": "Incluye `ToastProvider`: dentro del panel, `useToast()` muestra los mensajes del servidor como\nuna franja sobre la cabecera, los paneles y los diálogos, sin empujar el contenido. Pon `false` solo si la app ya tiene su propio proveedor más arriba."
             }
           ]
         }
@@ -1027,7 +1027,7 @@
         {
           "nombre": "BottomNavigation",
           "importar": "import { BottomNavigation } from \"@rubenpazch/ui\";",
-          "descripcion": "Barra de navegación fija abajo para el celular: 3 a 5 secciones principales con icono y texto,\nal alcance del pulgar. En pantallas anchas se oculta (la navegación va en el menú lateral).",
+          "descripcion": "Barra de navegación fija abajo para el celular: 3 a 5 secciones principales con icono y texto,\nal alcance del pulgar. Se ve como el menú lateral: mismo fondo, opción activa e insignia. En pantallas anchas se oculta (la navegación va en el menú lateral).",
           "props": [
             {
               "nombre": "items",
@@ -1077,6 +1077,20 @@
               "requerido": false,
               "porDefecto": "a",
               "descripcion": "Componente de enlace (p. ej. Link de Next.js). Por defecto <a>."
+            },
+            {
+              "nombre": "tone",
+              "tipo": "\"default\" | \"subtle\" | \"solid\"",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Fondo, igual que en Sidebar: `default`, el de la página; `subtle`, con un tinte de `toneColor`;\n`solid`, de ese color entero. AppShell le pasa el de su menú."
+            },
+            {
+              "nombre": "toneColor",
+              "tipo": "string",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Color para `tone`, en hex de 6 dígitos (el de la marca). Por defecto, el primario oscuro."
             }
           ]
         }
@@ -12264,6 +12278,7 @@
         "uiLocaleOf",
         "UiThemeProvider",
         "useUiTheme",
+        "useOptionalUiTheme",
         "applyStoredTheme",
         "DEFAULT_THEME_STORAGE_KEY"
       ],
@@ -12450,6 +12465,11 @@
           "nombre": "useUiTheme",
           "descripcion": "Tema y contraste activos, y cómo cambiarlos. Necesita `UiThemeProvider` más arriba.",
           "firma": "useUiTheme(): UiThemeValue"
+        },
+        {
+          "nombre": "useOptionalUiTheme",
+          "descripcion": "Como `useUiTheme`, pero devuelve `null` si la app no usa `UiThemeProvider`.",
+          "firma": "useOptionalUiTheme(): UiThemeValue | null"
         },
         {
           "nombre": "applyStoredTheme",
@@ -12973,12 +12993,12 @@
               "tipo": "string",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Color para `tone`, en hex de 6 dígitos (el de la marca). Por defecto, el primario oscuro. En `solid`\nel texto es blanco si contrasta al menos 3:1 con él, y oscuro si no."
+              "descripcion": "Color para `tone`, en hex de 6 dígitos (el de la marca). Por defecto, el primario oscuro. En `solid`\nel texto es blanco si contrasta al menos 3:1 con él, y oscuro si no. Con el tema oscuro, el\ncolor se apaga solo hacia el de la página y el texto es siempre claro."
             }
           ]
         }
       ],
-      "otrosValores": [],
+      "otrosValores": ["sidebarToneProps"],
       "tipos": [
         "SidebarProps",
         "SidebarItem",
@@ -12987,7 +13007,13 @@
         "SidebarFooterState",
         "SidebarTone"
       ],
-      "valoresDetalle": [],
+      "valoresDetalle": [
+        {
+          "nombre": "sidebarToneProps",
+          "descripcion": "Lo que pinta un fondo como el de la barra lateral (`tone`, `toneColor`): para que otra navegación del mismo panel, como BottomNavigation, se vea igual. Su fondo es `var(--sb-fill)`.",
+          "firma": "sidebarToneProps(tone?: SidebarTone, toneColor?: string): { className: string; style: React.CSSProperties | undefined; \"data-tone\": SidebarTone; }"
+        }
+      ],
       "tiposDetalle": [
         {
           "nombre": "SidebarItem",
@@ -13114,8 +13140,8 @@
       "paquete": "@rubenpazch/sidebar-user",
       "carpeta": "packages/sidebar-user",
       "categoria": "navegacion",
-      "resumen": "SidebarUser: quién tiene la sesión (avatar o iniciales, nombre y rol) y el botón «Cerrar sesión» (o, con `menuItems`, un menú que se abre desde la fila con las opciones de la persona y «Cerrar sesión» al final), para el pie de Sidebar o AppShell. Con la barra colapsada se reduce al avatar y un botón con icono, sin desbordar.",
-      "usarCuando": "Pie del menú lateral de un panel: sidebarFooter={({ collapsed }) => <SidebarUser collapsed={collapsed} … />} en AppShell (o footer en Sidebar).",
+      "resumen": "SidebarUser: quién tiene la sesión (avatar o iniciales, nombre y rol) para el pie de Sidebar o AppShell. Con `panel`, la fila abre al lado el panel «Mi cuenta»: perfil, tema y alto contraste (si la app usa UiThemeProvider), opciones propias y «Cerrar sesión»; el pie queda en una sola fila, también con la barra colapsada. Sin `panel`, un botón «Cerrar sesión» o, con `menuItems`, un menú.",
+      "usarCuando": "Pie del menú lateral de un panel: sidebarFooter={({ collapsed }) => <SidebarUser panel collapsed={collapsed} … />} en AppShell (o footer en Sidebar). Es el lugar del selector de tema: no lo pongas suelto en el pie.",
       "evitarCuando": "Personas en una lista o cuadrícula: usa UserCard. Solo la foto o las iniciales: usa Avatar.",
       "componentes": [
         {
@@ -13160,10 +13186,10 @@
             },
             {
               "nombre": "labels",
-              "tipo": "Partial<{ collapse: string; expand: string; close: string; navigation: string; signOut: string; profile: string; }>",
+              "tipo": "enum",
               "requerido": false,
               "porDefecto": null,
-              "descripcion": "Textos de la interfaz (sección `sidebar`). Por defecto, los del idioma activo\n(`UiLocaleProvider`): `signOut`, `profile`."
+              "descripcion": "Textos de la interfaz (sección `sidebar`). Por defecto, los del idioma activo\n(`UiLocaleProvider`): `signOut`, `profile`, `account`, `theme`…"
             },
             {
               "nombre": "menuItems",
@@ -13185,6 +13211,20 @@
               "requerido": false,
               "porDefecto": null,
               "descripcion": "Cerrar sesión. Sin esta función no se muestra el botón."
+            },
+            {
+              "nombre": "panel",
+              "tipo": "boolean",
+              "requerido": false,
+              "porDefecto": "false",
+              "descripcion": "La fila abre al lado del menú el panel \"Mi cuenta\": quién es, \"Ver mi perfil\"\n(`onOpenProfile`), tema y alto contraste (solo si la app usa `UiThemeProvider`), las opciones\nde `menuItems` y \"Cerrar sesión\" al final. Contraído, lo abre el avatar."
+            },
+            {
+              "nombre": "panelContent",
+              "tipo": "ReactNode",
+              "requerido": false,
+              "porDefecto": null,
+              "descripcion": "Contenido propio dentro del panel, bajo el tema (p. ej. el idioma o la sede). Necesita `panel`."
             }
           ]
         }
@@ -14874,7 +14914,7 @@
         {
           "nombre": "ToastProvider",
           "importar": "import { ToastProvider } from \"@rubenpazch/ui\";",
-          "descripcion": "Mensajes del servidor dentro de la app (usuario con sesión). `AppShell` ya lo incluye y los\nmuestra bajo su cabecera; úsalo directamente solo en un layout propio.\n\nEn pantallas públicas (login, registro, recuperación) NO se usa: ahí el mensaje va junto al\nformulario. Por eso `useToast()` falla fuera de un proveedor.",
+          "descripcion": "Mensajes del servidor dentro de la app (usuario con sesión). `AppShell` ya lo incluye y los\nmuestra como una franja sobre su cabecera; úsalo directamente solo en un layout propio.\n\nEn pantallas públicas (login, registro, recuperación) NO se usa: ahí el mensaje va junto al\nformulario. Por eso `useToast()` falla fuera de un proveedor.",
           "props": [
             {
               "nombre": "closeAriaLabel",
@@ -14902,7 +14942,7 @@
               "tipo": "\"floating\" | \"inline\"",
               "requerido": false,
               "porDefecto": "floating",
-              "descripcion": "`floating` (por defecto): flotan arriba a la derecha.\n`inline`: no se pintan aquí; el layout pone `<ToastRegion />` en su sitio\n(AppShell lo hace bajo su cabecera, sin tapar el menú ni el contenido)."
+              "descripcion": "`floating` (por defecto): flotan arriba a la derecha.\n`inline`: no se pintan aquí; el layout pone `<ToastRegion />` en su sitio\n(AppShell lo hace como una franja sobre su cabecera, sin tapar el menú ni empujar el contenido)."
             }
           ]
         },
@@ -14917,6 +14957,13 @@
               "requerido": false,
               "porDefecto": null,
               "descripcion": ""
+            },
+            {
+              "nombre": "variant",
+              "tipo": "\"flow\" | \"band\"",
+              "requerido": false,
+              "porDefecto": "flow",
+              "descripcion": "`flow` (por defecto): en el flujo del layout, donde se ponga. `band`: una franja de borde a borde\narriba de todo (cabecera, paneles y diálogos) que no empuja el contenido. Es la de AppShell.\nFuera de él, `--lb-page-left` le dice dónde empieza el contenido, para no tapar el menú."
             }
           ]
         }
@@ -14929,7 +14976,8 @@
         "ToastType",
         "ToastApi",
         "ToastOptions",
-        "ToastProviderProps"
+        "ToastProviderProps",
+        "ToastRegionProps"
       ],
       "valoresDetalle": [
         {

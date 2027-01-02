@@ -261,6 +261,12 @@ export const en: UiMessages = {
     navigation: "Main navigation",
     signOut: "Sign out",
     profile: "View my profile",
+    account: "My account",
+    theme: "Theme",
+    themeLight: "Light",
+    themeDark: "Dark",
+    themeSystem: "Auto",
+    highContrast: "High contrast",
   },
   stepper: {
     label: "Progress",

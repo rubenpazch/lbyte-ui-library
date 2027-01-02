@@ -48,6 +48,7 @@ npm install @rubenpazch/shared
 - `uiLocaleOf(tag: string): UiLocale`: Idioma de la librería que corresponde a una etiqueta cualquiera: `uiLocaleOf("es-PE")` → `"es"`, `uiLocaleOf("en-GB")` → `"en"`. Otros idiomas → `"en"`.
 - `UiThemeProvider({ defaultTheme, defaultContrast, storageKey, children, }: UiThemeProviderProps): React.JSX.Element`: Modo oscuro y alto contraste para toda la app. Pone `data-theme` y `data-contrast` en `<html>`, sigue al sistema de la persona, recuerda lo que elija y lo iguala entre pestañas. `tsx applyStoredTheme(); createRoot(raiz).render( <UiThemeProvider> <App /> </UiThemeProvider>, ); `
 - `useUiTheme(): UiThemeValue`: Tema y contraste activos, y cómo cambiarlos. Necesita `UiThemeProvider` más arriba.
+- `useOptionalUiTheme(): UiThemeValue | null`: Como `useUiTheme`, pero devuelve `null` si la app no usa `UiThemeProvider`.
 - `applyStoredTheme({ defaultTheme, defaultContrast, storageKey, }?: ApplyStoredThemeOptions): void`: Pone el tema guardado en `<html>` antes de dibujar la app, para que no se vea un destello claro al abrirla en oscuro. Llámala en `main.tsx`, antes de `createRoot`.
 - `DEFAULT_THEME_STORAGE_KEY`: Clave de localStorage si no se pasa `storageKey`.
 
