@@ -1,5 +1,12 @@
 # @rubenpazch/empty-state
 
+## 0.1.18
+
+### Patch Changes
+
+- Updated dependencies [2aa25d0]
+  - @rubenpazch/tokens@0.10.1
+
 ## 0.1.17
 
 ### Patch Changes

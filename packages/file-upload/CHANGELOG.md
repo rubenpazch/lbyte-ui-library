@@ -1,5 +1,13 @@
 # @rubenpazch/file-upload
 
+## 0.3.14
+
+### Patch Changes
+
+- Updated dependencies [2aa25d0]
+  - @rubenpazch/icons@7.1.1
+  - @rubenpazch/tokens@0.10.1
+
 ## 0.3.13
 
 ### Patch Changes

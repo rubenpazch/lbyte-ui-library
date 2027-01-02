@@ -1,5 +1,80 @@
 # @rubenpazch/ui
 
+## 0.47.1
+
+### Patch Changes
+
+- 2aa25d0: La librería deja de mencionar Tailwind: guías, ejemplos y Storybook usan solo los tokens `var(--lb-*)`. Los iconos ya no llevan clases de tamaño (`w-5 h-5`); miden lo mismo por su `width` y `height`. `tailwind.css` queda como obsoleto para las apps que aún lo importan.
+- Updated dependencies [2aa25d0]
+  - @rubenpazch/icons@7.1.1
+  - @rubenpazch/tokens@0.10.1
+  - @rubenpazch/toast@4.2.18
+  - @rubenpazch/numeric-up-picker@6.5.2
+  - @rubenpazch/autocomplete@5.6.12
+  - @rubenpazch/bottom-navigation@0.2.15
+  - @rubenpazch/breadcrumbs@0.1.16
+  - @rubenpazch/chip@4.1.18
+  - @rubenpazch/date-input@3.6.2
+  - @rubenpazch/date-picker@3.4.12
+  - @rubenpazch/drawer@4.6.3
+  - @rubenpazch/file-upload@0.3.14
+  - @rubenpazch/filters@0.2.15
+  - @rubenpazch/info-tip@1.1.11
+  - @rubenpazch/pagination@3.4.18
+  - @rubenpazch/text-input@6.9.14
+  - @rubenpazch/tree-view@1.1.10
+  - @rubenpazch/numeric-picker@5.2.16
+  - @rubenpazch/alert@0.3.15
+  - @rubenpazch/app-shell@0.12.7
+  - @rubenpazch/auth-gate@0.3.16
+  - @rubenpazch/avatar@3.1.11
+  - @rubenpazch/badge@0.1.18
+  - @rubenpazch/button@6.2.24
+  - @rubenpazch/card@0.2.11
+  - @rubenpazch/checkbox-input@3.5.18
+  - @rubenpazch/code-parts@1.1.9
+  - @rubenpazch/collapsible@0.1.16
+  - @rubenpazch/confirmation-dialog@3.3.4
+  - @rubenpazch/data-table@0.3.12
+  - @rubenpazch/date-range-picker@0.2.22
+  - @rubenpazch/density-toggle@1.1.11
+  - @rubenpazch/description-list@0.2.16
+  - @rubenpazch/draggable-list@3.1.11
+  - @rubenpazch/empty-state@0.1.18
+  - @rubenpazch/form-field@0.1.18
+  - @rubenpazch/icon-button@4.7.1
+  - @rubenpazch/image-upload@3.3.16
+  - @rubenpazch/image-viewer@1.2.17
+  - @rubenpazch/info-row@3.1.8
+  - @rubenpazch/layout@0.2.7
+  - @rubenpazch/list@0.2.12
+  - @rubenpazch/loading-spinner@4.1.9
+  - @rubenpazch/menu@0.3.15
+  - @rubenpazch/modal@0.2.15
+  - @rubenpazch/money-input@0.5.2
+  - @rubenpazch/month-navigator@0.2.15
+  - @rubenpazch/overlay-loader@1.3.3
+  - @rubenpazch/page-header@0.2.15
+  - @rubenpazch/phone-input@1.4.11
+  - @rubenpazch/pin-input@0.2.15
+  - @rubenpazch/progress-bar@0.1.18
+  - @rubenpazch/radio-button@4.4.16
+  - @rubenpazch/segmented-control@0.1.18
+  - @rubenpazch/select@1.7.9
+  - @rubenpazch/sidebar@0.7.6
+  - @rubenpazch/sidebar-user@0.4.6
+  - @rubenpazch/skeleton@0.1.18
+  - @rubenpazch/stepper@4.2.16
+  - @rubenpazch/switch@0.1.18
+  - @rubenpazch/tabs@3.3.17
+  - @rubenpazch/text@1.1.7
+  - @rubenpazch/textarea@0.3.7
+  - @rubenpazch/time-input@0.1.11
+  - @rubenpazch/timeline@0.2.16
+  - @rubenpazch/tooltip@0.3.8
+  - @rubenpazch/turnstile@0.2.16
+  - @rubenpazch/user-card@0.2.17
+
 ## 0.47.0
 
 ### Minor Changes

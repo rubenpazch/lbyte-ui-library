@@ -1,5 +1,14 @@
 # @rubenpazch/data-table
 
+## 0.3.12
+
+### Patch Changes
+
+- Updated dependencies [2aa25d0]
+  - @rubenpazch/tokens@0.10.1
+  - @rubenpazch/empty-state@0.1.18
+  - @rubenpazch/skeleton@0.1.18
+
 ## 0.3.11
 
 ### Patch Changes

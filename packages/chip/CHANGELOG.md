@@ -1,5 +1,13 @@
 # @rubenpazch/chip
 
+## 4.1.18
+
+### Patch Changes
+
+- Updated dependencies [2aa25d0]
+  - @rubenpazch/icons@7.1.1
+  - @rubenpazch/tokens@0.10.1
+
 ## 4.1.17
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # @rubenpazch/icons
 
+## 7.1.1
+
+### Patch Changes
+
+- 2aa25d0: La librería deja de mencionar Tailwind: guías, ejemplos y Storybook usan solo los tokens `var(--lb-*)`. Los iconos ya no llevan clases de tamaño (`w-5 h-5`); miden lo mismo por su `width` y `height`. `tailwind.css` queda como obsoleto para las apps que aún lo importan.
+
 ## 7.1.0
 
 ### Minor Changes

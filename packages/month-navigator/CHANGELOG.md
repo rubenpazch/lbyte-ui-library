@@ -1,5 +1,12 @@
 # @rubenpazch/month-navigator
 
+## 0.2.15
+
+### Patch Changes
+
+- Updated dependencies [2aa25d0]
+  - @rubenpazch/tokens@0.10.1
+
 ## 0.2.14
 
 ### Patch Changes
