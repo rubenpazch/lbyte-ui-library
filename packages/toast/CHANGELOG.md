@@ -1,5 +1,17 @@
 # @rubenpazch/toast
 
+## 4.3.0
+
+### Minor Changes
+
+- 11df3e0: Los avisos de `useToast()` dentro de `AppShell` salen en una franja de borde a borde sobre la cabecera, los paneles y los diálogos: ya no empujan el contenido, no tapan el menú y no se imprimen. En el celular, el botón del aviso baja de línea. Para un layout propio, `<ToastRegion variant="band" />` con `--lb-page-left`. Las apps que lo resolvían por su cuenta pueden quitar su copia.
+
+### Patch Changes
+
+- Updated dependencies [11df3e0]
+  - @rubenpazch/shared@5.17.0
+  - @rubenpazch/icons@7.1.2
+
 ## 4.2.18
 
 ### Patch Changes

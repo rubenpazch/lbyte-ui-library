@@ -1,5 +1,22 @@
 # @rubenpazch/app-shell
 
+## 0.13.0
+
+### Minor Changes
+
+- 11df3e0: Los avisos de `useToast()` dentro de `AppShell` salen en una franja de borde a borde sobre la cabecera, los paneles y los diálogos: ya no empujan el contenido, no tapan el menú y no se imprimen. En el celular, el botón del aviso baja de línea. Para un layout propio, `<ToastRegion variant="band" />` con `--lb-page-left`. Las apps que lo resolvían por su cuenta pueden quitar su copia.
+- 11df3e0: La barra inferior del celular se ve como el menú lateral: sigue su color (`sidebarTone`, `sidebarColor`), marca igual la opción activa y usa la misma insignia. Suelta, acepta `tone` y `toneColor`. Además, el menú abierto desde «Más» queda por encima de ella: antes la barra tapaba su pie (la persona y «Cerrar sesión»). Con más de 4 secciones en `bottomNav`, `AppShell` muestra las 4 primeras y «Más».
+
+### Patch Changes
+
+- Updated dependencies [11df3e0]
+- Updated dependencies [11df3e0]
+- Updated dependencies [11df3e0]
+  - @rubenpazch/toast@4.3.0
+  - @rubenpazch/bottom-navigation@0.3.0
+  - @rubenpazch/sidebar@0.8.0
+  - @rubenpazch/shared@5.17.0
+
 ## 0.12.7
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @rubenpazch/file-upload
 
+## 0.3.15
+
+### Patch Changes
+
+- Updated dependencies [11df3e0]
+  - @rubenpazch/shared@5.17.0
+  - @rubenpazch/icons@7.1.2
+
 ## 0.3.14
 
 ### Patch Changes

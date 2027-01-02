@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/turnstile",
-  "version": "0.2.16",
+  "version": "0.2.17",
   "description": "Verificación anti-robots de Cloudflare Turnstile",
   "repository": {
     "type": "git",

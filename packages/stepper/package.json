@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/stepper",
-  "version": "4.2.16",
+  "version": "4.2.17",
   "description": "Stepper component",
   "private": false,
   "main": "dist/index.cjs.js",

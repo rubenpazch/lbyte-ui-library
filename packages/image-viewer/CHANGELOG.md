@@ -1,5 +1,13 @@
 # @rubenpazch/image-viewer
 
+## 1.2.18
+
+### Patch Changes
+
+- Updated dependencies [11df3e0]
+  - @rubenpazch/shared@5.17.0
+  - @rubenpazch/icons@7.1.2
+
 ## 1.2.17
 
 ### Patch Changes

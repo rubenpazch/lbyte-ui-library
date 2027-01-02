@@ -1,5 +1,12 @@
 # @rubenpazch/select
 
+## 1.7.10
+
+### Patch Changes
+
+- Updated dependencies [11df3e0]
+  - @rubenpazch/shared@5.17.0
+
 ## 1.7.9
 
 ### Patch Changes

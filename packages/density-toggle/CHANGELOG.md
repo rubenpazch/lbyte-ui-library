@@ -1,5 +1,13 @@
 # @rubenpazch/density-toggle
 
+## 1.1.12
+
+### Patch Changes
+
+- Updated dependencies [11df3e0]
+  - @rubenpazch/shared@5.17.0
+  - @rubenpazch/segmented-control@0.1.19
+
 ## 1.1.11
 
 ### Patch Changes

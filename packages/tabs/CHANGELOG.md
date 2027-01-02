@@ -1,5 +1,12 @@
 # @rubenpazch/tabs
 
+## 3.3.18
+
+### Patch Changes
+
+- Updated dependencies [11df3e0]
+  - @rubenpazch/shared@5.17.0
+
 ## 3.3.17
 
 ### Patch Changes
