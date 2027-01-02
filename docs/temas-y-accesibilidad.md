@@ -25,10 +25,10 @@ jsdom no calcula colores ni medidas, así que `jest-axe` no ve estos fallos. Se 
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pnpm auditoria` | Todas las historias en los cuatro temas: contraste y 24 px para tocar. Detalle en `apps/storybook/auditoria.json`                                                                                    |
 | `pnpm historias` | Cada historia es una prueba: se dibuja, corre su `play` y pasa por axe (todas las reglas, tema claro). Lo mismo que las pestañas Interactions y Accessibility de Storybook, sin abrirlas una por una |
-| `pnpm e2e`       | `apps/consumidor`, una app **sin Tailwind** con la librería **compilada**: temas, foco, montos, listas en modales y contraste del sistema                                                            |
+| `pnpm e2e`       | `apps/consumidor`, una app mínima con la librería **compilada**: temas, foco, montos, listas en modales y contraste del sistema                                                                      |
 
-La segunda existe porque Storybook usa el código fuente y genera clases de Tailwind que las apps no tienen: ahí
-se veían bien flechas y copias de estilos que en las apps salían mal.
+`pnpm e2e` existe porque Storybook usa el código fuente, y las apps el paquete ya compilado: solo ahí se ve si
+falta un estilo o un archivo.
 
 ## Antes y después de un cambio
 

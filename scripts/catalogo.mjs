@@ -8,7 +8,7 @@
  *   - packages/ui/docs/indice.json   lo que Storybook muestra arriba de cada componente
  *   - packages/ui/docs/COMPONENTES.md catálogo legible (personas y agentes)
  *   - packages/<pkg>/README.md        sección "API" entre marcadores (lo demás se respeta)
- *   - packages/tokens/src/tailwind.css puente de los tokens --lb-* hacia Tailwind 4 (@theme)
+ *   - packages/tokens/src/tailwind.css OBSOLETO: solo para las apps que aún usan Tailwind
  *
  * Fuentes: el bloque "lbyte" de cada package.json (categoría, resumen, cuándo usar / evitar),
  * las exportaciones de src/index.ts y las props de TypeScript (react-docgen-typescript).
@@ -819,7 +819,8 @@ for (const p of paquetes) {
   salidas.set(f, nuevo);
 }
 
-// ---------------------------------------------------------------- puente Tailwind 4
+// ---------------------------------------------------------------- tailwind.css (obsoleto)
+// Lo usan todavía club-ui, club-web y gate1-ui. Se borra, con su export, cuando dejen Tailwind.
 const tokensCss = norm(
   fs.readFileSync(path.join(PKGS, "tokens", "src", "tokens.css"), "utf8"),
 );
@@ -853,11 +854,8 @@ salidas.set(
   path.join(PKGS, "tokens", "src", "tailwind.css"),
   `/* GENERADO por scripts/catalogo.mjs (pnpm catalogo). No editar a mano.
  *
- * Puente de los tokens --lb-* hacia Tailwind 4. En el CSS global de la app:
- *
- *   @import "tailwindcss";
- *   @import "@rubenpazch/ui/tokens.css";
- *   @import "@rubenpazch/ui/tailwind.css";
+ * OBSOLETO: la librería no usa Tailwind y las apps nuevas tampoco. Queda solo para las que aún lo
+ * tienen; se quitará cuando ninguna lo importe. Las apps nuevas usan var(--lb-*).
  *
  * Crea utilidades con prefijo lb: bg-lb-primary, text-lb-foreground, border-lb-border,
  * rounded-lb-md, shadow-lb-md, p-lb-4, text-lb-sm, font-lb-sans…

@@ -2,9 +2,9 @@ import React from "react";
 import { render } from "@testing-library/react";
 import * as Icons from "./index";
 
-// Sin Tailwind, un <svg> sin width/height se estira a todo el ancho. Todos los iconos deben
+// Un <svg> sin width/height se estira a todo el ancho. Todos los iconos deben
 // traer un tamaño propio (atributo SVG), que cualquier clase CSS puede sobrescribir.
-describe("iconos: tamaño sin depender de Tailwind", () => {
+describe("iconos: tamaño propio", () => {
   const componentes = Object.entries(Icons).filter(
     ([nombre, valor]) => /Icon$/.test(nombre) && typeof valor === "function",
   ) as Array<[string, React.ComponentType<Record<string, unknown>>]>;

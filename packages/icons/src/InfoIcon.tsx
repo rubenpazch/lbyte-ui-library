@@ -15,22 +15,15 @@ interface InfoIconProps {
  *
  * @example
  * <InfoIcon size="md" />
- * <InfoIcon className="w-6 h-6 text-blue-600" />
+ * <InfoIcon size="lg" />
  */
 const InfoIcon: React.FC<InfoIconProps> = ({
   title,
   className = "",
   size = "md",
 }) => {
-  const sizeClasses = {
-    sm: "w-4 h-4",
-    md: "w-5 h-5",
-    lg: "w-6 h-6",
-  };
-  // Tamaño en px como atributo SVG: funciona sin Tailwind y cualquier clase CSS lo sobrescribe.
+  // Tamaño en px como atributo SVG: cualquier clase CSS lo sobrescribe.
   const sizePx: Record<string, number> = { sm: 16, md: 20, lg: 24 };
-
-  const defaultClasses = `${sizeClasses[size]} ${className}`;
 
   return (
     <svg
@@ -46,7 +39,7 @@ const InfoIcon: React.FC<InfoIconProps> = ({
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={defaultClasses}
+      className={className}
     >
       {title && <title>{title}</title>}
       <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />

@@ -17,14 +17,14 @@ CSS Modules support has been added across all component packages in the monorepo
 7. `packages/NumericPicker/rollup.config.mjs`
 8. `packages/NumericUpPicker/rollup.config.mjs`
 9. `packages/stepper/rollup.config.mjs`
-10. `packages/text-input/rollup.config.mjs` (already had modules:true with Tailwind)
+10. `packages/text-input/rollup.config.mjs` (already had modules:true)
 
 **Change:** `postcss({ modules: false })` → `postcss({ modules: true })`
 
 **Already enabled:**
 
-- `button` - had `modules: true` with Tailwind
-- `icons` - had `modules: true` with Tailwind
+- `button` - had `modules: true`
+- `icons` - had `modules: true`
 - `shared` - has `modules: false` (global styles by design)
 
 ### Verification

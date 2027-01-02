@@ -487,7 +487,7 @@ export const PaymentMethodExample: Story = {
     ];
 
     return (
-      <div className="max-w-md">
+      <div style={{ maxWidth: "28rem" }}>
         <RadioGroup
           name="payment"
           options={paymentOptions}
@@ -533,7 +533,7 @@ export const ShippingSpeedExample: Story = {
     ];
 
     return (
-      <div className="max-w-md">
+      <div style={{ maxWidth: "28rem" }}>
         <RadioGroup
           name="shipping"
           options={shippingOptions}
@@ -571,7 +571,7 @@ export const SizeComparisonExample: Story = {
     ];
 
     return (
-      <div className="max-w-2xl">
+      <div style={{ maxWidth: "42rem" }}>
         <RadioGroup
           name="size"
           options={sizeOptions}
@@ -614,7 +614,9 @@ export const MultipleGroupsExample: Story = {
     ];
 
     return (
-      <div className="max-w-2xl space-y-6">
+      <div
+        style={{ maxWidth: "42rem", display: "grid", gap: "var(--lb-space-6)" }}
+      >
         <RadioGroup
           name="pizza-size"
           options={sizeOptions}
@@ -635,9 +637,29 @@ export const MultipleGroupsExample: Story = {
           groupLabel="Crust Type"
           showSelectedLabel={true}
         />
-        <div className="p-4 bg-lb-neutral-50 rounded-lg border border-lb-border">
-          <h4 className="font-semibold mb-2">Order Summary:</h4>
-          <div className="text-sm space-y-1">
+        <div
+          style={{
+            padding: "var(--lb-space-4)",
+            background: "var(--lb-color-neutral-50)",
+            borderRadius: "var(--lb-radius-md)",
+            border: "1px solid var(--lb-color-border)",
+          }}
+        >
+          <h4
+            style={{
+              fontWeight: "var(--lb-font-weight-semibold)",
+              marginBottom: "var(--lb-space-2)",
+            }}
+          >
+            Order Summary:
+          </h4>
+          <div
+            style={{
+              fontSize: "var(--lb-font-size-sm)",
+              display: "grid",
+              gap: "var(--lb-space-1)",
+            }}
+          >
             <div>
               <strong>Size:</strong> {pizzaSize}
             </div>
@@ -672,7 +694,7 @@ export const BorderedGroup: Story = {
     ];
 
     return (
-      <div className="max-w-md">
+      <div style={{ maxWidth: "28rem" }}>
         <RadioGroup
           name="notification"
           options={options}
@@ -709,7 +731,7 @@ export const BorderedWithoutLabel: Story = {
     ];
 
     return (
-      <div className="max-w-md">
+      <div style={{ maxWidth: "28rem" }}>
         <RadioGroup
           name="theme"
           options={options}
@@ -744,7 +766,7 @@ export const BorderedHorizontal: Story = {
     ];
 
     return (
-      <div className="max-w-2xl">
+      <div style={{ maxWidth: "42rem" }}>
         <RadioGroup
           name="priority"
           options={options}
@@ -786,7 +808,9 @@ export const MultipleBorderedGroups: Story = {
     ];
 
     return (
-      <div className="max-w-2xl space-y-6">
+      <div
+        style={{ maxWidth: "42rem", display: "grid", gap: "var(--lb-space-6)" }}
+      >
         <RadioGroup
           name="experience"
           options={experienceOptions}

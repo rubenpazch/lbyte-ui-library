@@ -8,10 +8,10 @@ npm install @rubenpazch/ui
 ```
 
 ```css
-/* app/globals.css (Tailwind 4) */
-@import "tailwindcss";
+/* en el CSS global de la app (app/globals.css) */
 @import "@rubenpazch/ui/tokens.css";
-@import "@rubenpazch/ui/tailwind.css";
+@import "@rubenpazch/ui/reset.css";
+@import "@rubenpazch/ui/base.css";
 ```
 
 ```tsx

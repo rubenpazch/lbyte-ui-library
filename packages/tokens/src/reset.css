@@ -1,13 +1,12 @@
 /**
- * Lbyte reset — the same element reset Tailwind's preflight gives (v4.3.5), for apps
- * that do not use Tailwind: box-sizing, no default margins or padding, unstyled lists,
+ * Lbyte reset — the element reset of the apps: box-sizing, no default margins or padding, unstyled lists,
  * images as blocks, form controls that inherit the font… Import it first:
  *
  *   import "@rubenpazch/ui/tokens.css";
  *   import "@rubenpazch/ui/reset.css";
  *   import "@rubenpazch/ui/base.css"; // optional: the typography of raw elements
  *
- * It lives in the `lb-reset` cascade layer, like preflight in Tailwind's `base` layer:
+ * It lives in the `lb-reset` cascade layer:
  * any style outside a layer (base.css, components, the app) wins over it whatever the
  * order or the specificity, so it never undoes a component style.
  *

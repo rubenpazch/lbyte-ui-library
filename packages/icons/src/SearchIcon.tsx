@@ -15,22 +15,15 @@ interface SearchIconProps {
  *
  * @example
  * <SearchIcon size="md" />
- * <SearchIcon className="w-6 h-6 text-blue-600" />
+ * <SearchIcon size="lg" />
  */
 const SearchIcon: React.FC<SearchIconProps> = ({
   title,
   className = "",
   size = "md",
 }) => {
-  const sizeClasses = {
-    sm: "w-4 h-4",
-    md: "w-5 h-5",
-    lg: "w-6 h-6",
-  };
-  // Tamaño en px como atributo SVG: funciona sin Tailwind y cualquier clase CSS lo sobrescribe.
+  // Tamaño en px como atributo SVG: cualquier clase CSS lo sobrescribe.
   const sizePx: Record<string, number> = { sm: 16, md: 20, lg: 24 };
-
-  const defaultClasses = `${sizeClasses[size]} ${className}`;
 
   return (
     <svg
@@ -46,7 +39,7 @@ const SearchIcon: React.FC<SearchIconProps> = ({
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={defaultClasses}
+      className={className}
     >
       {title && <title>{title}</title>}
       <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />

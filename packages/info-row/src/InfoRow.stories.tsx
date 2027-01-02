@@ -167,7 +167,9 @@ export const GrayVariant: Story = {
 };
 export const AllVariants: Story = {
   render: () => (
-    <div className="space-y-3 max-w-md">
+    <div
+      style={{ display: "grid", gap: "var(--lb-space-3)", maxWidth: "28rem" }}
+    >
       <InfoRow
         icon={<EmailIcon size="md" />}
         label="Default (No Background)"

@@ -8,7 +8,7 @@ const flecha = (name: string) =>
   screen.getByRole("button", { name }).querySelector("svg")!;
 
 describe("Flechas de Pagination", () => {
-  it("anterior apunta a la izquierda y siguiente a la derecha, sin clases de Tailwind", () => {
+  it("anterior apunta a la izquierda y siguiente a la derecha", () => {
     render(<Pagination count={8} page={2} />);
     const anterior = flecha("Página anterior");
     const siguiente = flecha("Página siguiente");

@@ -38,7 +38,7 @@ Toda la interfaz se hace con `@rubenpazch/ui`. Antes de crear o modificar una pa
 Para verlos en vivo: https://ui.lbyte.pe (siempre la última versión; manda la instalada).
 ```
 
-Si un componente existe, úsalo; no lo reescribas ni lo copies con Tailwind.
+Si un componente existe, úsalo; no lo reescribas ni lo copies.
 
 ## Instalación y configuración (una vez por app)
 
@@ -46,24 +46,15 @@ Si un componente existe, úsalo; no lo reescribas ni lo copies con Tailwind.
 npm install @rubenpazch/ui
 ```
 
-**Con Tailwind 4** (las apps Next.js de Lbyte) — en el CSS global (`app/globals.css`):
-
-```css
-@import "tailwindcss";
-@import "@rubenpazch/ui/tokens.css";
-@import "@rubenpazch/ui/tailwind.css";
-```
-
-**Sin Tailwind** — en el layout raíz:
+En el layout raíz (o con `@import` en el CSS global, en el mismo orden):
 
 ```tsx
 import "@rubenpazch/ui/tokens.css";
-import "@rubenpazch/ui/reset.css"; // quita márgenes, bordes y estilos del navegador (como el preflight de Tailwind)
+import "@rubenpazch/ui/reset.css"; // quita márgenes, bordes y estilos del navegador
 import "@rubenpazch/ui/base.css"; // opcional: tipografía y colores base en body, h1…h6, a
 ```
 
-`reset.css` vive en la capa `lb-reset`: cualquier estilo sin capa (componentes, la app) le gana. No
-lo importes si la app usa Tailwind, que ya trae el suyo.
+`reset.css` vive en la capa `lb-reset`: cualquier estilo sin capa (componentes, la app) le gana.
 
 No hace falta configurar nada más: cada componente trae su propio CSS.
 
@@ -95,10 +86,7 @@ rutas internas (`dist/…`).
 ## Estilos
 
 - Usa los **tokens**, nunca colores en hexadecimal ni tamaños sueltos:
-  - Tailwind: utilidades con prefijo `lb`: `bg-lb-primary`, `text-lb-foreground`,
-    `text-lb-muted-foreground`, `border-lb-border`, `rounded-lb-md`, `shadow-lb-md`, `p-lb-4`,
-    `gap-lb-2`, `text-lb-sm`, `font-lb-sans`.
-  - CSS: `var(--lb-color-primary)`, `var(--lb-space-4)`, `var(--lb-radius-md)`…
+  - En el CSS de la app (CSS Modules) o en `style`: `var(--lb-color-primary)`, `var(--lb-space-4)`, `var(--lb-radius-md)`…
   - **Qué token usar en cada caso** (tamaño y peso de cada texto, color por papel, espacios, sombras):
     `node_modules/@rubenpazch/ui/docs/SISTEMA-DE-DISENO.md`. Los valores están en
     `@rubenpazch/ui/tokens.css`.
@@ -114,8 +102,8 @@ rutas internas (`dist/…`).
 - Para ajustar un componente usa sus props (`variant`, `color`, `size`, `fullWidth`…) y, si hace
   falta, `className` para márgenes o posición. No sobrescribas sus clases internas.
 - Para **ubicar y alinear** bloques usa los componentes de maquetación (ver **Maquetación**) en
-  vez de escribir `display: flex` o clases `flex`/`grid` de Tailwind; para color, tipografía,
-  radios, sombras y espacios del sistema, las `lb-*`.
+  vez de escribir `display: flex` o `grid`; para color, tipografía, radios, sombras y espacios, los
+  tokens `var(--lb-*)`.
 
 ## Tema oscuro y alto contraste
 

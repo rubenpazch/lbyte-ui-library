@@ -85,7 +85,13 @@ export const Default: Story = {
         id: "tab1",
         label: "Tab 1",
         content: (
-          <div className="p-4 bg-lb-neutral-50 rounded-lg">
+          <div
+            style={{
+              padding: "var(--lb-space-4)",
+              background: "var(--lb-color-neutral-50)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
             Content for Tab 1
           </div>
         ),
@@ -94,7 +100,13 @@ export const Default: Story = {
         id: "tab2",
         label: "Tab 2",
         content: (
-          <div className="p-4 bg-lb-neutral-50 rounded-lg">
+          <div
+            style={{
+              padding: "var(--lb-space-4)",
+              background: "var(--lb-color-neutral-50)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
             Content for Tab 2
           </div>
         ),
@@ -103,7 +115,13 @@ export const Default: Story = {
         id: "tab3",
         label: "Tab 3",
         content: (
-          <div className="p-4 bg-lb-neutral-50 rounded-lg">
+          <div
+            style={{
+              padding: "var(--lb-space-4)",
+              background: "var(--lb-color-neutral-50)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
             Content for Tab 3
           </div>
         ),
@@ -125,9 +143,24 @@ export const WithIcons: Story = {
         label: "Profile",
         icon: <PatientIcon size="sm" />,
         content: (
-          <div className="p-6 bg-lb-background border border-lb-border rounded-lg">
-            <h3 className="text-lg font-semibold mb-4">User Profile</h3>
-            <p className="text-lb-muted-foreground">
+          <div
+            style={{
+              padding: "var(--lb-space-6)",
+              background: "var(--lb-color-background)",
+              border: "1px solid var(--lb-color-border)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
+            <h3
+              style={{
+                fontSize: "var(--lb-font-size-lg)",
+                fontWeight: "var(--lb-font-weight-semibold)",
+                marginBottom: "var(--lb-space-4)",
+              }}
+            >
+              User Profile
+            </h3>
+            <p style={{ color: "var(--lb-color-muted-foreground)" }}>
               Manage your personal information and preferences.
             </p>
           </div>
@@ -138,9 +171,24 @@ export const WithIcons: Story = {
         label: "Documents",
         icon: <DocumentIcon size="sm" />,
         content: (
-          <div className="p-6 bg-lb-background border border-lb-border rounded-lg">
-            <h3 className="text-lg font-semibold mb-4">Documents</h3>
-            <p className="text-lb-muted-foreground">
+          <div
+            style={{
+              padding: "var(--lb-space-6)",
+              background: "var(--lb-color-background)",
+              border: "1px solid var(--lb-color-border)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
+            <h3
+              style={{
+                fontSize: "var(--lb-font-size-lg)",
+                fontWeight: "var(--lb-font-weight-semibold)",
+                marginBottom: "var(--lb-space-4)",
+              }}
+            >
+              Documents
+            </h3>
+            <p style={{ color: "var(--lb-color-muted-foreground)" }}>
               View and manage your documents.
             </p>
           </div>
@@ -151,9 +199,24 @@ export const WithIcons: Story = {
         label: "Settings",
         icon: <SettingsIcon size="sm" />,
         content: (
-          <div className="p-6 bg-lb-background border border-lb-border rounded-lg">
-            <h3 className="text-lg font-semibold mb-4">Settings</h3>
-            <p className="text-lb-muted-foreground">
+          <div
+            style={{
+              padding: "var(--lb-space-6)",
+              background: "var(--lb-color-background)",
+              border: "1px solid var(--lb-color-border)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
+            <h3
+              style={{
+                fontSize: "var(--lb-font-size-lg)",
+                fontWeight: "var(--lb-font-weight-semibold)",
+                marginBottom: "var(--lb-space-4)",
+              }}
+            >
+              Settings
+            </h3>
+            <p style={{ color: "var(--lb-color-muted-foreground)" }}>
               Configure your application settings.
             </p>
           </div>
@@ -175,19 +238,29 @@ export const WithBadges: Story = {
         id: "all",
         label: "All Items",
         badge: 156,
-        content: <div className="p-4">All items content (156 total)</div>,
+        content: (
+          <div style={{ padding: "var(--lb-space-4)" }}>
+            All items content (156 total)
+          </div>
+        ),
       },
       {
         id: "pending",
         label: "Pending",
         badge: 12,
-        content: <div className="p-4">Pending items (12)</div>,
+        content: (
+          <div style={{ padding: "var(--lb-space-4)" }}>Pending items (12)</div>
+        ),
       },
       {
         id: "completed",
         label: "Completed",
         badge: 144,
-        content: <div className="p-4">Completed items (144)</div>,
+        content: (
+          <div style={{ padding: "var(--lb-space-4)" }}>
+            Completed items (144)
+          </div>
+        ),
       },
     ],
   },
@@ -204,18 +277,26 @@ export const WithDisabledTab: Story = {
       {
         id: "available",
         label: "Available",
-        content: <div className="p-4">Available content</div>,
+        content: (
+          <div style={{ padding: "var(--lb-space-4)" }}>Available content</div>
+        ),
       },
       {
         id: "locked",
         label: "Locked",
         disabled: true,
-        content: <div className="p-4">This content is locked</div>,
+        content: (
+          <div style={{ padding: "var(--lb-space-4)" }}>
+            This content is locked
+          </div>
+        ),
       },
       {
         id: "active",
         label: "Active",
-        content: <div className="p-4">Active content</div>,
+        content: (
+          <div style={{ padding: "var(--lb-space-4)" }}>Active content</div>
+        ),
       },
     ],
   },
@@ -236,10 +317,32 @@ export const Interactive: Story = {
         label: "Home",
         icon: <HomeIcon size="sm" />,
         content: (
-          <div className="p-6 bg-lb-neutral-50 rounded-lg">
-            <h3 className="text-lg font-semibold mb-2">Home Tab</h3>
-            <p className="text-lb-muted-foreground">Current tab: {activeTab}</p>
-            <p className="text-sm text-lb-muted-foreground mt-2">
+          <div
+            style={{
+              padding: "var(--lb-space-6)",
+              background: "var(--lb-color-neutral-50)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
+            <h3
+              style={{
+                fontSize: "var(--lb-font-size-lg)",
+                fontWeight: "var(--lb-font-weight-semibold)",
+                marginBottom: "var(--lb-space-2)",
+              }}
+            >
+              Home Tab
+            </h3>
+            <p style={{ color: "var(--lb-color-muted-foreground)" }}>
+              Current tab: {activeTab}
+            </p>
+            <p
+              style={{
+                fontSize: "var(--lb-font-size-sm)",
+                color: "var(--lb-color-muted-foreground)",
+                marginTop: "var(--lb-space-2)",
+              }}
+            >
               Tabs loaded: {loadCount} times
             </p>
           </div>
@@ -251,12 +354,32 @@ export const Interactive: Story = {
         icon: <DocumentIcon size="sm" />,
         badge: 3,
         content: (
-          <div className="p-6 bg-lb-neutral-50 rounded-lg">
-            <h3 className="text-lg font-semibold mb-2">Documentation</h3>
-            <p className="text-lb-muted-foreground">
+          <div
+            style={{
+              padding: "var(--lb-space-6)",
+              background: "var(--lb-color-neutral-50)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
+            <h3
+              style={{
+                fontSize: "var(--lb-font-size-lg)",
+                fontWeight: "var(--lb-font-weight-semibold)",
+                marginBottom: "var(--lb-space-2)",
+              }}
+            >
+              Documentation
+            </h3>
+            <p style={{ color: "var(--lb-color-muted-foreground)" }}>
               Read the docs and learn more.
             </p>
-            <p className="text-sm text-lb-muted-foreground mt-2">
+            <p
+              style={{
+                fontSize: "var(--lb-font-size-sm)",
+                color: "var(--lb-color-muted-foreground)",
+                marginTop: "var(--lb-space-2)",
+              }}
+            >
               Load count: {loadCount}
             </p>
           </div>
@@ -267,9 +390,23 @@ export const Interactive: Story = {
         label: "Settings",
         icon: <SettingsIcon size="sm" />,
         content: (
-          <div className="p-6 bg-lb-neutral-50 rounded-lg">
-            <h3 className="text-lg font-semibold mb-2">Settings</h3>
-            <p className="text-lb-muted-foreground">
+          <div
+            style={{
+              padding: "var(--lb-space-6)",
+              background: "var(--lb-color-neutral-50)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
+            <h3
+              style={{
+                fontSize: "var(--lb-font-size-lg)",
+                fontWeight: "var(--lb-font-weight-semibold)",
+                marginBottom: "var(--lb-space-2)",
+              }}
+            >
+              Settings
+            </h3>
+            <p style={{ color: "var(--lb-color-muted-foreground)" }}>
               Configure your preferences.
             </p>
           </div>
@@ -278,9 +415,21 @@ export const Interactive: Story = {
     ];
 
     return (
-      <div className="space-y-4">
-        <div className="p-4 bg-lb-blue-subtle border border-lb-blue-border rounded-lg">
-          <p className="text-sm text-lb-blue-strong">
+      <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
+        <div
+          style={{
+            padding: "var(--lb-space-4)",
+            background: "var(--lb-color-blue-subtle)",
+            border: "1px solid var(--lb-color-blue-border)",
+            borderRadius: "var(--lb-radius-md)",
+          }}
+        >
+          <p
+            style={{
+              fontSize: "var(--lb-font-size-sm)",
+              color: "var(--lb-color-blue-strong)",
+            }}
+          >
             <strong>Active Tab:</strong> {activeTab}
           </p>
         </div>
@@ -318,34 +467,71 @@ export const LazyLoading: Story = {
       const isLoaded = loadedTabs[tabId];
 
       return (
-        <div className="p-6 bg-lb-neutral-50 rounded-lg">
-          <h3 className="text-lg font-semibold mb-2">
+        <div
+          style={{
+            padding: "var(--lb-space-6)",
+            background: "var(--lb-color-neutral-50)",
+            borderRadius: "var(--lb-radius-md)",
+          }}
+        >
+          <h3
+            style={{
+              fontSize: "var(--lb-font-size-lg)",
+              fontWeight: "var(--lb-font-weight-semibold)",
+              marginBottom: "var(--lb-space-2)",
+            }}
+          >
             {tabId.charAt(0).toUpperCase() + tabId.slice(1)} Content
           </h3>
           {isLoaded ? (
             <div>
-              <p className="text-lb-success mb-2">
+              <p
+                style={{
+                  color: "var(--lb-color-success)",
+                  marginBottom: "var(--lb-space-2)",
+                }}
+              >
                 ✓ Data loaded successfully!
               </p>
-              <p className="text-lb-muted-foreground">
+              <p style={{ color: "var(--lb-color-muted-foreground)" }}>
                 This content was loaded on-demand.
               </p>
             </div>
           ) : (
-            <p className="text-lb-muted-foreground">Waiting to load...</p>
+            <p style={{ color: "var(--lb-color-muted-foreground)" }}>
+              Waiting to load...
+            </p>
           )}
         </div>
       );
     };
 
     return (
-      <div className="space-y-4">
-        <div className="p-4 bg-lb-amber-subtle border border-lb-amber-border rounded-lg">
-          <p className="text-sm text-lb-amber-strong">
+      <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
+        <div
+          style={{
+            padding: "var(--lb-space-4)",
+            background: "var(--lb-color-amber-subtle)",
+            border: "1px solid var(--lb-color-amber-border)",
+            borderRadius: "var(--lb-radius-md)",
+          }}
+        >
+          <p
+            style={{
+              fontSize: "var(--lb-font-size-sm)",
+              color: "var(--lb-color-amber-strong)",
+            }}
+          >
             <strong>Lazy Loading:</strong> Each tab loads data only on first
             visit
           </p>
-          <p className="text-xs text-lb-amber-strong mt-1">
+          <p
+            style={{
+              fontSize: "var(--lb-font-size-xs)",
+              color: "var(--lb-color-amber-strong)",
+              marginTop: "var(--lb-space-1)",
+            }}
+          >
             Loaded tabs: {Object.keys(loadedTabs).join(", ") || "none"}
           </p>
         </div>
@@ -408,22 +594,46 @@ export const CategoriesExample: Story = {
 
       if (!items.length && !loading) {
         return (
-          <div className="text-center py-8 text-lb-muted-foreground">
+          <div
+            style={{
+              textAlign: "center",
+              paddingBlock: "var(--lb-space-8)",
+              color: "var(--lb-color-muted-foreground)",
+            }}
+          >
             No data loaded for this category type yet.
           </div>
         );
       }
 
       return (
-        <div className="space-y-2">
+        <div style={{ display: "grid", gap: "var(--lb-space-2)" }}>
           {items.map((item) => (
             <div
               key={item.id}
-              className="p-3 bg-lb-background border border-lb-border rounded-lg"
+              style={{
+                padding: "var(--lb-space-3)",
+                background: "var(--lb-color-background)",
+                border: "1px solid var(--lb-color-border)",
+                borderRadius: "var(--lb-radius-md)",
+              }}
             >
-              <div className="flex justify-between items-center">
-                <span className="font-medium">{item.name}</span>
-                <span className="text-sm text-lb-muted-foreground">
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
+              >
+                <span style={{ fontWeight: "var(--lb-font-weight-medium)" }}>
+                  {item.name}
+                </span>
+                <span
+                  style={{
+                    fontSize: "var(--lb-font-size-sm)",
+                    color: "var(--lb-color-muted-foreground)",
+                  }}
+                >
                   {item.key}
                 </span>
               </div>
@@ -434,17 +644,42 @@ export const CategoriesExample: Story = {
     };
 
     return (
-      <div className="space-y-4">
-        <div className="flex justify-between items-center">
+      <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
           <div>
-            <h2 className="text-2xl font-bold text-lb-foreground">
+            <h2
+              style={{
+                fontSize: "var(--lb-font-size-2xl)",
+                fontWeight: "var(--lb-font-weight-bold)",
+                color: "var(--lb-color-foreground)",
+              }}
+            >
               Categories Management
             </h2>
-            <p className="text-lb-muted-foreground mt-1">
+            <p
+              style={{
+                color: "var(--lb-color-muted-foreground)",
+                marginTop: "var(--lb-space-1)",
+              }}
+            >
               Manage categories by type
             </p>
           </div>
-          <button className="px-4 py-2 bg-lb-primary text-lb-primary-foreground rounded-lg hover:bg-lb-primary-hover">
+          <button
+            style={{
+              paddingInline: "var(--lb-space-4)",
+              paddingBlock: "var(--lb-space-2)",
+              background: "var(--lb-color-primary)",
+              color: "var(--lb-color-primary-foreground)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
             + New Category
           </button>
         </div>
@@ -478,13 +713,56 @@ export const CustomLoading: Story = {
     };
 
     const customLoader = (
-      <div className="flex flex-col items-center justify-center py-16">
-        <div className="animate-pulse space-y-4 w-full max-w-md">
-          <div className="h-4 bg-lb-neutral-200 rounded w-3/4"></div>
-          <div className="h-4 bg-lb-neutral-200 rounded w-1/2"></div>
-          <div className="h-4 bg-lb-neutral-200 rounded w-5/6"></div>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          paddingBlock: 64,
+        }}
+      >
+        <div
+          style={{
+            display: "grid",
+            gap: "var(--lb-space-4)",
+            width: "100%",
+            maxWidth: "28rem",
+          }}
+        >
+          <div
+            style={{
+              height: 16,
+              background: "var(--lb-color-neutral-200)",
+              borderRadius: "var(--lb-radius-sm)",
+              width: "75%",
+            }}
+          ></div>
+          <div
+            style={{
+              height: 16,
+              background: "var(--lb-color-neutral-200)",
+              borderRadius: "var(--lb-radius-sm)",
+              width: "50%",
+            }}
+          ></div>
+          <div
+            style={{
+              height: 16,
+              background: "var(--lb-color-neutral-200)",
+              borderRadius: "var(--lb-radius-sm)",
+              width: "83.33%",
+            }}
+          ></div>
         </div>
-        <p className="text-lb-muted-foreground mt-4">Loading content...</p>
+        <p
+          style={{
+            color: "var(--lb-color-muted-foreground)",
+            marginTop: "var(--lb-space-4)",
+          }}
+        >
+          Loading content...
+        </p>
       </div>
     );
 
@@ -494,17 +772,23 @@ export const CustomLoading: Story = {
           {
             id: "tab1",
             label: "Tab 1",
-            content: <div className="p-4">Content 1</div>,
+            content: (
+              <div style={{ padding: "var(--lb-space-4)" }}>Content 1</div>
+            ),
           },
           {
             id: "tab2",
             label: "Tab 2",
-            content: <div className="p-4">Content 2</div>,
+            content: (
+              <div style={{ padding: "var(--lb-space-4)" }}>Content 2</div>
+            ),
           },
           {
             id: "tab3",
             label: "Tab 3",
-            content: <div className="p-4">Content 3</div>,
+            content: (
+              <div style={{ padding: "var(--lb-space-4)" }}>Content 3</div>
+            ),
           },
         ]}
         onLoad={handleLoad}
@@ -525,7 +809,11 @@ export const ManyTabs: Story = {
     tabs: Array.from({ length: 10 }, (_, i) => ({
       id: `tab-${i + 1}`,
       label: `Tab ${i + 1}`,
-      content: <div className="p-4">Content for Tab {i + 1}</div>,
+      content: (
+        <div style={{ padding: "var(--lb-space-4)" }}>
+          Content for Tab {i + 1}
+        </div>
+      ),
     })),
   },
 };
@@ -545,9 +833,24 @@ export const VerticalTabs: Story = {
         label: "General",
         icon: <SettingsIcon size="sm" />,
         content: (
-          <div className="p-6 bg-lb-background border border-lb-border rounded-lg">
-            <h3 className="text-lg font-semibold mb-4">General Settings</h3>
-            <p className="text-lb-muted-foreground">
+          <div
+            style={{
+              padding: "var(--lb-space-6)",
+              background: "var(--lb-color-background)",
+              border: "1px solid var(--lb-color-border)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
+            <h3
+              style={{
+                fontSize: "var(--lb-font-size-lg)",
+                fontWeight: "var(--lb-font-weight-semibold)",
+                marginBottom: "var(--lb-space-4)",
+              }}
+            >
+              General Settings
+            </h3>
+            <p style={{ color: "var(--lb-color-muted-foreground)" }}>
               Configure general application settings.
             </p>
           </div>
@@ -558,9 +861,24 @@ export const VerticalTabs: Story = {
         label: "Branding",
         icon: <PatientIcon size="sm" />,
         content: (
-          <div className="p-6 bg-lb-background border border-lb-border rounded-lg">
-            <h3 className="text-lg font-semibold mb-4">Branding</h3>
-            <p className="text-lb-muted-foreground">
+          <div
+            style={{
+              padding: "var(--lb-space-6)",
+              background: "var(--lb-color-background)",
+              border: "1px solid var(--lb-color-border)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
+            <h3
+              style={{
+                fontSize: "var(--lb-font-size-lg)",
+                fontWeight: "var(--lb-font-weight-semibold)",
+                marginBottom: "var(--lb-space-4)",
+              }}
+            >
+              Branding
+            </h3>
+            <p style={{ color: "var(--lb-color-muted-foreground)" }}>
               Customize your brand colors and logo.
             </p>
           </div>
@@ -572,9 +890,24 @@ export const VerticalTabs: Story = {
         icon: <DocumentIcon size="sm" />,
         badge: 3,
         content: (
-          <div className="p-6 bg-lb-background border border-lb-border rounded-lg">
-            <h3 className="text-lg font-semibold mb-4">Notifications</h3>
-            <p className="text-lb-muted-foreground">
+          <div
+            style={{
+              padding: "var(--lb-space-6)",
+              background: "var(--lb-color-background)",
+              border: "1px solid var(--lb-color-border)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
+            <h3
+              style={{
+                fontSize: "var(--lb-font-size-lg)",
+                fontWeight: "var(--lb-font-weight-semibold)",
+                marginBottom: "var(--lb-space-4)",
+              }}
+            >
+              Notifications
+            </h3>
+            <p style={{ color: "var(--lb-color-muted-foreground)" }}>
               Manage notification preferences.
             </p>
           </div>
@@ -585,9 +918,24 @@ export const VerticalTabs: Story = {
         label: "Security",
         icon: <SettingsIcon size="sm" />,
         content: (
-          <div className="p-6 bg-lb-background border border-lb-border rounded-lg">
-            <h3 className="text-lg font-semibold mb-4">Security</h3>
-            <p className="text-lb-muted-foreground">
+          <div
+            style={{
+              padding: "var(--lb-space-6)",
+              background: "var(--lb-color-background)",
+              border: "1px solid var(--lb-color-border)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
+            <h3
+              style={{
+                fontSize: "var(--lb-font-size-lg)",
+                fontWeight: "var(--lb-font-weight-semibold)",
+                marginBottom: "var(--lb-space-4)",
+              }}
+            >
+              Security
+            </h3>
+            <p style={{ color: "var(--lb-color-muted-foreground)" }}>
               Configure security and privacy settings.
             </p>
           </div>
@@ -618,29 +966,58 @@ export const VerticalWithLazyLoading: Story = {
       const isLoaded = loadedTabs[tabId];
 
       return (
-        <div className="p-6 bg-lb-background border border-lb-border rounded-lg min-h-[300px]">
-          <h3 className="text-lg font-semibold mb-2">
+        <div
+          style={{
+            padding: "var(--lb-space-6)",
+            background: "var(--lb-color-background)",
+            border: "1px solid var(--lb-color-border)",
+            borderRadius: "var(--lb-radius-md)",
+            minHeight: 300,
+          }}
+        >
+          <h3
+            style={{
+              fontSize: "var(--lb-font-size-lg)",
+              fontWeight: "var(--lb-font-weight-semibold)",
+              marginBottom: "var(--lb-space-2)",
+            }}
+          >
             {tabId.charAt(0).toUpperCase() + tabId.slice(1)} Settings
           </h3>
           {isLoaded ? (
             <div>
-              <p className="text-lb-success mb-2">
+              <p
+                style={{
+                  color: "var(--lb-color-success)",
+                  marginBottom: "var(--lb-space-2)",
+                }}
+              >
                 ✓ Settings loaded successfully!
               </p>
-              <p className="text-lb-muted-foreground">
+              <p style={{ color: "var(--lb-color-muted-foreground)" }}>
                 Configure your {tabId} preferences here.
               </p>
             </div>
           ) : (
-            <p className="text-lb-muted-foreground">Waiting to load...</p>
+            <p style={{ color: "var(--lb-color-muted-foreground)" }}>
+              Waiting to load...
+            </p>
           )}
         </div>
       );
     };
 
     return (
-      <div className="max-w-4xl">
-        <h2 className="text-2xl font-bold mb-6">Application Settings</h2>
+      <div style={{ maxWidth: "56rem" }}>
+        <h2
+          style={{
+            fontSize: "var(--lb-font-size-2xl)",
+            fontWeight: "var(--lb-font-weight-bold)",
+            marginBottom: "var(--lb-space-6)",
+          }}
+        >
+          Application Settings
+        </h2>
         <Tabs
           orientation="vertical"
           tabs={[
@@ -714,34 +1091,81 @@ export const VerticalCategoriesManagement: Story = {
 
       if (!items.length && !loading) {
         return (
-          <div className="text-center py-12 text-lb-muted-foreground bg-lb-neutral-50 rounded-lg">
+          <div
+            style={{
+              textAlign: "center",
+              paddingBlock: 48,
+              color: "var(--lb-color-muted-foreground)",
+              background: "var(--lb-color-neutral-50)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
             No data loaded yet. Select a category to load.
           </div>
         );
       }
 
       return (
-        <div className="space-y-2">
-          <div className="flex justify-between items-center mb-4">
-            <h3 className="text-lg font-semibold">
+        <div style={{ display: "grid", gap: "var(--lb-space-2)" }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginBottom: "var(--lb-space-4)",
+            }}
+          >
+            <h3
+              style={{
+                fontSize: "var(--lb-font-size-lg)",
+                fontWeight: "var(--lb-font-weight-semibold)",
+              }}
+            >
               {tabId === "all"
                 ? "All Categories"
                 : tabId
                     .replace("_", " ")
                     .replace(/\b\w/g, (l) => l.toUpperCase())}
             </h3>
-            <button className="px-3 py-1.5 text-sm bg-lb-primary text-lb-primary-foreground rounded-lg hover:bg-lb-primary-hover">
+            <button
+              style={{
+                paddingInline: "var(--lb-space-3)",
+                paddingBlock: 6,
+                fontSize: "var(--lb-font-size-sm)",
+                background: "var(--lb-color-primary)",
+                color: "var(--lb-color-primary-foreground)",
+                borderRadius: "var(--lb-radius-md)",
+              }}
+            >
               + Add New
             </button>
           </div>
           {items.map((item) => (
             <div
               key={item.id}
-              className="p-3 bg-lb-background border border-lb-border rounded-lg hover:shadow-sm transition-shadow"
+              style={{
+                padding: "var(--lb-space-3)",
+                background: "var(--lb-color-background)",
+                border: "1px solid var(--lb-color-border)",
+                borderRadius: "var(--lb-radius-md)",
+              }}
             >
-              <div className="flex justify-between items-center">
-                <span className="font-medium">{item.name}</span>
-                <span className="text-sm text-lb-muted-foreground">
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
+              >
+                <span style={{ fontWeight: "var(--lb-font-weight-medium)" }}>
+                  {item.name}
+                </span>
+                <span
+                  style={{
+                    fontSize: "var(--lb-font-size-sm)",
+                    color: "var(--lb-color-muted-foreground)",
+                  }}
+                >
                   {item.key}
                 </span>
               </div>
@@ -752,12 +1176,23 @@ export const VerticalCategoriesManagement: Story = {
     };
 
     return (
-      <div className="max-w-5xl">
-        <div className="mb-6">
-          <h2 className="text-2xl font-bold text-lb-foreground">
+      <div style={{ maxWidth: "64rem" }}>
+        <div style={{ marginBottom: "var(--lb-space-6)" }}>
+          <h2
+            style={{
+              fontSize: "var(--lb-font-size-2xl)",
+              fontWeight: "var(--lb-font-weight-bold)",
+              color: "var(--lb-color-foreground)",
+            }}
+          >
             Categories Management
           </h2>
-          <p className="text-lb-muted-foreground mt-1">
+          <p
+            style={{
+              color: "var(--lb-color-muted-foreground)",
+              marginTop: "var(--lb-space-1)",
+            }}
+          >
             Manage all category types in one place
           </p>
         </div>
@@ -787,12 +1222,12 @@ export const LoadingState: Story = {
       {
         id: "tab1",
         label: "Tab 1",
-        content: <div className="p-4">Content 1</div>,
+        content: <div style={{ padding: "var(--lb-space-4)" }}>Content 1</div>,
       },
       {
         id: "tab2",
         label: "Tab 2",
-        content: <div className="p-4">Content 2</div>,
+        content: <div style={{ padding: "var(--lb-space-4)" }}>Content 2</div>,
       },
     ],
   },
@@ -803,17 +1238,17 @@ export const LoadingState: Story = {
  */
 export const WithCustomClassName: Story = {
   args: {
-    className: "ring-1 ring-blue-200 rounded-xl p-4",
+    className: "ejemplo-marco",
     tabs: [
       {
         id: "tab1",
         label: "Overview",
-        content: <div className="p-4">Overview</div>,
+        content: <div style={{ padding: "var(--lb-space-4)" }}>Overview</div>,
       },
       {
         id: "tab2",
         label: "Details",
-        content: <div className="p-4">Details</div>,
+        content: <div style={{ padding: "var(--lb-space-4)" }}>Details</div>,
       },
     ],
   },
@@ -829,7 +1264,13 @@ export const RenderContentOverride: Story = {
       { id: "tab2", label: "Beta" },
     ],
     renderContent: (tabId) => (
-      <div className="p-4 bg-lb-neutral-50 rounded-lg">
+      <div
+        style={{
+          padding: "var(--lb-space-4)",
+          background: "var(--lb-color-neutral-50)",
+          borderRadius: "var(--lb-radius-md)",
+        }}
+      >
         Rendered content for {tabId}
       </div>
     ),

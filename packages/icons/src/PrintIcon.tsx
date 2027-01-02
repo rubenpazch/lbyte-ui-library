@@ -16,7 +16,7 @@ interface PrintIconProps {
  *
  * @example
  * <PrintIcon size="md" />
- * <PrintIcon className="w-6 h-6 text-blue-600" />
+ * <PrintIcon size="lg" />
  */
 const PrintIcon: React.FC<PrintIconProps> = ({
   title,
@@ -24,15 +24,8 @@ const PrintIcon: React.FC<PrintIconProps> = ({
   size = "md",
   color = "currentColor",
 }) => {
-  const sizeClasses = {
-    sm: "w-4 h-4",
-    md: "w-5 h-5",
-    lg: "w-6 h-6",
-  };
-  // Tamaño en px como atributo SVG: funciona sin Tailwind y cualquier clase CSS lo sobrescribe.
+  // Tamaño en px como atributo SVG: cualquier clase CSS lo sobrescribe.
   const sizePx: Record<string, number> = { sm: 16, md: 20, lg: 24 };
-
-  const defaultClasses = `${sizeClasses[size]} ${className}`;
 
   return (
     <svg
@@ -48,7 +41,7 @@ const PrintIcon: React.FC<PrintIconProps> = ({
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={defaultClasses}
+      className={className}
     >
       {title && <title>{title}</title>}
       <polyline points="6 9 6 2 18 2 18 9"></polyline>

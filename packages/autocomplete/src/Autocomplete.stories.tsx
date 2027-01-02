@@ -101,7 +101,7 @@ export const WithState: Story = {
   render: () => {
     const [value, setValue] = useState<string | number | null>(null);
     return (
-      <div className="w-96">
+      <div style={{ width: 384 }}>
         <Autocomplete
           label="Select Country"
           value={value}
@@ -112,7 +112,15 @@ export const WithState: Story = {
           searchable
           highlightMatch
         />
-        <div className="mt-4 p-3 bg-lb-muted rounded text-sm">
+        <div
+          style={{
+            marginTop: "var(--lb-space-4)",
+            padding: "var(--lb-space-3)",
+            background: "var(--lb-color-muted)",
+            borderRadius: "var(--lb-radius-sm)",
+            fontSize: "var(--lb-font-size-sm)",
+          }}
+        >
           <strong>Selected:</strong> {value || "None"}
         </div>
       </div>
@@ -154,7 +162,7 @@ export const WithHighlight: Story = {
   render: () => {
     const [value, setValue] = useState<string | number | null>(null);
     return (
-      <div className="w-96">
+      <div style={{ width: 384 }}>
         <Autocomplete
           label="Country with Highlight"
           value={value}
@@ -188,7 +196,7 @@ export const WithCreateNew: Story = {
     };
 
     return (
-      <div className="w-96">
+      <div style={{ width: 384 }}>
         <Autocomplete
           label="Framework (with create)"
           value={value}
@@ -284,7 +292,7 @@ export const WithIcon: Story = {
     placeholder: "Select user...",
     value: null,
     options: frameworks,
-    icon: <UsersIcon className="w-5 h-5" />,
+    icon: <UsersIcon style={{ width: 20, height: 20 }} />,
     onChange: () => {},
   },
 };
@@ -337,7 +345,7 @@ export const MinSearchLength: Story = {
   render: () => {
     const [value, setValue] = useState<string | number | null>(null);
     return (
-      <div className="w-96">
+      <div style={{ width: 384 }}>
         <Autocomplete
           label="Minimum 2 characters"
           value={value}
@@ -434,7 +442,7 @@ export const WithExternalSearch: Story = {
     }, []);
 
     return (
-      <div className="w-96">
+      <div style={{ width: 384 }}>
         <Autocomplete
           label="External Search"
           value={value}
@@ -489,7 +497,7 @@ export const KeepListOpen: Story = {
   render: () => {
     const [value, setValue] = useState<string | number | null>(null);
     return (
-      <div className="w-96">
+      <div style={{ width: 384 }}>
         <Autocomplete
           label="List Stays Open"
           value={value}

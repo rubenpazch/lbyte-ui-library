@@ -1,10 +1,7 @@
 /* GENERADO por scripts/catalogo.mjs (pnpm catalogo). No editar a mano.
  *
- * Puente de los tokens --lb-* hacia Tailwind 4. En el CSS global de la app:
- *
- *   @import "tailwindcss";
- *   @import "@rubenpazch/ui/tokens.css";
- *   @import "@rubenpazch/ui/tailwind.css";
+ * OBSOLETO: la librería no usa Tailwind y las apps nuevas tampoco. Queda solo para las que aún lo
+ * tienen; se quitará cuando ninguna lo importe. Las apps nuevas usan var(--lb-*).
  *
  * Crea utilidades con prefijo lb: bg-lb-primary, text-lb-foreground, border-lb-border,
  * rounded-lb-md, shadow-lb-md, p-lb-4, text-lb-sm, font-lb-sans…

@@ -13,22 +13,15 @@ interface PlusIconProps {
  *
  * @example
  * <PlusIcon size="md" />
- * <PlusIcon className="w-6 h-6 text-green-600" />
+ * <PlusIcon size="lg" />
  */
 export default function PlusIcon({
   title,
   className = "",
   size = "md",
 }: PlusIconProps) {
-  const sizeClasses = {
-    sm: "w-4 h-4",
-    md: "w-5 h-5",
-    lg: "w-6 h-6",
-  };
-  // Tamaño en px como atributo SVG: funciona sin Tailwind y cualquier clase CSS lo sobrescribe.
+  // Tamaño en px como atributo SVG: cualquier clase CSS lo sobrescribe.
   const sizePx: Record<string, number> = { sm: 16, md: 20, lg: 24 };
-
-  const defaultClasses = `${sizeClasses[size]} ${className}`;
 
   return (
     <svg
@@ -44,7 +37,7 @@ export default function PlusIcon({
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={defaultClasses}
+      className={className}
     >
       {title && <title>{title}</title>}
       <path d="M12 4v16m8-8H4" />

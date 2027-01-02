@@ -11,10 +11,10 @@ npm install @rubenpazch/ui
 ```
 
 ```css
-/* app/globals.css (Tailwind 4) */
-@import "tailwindcss";
+/* en el CSS global de la app (app/globals.css) */
 @import "@rubenpazch/ui/tokens.css";
-@import "@rubenpazch/ui/tailwind.css";
+@import "@rubenpazch/ui/reset.css";
+@import "@rubenpazch/ui/base.css";
 ```
 
 ```tsx
@@ -51,7 +51,7 @@ Un texto puntual se cambia con la prop `labels` del componente. Detalle en
 
 ```
 packages/<componente>/   un paquete por componente (src, estilos, historias, pruebas)
-packages/tokens/         tokens de diseño --lb-* (tokens.css, base.css, tailwind.css)
+packages/tokens/         tokens de diseño --lb-* (tokens.css, reset.css, base.css)
 packages/shared/         utilidades internas + idioma (UiLocaleProvider, diccionarios src/i18n/es.ts y en.ts)
 packages/ui/             @rubenpazch/ui: reexporta todo + documentación (generado)
 apps/storybook/          Storybook de toda la librería (selector de idioma en la barra)

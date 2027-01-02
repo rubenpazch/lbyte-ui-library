@@ -15,22 +15,15 @@ interface FilterIconProps {
  *
  * @example
  * <FilterIcon size="md" />
- * <FilterIcon className="w-6 h-6 text-blue-600" />
+ * <FilterIcon size="lg" />
  */
 const FilterIcon: React.FC<FilterIconProps> = ({
   title,
   className = "",
   size = "md",
 }) => {
-  const sizeClasses = {
-    sm: "w-4 h-4",
-    md: "w-5 h-5",
-    lg: "w-6 h-6",
-  };
-  // Tamaño en px como atributo SVG: funciona sin Tailwind y cualquier clase CSS lo sobrescribe.
+  // Tamaño en px como atributo SVG: cualquier clase CSS lo sobrescribe.
   const sizePx: Record<string, number> = { sm: 16, md: 20, lg: 24 };
-
-  const defaultClasses = `${sizeClasses[size]} ${className}`;
 
   return (
     <svg
@@ -46,7 +39,7 @@ const FilterIcon: React.FC<FilterIconProps> = ({
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={defaultClasses}
+      className={className}
     >
       {title && <title>{title}</title>}
       <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />

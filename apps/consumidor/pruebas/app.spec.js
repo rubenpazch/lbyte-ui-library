@@ -1,6 +1,6 @@
 /**
- * Lo que Storybook no enseña: la librería COMPILADA, dentro de una app sin Tailwind.
- * Storybook usa el código fuente y genera clases de Tailwind que las apps no tienen.
+ * Lo que Storybook no enseña: la librería COMPILADA, dentro de una app.
+ * Storybook usa el código fuente; las apps, el paquete publicado.
  */
 import { createRequire } from "node:module";
 import { expect, test } from "@playwright/test";
@@ -108,7 +108,7 @@ test("un monto mayor al máximo no se cambia: se avisa", async ({ page }) => {
   }
 });
 
-test("los iconos giran y miden bien sin Tailwind", async ({ page }) => {
+test("los iconos giran y miden bien", async ({ page }) => {
   const flecha = page.getByTestId("flecha").locator("svg");
   const { width, height } = await flecha.boundingBox();
   expect(Math.max(width, height)).toBeLessThanOrEqual(24);

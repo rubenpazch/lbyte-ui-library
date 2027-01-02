@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 
 const editIcon = (
   <svg
-    className="w-4 h-4"
+    style={{ width: 16, height: 16 }}
     fill="none"
     stroke="currentColor"
     viewBox="0 0 24 24"
@@ -31,7 +31,7 @@ const editIcon = (
 
 const viewIcon = (
   <svg
-    className="w-4 h-4"
+    style={{ width: 16, height: 16 }}
     fill="none"
     stroke="currentColor"
     viewBox="0 0 24 24"
@@ -53,7 +53,7 @@ const viewIcon = (
 
 const plusIcon = (
   <svg
-    className="w-4 h-4"
+    style={{ width: 16, height: 16 }}
     fill="none"
     stroke="currentColor"
     viewBox="0 0 24 24"
@@ -236,8 +236,10 @@ export const AllVariants: Story = {
     icon: editIcon,
   },
   render: () => (
-    <div className="space-y-4">
-      <div className="space-x-2 flex flex-wrap">
+    <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
+      <div
+        style={{ display: "flex", gap: "var(--lb-space-2)", flexWrap: "wrap" }}
+      >
         <IconButton variant="default" icon={editIcon}>
           Default
         </IconButton>
@@ -254,7 +256,9 @@ export const AllVariants: Story = {
           Pink
         </IconButton>
       </div>
-      <div className="space-x-2 flex flex-wrap">
+      <div
+        style={{ display: "flex", gap: "var(--lb-space-2)", flexWrap: "wrap" }}
+      >
         <IconButton variant="gradient-green" icon={editIcon}>
           Green
         </IconButton>
@@ -278,7 +282,7 @@ export const IconOnlyButtons: Story = {
     icon: editIcon,
   },
   render: () => (
-    <div className="space-x-2">
+    <div style={{ display: "flex", gap: "var(--lb-space-2)" }}>
       <IconButton
         size="small"
         variant="default"
@@ -360,10 +364,25 @@ export const TooltipPositionsShowcase: Story = {
     icon: editIcon,
   },
   render: () => (
-    <div className="flex flex-col items-center gap-20 p-20">
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 80,
+        padding: 80,
+      }}
+    >
       {/* Top */}
       <div>
-        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-muted-foreground)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
           Top Position
         </h3>
         <IconButton
@@ -375,10 +394,25 @@ export const TooltipPositionsShowcase: Story = {
       </div>
 
       {/* Middle Row - Left and Right */}
-      <div className="flex gap-32 items-center justify-center w-full">
+      <div
+        style={{
+          display: "flex",
+          gap: 128,
+          alignItems: "center",
+          justifyContent: "center",
+          width: "100%",
+        }}
+      >
         {/* Left */}
         <div>
-          <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
+          <h3
+            style={{
+              fontSize: "var(--lb-font-size-sm)",
+              fontWeight: "var(--lb-font-weight-semibold)",
+              color: "var(--lb-color-muted-foreground)",
+              marginBottom: "var(--lb-space-4)",
+            }}
+          >
             Left Position
           </h3>
           <IconButton
@@ -391,7 +425,14 @@ export const TooltipPositionsShowcase: Story = {
 
         {/* Right */}
         <div>
-          <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
+          <h3
+            style={{
+              fontSize: "var(--lb-font-size-sm)",
+              fontWeight: "var(--lb-font-weight-semibold)",
+              color: "var(--lb-color-muted-foreground)",
+              marginBottom: "var(--lb-space-4)",
+            }}
+          >
             Right Position
           </h3>
           <IconButton
@@ -405,7 +446,14 @@ export const TooltipPositionsShowcase: Story = {
 
       {/* Bottom */}
       <div>
-        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-muted-foreground)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
           Bottom Position
         </h3>
         <IconButton
@@ -425,7 +473,9 @@ export const TooltipVariants: Story = {
     icon: editIcon,
   },
   render: () => (
-    <div className="space-x-4 flex flex-wrap gap-4">
+    <div
+      style={{ display: "flex", gap: "var(--lb-space-4)", flexWrap: "wrap" }}
+    >
       <IconButton
         variant="default"
         icon={editIcon}
@@ -478,12 +528,25 @@ export const LinkStyle: Story = {
     icon: editIcon,
   },
   render: () => (
-    <div className="space-y-8">
+    <div style={{ display: "grid", gap: "var(--lb-space-8)" }}>
       <div>
-        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-muted-foreground)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
           Link Style Icon + Text
         </h3>
-        <div className="flex flex-wrap gap-4">
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "var(--lb-space-4)",
+          }}
+        >
           <IconButton
             variant="blue"
             icon={viewIcon}
@@ -518,10 +581,23 @@ export const LinkStyle: Story = {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-muted-foreground)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
           Link Style Icon Only
         </h3>
-        <div className="flex flex-wrap gap-4">
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "var(--lb-space-4)",
+          }}
+        >
           <IconButton
             variant="blue"
             icon={viewIcon}
@@ -540,10 +616,23 @@ export const LinkStyle: Story = {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-muted-foreground)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
           Link Style Different Variants
         </h3>
-        <div className="flex flex-wrap gap-4">
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "var(--lb-space-4)",
+          }}
+        >
           <IconButton variant="blue" icon={viewIcon} linkStyle quiet>
             Blue Link
           </IconButton>
@@ -571,12 +660,31 @@ export const SquareShape: Story = {
     icon: editIcon,
   },
   render: () => (
-    <div className="flex flex-col gap-8">
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--lb-space-8)",
+      }}
+    >
       <div>
-        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-muted-foreground)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
           Square Shape - Small Size
         </h3>
-        <div className="flex flex-wrap gap-4">
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "var(--lb-space-4)",
+          }}
+        >
           <IconButton
             shape="square"
             size="small"
@@ -613,10 +721,23 @@ export const SquareShape: Story = {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-muted-foreground)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
           Square Shape - Medium Size
         </h3>
-        <div className="flex flex-wrap gap-4">
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "var(--lb-space-4)",
+          }}
+        >
           <IconButton
             shape="square"
             size="medium"
@@ -661,10 +782,23 @@ export const SquareShape: Story = {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-muted-foreground)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
           Square Shape - Outlined
         </h3>
-        <div className="flex flex-wrap gap-4">
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "var(--lb-space-4)",
+          }}
+        >
           <IconButton
             shape="square"
             size="medium"
@@ -697,10 +831,23 @@ export const SquareShape: Story = {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-muted-foreground)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
           Square Shape - Quiet
         </h3>
-        <div className="flex flex-wrap gap-4">
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "var(--lb-space-4)",
+          }}
+        >
           <IconButton
             shape="square"
             size="medium"
@@ -737,10 +884,23 @@ export const SquareShape: Story = {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-muted-foreground)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
           Square Shape - Disabled
         </h3>
-        <div className="flex flex-wrap gap-4">
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "var(--lb-space-4)",
+          }}
+        >
           <IconButton
             shape="square"
             size="medium"
@@ -772,10 +932,23 @@ export const SquareShape: Story = {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-muted-foreground)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
           Square Shape - With Tooltip
         </h3>
-        <div className="flex flex-wrap gap-4">
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "var(--lb-space-4)",
+          }}
+        >
           <IconButton
             shape="square"
             size="medium"
@@ -815,12 +988,31 @@ export const RoundedVsSquare: Story = {
     icon: editIcon,
   },
   render: () => (
-    <div className="flex flex-col gap-8">
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--lb-space-8)",
+      }}
+    >
       <div>
-        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-muted-foreground)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
           Rounded (Default)
         </h3>
-        <div className="flex flex-wrap gap-4">
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "var(--lb-space-4)",
+          }}
+        >
           <IconButton
             shape="rounded"
             size="small"
@@ -857,10 +1049,23 @@ export const RoundedVsSquare: Story = {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold text-lb-muted-foreground mb-4">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-sm)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            color: "var(--lb-color-muted-foreground)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
           Square
         </h3>
-        <div className="flex flex-wrap gap-4">
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "var(--lb-space-4)",
+          }}
+        >
           <IconButton
             shape="square"
             size="small"

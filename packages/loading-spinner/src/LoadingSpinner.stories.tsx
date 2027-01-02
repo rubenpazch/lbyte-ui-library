@@ -160,7 +160,14 @@ export const ColorGray: Story = {
 
 export const ColorWhite: Story = {
   render: () => (
-    <div data-theme="dark" className="bg-lb-background p-8 rounded">
+    <div
+      data-theme="dark"
+      style={{
+        background: "var(--lb-color-background)",
+        padding: "var(--lb-space-8)",
+        borderRadius: "var(--lb-radius-sm)",
+      }}
+    >
       <LoadingSpinner
         size="md"
         variant="spinner"
@@ -174,12 +181,34 @@ export const ColorWhite: Story = {
 // Inline Usage
 export const InlineInButton: Story = {
   render: () => (
-    <div className="flex gap-4">
-      <button className="px-4 py-2 bg-lb-primary text-lb-primary-foreground rounded flex items-center gap-2">
+    <div style={{ display: "flex", gap: "var(--lb-space-4)" }}>
+      <button
+        style={{
+          paddingInline: "var(--lb-space-4)",
+          paddingBlock: "var(--lb-space-2)",
+          background: "var(--lb-color-primary)",
+          color: "var(--lb-color-primary-foreground)",
+          borderRadius: "var(--lb-radius-sm)",
+          display: "flex",
+          alignItems: "center",
+          gap: "var(--lb-space-2)",
+        }}
+      >
         <LoadingSpinner size="sm" variant="dots" inline color="white" />
         Loading...
       </button>
-      <button className="px-4 py-2 bg-lb-primary text-lb-primary-foreground rounded flex items-center gap-2">
+      <button
+        style={{
+          paddingInline: "var(--lb-space-4)",
+          paddingBlock: "var(--lb-space-2)",
+          background: "var(--lb-color-primary)",
+          color: "var(--lb-color-primary-foreground)",
+          borderRadius: "var(--lb-radius-sm)",
+          display: "flex",
+          alignItems: "center",
+          gap: "var(--lb-space-2)",
+        }}
+      >
         <LoadingSpinner size="sm" variant="spinner" inline color="white" />
         Processing
       </button>
@@ -189,14 +218,30 @@ export const InlineInButton: Story = {
 
 export const InlineInInput: Story = {
   render: () => (
-    <div className="w-64">
-      <div className="relative">
+    <div style={{ width: 256 }}>
+      <div style={{ position: "relative" }}>
         <input
           type="text"
           placeholder="Search..."
-          className="w-full px-4 py-2 border border-lb-border rounded pr-10"
+          style={{
+            width: "100%",
+            paddingInline: "var(--lb-space-4)",
+            paddingBlock: "var(--lb-space-2)",
+            border: "1px solid var(--lb-color-border)",
+            borderRadius: "var(--lb-radius-sm)",
+            paddingRight: 40,
+          }}
         />
-        <div className="absolute inset-y-0 right-0 flex items-center pr-3">
+        <div
+          style={{
+            position: "absolute",
+            insetBlock: 0,
+            right: 0,
+            display: "flex",
+            alignItems: "center",
+            paddingRight: "var(--lb-space-3)",
+          }}
+        >
           <LoadingSpinner size="sm" variant="dots" inline />
         </div>
       </div>
@@ -207,34 +252,90 @@ export const InlineInInput: Story = {
 // All Variants Comparison
 export const AllVariants: Story = {
   render: () => (
-    <div className="space-y-8">
+    <div style={{ display: "grid", gap: "var(--lb-space-8)" }}>
       <div>
-        <h3 className="text-lg font-semibold mb-4">Spinner</h3>
-        <div className="flex gap-8 items-center">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-lg)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
+          Spinner
+        </h3>
+        <div
+          style={{
+            display: "flex",
+            gap: "var(--lb-space-8)",
+            alignItems: "center",
+          }}
+        >
           <LoadingSpinner size="sm" variant="spinner" />
           <LoadingSpinner size="md" variant="spinner" />
           <LoadingSpinner size="lg" variant="spinner" />
         </div>
       </div>
       <div>
-        <h3 className="text-lg font-semibold mb-4">Dots</h3>
-        <div className="flex gap-8 items-center">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-lg)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
+          Dots
+        </h3>
+        <div
+          style={{
+            display: "flex",
+            gap: "var(--lb-space-8)",
+            alignItems: "center",
+          }}
+        >
           <LoadingSpinner size="sm" variant="dots" />
           <LoadingSpinner size="md" variant="dots" />
           <LoadingSpinner size="lg" variant="dots" />
         </div>
       </div>
       <div>
-        <h3 className="text-lg font-semibold mb-4">Pulse</h3>
-        <div className="flex gap-8 items-center">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-lg)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
+          Pulse
+        </h3>
+        <div
+          style={{
+            display: "flex",
+            gap: "var(--lb-space-8)",
+            alignItems: "center",
+          }}
+        >
           <LoadingSpinner size="sm" variant="pulse" />
           <LoadingSpinner size="md" variant="pulse" />
           <LoadingSpinner size="lg" variant="pulse" />
         </div>
       </div>
       <div>
-        <h3 className="text-lg font-semibold mb-4">Ring</h3>
-        <div className="flex gap-8 items-center">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-lg)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
+          Ring
+        </h3>
+        <div
+          style={{
+            display: "flex",
+            gap: "var(--lb-space-8)",
+            alignItems: "center",
+          }}
+        >
           <LoadingSpinner size="sm" variant="ring" />
           <LoadingSpinner size="md" variant="ring" />
           <LoadingSpinner size="lg" variant="ring" />
@@ -253,12 +354,12 @@ export const WithoutMessage: Story = {
 
 export const FullPage: Story = {
   render: () => (
-    <div className="h-screen">
+    <div style={{ height: "100vh" }}>
       <LoadingSpinner
         size="md"
         variant="spinner"
         message="Cargando prescripción"
-        className="h-full"
+        className="ejemplo-alto-completo"
       />
     </div>
   ),

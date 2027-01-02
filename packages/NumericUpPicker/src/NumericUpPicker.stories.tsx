@@ -717,7 +717,7 @@ export const UnconstrainedRange: Story = {
  */
 export const MultipleFields: Story = {
   render: () => (
-    <div className="space-y-4">
+    <div style={{ display: "grid", gap: "var(--lb-space-4)" }}>
       <NumericUpPickerWithState
         initialValue="25"
         label="Quantity"
@@ -825,13 +825,40 @@ export const SizeLarge: Story = {
  */
 export const SizeComparison: Story = {
   render: () => (
-    <div className="space-y-8 p-6">
+    <div
+      style={{
+        display: "grid",
+        gap: "var(--lb-space-8)",
+        padding: "var(--lb-space-6)",
+      }}
+    >
       <div>
-        <h3 className="text-lg font-semibold mb-4">All Size Variants</h3>
-        <div className="space-y-6">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-lg)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
+          All Size Variants
+        </h3>
+        <div style={{ display: "grid", gap: "var(--lb-space-6)" }}>
           {/* Small */}
-          <div className="bg-lb-neutral-50 p-4 rounded-lg">
-            <p className="text-xs font-medium text-lb-muted-foreground mb-2">
+          <div
+            style={{
+              background: "var(--lb-color-neutral-50)",
+              padding: "var(--lb-space-4)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
+            <p
+              style={{
+                fontSize: "var(--lb-font-size-xs)",
+                fontWeight: "var(--lb-font-weight-medium)",
+                color: "var(--lb-color-muted-foreground)",
+                marginBottom: "var(--lb-space-2)",
+              }}
+            >
               SMALL
             </p>
             <NumericUpPicker
@@ -846,8 +873,21 @@ export const SizeComparison: Story = {
           </div>
 
           {/* Medium */}
-          <div className="bg-lb-neutral-50 p-4 rounded-lg">
-            <p className="text-xs font-medium text-lb-muted-foreground mb-2">
+          <div
+            style={{
+              background: "var(--lb-color-neutral-50)",
+              padding: "var(--lb-space-4)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
+            <p
+              style={{
+                fontSize: "var(--lb-font-size-xs)",
+                fontWeight: "var(--lb-font-weight-medium)",
+                color: "var(--lb-color-muted-foreground)",
+                marginBottom: "var(--lb-space-2)",
+              }}
+            >
               MEDIUM (DEFAULT)
             </p>
             <NumericUpPicker
@@ -862,8 +902,21 @@ export const SizeComparison: Story = {
           </div>
 
           {/* Large */}
-          <div className="bg-lb-neutral-50 p-4 rounded-lg">
-            <p className="text-xs font-medium text-lb-muted-foreground mb-2">
+          <div
+            style={{
+              background: "var(--lb-color-neutral-50)",
+              padding: "var(--lb-space-4)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
+            <p
+              style={{
+                fontSize: "var(--lb-font-size-xs)",
+                fontWeight: "var(--lb-font-weight-medium)",
+                color: "var(--lb-color-muted-foreground)",
+                marginBottom: "var(--lb-space-2)",
+              }}
+            >
               LARGE
             </p>
             <NumericUpPicker
@@ -881,18 +934,51 @@ export const SizeComparison: Story = {
 
       {/* States comparison */}
       <div>
-        <h3 className="text-lg font-semibold mb-4">
+        <h3
+          style={{
+            fontSize: "var(--lb-font-size-lg)",
+            fontWeight: "var(--lb-font-weight-semibold)",
+            marginBottom: "var(--lb-space-4)",
+          }}
+        >
           Size with Different States
         </h3>
-        <div className="space-y-6">
+        <div style={{ display: "grid", gap: "var(--lb-space-6)" }}>
           {/* Disabled states */}
-          <div className="bg-lb-blue-subtle p-4 rounded-lg">
-            <p className="text-xs font-medium text-lb-muted-foreground mb-4">
+          <div
+            style={{
+              background: "var(--lb-color-blue-subtle)",
+              padding: "var(--lb-space-4)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
+            <p
+              style={{
+                fontSize: "var(--lb-font-size-xs)",
+                fontWeight: "var(--lb-font-weight-medium)",
+                color: "var(--lb-color-muted-foreground)",
+                marginBottom: "var(--lb-space-4)",
+              }}
+            >
               DISABLED STATE
             </p>
-            <div className="grid grid-cols-3 gap-4">
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                gap: "var(--lb-space-4)",
+              }}
+            >
               <div>
-                <p className="text-xs mb-2 text-lb-muted-foreground">Small</p>
+                <p
+                  style={{
+                    fontSize: "var(--lb-font-size-xs)",
+                    marginBottom: "var(--lb-space-2)",
+                    color: "var(--lb-color-muted-foreground)",
+                  }}
+                >
+                  Small
+                </p>
                 <NumericUpPicker
                   label="small deshabilitado"
                   value="5"
@@ -902,7 +988,15 @@ export const SizeComparison: Story = {
                 />
               </div>
               <div>
-                <p className="text-xs mb-2 text-lb-muted-foreground">Medium</p>
+                <p
+                  style={{
+                    fontSize: "var(--lb-font-size-xs)",
+                    marginBottom: "var(--lb-space-2)",
+                    color: "var(--lb-color-muted-foreground)",
+                  }}
+                >
+                  Medium
+                </p>
                 <NumericUpPicker
                   label="medium deshabilitado"
                   value="5"
@@ -912,7 +1006,15 @@ export const SizeComparison: Story = {
                 />
               </div>
               <div>
-                <p className="text-xs mb-2 text-lb-muted-foreground">Large</p>
+                <p
+                  style={{
+                    fontSize: "var(--lb-font-size-xs)",
+                    marginBottom: "var(--lb-space-2)",
+                    color: "var(--lb-color-muted-foreground)",
+                  }}
+                >
+                  Large
+                </p>
                 <NumericUpPicker
                   label="large deshabilitado"
                   value="5"
@@ -925,13 +1027,40 @@ export const SizeComparison: Story = {
           </div>
 
           {/* Error states */}
-          <div className="border border-lb-red-border p-4 rounded-lg">
-            <p className="text-xs font-medium text-lb-muted-foreground mb-4">
+          <div
+            style={{
+              border: "1px solid var(--lb-color-red-border)",
+              padding: "var(--lb-space-4)",
+              borderRadius: "var(--lb-radius-md)",
+            }}
+          >
+            <p
+              style={{
+                fontSize: "var(--lb-font-size-xs)",
+                fontWeight: "var(--lb-font-weight-medium)",
+                color: "var(--lb-color-muted-foreground)",
+                marginBottom: "var(--lb-space-4)",
+              }}
+            >
               ERROR STATE
             </p>
-            <div className="grid grid-cols-3 gap-4">
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                gap: "var(--lb-space-4)",
+              }}
+            >
               <div>
-                <p className="text-xs mb-2 text-lb-muted-foreground">Small</p>
+                <p
+                  style={{
+                    fontSize: "var(--lb-font-size-xs)",
+                    marginBottom: "var(--lb-space-2)",
+                    color: "var(--lb-color-muted-foreground)",
+                  }}
+                >
+                  Small
+                </p>
                 <NumericUpPicker
                   label="small con error"
                   value="5"
@@ -941,7 +1070,15 @@ export const SizeComparison: Story = {
                 />
               </div>
               <div>
-                <p className="text-xs mb-2 text-lb-muted-foreground">Medium</p>
+                <p
+                  style={{
+                    fontSize: "var(--lb-font-size-xs)",
+                    marginBottom: "var(--lb-space-2)",
+                    color: "var(--lb-color-muted-foreground)",
+                  }}
+                >
+                  Medium
+                </p>
                 <NumericUpPicker
                   label="medium con error"
                   value="5"
@@ -951,7 +1088,15 @@ export const SizeComparison: Story = {
                 />
               </div>
               <div>
-                <p className="text-xs mb-2 text-lb-muted-foreground">Large</p>
+                <p
+                  style={{
+                    fontSize: "var(--lb-font-size-xs)",
+                    marginBottom: "var(--lb-space-2)",
+                    color: "var(--lb-color-muted-foreground)",
+                  }}
+                >
+                  Large
+                </p>
                 <NumericUpPicker
                   label="large con error"
                   value="5"

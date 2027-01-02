@@ -3,7 +3,7 @@
  *
  * Colours, spacing, typography, radii and elevation all resolve from the
  * `--lb-*` custom properties defined in `@rubenpazch/tokens` (imported once by
- * the host app). No hard-coded values, no Tailwind.
+ * the host app). No hard-coded values.
  */
 .banner {
   width: 100%;

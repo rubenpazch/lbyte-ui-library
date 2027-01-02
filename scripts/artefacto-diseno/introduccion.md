@@ -7,7 +7,7 @@ Los nombres de esta página son los del código: `lb-color-primary` aquí es `va
 ## Cómo usarlo
 
 - **Para programar una app:** instala `@rubenpazch/ui` y usa sus componentes. Esta página corresponde a la
-  versión {version} más los cambios que aún no se publican.
+  versión {version}; la publicada más reciente está en <https://ui.lbyte.pe>.
 - **Para diseñar una pantalla o una maqueta:** toma los valores de `tokens.json` y los componentes de
   `components/bundle.js`, que define `window.LbyteUI` y necesita antes `components/lib/react.js` (React 19). Los
   estilos están en `components/bundle.css`.

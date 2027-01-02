@@ -15,22 +15,15 @@ interface BrandingIconProps {
  *
  * @example
  * <BrandingIcon size="md" />
- * <BrandingIcon className="text-purple-600" />
+ * <BrandingIcon />
  */
 const BrandingIcon: React.FC<BrandingIconProps> = ({
   title,
   className = "",
   size = "md",
 }) => {
-  const sizeClasses = {
-    sm: "w-4 h-4",
-    md: "w-5 h-5",
-    lg: "w-6 h-6",
-  };
-  // Tamaño en px como atributo SVG: funciona sin Tailwind y cualquier clase CSS lo sobrescribe.
+  // Tamaño en px como atributo SVG: cualquier clase CSS lo sobrescribe.
   const sizePx: Record<string, number> = { sm: 16, md: 20, lg: 24 };
-
-  const defaultClasses = `${sizeClasses[size]} ${className}`;
 
   return (
     <svg
@@ -44,7 +37,7 @@ const BrandingIcon: React.FC<BrandingIconProps> = ({
       viewBox="0 0 24 24"
       strokeWidth={1.5}
       stroke="currentColor"
-      className={defaultClasses}
+      className={className}
     >
       {title && <title>{title}</title>}
       <path

@@ -273,7 +273,7 @@ export const MultipleInForm: Story = {
     const [endDate, setEndDate] = useState("");
 
     return (
-      <div className="space-y-4 w-96">
+      <div style={{ display: "grid", gap: "var(--lb-space-4)", width: 384 }}>
         <DatePicker
           label="Start Date"
           value={startDate}
@@ -325,7 +325,14 @@ export const AllStates: Story = {
     const [date4, setDate4] = useState("");
 
     return (
-      <div className="space-y-6 w-96 p-4">
+      <div
+        style={{
+          display: "grid",
+          gap: "var(--lb-space-6)",
+          width: 384,
+          padding: "var(--lb-space-4)",
+        }}
+      >
         <DatePicker
           label="Default"
           value={date1}
@@ -396,7 +403,14 @@ export const DarkBackground: Story = {
   render: () => {
     const [value, setValue] = useState("");
     return (
-      <div data-theme="dark" className="bg-lb-background p-8 rounded-lg">
+      <div
+        data-theme="dark"
+        style={{
+          background: "var(--lb-color-background)",
+          padding: "var(--lb-space-8)",
+          borderRadius: "var(--lb-radius-md)",
+        }}
+      >
         <DatePicker
           label="Select Date"
           value={value}
@@ -416,7 +430,7 @@ export const CompactLayout: Story = {
   render: () => {
     const [date, setDate] = useState("");
     return (
-      <div className="w-64">
+      <div style={{ width: 256 }}>
         <DatePicker label="Date" value={date} onChange={setDate} required />
       </div>
     );
@@ -431,7 +445,7 @@ export const WideLayout: Story = {
   render: () => {
     const [date, setDate] = useState("");
     return (
-      <div className="w-full max-w-2xl">
+      <div style={{ width: "100%", maxWidth: "42rem" }}>
         <DatePicker
           label="Appointment Date"
           value={date}

@@ -2,8 +2,9 @@ import { createElement } from "react";
 import { Preview } from "@storybook/react";
 import { UiLocaleProvider, type UiLocale } from "@rubenpazch/shared";
 import "@rubenpazch/tokens/tokens.css";
+import "@rubenpazch/tokens/reset.css";
 import "@rubenpazch/tokens/base.css";
-import "./tailwind.css";
+import "./historias.css";
 import { PaginaComponente } from "./PaginaComponente";
 
 const preview: Preview = {

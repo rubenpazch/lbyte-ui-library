@@ -15,22 +15,15 @@ interface CalendarIconProps {
  *
  * @example
  * <CalendarIcon size="md" />
- * <CalendarIcon className="w-5 h-5 text-blue-600" />
+ * <CalendarIcon />
  */
 const CalendarIcon: React.FC<CalendarIconProps> = ({
   title,
   className = "",
   size = "md",
 }) => {
-  const sizeClasses = {
-    sm: "w-4 h-4",
-    md: "w-5 h-5",
-    lg: "w-6 h-6",
-  };
-  // Tamaño en px como atributo SVG: funciona sin Tailwind y cualquier clase CSS lo sobrescribe.
+  // Tamaño en px como atributo SVG: cualquier clase CSS lo sobrescribe.
   const sizePx: Record<string, number> = { sm: 16, md: 20, lg: 24 };
-
-  const defaultClasses = `${sizeClasses[size]} ${className}`;
 
   return (
     <svg
@@ -42,7 +35,7 @@ const CalendarIcon: React.FC<CalendarIconProps> = ({
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 20 20"
       fill="currentColor"
-      className={defaultClasses}
+      className={className}
     >
       {title && <title>{title}</title>}
       <path
