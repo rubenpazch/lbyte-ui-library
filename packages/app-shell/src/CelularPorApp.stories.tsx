@@ -284,7 +284,7 @@ export const Hospital: Story = {
       items: [
         { label: "Inicio", href: "#/", icon: <HomeIcon /> },
         {
-          label: "Mis trámites",
+          label: "Trámites",
           href: "#/mis",
           icon: <DocumentIcon />,
           badge: 4,
