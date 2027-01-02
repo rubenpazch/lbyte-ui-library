@@ -1,6 +1,6 @@
 {
   "name": "@rubenpazch/image-upload",
-  "version": "3.3.16",
+  "version": "3.3.17",
   "description": "ImageUpload component",
   "private": false,
   "main": "dist/index.cjs.js",

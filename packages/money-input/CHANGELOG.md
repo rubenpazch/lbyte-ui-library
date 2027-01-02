@@ -1,5 +1,12 @@
 # @rubenpazch/money-input
 
+## 0.5.3
+
+### Patch Changes
+
+- Updated dependencies [11df3e0]
+  - @rubenpazch/shared@5.17.0
+
 ## 0.5.2
 
 ### Patch Changes

@@ -1,5 +1,14 @@
 # @rubenpazch/image-upload
 
+## 3.3.17
+
+### Patch Changes
+
+- Updated dependencies [11df3e0]
+  - @rubenpazch/shared@5.17.0
+  - @rubenpazch/button@6.2.25
+  - @rubenpazch/icons@7.1.2
+
 ## 3.3.16
 
 ### Patch Changes

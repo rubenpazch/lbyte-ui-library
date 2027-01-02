@@ -1,5 +1,12 @@
 # @rubenpazch/icons
 
+## 7.1.2
+
+### Patch Changes
+
+- Updated dependencies [11df3e0]
+  - @rubenpazch/shared@5.17.0
+
 ## 7.1.1
 
 ### Patch Changes

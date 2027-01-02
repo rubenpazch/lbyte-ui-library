@@ -1,5 +1,13 @@
 # @rubenpazch/checkbox-input
 
+## 3.5.19
+
+### Patch Changes
+
+- Updated dependencies [11df3e0]
+  - @rubenpazch/shared@5.17.0
+  - @rubenpazch/button@6.2.25
+
 ## 3.5.18
 
 ### Patch Changes

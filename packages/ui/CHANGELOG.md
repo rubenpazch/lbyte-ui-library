@@ -1,5 +1,87 @@
 # @rubenpazch/ui
 
+## 0.48.0
+
+### Minor Changes
+
+- 11df3e0: Los avisos de `useToast()` dentro de `AppShell` salen en una franja de borde a borde sobre la cabecera, los paneles y los diálogos: ya no empujan el contenido, no tapan el menú y no se imprimen. En el celular, el botón del aviso baja de línea. Para un layout propio, `<ToastRegion variant="band" />` con `--lb-page-left`. Las apps que lo resolvían por su cuenta pueden quitar su copia.
+- 11df3e0: La barra inferior del celular se ve como el menú lateral: sigue su color (`sidebarTone`, `sidebarColor`), marca igual la opción activa y usa la misma insignia. Suelta, acepta `tone` y `toneColor`. Además, el menú abierto desde «Más» queda por encima de ella: antes la barra tapaba su pie (la persona y «Cerrar sesión»). Con más de 4 secciones en `bottomNav`, `AppShell` muestra las 4 primeras y «Más».
+- 11df3e0: `SidebarUser` con `panel`: el pie del menú queda en una sola fila y abre al lado el panel «Mi cuenta», con el perfil, el tema y el alto contraste (si la app usa `UiThemeProvider`), las opciones de la app (`menuItems`, `panelContent`) y «Cerrar sesión». Sin `panel`, todo sigue igual. Nuevo hook `useOptionalUiTheme`, que devuelve `null` si no hay proveedor.
+
+  Corregido: con el menú contraído, el nombre accesible de la fila coincide con lo que se ve, y el foco de un diálogo ya no cae en una opción no elegida. En el menú de color (`tone="solid"`) con tema oscuro, la marca se apaga hacia el color de la página y la opción activa es un velo, no un bloque blanco. Con alto contraste, cualquier color de marca llega a 7:1 con su texto.
+
+### Patch Changes
+
+- Updated dependencies [11df3e0]
+- Updated dependencies [11df3e0]
+- Updated dependencies [11df3e0]
+  - @rubenpazch/toast@4.3.0
+  - @rubenpazch/app-shell@0.13.0
+  - @rubenpazch/bottom-navigation@0.3.0
+  - @rubenpazch/sidebar@0.8.0
+  - @rubenpazch/shared@5.17.0
+  - @rubenpazch/sidebar-user@0.5.0
+  - @rubenpazch/numeric-picker@5.2.17
+  - @rubenpazch/numeric-up-picker@6.5.3
+  - @rubenpazch/alert@0.3.16
+  - @rubenpazch/auth-gate@0.3.17
+  - @rubenpazch/autocomplete@5.6.13
+  - @rubenpazch/badge@0.1.19
+  - @rubenpazch/breadcrumbs@0.1.17
+  - @rubenpazch/button@6.2.25
+  - @rubenpazch/card@0.2.12
+  - @rubenpazch/checkbox-input@3.5.19
+  - @rubenpazch/chip@4.1.19
+  - @rubenpazch/code-parts@1.1.10
+  - @rubenpazch/collapsible@0.1.17
+  - @rubenpazch/confirmation-dialog@3.3.5
+  - @rubenpazch/data-table@0.3.13
+  - @rubenpazch/date-input@3.6.3
+  - @rubenpazch/date-picker@3.4.13
+  - @rubenpazch/date-range-picker@0.2.23
+  - @rubenpazch/density-toggle@1.1.12
+  - @rubenpazch/description-list@0.2.17
+  - @rubenpazch/draggable-list@3.1.12
+  - @rubenpazch/drawer@4.6.4
+  - @rubenpazch/empty-state@0.1.19
+  - @rubenpazch/file-upload@0.3.15
+  - @rubenpazch/filters@0.2.16
+  - @rubenpazch/form-field@0.1.19
+  - @rubenpazch/icon-button@4.7.2
+  - @rubenpazch/icons@7.1.2
+  - @rubenpazch/identification-input@2.2.16
+  - @rubenpazch/image-upload@3.3.17
+  - @rubenpazch/image-viewer@1.2.18
+  - @rubenpazch/info-tip@1.1.12
+  - @rubenpazch/layout@0.2.8
+  - @rubenpazch/list@0.2.13
+  - @rubenpazch/menu@0.3.16
+  - @rubenpazch/modal@0.2.16
+  - @rubenpazch/money-input@0.5.3
+  - @rubenpazch/month-navigator@0.2.16
+  - @rubenpazch/overlay-loader@1.3.4
+  - @rubenpazch/page-header@0.2.16
+  - @rubenpazch/pagination@3.4.19
+  - @rubenpazch/phone-input@1.4.12
+  - @rubenpazch/pin-input@0.2.16
+  - @rubenpazch/progress-bar@0.1.19
+  - @rubenpazch/radio-button@4.4.17
+  - @rubenpazch/segmented-control@0.1.19
+  - @rubenpazch/select@1.7.10
+  - @rubenpazch/skeleton@0.1.19
+  - @rubenpazch/stepper@4.2.17
+  - @rubenpazch/switch@0.1.19
+  - @rubenpazch/tabs@3.3.18
+  - @rubenpazch/text@1.1.8
+  - @rubenpazch/text-input@6.9.15
+  - @rubenpazch/textarea@0.3.8
+  - @rubenpazch/time-input@0.1.12
+  - @rubenpazch/timeline@0.2.17
+  - @rubenpazch/tooltip@0.3.9
+  - @rubenpazch/tree-view@1.1.11
+  - @rubenpazch/turnstile@0.2.17
+  - @rubenpazch/user-card@0.2.18
+
 ## 0.47.1
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @rubenpazch/overlay-loader
 
+## 1.3.4
+
+### Patch Changes
+
+- Updated dependencies [11df3e0]
+  - @rubenpazch/shared@5.17.0
+
 ## 1.3.3
 
 ### Patch Changes
