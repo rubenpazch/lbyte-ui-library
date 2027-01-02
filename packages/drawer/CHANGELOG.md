@@ -1,5 +1,13 @@
 # @rubenpazch/drawer
 
+## 4.6.3
+
+### Patch Changes
+
+- Updated dependencies [2aa25d0]
+  - @rubenpazch/icons@7.1.1
+  - @rubenpazch/tokens@0.10.1
+
 ## 4.6.2
 
 ### Patch Changes

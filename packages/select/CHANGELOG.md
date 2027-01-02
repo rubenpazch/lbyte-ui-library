@@ -1,5 +1,12 @@
 # @rubenpazch/select
 
+## 1.7.9
+
+### Patch Changes
+
+- Updated dependencies [2aa25d0]
+  - @rubenpazch/tokens@0.10.1
+
 ## 1.7.8
 
 ### Patch Changes

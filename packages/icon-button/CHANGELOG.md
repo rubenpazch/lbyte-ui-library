@@ -1,5 +1,12 @@
 # @rubenpazch/icon-button
 
+## 4.7.1
+
+### Patch Changes
+
+- Updated dependencies [2aa25d0]
+  - @rubenpazch/tokens@0.10.1
+
 ## 4.7.0
 
 ### Minor Changes

@@ -1,5 +1,14 @@
 # @rubenpazch/toast
 
+## 4.2.18
+
+### Patch Changes
+
+- 2aa25d0: La librería deja de mencionar Tailwind: guías, ejemplos y Storybook usan solo los tokens `var(--lb-*)`. Los iconos ya no llevan clases de tamaño (`w-5 h-5`); miden lo mismo por su `width` y `height`. `tailwind.css` queda como obsoleto para las apps que aún lo importan.
+- Updated dependencies [2aa25d0]
+  - @rubenpazch/icons@7.1.1
+  - @rubenpazch/tokens@0.10.1
+
 ## 4.2.17
 
 ### Patch Changes

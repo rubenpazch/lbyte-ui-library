@@ -1,5 +1,12 @@
 # @rubenpazch/numeric-picker
 
+## 5.2.16
+
+### Patch Changes
+
+- Updated dependencies [2aa25d0]
+  - @rubenpazch/tokens@0.10.1
+
 ## 5.2.15
 
 ### Patch Changes

@@ -1,5 +1,15 @@
 # @rubenpazch/date-input
 
+## 3.6.2
+
+### Patch Changes
+
+- Updated dependencies [2aa25d0]
+  - @rubenpazch/icons@7.1.1
+  - @rubenpazch/tokens@0.10.1
+  - @rubenpazch/button@6.2.24
+  - @rubenpazch/icon-button@4.7.1
+
 ## 3.6.1
 
 ### Patch Changes

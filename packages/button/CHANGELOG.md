@@ -1,5 +1,12 @@
 # @rubenpazch/button
 
+## 6.2.24
+
+### Patch Changes
+
+- Updated dependencies [2aa25d0]
+  - @rubenpazch/tokens@0.10.1
+
 ## 6.2.23
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @rubenpazch/alert
 
+## 0.3.15
+
+### Patch Changes
+
+- Updated dependencies [2aa25d0]
+  - @rubenpazch/tokens@0.10.1
+
 ## 0.3.14
 
 ### Patch Changes

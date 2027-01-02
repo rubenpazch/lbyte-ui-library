@@ -1,5 +1,12 @@
 # @rubenpazch/layout
 
+## 0.2.7
+
+### Patch Changes
+
+- Updated dependencies [2aa25d0]
+  - @rubenpazch/tokens@0.10.1
+
 ## 0.2.6
 
 ### Patch Changes

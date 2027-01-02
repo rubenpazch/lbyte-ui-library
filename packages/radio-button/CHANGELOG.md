@@ -1,5 +1,12 @@
 # @rubenpazch/radio-button
 
+## 4.4.16
+
+### Patch Changes
+
+- Updated dependencies [2aa25d0]
+  - @rubenpazch/tokens@0.10.1
+
 ## 4.4.15
 
 ### Patch Changes
