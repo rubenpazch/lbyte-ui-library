@@ -39,7 +39,7 @@ export interface AppShellProps extends Pick<
   headerActions?: React.ReactNode;
   /**
    * Barra bajo la cabecera que sigue fija al bajar (migas de pan, datos del registro abierto).
-   * Ocupa el ancho de la columna del contenido; los mensajes de `useToast()` salen debajo.
+   * Ocupa el ancho de la columna del contenido; los mensajes de `useToast()` salen encima.
    */
   subheader?: React.ReactNode;
   /** Contenido de la página. */
@@ -62,7 +62,7 @@ export interface AppShellProps extends Pick<
   sidebarLabels?: SidebarProps["labels"];
   /**
    * Incluye `ToastProvider`: dentro del panel, `useToast()` muestra los mensajes del servidor como
-   * toast bajo la cabecera. Pon `false` solo si la app ya tiene su propio proveedor más arriba.
+   * una franja sobre la cabecera, los paneles y los diálogos, sin empujar el contenido. Pon `false` solo si la app ya tiene su propio proveedor más arriba.
    */
   toasts?: boolean;
   /**
@@ -73,8 +73,10 @@ export interface AppShellProps extends Pick<
   /** Texto accesible de la carga. */
   loadingLabel?: string;
   /**
-   * Barra inferior en el celular con las secciones principales (3 o 4). AppShell agrega al final
+   * Barra inferior en el celular con las secciones principales (3 o 4; si pasas más, solo entran las 4
+   * primeras, y las demás se encuentran en "Más"). AppShell agrega al final
    * "Más", que abre el menú lateral con todas las opciones; con ella la cabecera no muestra ☰.
+   * Lleva el mismo fondo que el menú (`sidebarTone`, `sidebarColor`).
    */
   bottomNav?: {
     /** Secciones principales (sin "Más"). */
@@ -86,6 +88,9 @@ export interface AppShellProps extends Pick<
 
 const cx = (...c: Array<string | false | undefined>) =>
   c.filter(Boolean).join(" ");
+
+/** Las que caben junto a "Más" en un teléfono de 320 px sin cortar el texto. */
+const MAX_BOTTOM_ITEMS = 4;
 
 /**
  * Estructura de un panel: barra lateral (Sidebar), cabecera con ☰ en móvil y contenido.
@@ -122,6 +127,8 @@ export default function AppShell({
   const mainId = `${useId()}-contenido`;
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const mainItems = bottomNav?.items.slice(0, MAX_BOTTOM_ITEMS) ?? [];
+
   const shell = (
     <div className={cx(styles.shell, bottomNav && styles.withBottomNav)}>
       <a href={`#${mainId}`} className={styles.skip}>
@@ -147,8 +154,13 @@ export default function AppShell({
         labels={sidebarLabels}
       />
       <div className={styles.column}>
-        {/* Bloque fijo: cabecera + mensajes. Ocupa solo la columna del contenido: no tapa el menú
-            y empuja el contenido en vez de superponerse. */}
+        {/* Los avisos: una franja sobre la cabecera y los paneles, del ancho de la columna (no tapa el
+            menú, abierto ni contraído) y sin alto propio, para no empujar el contenido. */}
+        {toasts && (
+          <div className={styles.toasts}>
+            <ToastRegion variant="band" className={styles.band} />
+          </div>
+        )}
         <div className={styles.top}>
           {/* Sin título ni acciones la cabecera solo serviría para el ☰: se oculta en tablet y
               escritorio (el menú lateral está a la vista) y, con barra inferior, también en celular. */}
@@ -185,7 +197,6 @@ export default function AppShell({
             )}
           </header>
           {subheader && <div className={styles.subheader}>{subheader}</div>}
-          {toasts && <ToastRegion className={styles.toasts} />}
         </div>
         <main id={mainId} tabIndex={-1} className={styles.main}>
           <div
@@ -209,10 +220,12 @@ export default function AppShell({
       {bottomNav && (
         <BottomNavigation
           aria-label={text.bottomNav}
+          tone={sidebarTone}
+          toneColor={sidebarColor}
           currentPath={currentPath}
           linkComponent={linkComponent}
           items={[
-            ...bottomNav.items,
+            ...mainItems,
             {
               label: bottomNav.moreLabel ?? text.more,
               icon: (
@@ -228,7 +241,7 @@ export default function AppShell({
               // "Más" se marca si el menú está abierto o si la página actual no está en la barra.
               active:
                 mobileOpen ||
-                !bottomNav.items.some((i) =>
+                !mainItems.some((i) =>
                   i.active !== undefined
                     ? i.active
                     : Boolean(

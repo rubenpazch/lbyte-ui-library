@@ -66,7 +66,7 @@
   {
     "nombre": "BottomNavigation",
     "categoria": "navegacion",
-    "resumen": "Barra de navegación fija abajo para el celular: 3 a 5 secciones principales con icono y texto, al alcance del pulgar. En pantallas anchas se oculta (la navegación va en el menú lateral).",
+    "resumen": "Barra de navegación fija abajo para el celular: 3 a 5 secciones principales con icono y texto, al alcance del pulgar. Se ve como el menú lateral: mismo fondo, opción activa e insignia. En pantallas anchas se oculta (la navegación va en el menú lateral).",
     "usarCuando": "Paneles que se usan sobre todo en el celular y con una mano: las secciones principales al alcance del pulgar. En un panel, pásala a AppShell con bottomNav.",
     "evitarCuando": "Más de 5 secciones o apps de escritorio: usa AppShell/Sidebar. Pestañas dentro de una página: usa Tabs.",
     "historia": "Navegación/BottomNavigation"
@@ -583,7 +583,7 @@
     "nombre": "SidebarUser",
     "categoria": "navegacion",
     "resumen": "Quién tiene la sesión y \"Cerrar sesión\", para el pie de Sidebar o AppShell. Con la barra colapsada se reduce al avatar y un botón con icono, sin desbordar la barra. \"Cerrar sesión\" va separado por una línea, para no tocarlo por accidente al ir al perfil.",
-    "usarCuando": "Pie del menú lateral de un panel: sidebarFooter={({ collapsed }) => <SidebarUser collapsed={collapsed} … />} en AppShell (o footer en Sidebar).",
+    "usarCuando": "Pie del menú lateral de un panel: sidebarFooter={({ collapsed }) => <SidebarUser panel collapsed={collapsed} … />} en AppShell (o footer en Sidebar). Es el lugar del selector de tema: no lo pongas suelto en el pie.",
     "evitarCuando": "Personas en una lista o cuadrícula: usa UserCard. Solo la foto o las iniciales: usa Avatar.",
     "historia": "Navegación/SidebarUser"
   },
@@ -686,7 +686,7 @@
   {
     "nombre": "ToastProvider",
     "categoria": "retroalimentacion",
-    "resumen": "Mensajes del servidor dentro de la app (usuario con sesión). `AppShell` ya lo incluye y los muestra bajo su cabecera; úsalo directamente solo en un layout propio. En pantallas públicas (login, registro, recuperación) NO se usa: ahí el mensaje va junto al formulario. Por eso `useToast()` falla fuera de un proveedor.",
+    "resumen": "Mensajes del servidor dentro de la app (usuario con sesión). `AppShell` ya lo incluye y los muestra como una franja sobre su cabecera; úsalo directamente solo en un layout propio. En pantallas públicas (login, registro, recuperación) NO se usa: ahí el mensaje va junto al formulario. Por eso `useToast()` falla fuera de un proveedor.",
     "usarCuando": "Confirmar que algo se guardó o avisar un error sin interrumpir.",
     "evitarCuando": "Pedir una decisión: usa ConfirmationDialog.",
     "historia": "Retroalimentación/Toast"

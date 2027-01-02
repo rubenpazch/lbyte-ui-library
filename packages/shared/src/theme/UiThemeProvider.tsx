@@ -214,3 +214,8 @@ export function useUiTheme(): UiThemeValue {
     ); // textos:permitido
   return value;
 }
+
+/** Como `useUiTheme`, pero devuelve `null` si la app no usa `UiThemeProvider`. */
+export function useOptionalUiTheme(): UiThemeValue | null {
+  return useContext(UiThemeContext);
+}

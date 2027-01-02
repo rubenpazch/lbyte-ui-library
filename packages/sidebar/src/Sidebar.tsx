@@ -109,7 +109,8 @@ export interface SidebarProps {
   tone?: SidebarTone;
   /**
    * Color para `tone`, en hex de 6 dígitos (el de la marca). Por defecto, el primario oscuro. En `solid`
-   * el texto es blanco si contrasta al menos 3:1 con él, y oscuro si no.
+   * el texto es blanco si contrasta al menos 3:1 con él, y oscuro si no. Con el tema oscuro, el
+   * color se apaga solo hacia el de la página y el texto es siempre claro.
    */
   toneColor?: string;
   /** Textos accesibles. */
@@ -132,6 +133,25 @@ const needsDarkText = (color?: string) => {
   });
   return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05) < 3;
 };
+
+/**
+ * Lo que pinta un fondo como el de la barra lateral (`tone`, `toneColor`): para que otra navegación
+ * del mismo panel, como BottomNavigation, se vea igual. Su fondo es `var(--sb-fill)`.
+ */
+export const sidebarToneProps = (
+  tone: SidebarTone = "default",
+  toneColor?: string,
+) => ({
+  className: cx(
+    tone !== "default" && styles[tone],
+    tone === "solid" && needsDarkText(toneColor) && styles.darkText,
+  ),
+  style:
+    tone !== "default" && toneColor
+      ? ({ "--sb-tone": toneColor } as React.CSSProperties)
+      : undefined,
+  "data-tone": tone,
+});
 
 const isActive = (item: SidebarItem, path?: string): boolean =>
   item.active ??
@@ -248,6 +268,7 @@ export default function Sidebar({
   }
 
   const closeMobile = () => onMobileOpenChange?.(false);
+  const toneProps = sidebarToneProps(tone, toneColor);
   useEscapeKey(closeMobile, mobileOpen);
   useFocusTrap(panelRef, mobileOpen);
   useLockBodyScroll(mobileOpen);
@@ -399,15 +420,10 @@ export default function Sidebar({
           styles.sidebar,
           collapsed && styles.collapsed,
           mobileOpen && styles.mobileOpen,
-          tone !== "default" && styles[tone],
-          tone === "solid" && needsDarkText(toneColor) && styles.darkText,
+          toneProps.className,
           className,
         )}
-        style={
-          tone !== "default" && toneColor
-            ? ({ "--sb-tone": toneColor } as React.CSSProperties)
-            : undefined
-        }
+        style={toneProps.style}
         data-tone={tone}
         data-collapsed={collapsed}
       >

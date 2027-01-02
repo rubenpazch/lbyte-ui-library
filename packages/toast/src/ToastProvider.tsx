@@ -67,7 +67,7 @@ export interface ToastProviderProps {
   /**
    * `floating` (por defecto): flotan arriba a la derecha.
    * `inline`: no se pintan aquí; el layout pone `<ToastRegion />` en su sitio
-   * (AppShell lo hace bajo su cabecera, sin tapar el menú ni el contenido).
+   * (AppShell lo hace como una franja sobre su cabecera, sin tapar el menú ni empujar el contenido).
    */
   placement?: "floating" | "inline";
   /** Distancia desde arriba en modo `floating`. */
@@ -83,7 +83,7 @@ export interface ToastProviderProps {
 
 /**
  * Mensajes del servidor dentro de la app (usuario con sesión). `AppShell` ya lo incluye y los
- * muestra bajo su cabecera; úsalo directamente solo en un layout propio.
+ * muestra como una franja sobre su cabecera; úsalo directamente solo en un layout propio.
  *
  * En pantallas públicas (login, registro, recuperación) NO se usa: ahí el mensaje va junto al
  * formulario. Por eso `useToast()` falla fuera de un proveedor.
@@ -172,12 +172,27 @@ export function ToastProvider({
   );
 }
 
+/** Props de `ToastRegion`. */
+export interface ToastRegionProps {
+  /**
+   * `flow` (por defecto): en el flujo del layout, donde se ponga. `band`: una franja de borde a borde
+   * arriba de todo (cabecera, paneles y diálogos) que no empuja el contenido. Es la de AppShell.
+   * Fuera de él, `--lb-page-left` le dice dónde empieza el contenido, para no tapar el menú.
+   */
+  variant?: "flow" | "band";
+  className?: string;
+}
+
 /** Pinta los toasts de un `ToastProvider placement="inline"` en el lugar del layout donde se ponga. */
-export function ToastRegion({ className }: { className?: string }) {
+export function ToastRegion({ variant = "flow", className }: ToastRegionProps) {
   const estado = useContext(Estado);
   if (!estado || estado.toasts.length === 0) return null;
   return (
-    <div className={[styles.inline, className].filter(Boolean).join(" ")}>
+    <div
+      className={[variant === "band" ? styles.band : styles.inline, className]
+        .filter(Boolean)
+        .join(" ")}
+    >
       <ToastBanner
         toasts={estado.toasts}
         onClose={estado.cerrar}

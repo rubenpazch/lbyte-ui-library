@@ -734,6 +734,8 @@ export const sidebarUser = () => (
   <SidebarUser
     name="Ana Quispe"
     detail="Administradora"
+    panel
+    onOpenProfile={() => {}}
     onSignOut={sesion.login}
   />
   // #endregion

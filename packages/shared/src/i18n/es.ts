@@ -266,6 +266,12 @@ export const es = {
     navigation: "Navegación principal",
     signOut: "Cerrar sesión",
     profile: "Ver mi perfil",
+    account: "Mi cuenta",
+    theme: "Tema",
+    themeLight: "Claro",
+    themeDark: "Oscuro",
+    themeSystem: "Auto",
+    highContrast: "Alto contraste",
   },
   stepper: {
     label: "Progreso",

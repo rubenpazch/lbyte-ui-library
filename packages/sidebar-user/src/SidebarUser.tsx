@@ -1,6 +1,7 @@
 import React from "react";
 import { useUiMessages, type UiMessages } from "@rubenpazch/shared";
 import Menu, { type MenuItem } from "@rubenpazch/menu";
+import AccountPanel from "./AccountPanel";
 import styles from "./SidebarUser.module.css";
 
 export interface SidebarUserProps {
@@ -29,8 +30,16 @@ export interface SidebarUserProps {
    */
   menuItems?: MenuItem[];
   /**
+   * La fila abre al lado del menú el panel "Mi cuenta": quién es, "Ver mi perfil"
+   * (`onOpenProfile`), tema y alto contraste (solo si la app usa `UiThemeProvider`), las opciones
+   * de `menuItems` y "Cerrar sesión" al final. Contraído, lo abre el avatar.
+   */
+  panel?: boolean;
+  /** Contenido propio dentro del panel, bajo el tema (p. ej. el idioma o la sede). Necesita `panel`. */
+  panelContent?: React.ReactNode;
+  /**
    * Textos de la interfaz (sección `sidebar`). Por defecto, los del idioma activo
-   * (`UiLocaleProvider`): `signOut`, `profile`.
+   * (`UiLocaleProvider`): `signOut`, `profile`, `account`, `theme`…
    */
   labels?: Partial<UiMessages["sidebar"]>;
   /** Clase extra. */
@@ -99,6 +108,8 @@ export default function SidebarUser({
   onSignOut,
   onOpenProfile,
   menuItems,
+  panel = false,
+  panelContent,
   labels,
   className,
 }: SidebarUserProps) {
@@ -126,6 +137,49 @@ export default function SidebarUser({
       </div>
     );
 
+  /** Toda la fila es el botón que abre el menú o el panel. */
+  const row = (
+    <button
+      type="button"
+      className={cx(styles.identity, styles.identityButton, styles.menuTrigger)}
+      title={collapsed ? name : undefined}
+    >
+      {picture}
+      {collapsed && <span className={styles.visuallyHidden}>{name}</span>}
+      {!collapsed && (
+        <>
+          <span className={styles.text}>
+            <span className={styles.name}>{name}</span>
+            {detail && <span className={styles.detail}>{detail}</span>}
+          </span>
+          <ChevronUpDown />
+        </>
+      )}
+    </button>
+  );
+
+  if (panel) {
+    return (
+      <div
+        className={cx(styles.user, collapsed && styles.collapsed, className)}
+      >
+        <AccountPanel
+          trigger={row}
+          name={name}
+          detail={detail}
+          picture={avatar ?? initialsOf(name)}
+          items={menuItems}
+          onOpenProfile={onOpenProfile}
+          onSignOut={onSignOut}
+          signOutIcon={<SignOutIcon />}
+          text={text}
+        >
+          {panelContent}
+        </AccountPanel>
+      </div>
+    );
+  }
+
   // With options, the whole row opens a menu; «Cerrar sesión» goes last
   if (menuItems) {
     const items: MenuItem[] = [
@@ -145,33 +199,7 @@ export default function SidebarUser({
       <div
         className={cx(styles.user, collapsed && styles.collapsed, className)}
       >
-        <Menu
-          align="start"
-          items={items}
-          trigger={
-            <button
-              type="button"
-              className={cx(
-                styles.identity,
-                styles.identityButton,
-                styles.menuTrigger,
-              )}
-              aria-label={collapsed ? name : undefined}
-              title={collapsed ? name : undefined}
-            >
-              {picture}
-              {!collapsed && (
-                <>
-                  <span className={styles.text}>
-                    <span className={styles.name}>{name}</span>
-                    {detail && <span className={styles.detail}>{detail}</span>}
-                  </span>
-                  <ChevronUpDown />
-                </>
-              )}
-            </button>
-          }
-        />
+        <Menu align="start" items={items} trigger={row} />
       </div>
     );
   }

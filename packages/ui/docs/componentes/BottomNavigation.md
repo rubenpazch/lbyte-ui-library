@@ -3,7 +3,7 @@
 # BottomNavigation
 
 Barra de navegación fija abajo para el celular: 3 a 5 secciones principales con icono y texto,
-al alcance del pulgar. En pantallas anchas se oculta (la navegación va en el menú lateral).
+al alcance del pulgar. Se ve como el menú lateral: mismo fondo, opción activa e insignia. En pantallas anchas se oculta (la navegación va en el menú lateral).
 
 ```tsx
 import { BottomNavigation } from "@rubenpazch/ui";
@@ -27,15 +27,17 @@ import { BottomNavigation } from "@rubenpazch/ui";
 
 ## Props
 
-| Prop            | Tipo                                        | Req. | Por defecto | Descripción                                                                                                                                 |
-| --------------- | ------------------------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `items`         | `BottomNavigationItem[]`                    | sí   |             | Opciones (3 a 5).                                                                                                                           |
-| `aria-label`    | `string`                                    |      |             | Nombre accesible de la navegación.                                                                                                          |
-| `className`     | `string`                                    |      |             | Clase extra.                                                                                                                                |
-| `currentPath`   | `string`                                    |      |             | Ruta actual, para marcar la opción activa.                                                                                                  |
-| `hideFrom`      | `"md" \| "lg" \| "never"`                   |      | `md`        | Desde qué ancho se oculta: md (768 px, por defecto), lg (1024 px) o never (siempre visible).                                                |
-| `labels`        | `Partial<{ label: string; }>`               |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`. |
-| `linkComponent` | `ElementType<any, keyof IntrinsicElements>` |      | `a`         | Componente de enlace (p. ej. Link de Next.js). Por defecto <a>.                                                                             |
+| Prop            | Tipo                                        | Req. | Por defecto | Descripción                                                                                                                                                   |
+| --------------- | ------------------------------------------- | ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`         | `BottomNavigationItem[]`                    | sí   |             | Opciones (3 a 5).                                                                                                                                             |
+| `aria-label`    | `string`                                    |      |             | Nombre accesible de la navegación.                                                                                                                            |
+| `className`     | `string`                                    |      |             | Clase extra.                                                                                                                                                  |
+| `currentPath`   | `string`                                    |      |             | Ruta actual, para marcar la opción activa.                                                                                                                    |
+| `hideFrom`      | `"md" \| "lg" \| "never"`                   |      | `md`        | Desde qué ancho se oculta: md (768 px, por defecto), lg (1024 px) o never (siempre visible).                                                                  |
+| `labels`        | `Partial<{ label: string; }>`               |      |             | Textos de la interfaz. Por defecto, los del idioma activo (`UiLocaleProvider`); también se cambian para toda la app con su prop `messages`.                   |
+| `linkComponent` | `ElementType<any, keyof IntrinsicElements>` |      | `a`         | Componente de enlace (p. ej. Link de Next.js). Por defecto <a>.                                                                                               |
+| `tone`          | `"default" \| "subtle" \| "solid"`          |      |             | Fondo, igual que en Sidebar: `default`, el de la página; `subtle`, con un tinte de `toneColor`; `solid`, de ese color entero. AppShell le pasa el de su menú. |
+| `toneColor`     | `string`                                    |      |             | Color para `tone`, en hex de 6 dígitos (el de la marca). Por defecto, el primario oscuro.                                                                     |
 
 **Tipos de `@rubenpazch/bottom-navigation`**
 
