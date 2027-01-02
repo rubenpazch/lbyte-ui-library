@@ -1,5 +1,14 @@
 # @rubenpazch/autocomplete
 
+## 5.6.12
+
+### Patch Changes
+
+- Updated dependencies [2aa25d0]
+  - @rubenpazch/icons@7.1.1
+  - @rubenpazch/tokens@0.10.1
+  - @rubenpazch/loading-spinner@4.1.9
+
 ## 5.6.11
 
 ### Patch Changes
